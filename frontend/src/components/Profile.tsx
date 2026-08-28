@@ -59,23 +59,22 @@ export function Profile() {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="max-w-6xl mx-auto space-y-6 p-4 md:p-6 pb-24 font-sans text-slate-900"
+      className="max-w-6xl mx-auto space-y-6 p-4 md:p-6 pb-24 font-sans text-white"
     >
       <BadgeUnlockToast />
 
       {/* Hero Cover & Profile Container */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-2xs">
+      <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
         {/* Cover Banner */}
-        <div className="h-36 bg-gradient-to-r from-[#6E36E4] via-indigo-600 to-purple-800 relative overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff12_1px,transparent_1px),linear-gradient(to_bottom,#ffffff12_1px,transparent_1px)] bg-[size:24px_24px]" />
-          <div className="absolute -top-10 -right-10 w-48 h-48 bg-purple-400/20 rounded-full blur-2xl" />
+        <div className="h-36 bg-white/5 border-b border-white/10 relative overflow-hidden">
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:24px_24px]" />
         </div>
 
         {/* Profile Details */}
         <div className="px-6 pb-6 relative z-10">
           <div className="flex flex-col md:flex-row items-center md:items-end -mt-14 gap-5">
             {/* Avatar */}
-            <div className="w-28 h-28 rounded-2xl border-4 border-white bg-white shadow-lg overflow-hidden shrink-0 relative z-20">
+            <div className="w-28 h-28 rounded-2xl border-4 border-[#0b0b0d] bg-[#0b0b0d] shadow-2xl overflow-hidden shrink-0 relative z-20">
               <img
                 src={user?.picture || '/profilelogo.png'}
                 alt={user?.name}
@@ -86,31 +85,31 @@ export function Profile() {
             {/* User Info */}
             <div className="flex-1 min-w-0 text-center md:text-left space-y-1">
               <div className="flex items-center justify-center md:justify-start gap-3">
-                <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+                <h1 className="text-2xl font-bold tracking-tight text-white">
                   {user?.name || 'Focus User'}
                 </h1>
                 {user?.role === 'admin' && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-purple-50 text-[#6E36E4] border border-purple-100 text-xs font-bold uppercase tracking-wider">
+                  <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-white border border-white/10 text-xs font-bold uppercase tracking-wider">
                     Admin
                   </span>
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs font-medium text-slate-500">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs font-medium text-white/60">
                 <div className="flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-slate-400" />
+                  <Mail className="w-3.5 h-3.5 text-white/40" />
                   <span>{user?.email || 'No email provided'}</span>
                 </div>
-                <div className="hidden md:block w-px h-3 bg-slate-200" />
+                <div className="hidden md:block w-px h-3 bg-white/10" />
                 <div className="flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                  <Calendar className="w-3.5 h-3.5 text-white/40" />
                   <span>
                     Member since {new Date().toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}
                   </span>
                 </div>
-                <div className="hidden md:block w-px h-3 bg-slate-200" />
+                <div className="hidden md:block w-px h-3 bg-white/10" />
                 <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${
-                  isGuest ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                  isGuest ? 'bg-amber-400/20 text-amber-300 border-amber-400/30' : 'bg-emerald-400/20 text-emerald-300 border-emerald-400/30'
                 }`}>
                   {isGuest ? 'Guest Account' : 'Pro Member'}
                 </span>
@@ -121,7 +120,7 @@ export function Profile() {
             <div className="pt-2 md:pt-0">
               <button
                 onClick={() => navigate('/profile/edit')}
-                className="bg-[#6E36E4] hover:bg-[#5B2AC6] text-white font-bold px-5 py-2.5 rounded-xl text-xs shadow-2xs transition-colors flex items-center gap-2 cursor-pointer"
+                className="bg-white hover:bg-white/90 text-black font-bold px-5 py-2.5 rounded-xl text-xs shadow-lg transition-colors flex items-center gap-2 cursor-pointer"
               >
                 <Edit3 className="w-4 h-4" />
                 <span>Edit Profile</span>
@@ -138,8 +137,8 @@ export function Profile() {
           label="Focus Hours"
           value={totalHours}
           subvalue="hrs"
-          color="text-blue-600"
-          bg="bg-blue-50 border-blue-100"
+          color="text-blue-400"
+          bg="bg-blue-500/10 border-blue-500/20"
           trend="Top performance"
         />
         <StatCard
@@ -147,8 +146,8 @@ export function Profile() {
           label="Sessions"
           value={totalSessions}
           subvalue="total"
-          color="text-emerald-600"
-          bg="bg-emerald-50 border-emerald-100"
+          color="text-emerald-400"
+          bg="bg-emerald-500/10 border-emerald-500/20"
           trend="Regular worker"
         />
         <StatCard
@@ -156,8 +155,8 @@ export function Profile() {
           label="Day Streak"
           value={streak}
           subvalue="days"
-          color="text-amber-600"
-          bg="bg-amber-50 border-amber-100"
+          color="text-amber-400"
+          bg="bg-amber-500/10 border-amber-500/20"
           trend="Active streak"
         />
         <StatCard
@@ -165,8 +164,8 @@ export function Profile() {
           label="Daily Avg"
           value={dailyAverage}
           subvalue="sess"
-          color="text-purple-600"
-          bg="bg-purple-50 border-purple-100"
+          color="text-purple-400"
+          bg="bg-purple-500/10 border-purple-500/20"
           trend="Consistent"
         />
       </div>
@@ -177,10 +176,10 @@ export function Profile() {
           <FocusHeatmap />
 
           {/* Recent Activity Card */}
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-2xs space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
-                <Zap className="w-4 h-4 text-amber-500" />
+          <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <h3 className="font-bold text-base text-white flex items-center gap-2">
+                <Zap className="w-4 h-4 text-amber-400" />
                 Recent Work Sessions
               </h3>
             </div>
@@ -189,14 +188,14 @@ export function Profile() {
               {sessions.slice(0, 5).map((session, i) => (
                 <div
                   key={i}
-                  className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100"
+                  className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10"
                 >
                   <div className="flex items-center gap-3">
                     <div
                       className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                         session.type === 'pomodoro'
-                          ? 'bg-purple-50 text-[#6E36E4] border border-purple-100'
-                          : 'bg-blue-50 text-blue-600 border border-blue-100'
+                          ? 'bg-white/10 text-white border border-white/10'
+                          : 'bg-blue-500/10 text-blue-400 border border-blue-500/20'
                       }`}
                     >
                       {session.type === 'pomodoro' ? (
@@ -206,23 +205,23 @@ export function Profile() {
                       )}
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-slate-900 capitalize">
+                      <p className="text-xs font-bold text-white capitalize">
                         {session.type === 'pomodoro' ? 'Deep Focus Session' : session.type.replace('-', ' ')}
                       </p>
-                      <p className="text-[10px] text-slate-400 font-medium">
+                      <p className="text-[10px] text-white/40 font-medium">
                         {format(new Date(session.startTime), 'MMM d, h:mm a')}
                       </p>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-lg bg-white border border-slate-200/80 text-xs font-bold font-mono text-slate-800">
+                  <span className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-bold font-mono text-white">
                     {Math.floor(session.duration / 60)}m
                   </span>
                 </div>
               ))}
               {sessions.length === 0 && (
-                <div className="text-center py-8 text-slate-400 bg-slate-50 rounded-xl border border-slate-200/80 space-y-1">
-                  <Clock className="w-8 h-8 mx-auto text-slate-300" />
-                  <p className="text-xs font-bold text-slate-600">No sessions recorded yet</p>
+                <div className="text-center py-8 text-white/40 bg-white/5 rounded-xl border border-white/10 space-y-1">
+                  <Clock className="w-8 h-8 mx-auto text-white/30" />
+                  <p className="text-xs font-bold text-white/60">No sessions recorded yet</p>
                 </div>
               )}
             </div>
@@ -231,16 +230,16 @@ export function Profile() {
 
         {/* Gamification Level & Streak Shield Card */}
         <div className="space-y-6">
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-2xs space-y-4">
-            <div className="border-b border-slate-100 pb-3">
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">
+          <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-6 shadow-2xl space-y-4">
+            <div className="border-b border-white/10 pb-3">
+              <span className="text-xs font-bold text-white/40 uppercase tracking-wider block mb-1">
                 Gamification Rank
               </span>
               <div className="flex items-center justify-between">
-                <h3 className="text-xl font-bold text-slate-900 tracking-tight">
+                <h3 className="text-xl font-bold text-white tracking-tight">
                   {currentLevel.name}
                 </h3>
-                <span className="px-2.5 py-1 rounded-xl bg-purple-50 text-[#6E36E4] border border-purple-100 text-xs font-bold">
+                <span className="px-2.5 py-1 rounded-xl bg-white/10 text-white border border-white/10 text-xs font-bold">
                   LVL {xpSummary?.level || currentLevel.level}
                 </span>
               </div>
@@ -248,14 +247,14 @@ export function Profile() {
 
             {/* Progress Bar */}
             <div className="space-y-1.5 pt-1">
-              <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+              <div className="h-2.5 w-full bg-white/10 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#6E36E4] rounded-full transition-all duration-1000"
+                  className="h-full bg-white rounded-full transition-all duration-1000"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
-              <div className="flex justify-between items-center text-xs font-bold font-mono text-slate-500">
-                <span className="text-[#6E36E4]">{userPoints.toLocaleString()} XP</span>
+              <div className="flex justify-between items-center text-xs font-bold font-mono text-white/50">
+                <span className="text-white">{userPoints.toLocaleString()} XP</span>
                 {xpSummary?.nextLevelXPThreshold && (
                   <span>Next: {xpSummary.nextLevelXPThreshold.toLocaleString()} XP</span>
                 )}
@@ -263,16 +262,16 @@ export function Profile() {
             </div>
 
             {/* Streak Shield Control */}
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div className="pt-4 border-t border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 {streakShieldActive ? (
-                  <ShieldCheck className="w-5 h-5 text-emerald-600" />
+                  <ShieldCheck className="w-5 h-5 text-emerald-400" />
                 ) : (
-                  <ShieldAlert className="w-5 h-5 text-amber-500" />
+                  <ShieldAlert className="w-5 h-5 text-amber-400" />
                 )}
                 <div>
-                  <span className="text-xs font-bold block text-slate-900">Streak Shield</span>
-                  <span className="text-[10px] text-slate-500 font-medium">
+                  <span className="text-xs font-bold block text-white">Streak Shield</span>
+                  <span className="text-[10px] text-white/40 font-medium">
                     {streakShieldActive ? 'Active Protection' : 'Inactive'}
                   </span>
                 </div>
@@ -281,7 +280,7 @@ export function Profile() {
               {!streakShieldActive && (
                 <button
                   onClick={activateShield}
-                  className="px-3 py-1.5 text-xs font-bold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 rounded-xl transition cursor-pointer"
+                  className="px-3 py-1.5 text-xs font-bold bg-amber-400/20 text-amber-300 hover:bg-amber-400/30 border border-amber-400/30 rounded-xl transition cursor-pointer"
                 >
                   Activate
                 </button>
@@ -298,20 +297,20 @@ export function Profile() {
 
 function StatCard({ icon: Icon, label, value, subvalue, color, bg, trend }: any) {
   return (
-    <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-3">
+    <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-5 shadow-2xl space-y-3">
       <div className="flex items-center justify-between">
         <div className={`p-2.5 rounded-xl border ${bg}`}>
           <Icon className={`w-5 h-5 ${color}`} />
         </div>
         {trend && (
-          <span className="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200/80">
+          <span className="text-[10px] font-semibold text-white/50 bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10">
             {trend}
           </span>
         )}
       </div>
       <div>
-        <div className="text-2xl font-bold font-mono text-slate-900">{value}</div>
-        <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-0.5">
+        <div className="text-2xl font-bold font-mono text-white">{value}</div>
+        <div className="text-xs font-semibold text-white/50 uppercase tracking-wider mt-0.5">
           {label} · {subvalue}
         </div>
       </div>

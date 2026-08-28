@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
+import { toast } from 'sonner';
 import { ModalShell } from './ModalShell';
-import { Globe, Users, ChevronLeft, ChevronRight, Gift, Info } from 'lucide-react';
+import { Globe, Users, ChevronLeft, ChevronRight, Gift, Info, Clock, TrendingUp, TrendingDown, Minus } from 'lucide-react';
+
+type Trend = 'up' | 'down' | 'neutral';
 
 interface LeaderboardUser {
   rank: number;
@@ -10,6 +13,7 @@ interface LeaderboardUser {
   bio?: string;
   focusedTime: string;
   gifts?: number;
+  trend?: Trend;
 }
 
 const MOCK_LEADERBOARD: LeaderboardUser[] = [
@@ -20,6 +24,7 @@ const MOCK_LEADERBOARD: LeaderboardUser[] = [
     flag: '🇻🇳',
     bio: 'My bio: editbox.store',
     focusedTime: '9h 10m',
+    trend: 'neutral',
   },
   {
     rank: 2,
@@ -28,6 +33,7 @@ const MOCK_LEADERBOARD: LeaderboardUser[] = [
     flag: '🇮🇳',
     bio: '< Inspire >',
     focusedTime: '6h 35m',
+    trend: 'up',
   },
   {
     rank: 3,
@@ -36,12 +42,14 @@ const MOCK_LEADERBOARD: LeaderboardUser[] = [
     flag: '🇸🇬',
     bio: 'You either suffer the grind or suffer regret',
     focusedTime: '5h 16m',
+    trend: 'up',
   },
   {
     rank: 4,
     name: 'One step before judge',
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80',
     focusedTime: '4h 56m',
+    trend: 'up',
   },
   {
     rank: 5,
@@ -51,6 +59,7 @@ const MOCK_LEADERBOARD: LeaderboardUser[] = [
     bio: '컴퓨터공학 전공',
     focusedTime: '4h 35m',
     gifts: 1,
+    trend: 'down',
   },
   {
     rank: 6,
@@ -59,6 +68,7 @@ const MOCK_LEADERBOARD: LeaderboardUser[] = [
     flag: '🇮🇳',
     bio: 'No Social Life!! Holding 12th + NDA + Responsibilities++',
     focusedTime: '4h 14m',
+    trend: 'up',
   },
   {
     rank: 7,
@@ -67,6 +77,7 @@ const MOCK_LEADERBOARD: LeaderboardUser[] = [
     flag: '🇨🇴',
     bio: 'escape slavery',
     focusedTime: '4h 4m',
+    trend: 'neutral',
   },
 ];
 
@@ -74,6 +85,12 @@ interface LeaderboardModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
+
+const TrendIndicator = ({ trend }: { trend?: Trend }) => {
+  if (trend === 'up') return <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />;
+  if (trend === 'down') return <TrendingDown className="w-3.5 h-3.5 text-red-400" />;
+  return <Minus className="w-3 h-3 text-white/30" />;
+};
 
 export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onClose }) => {
   const [scope, setScope] = useState<'global' | 'friends'>('global');
@@ -142,10 +159,13 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
 
         {/* Leaderboard Table */}
         <div className="space-y-1 max-h-[380px] overflow-y-auto pr-1">
+          {/* Table header */}
           <div className="grid grid-cols-12 text-[11px] font-bold text-white/50 px-4 py-2 border-b border-white/10">
             <span className="col-span-1">#</span>
             <span className="col-span-8">User</span>
-            <span className="col-span-3 text-right">Time</span>
+            <span className="col-span-3 flex items-center justify-end">
+              <Clock className="w-3.5 h-3.5" />
+            </span>
           </div>
 
           {MOCK_LEADERBOARD.map((user) => (
@@ -153,15 +173,12 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
               key={user.rank}
               className="grid grid-cols-12 items-center px-4 py-3 rounded-xl hover:bg-white/5 transition-colors border-b border-white/5 text-xs text-white"
             >
-              {/* Rank */}
-              <div className="col-span-1 font-bold text-white/80">
-                {user.rank <= 3 ? (
-                  <span className={user.rank === 1 ? 'text-yellow-400 font-extrabold' : 'text-white'}>
-                    {user.rank}
-                  </span>
-                ) : (
-                  <span>{user.rank}</span>
-                )}
+              {/* Rank + trend indicator */}
+              <div className="col-span-1 flex items-center gap-1 font-bold text-white/80">
+                <TrendIndicator trend={user.trend} />
+                <span className={user.rank === 1 ? 'text-yellow-400 font-extrabold' : ''}>
+                  {user.rank}
+                </span>
               </div>
 
               {/* User details */}
@@ -184,11 +201,12 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
               <div className="col-span-3 flex items-center justify-end gap-3 font-semibold">
                 <span>{user.focusedTime}</span>
                 <button
-                  onClick={() => alert(`Sent gift to ${user.name}!`)}
-                  className="text-white/40 hover:text-yellow-400 transition-colors p-1"
+                  onClick={() => toast.success(`Sent gift to ${user.name}!`)}
+                  className="text-white/40 hover:text-yellow-400 transition-colors p-1 flex items-center gap-0.5"
                   title="Send gift"
                 >
                   <Gift className="w-3.5 h-3.5" />
+                  {user.gifts ? <span className="text-[10px]">{user.gifts}</span> : null}
                 </button>
               </div>
             </div>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { toast } from 'sonner';
 import { ModalShell } from './ModalShell';
 import { SegmentedTabs } from './SegmentedTabs';
 import { Copy, Share2, UserPlus, Users } from 'lucide-react';
@@ -21,13 +22,14 @@ export const FriendsModal: React.FC<FriendsModalProps> = ({
   const handleCopyCode = () => {
     navigator.clipboard.writeText(userFriendCode);
     setCopied(true);
+    toast.success('Friend code copied to clipboard!');
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleAddFriend = (e: React.FormEvent) => {
     e.preventDefault();
     if (friendCodeInput.trim()) {
-      alert(`Friend request sent to: ${friendCodeInput}`);
+      toast.success(`Friend request sent to: ${friendCodeInput}`);
       setFriendCodeInput('');
     }
   };

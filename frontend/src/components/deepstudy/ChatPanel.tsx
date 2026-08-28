@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { toast } from 'sonner';
 import { Send, Users, X } from 'lucide-react';
 
 interface ChatMessage {
@@ -16,6 +17,11 @@ interface ChatPanelProps {
 export const ChatPanel: React.FC<ChatPanelProps> = ({ isOpen, onClose }) => {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputText, setInputText] = useState('');
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages]);
 
   if (!isOpen) return null;
 
@@ -35,40 +41,43 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ isOpen, onClose }) => {
   };
 
   return (
-    <div className="absolute bottom-20 right-6 z-40 w-80 h-96 bg-[#0b0b0d]/95 border border-white/10 rounded-2xl p-5 shadow-2xl backdrop-blur-xl text-white font-sans flex flex-col">
+    /* Right-edge full-height panel — matches reference screenshot 6 */
+    <div className="absolute top-0 right-0 z-40 w-80 h-full bg-[#0d0d0f]/95 border-l border-white/10 backdrop-blur-xl text-white font-sans flex flex-col">
       {/* Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-white/10">
+      <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 shrink-0">
         <h4 className="text-sm font-bold text-white tracking-wide">Chat</h4>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 text-[11px] text-white/50">
             <Users className="w-3.5 h-3.5" />
             <span>1 members</span>
           </div>
-          <button onClick={onClose} className="text-white/50 hover:text-white p-1 rounded-md">
+          <button onClick={onClose} className="text-white/50 hover:text-white p-1 rounded-md transition-colors">
             <X className="w-4 h-4" />
           </button>
         </div>
       </div>
 
       {/* Messages area */}
-      <div className="flex-1 overflow-y-auto py-4 space-y-3">
+      <div className="flex-1 overflow-y-auto py-4 px-5 space-y-3">
         {messages.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center text-center space-y-4 px-2">
-            <p className="text-xs text-white/60">Study together with your friends!</p>
+          <div className="h-full flex flex-col items-center justify-center text-center space-y-5 px-2">
+            <p className="text-xs text-white/60 font-medium">Study together with your friends!</p>
             <div className="flex items-center gap-2 text-xs">
               <button
                 onClick={() => {
                   navigator.clipboard.writeText(window.location.href);
-                  alert('Room link copied!');
+                  toast.success('Room link copied to clipboard!');
                 }}
-                className="bg-white/10 hover:bg-white/20 border border-white/10 px-3 py-1.5 rounded-lg text-white font-semibold"
+                className="bg-white/10 hover:bg-white/20 border border-white/10 px-3 py-1.5 rounded-lg text-white font-semibold transition-colors"
               >
                 Share your room
               </button>
-              <span className="text-[10px] text-white/40">OR</span>
+              <span className="text-[10px] text-white/40 font-bold">OR</span>
               <button
-                onClick={() => alert('Find room clicked!')}
-                className="bg-white/10 hover:bg-white/20 border border-white/10 px-3 py-1.5 rounded-lg text-white font-semibold"
+                onClick={() => {
+                  window.location.href = '/rooms';
+                }}
+                className="bg-white/10 hover:bg-white/20 border border-white/10 px-3 py-1.5 rounded-lg text-white font-semibold transition-colors"
               >
                 Find a room
               </button>
@@ -85,10 +94,11 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ isOpen, onClose }) => {
             </div>
           ))
         )}
+        <div ref={messagesEndRef} />
       </div>
 
       {/* Input */}
-      <form onSubmit={handleSend} className="flex items-center gap-2 pt-2 border-t border-white/10">
+      <form onSubmit={handleSend} className="flex items-center gap-2 px-5 py-4 border-t border-white/10 shrink-0">
         <input
           type="text"
           placeholder="Type a message..."

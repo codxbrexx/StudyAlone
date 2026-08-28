@@ -98,6 +98,8 @@ const CookieSettings = lazy(() => import('./pages/CookieSettings').then((m) => (
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy').then((m) => ({ default: m.PrivacyPolicy })));
 const TermsOfService = lazy(() => import('./pages/TermsOfService').then((m) => ({ default: m.TermsOfService })));
 import { CookieConsentBanner } from './components/CookieConsentBanner';
+import { ErrorBoundary } from './components/ErrorBoundary';
+
 const queryClient = new QueryClient();
 
 const App = () => {
@@ -109,51 +111,56 @@ const App = () => {
             <GlobalTimer />
             <CookieConsentBanner />
             <BrowserRouter>
-              <Suspense fallback={<LoadingPage />}>
-                <Routes>
-                  <Route element={<PublicOnlyRoute />}>
-                    <Route path="/" element={<LandingPageModern />} />
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/register" element={<Register />} />
-                  </Route>
-
-                  <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                  <Route path="/terms-of-service" element={<TermsOfService />} />
-                  <Route path="/cookie-settings" element={<CookieSettings />} />
-
-                  <Route element={<ProtectedRoute />}>
-                    <Route element={<Layout />}>
-                      <Route path="/dashboard" element={<Dashboard />} />
-                      <Route path="/tasks" element={<TaskManager />} />
-                      <Route path="/pomodoro" element={<PomodoroTimer />} />
-                      <Route path="/rooms" element={<FocusRoomsPage />} />
-                      <Route path="/rooms/:roomId" element={<FocusRoomPage />} />
-                      <Route path="/leaderboard" element={<LeaderboardPage />} />
-                      <Route path="/analytics" element={<Analytics />} />
-                      <Route path="/clock" element={<ClockInOut />} />
-                      <Route path="/spotify" element={<SpotifyPanel />} />
-                      <Route path="/calendar" element={<Calendar />} />
-                      <Route path="/study" element={<StudyPage />} />
-                      <Route path="/settings" element={<Settings />} />
-                      <Route path="/profile" element={<Profile />} />
-                      <Route path="/profile/edit" element={<EditProfilePage />} />
-                      <Route path="/callback" element={<SpotifyCallback />} />
+              <ErrorBoundary>
+                <Suspense fallback={<LoadingPage />}>
+                  <Routes>
+                    <Route element={<PublicOnlyRoute />}>
+                      <Route path="/" element={<LandingPageModern />} />
+                      <Route path="/login" element={<Login />} />
+                      <Route path="/register" element={<Register />} />
                     </Route>
-                  </Route>
 
-                  {/* ADMIN ROUTES */}
-                  <Route path="/admin" element={<AdminShell />}>
-                    <Route index element={<AdminDashboard />} />
-                    <Route path="dashboard" element={<Navigate to="/admin" replace />} />
-                    <Route path="users" element={<UserManagement />} />
-                    <Route path="audit" element={<AuditLogsPage />} />
-                    <Route path="live" element={<LiveActivityPage />} />
-                    <Route path="health" element={<SystemHealthPage />} />
-                    <Route path="support" element={<IssueReportsPage />} />
-                    <Route path="settings" element={<SystemSettingsPage />} />
-                  </Route>
-                </Routes>
-              </Suspense>
+                    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                    <Route path="/terms-of-service" element={<TermsOfService />} />
+                    <Route path="/cookie-settings" element={<CookieSettings />} />
+
+                    <Route element={<ProtectedRoute />}>
+                      <Route element={<Layout />}>
+                        <Route path="/dashboard" element={<Dashboard />} />
+                        <Route path="/tasks" element={<TaskManager />} />
+                        <Route path="/pomodoro" element={<PomodoroTimer />} />
+                        <Route path="/rooms" element={<FocusRoomsPage />} />
+                        <Route path="/rooms/:roomId" element={<FocusRoomPage />} />
+                        <Route path="/leaderboard" element={<LeaderboardPage />} />
+                        <Route path="/analytics" element={<Analytics />} />
+                        <Route path="/clock" element={<ClockInOut />} />
+                        <Route path="/spotify" element={<SpotifyPanel />} />
+                        <Route path="/calendar" element={<Calendar />} />
+                        <Route path="/study" element={<StudyPage />} />
+                        <Route path="/settings" element={<Settings />} />
+                        <Route path="/profile" element={<Profile />} />
+                        <Route path="/profile/edit" element={<EditProfilePage />} />
+                        <Route path="/callback" element={<SpotifyCallback />} />
+                      </Route>
+                    </Route>
+
+                    {/* ADMIN ROUTES */}
+                    <Route path="/admin" element={<AdminShell />}>
+                      <Route index element={<AdminDashboard />} />
+                      <Route path="dashboard" element={<Navigate to="/admin" replace />} />
+                      <Route path="users" element={<UserManagement />} />
+                      <Route path="audit" element={<AuditLogsPage />} />
+                      <Route path="live" element={<LiveActivityPage />} />
+                      <Route path="health" element={<SystemHealthPage />} />
+                      <Route path="support" element={<IssueReportsPage />} />
+                      <Route path="settings" element={<SystemSettingsPage />} />
+                    </Route>
+
+                    {/* WILDCARD FALLBACK TO PREVENT WHITE SCREEN ON UNKNOWN ROUTES */}
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                  </Routes>
+                </Suspense>
+              </ErrorBoundary>
             </BrowserRouter>
           </AuthProvider>
         </ThemeProvider>

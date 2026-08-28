@@ -55,10 +55,10 @@ export const FooterSection = () => {
           <div>
             <h4 className="text-slate-700 font-bold mb-6 tracking-wide uppercase text-xs">Resources</h4>
             <ul className="space-y-4 text-sm text-slate-500 font-medium">
-              <li><a href="#" className="hover:text-indigo-600 transition-colors">Blog</a></li>
-              <li><a href="#" className="hover:text-indigo-600 transition-colors">Help Center</a></li>
-              <li><a href="#" className="hover:text-indigo-600 transition-colors">Community</a></li>
-              <li><a href="#" className="hover:text-indigo-600 transition-colors">Guides & Tutorials</a></li>
+              <li><a href="/study" className="hover:text-indigo-600 transition-colors">AI Study Hub</a></li>
+              <li><a href="/rooms" className="hover:text-indigo-600 transition-colors">Focus Rooms</a></li>
+              <li><a href="/leaderboard" className="hover:text-indigo-600 transition-colors">Leaderboard</a></li>
+              <li><a href="/pomodoro" className="hover:text-indigo-600 transition-colors">Pomodoro Timer</a></li>
             </ul>
           </div>
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -38,18 +38,11 @@ export function CalendarEventDialog({
   const [description, setDescription] = useState('');
   const [error, setError] = useState('');
 
-  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
-  const [prevEvent, setPrevEvent] = useState(existingEvent);
-  const [prevInitialDate, setPrevInitialDate] = useState(initialDate);
-
-  if (isOpen !== prevIsOpen || existingEvent !== prevEvent || initialDate !== prevInitialDate) {
-    setPrevIsOpen(isOpen);
-    setPrevEvent(existingEvent);
-    setPrevInitialDate(initialDate);
+  useEffect(() => {
     if (isOpen) {
       setError('');
       if (existingEvent) {
-        setTitle(existingEvent.title);
+        setTitle(existingEvent.title || '');
         setCategory(existingEvent.category || 'Work');
         setDescription(existingEvent.description || '');
 
@@ -74,7 +67,7 @@ export function CalendarEventDialog({
         setDescription('');
       }
     }
-  }
+  }, [isOpen, existingEvent, initialDate]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();

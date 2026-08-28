@@ -38,30 +38,32 @@ export function FocusRoomsPage() {
   const activeFocusersCount = rooms.reduce((acc, r) => acc + (r.participants?.length || 0), 0);
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6 pb-16 px-2 sm:px-0 font-sans text-white">
-      {/* Hero Header Card with Create Room Button */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#0b0b0d] border border-white/10 p-6 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+    <div className="max-w-7xl mx-auto space-y-6 pb-16 px-2 sm:px-0 font-sans text-slate-900">
+      {/* Hero Header Card */}
+      <div className="relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 p-6 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-3 max-w-xl relative z-10 w-full">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 text-[#6E36E4] border border-purple-100 text-xs font-semibold">
+            <Users className="w-3.5 h-3.5" />
+            <span>Real-Time Co-Working</span>
+          </div>
           {/* Main Title */}
-          <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
             Synchronized Focus Rooms
           </h1>
 
-          {/* Description */}
-          <p className="text-xs text-white/60 font-normal leading-relaxed">
+          <p className="text-xs text-slate-500 font-medium leading-relaxed">
             Study alongside peers in real-time Pomodoro rooms with synchronized timers, ambient audio, and bonus XP rewards.
           </p>
 
-          {/* Bottom Actions Row (Stats + Create Room Button) */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-white/10">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-200/60">
             <div className="flex items-center gap-3 text-xs font-semibold">
-              <div className="flex items-center gap-1.5 text-emerald-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="flex items-center gap-1.5 text-emerald-600">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>{activeRoomsCount} Active Rooms</span>
               </div>
-              <span className="text-white/20">|</span>
-              <div className="flex items-center gap-1.5 text-white/70">
-                <Users className="w-3.5 h-3.5 text-white/50" />
+              <span className="text-slate-300">|</span>
+              <div className="flex items-center gap-1.5 text-slate-500">
+                <Users className="w-3.5 h-3.5 text-slate-400" />
                 <span>{activeFocusersCount} Online Co-Workers</span>
               </div>
             </div>
@@ -69,7 +71,7 @@ export function FocusRoomsPage() {
             {/* Create Room Button */}
             <button
               onClick={() => setIsCreateModalOpen(true)}
-              className="bg-white hover:bg-white/90 text-black font-bold rounded-xl px-4 py-2 text-xs shadow-lg transition-all flex items-center gap-1.5 cursor-pointer"
+              className="bg-[#6E36E4] hover:bg-[#5B2AC6] text-white font-bold rounded-xl px-4 py-2 text-xs shadow-lg transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5 stroke-[3]" />
               <span>Create Focus Room</span>
@@ -99,8 +101,8 @@ export function FocusRoomsPage() {
                 onClick={() => setSelectedStream(tab.id)}
                 className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 cursor-pointer ${
                   selectedStream === tab.id
-                    ? 'bg-white text-black font-bold shadow-md'
-                    : 'bg-[#0b0b0d] text-white/70 border border-white/10 hover:bg-white/10 hover:text-white'
+                    ? 'bg-[#6E36E4] text-white font-bold shadow-md'
+                    : 'bg-white text-slate-600 border border-slate-200/80 hover:bg-slate-50 hover:text-slate-900'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -113,20 +115,20 @@ export function FocusRoomsPage() {
         {/* Search Input Bar */}
         <div className="flex items-center gap-2">
           <div className="relative flex-1 md:w-72">
-            <Search className="w-3.5 h-3.5 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search rooms or hosts..."
-              className="bg-[#0b0b0d] border border-white/10 text-white placeholder:text-white/40 rounded-xl pl-9 pr-3.5 py-2 text-xs w-full focus:outline-none focus:border-white/30 transition-all font-medium"
+              className="bg-white border border-slate-200/80 text-slate-900 placeholder:text-slate-400 rounded-xl pl-9 pr-3.5 py-2 text-xs w-full focus:outline-none focus:border-[#6E36E4]/40 transition-all font-medium"
             />
           </div>
 
           <button
             onClick={() => fetchRooms()}
             title="Refresh Rooms"
-            className="p-2.5 rounded-xl bg-[#0b0b0d] border border-white/10 text-white/70 hover:text-white hover:bg-white/10 transition-all cursor-pointer shrink-0"
+            className="p-2.5 rounded-xl bg-white border border-slate-200/80 text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all cursor-pointer shrink-0"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
           </button>
@@ -149,7 +151,7 @@ export function FocusRoomsPage() {
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <div
               key={i}
-              className="h-48 rounded-2xl bg-[#0b0b0d] border border-white/10 animate-pulse"
+              className="h-48 rounded-2xl bg-white border border-slate-200/80 animate-pulse"
             />
           ))}
         </div>
@@ -157,20 +159,20 @@ export function FocusRoomsPage() {
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-12 text-center rounded-2xl bg-[#0b0b0d] border border-white/10 shadow-xl space-y-3 max-w-md mx-auto"
+          className="p-12 text-center rounded-2xl bg-white border border-slate-200/80 shadow-2xs space-y-3 max-w-md mx-auto"
         >
-          <div className="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center mx-auto">
+          <div className="w-10 h-10 rounded-xl bg-purple-50 text-[#6E36E4] flex items-center justify-center mx-auto border border-purple-100">
             <Trophy className="w-5 h-5" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-sm font-bold text-white">No rooms match your filter</h3>
-            <p className="text-xs text-white/50 font-normal">
+            <h3 className="text-sm font-bold text-slate-900">No rooms match your filter</h3>
+            <p className="text-xs text-slate-500 font-medium">
               Create a new focus room to start co-working with fellow students!
             </p>
           </div>
           <button
             onClick={() => setIsCreateModalOpen(true)}
-            className="bg-white text-black hover:bg-white/90 font-bold px-4 py-2 rounded-xl text-xs transition-all inline-flex items-center gap-1.5 cursor-pointer shadow-md"
+            className="bg-[#6E36E4] text-white hover:bg-[#5B2AC6] font-bold px-4 py-2 rounded-xl text-xs transition-all inline-flex items-center gap-1.5 cursor-pointer shadow-md"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Create Room</span>

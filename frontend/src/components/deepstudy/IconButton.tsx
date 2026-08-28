@@ -6,6 +6,7 @@ interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> 
   size?: 'sm' | 'md' | 'lg';
   label?: string;
   className?: string;
+  activeClassName?: string;
 }
 
 export const IconButton: React.FC<IconButtonProps> = ({
@@ -14,6 +15,7 @@ export const IconButton: React.FC<IconButtonProps> = ({
   size = 'md',
   label,
   className = '',
+  activeClassName = 'bg-white text-black font-bold shadow-md',
   ...props
 }) => {
   const sizeClasses = {
@@ -28,7 +30,7 @@ export const IconButton: React.FC<IconButtonProps> = ({
       aria-label={label}
       className={`inline-flex items-center justify-center transition-all ${sizeClasses[size]} ${
         isActive
-          ? 'bg-white text-black font-bold shadow-md'
+          ? activeClassName
           : 'bg-black/50 hover:bg-black/80 text-white/80 hover:text-white border border-white/10 backdrop-blur-md'
       } ${className}`}
       {...props}

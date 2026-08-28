@@ -30,7 +30,7 @@ describe('ClockInOut', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.useFakeTimers();
+    vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2023-01-01T10:00:00'));
 
     (useHistoryStore as any).mockReturnValue({

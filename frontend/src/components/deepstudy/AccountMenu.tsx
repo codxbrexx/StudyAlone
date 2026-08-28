@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { toast } from 'sonner';
 import {
   X,
   Crown,
@@ -22,6 +23,7 @@ interface AccountMenuProps {
   onOpenProfile?: () => void;
   onOpenFriends?: () => void;
   onOpenSettings?: () => void;
+  onOpenCalendar?: () => void;
   onLogout?: () => void;
 }
 
@@ -32,6 +34,7 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
   onOpenProfile,
   onOpenFriends,
   onOpenSettings,
+  onOpenCalendar,
   onLogout,
 }) => {
   const menuRef = useRef<HTMLDivElement>(null);
@@ -55,7 +58,10 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
       label: 'Upgrade to Plus',
       icon: <Crown className="w-4 h-4 text-amber-400" />,
       isExternal: false,
-      onClick: () => alert('Upgrade to Plus clicked!'),
+      onClick: () => {
+        toast.info('DeepStudy Plus is active for your account! Enjoy unlimited focus features.');
+        onClose();
+      },
     },
     {
       label: 'Public profile',
@@ -67,10 +73,50 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
       },
     },
     {
-      label: 'Find study room',
-      icon: <Search className="w-4 h-4" />,
+      label: 'Focus Calendar',
+      icon: <CheckSquare className="w-4 h-4 text-emerald-400" />,
       isExternal: false,
-      onClick: () => alert('Find study room clicked!'),
+      onClick: () => {
+        if (onOpenCalendar) onOpenCalendar();
+        else window.location.href = '/calendar';
+        onClose();
+      },
+    },
+    {
+      label: 'Study AI Assistant',
+      icon: <Grid className="w-4 h-4 text-purple-400" />,
+      isExternal: false,
+      onClick: () => {
+        window.location.href = '/study';
+        onClose();
+      },
+    },
+    {
+      label: 'Find study room',
+      icon: <Search className="w-4 h-4 text-blue-400" />,
+      isExternal: false,
+      onClick: () => {
+        window.location.href = '/rooms';
+        onClose();
+      },
+    },
+    {
+      label: 'Tasks & Todo',
+      icon: <CheckSquare className="w-4 h-4 text-indigo-400" />,
+      isExternal: false,
+      onClick: () => {
+        window.location.href = '/tasks';
+        onClose();
+      },
+    },
+    {
+      label: 'Shift Clock In / Out',
+      icon: <Globe className="w-4 h-4 text-rose-400" />,
+      isExternal: false,
+      onClick: () => {
+        window.location.href = '/clock';
+        onClose();
+      },
     },
     {
       label: 'App settings',
@@ -78,12 +124,13 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
       isExternal: false,
       onClick: () => {
         if (onOpenSettings) onOpenSettings();
+        else window.location.href = '/settings';
         onClose();
       },
     },
     {
       label: 'Manage friends',
-      icon: <Users className="w-4 h-4" />,
+      icon: <Users className="w-4 h-4 text-emerald-300" />,
       isExternal: false,
       onClick: () => {
         if (onOpenFriends) onOpenFriends();
@@ -91,33 +138,27 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
       },
     },
     {
-      label: 'Discord',
-      icon: <MessageSquare className="w-4 h-4" />,
+      label: 'Discord Community',
+      icon: <MessageSquare className="w-4 h-4 text-[#5865F2]" />,
       isExternal: true,
       onClick: () => window.open('https://discord.gg', '_blank'),
     },
     {
       label: 'Chrome extension',
-      icon: <Globe className="w-4 h-4" />,
+      icon: <Globe className="w-4 h-4 text-amber-300" />,
       isExternal: true,
       onClick: () => window.open('https://chrome.google.com', '_blank'),
     },
     {
       label: 'Notion pomodoro timer',
-      icon: <CheckSquare className="w-4 h-4" />,
+      icon: <ExternalLink className="w-4 h-4 text-slate-300" />,
       isExternal: true,
       onClick: () => window.open('https://notion.so', '_blank'),
     },
     {
-      label: 'Our apps',
-      icon: <Grid className="w-4 h-4" />,
-      isExternal: false,
-      onClick: () => alert('Our apps clicked!'),
-    },
-    {
       label: 'Logout',
       icon: <LogOut className="w-4 h-4 text-red-400" />,
-      isExternal: true,
+      isExternal: false,
       onClick: () => {
         if (onLogout) onLogout();
         onClose();

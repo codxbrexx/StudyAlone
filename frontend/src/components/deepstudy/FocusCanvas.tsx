@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 import { useTimerStore } from '../../store/useTimerStore';
 import { DEFAULT_FOCUS_SCENES, type FocusScene } from '../../styles/DeepStudyTokens';
 import { PrimaryButton } from './PrimaryButton';
@@ -12,6 +14,7 @@ import { LeaderboardModal } from './LeaderboardModal';
 import { ProfilePanel } from './ProfilePanel';
 import { AccountMenu } from './AccountMenu';
 import { ChatPanel } from './ChatPanel';
+import { CalendarModal } from './CalendarModal';
 import {
   Lamp,
   Flame,
@@ -30,6 +33,8 @@ import {
   Zap,
   History,
   ListTodo,
+  X,
+  Calendar as CalendarIcon,
 } from 'lucide-react';
 
 interface FocusCanvasProps {
@@ -46,6 +51,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   // Timer Store
   const { timeLeft, isActive, toggleTimer, tick, selectedTag, setSelectedTag } = useTimerStore();
 
+  const navigate = useNavigate();
   // Local state for active overlays
   const [currentScene, setCurrentScene] = useState<FocusScene>(DEFAULT_FOCUS_SCENES[0]);
   const [sceneBrightness, setSceneBrightness] = useState<number>(75);
@@ -66,6 +72,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const [isProfilePanelOpen, setIsProfilePanelOpen] = useState<boolean>(false);
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState<boolean>(false);
   const [isChatPanelOpen, setIsChatPanelOpen] = useState<boolean>(false);
+  const [isCalendarModalOpen, setIsCalendarModalOpen] = useState<boolean>(false);
   const [isRainSoundPlaying, setIsRainSoundPlaying] = useState<boolean>(false);
 
   // Timer Tick Effect
@@ -108,12 +115,12 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2.5 font-bold tracking-tight text-xl text-white drop-shadow-md">
             <Lamp className="w-6 h-6 text-white/90" />
-            <span>StudyFoc.us</span>
+            <span>DeepStudy</span>
           </div>
 
           {/* Deep Focus Green Pill */}
-          <div className="flex items-center gap-1.5 bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-xs font-semibold px-3 py-1 rounded-full shadow-sm backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="flex items-center gap-1.5 bg-emerald-500 border border-emerald-400 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-white/90 animate-pulse" />
             <span>Deep Focus</span>
           </div>
         </div>
@@ -132,10 +139,19 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
             <span>0m</span>
           </div>
 
+          {/* Calendar popup trigger button */}
+          <IconButton
+            icon={<CalendarIcon className="w-4 h-4" />}
+            label="Focus Calendar"
+            isActive={isCalendarModalOpen}
+            onClick={() => setIsCalendarModalOpen(true)}
+          />
+
           {/* Leaderboard trigger button */}
           <IconButton
             icon={<BarChart2 className="w-4 h-4" />}
             label="Leaderboard"
+            isActive={isLeaderboardOpen}
             onClick={() => setIsLeaderboardOpen(true)}
           />
 
@@ -143,7 +159,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
           <IconButton
             icon={<Video className="w-4 h-4" />}
             label="Room Video"
-            onClick={() => alert('Room video toggle')}
+            onClick={() => toast.info('Room video stream active')}
           />
 
           {/* Profile Name pill */}
@@ -157,7 +173,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
           {/* Avatar Dropdown Trigger */}
           <button
             onClick={() => setIsAccountMenuOpen(!isAccountMenuOpen)}
-            className="w-9 h-9 rounded-full bg-white text-black font-extrabold text-xs flex items-center justify-center shadow-md hover:scale-105 transition-transform"
+            className="w-9 h-9 rounded-full bg-white text-black font-extrabold text-xs flex items-center justify-center shadow-md hover:scale-105 transition-transform cursor-pointer"
           >
             {userInitials}
           </button>
@@ -170,7 +186,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         <div className="relative">
           <button
             onClick={() => setIsTagOpen(!isTagOpen)}
-            className="flex items-center gap-2 bg-black/50 hover:bg-black/70 border border-white/15 px-4 py-1.5 rounded-full text-xs font-semibold text-white/90 backdrop-blur-md transition-all"
+            className="flex items-center gap-2 bg-black/50 hover:bg-black/70 border border-white/15 px-4 py-1.5 rounded-full text-xs font-semibold text-white/90 backdrop-blur-md transition-all cursor-pointer"
           >
             <span>{selectedTag ? selectedTag : 'Select a tag'}</span>
             <ChevronDown className="w-3.5 h-3.5 text-white/60" />
@@ -186,7 +202,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
                     setSelectedTag(tag);
                     setIsTagOpen(false);
                   }}
-                  className="w-full text-left px-4 py-1.5 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                  className="w-full text-left px-4 py-1.5 text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   {tag}
                 </button>
@@ -267,7 +283,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
             onClick={() => setIsRainSoundPlaying(!isRainSoundPlaying)}
           />
           <IconButton
-            icon={<Music className="w-5 h-5" />}
+            icon={isMediaPanelOpen ? <X className="w-5 h-5" /> : <Music className="w-5 h-5" />}
             label="Media Player"
             isActive={isMediaPanelOpen}
             onClick={() => setIsMediaPanelOpen(!isMediaPanelOpen)}
@@ -280,8 +296,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
           />
           <IconButton
             icon={<FileText className="w-5 h-5" />}
-            label="Notes"
-            onClick={() => alert('Workspace Notes opened')}
+            label="Notes & Tasks"
+            onClick={() => navigate('/tasks')}
           />
         </div>
 
@@ -303,6 +319,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
             icon={<Zap className="w-5 h-5" />}
             label="Deep Focus Mode"
             isActive={isDeepFocus}
+            activeClassName="bg-rose-400/20 border-rose-400/30 text-rose-300"
             onClick={() => setIsDeepFocus(!isDeepFocus)}
           />
           <IconButton
@@ -322,6 +339,11 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         onModeChange={setTimerMode}
         isDeepFocus={isDeepFocus}
         onToggleDeepFocus={setIsDeepFocus}
+      />
+
+      <CalendarModal
+        isOpen={isCalendarModalOpen}
+        onClose={() => setIsCalendarModalOpen(false)}
       />
 
       <MediaPanel isOpen={isMediaPanelOpen} onClose={() => setIsMediaPanelOpen(false)} />
@@ -356,7 +378,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         userName={userName}
         onOpenProfile={() => setIsProfilePanelOpen(true)}
         onOpenFriends={() => setIsFriendsModalOpen(true)}
-        onOpenSettings={() => alert('Settings opened')}
+        onOpenCalendar={() => setIsCalendarModalOpen(true)}
+        onOpenSettings={() => navigate('/settings')}
         onLogout={onLogout}
       />
 

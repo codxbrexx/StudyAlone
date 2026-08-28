@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { toast } from 'sonner';
 import { SidePanelShell } from './SidePanelShell';
 import { Home, Share2, Users } from 'lucide-react';
 import { PrimaryButton } from './PrimaryButton';
@@ -14,6 +15,31 @@ interface ProfilePanelProps {
   onSave?: (data: { name: string; about: string; roomHandle: string }) => void;
 }
 
+// iOS-style toggle switch component — matches reference screenshot
+const ToggleSwitch = ({
+  checked,
+  onChange,
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+}) => (
+  <button
+    type="button"
+    onClick={() => onChange(!checked)}
+    className={`relative inline-flex h-[22px] w-[38px] shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none ${
+      checked ? 'bg-white' : 'bg-white/20'
+    }`}
+    role="switch"
+    aria-checked={checked}
+  >
+    <span
+      className={`pointer-events-none inline-block h-[18px] w-[18px] transform rounded-full bg-black shadow ring-0 transition duration-200 ease-in-out ${
+        checked ? 'translate-x-4' : 'translate-x-0'
+      }`}
+    />
+  </button>
+);
+
 export const ProfilePanel: React.FC<ProfilePanelProps> = ({
   isOpen,
   onClose,
@@ -26,13 +52,13 @@ export const ProfilePanel: React.FC<ProfilePanelProps> = ({
 
   const [enableChat, setEnableChat] = useState(false);
   const [lockRoom, setLockRoom] = useState(false);
-  const [discoverable, setDiscoverable] = useState(true);
+  const [discoverable, setDiscoverable] = useState(false);
 
   const handleSave = () => {
     if (onSave) {
       onSave({ name, about, roomHandle });
     }
-    alert('Profile and Room Settings Saved!');
+    toast.success('Profile and Room settings saved!');
     onClose();
   };
 
@@ -40,7 +66,7 @@ export const ProfilePanel: React.FC<ProfilePanelProps> = ({
     <SidePanelShell
       isOpen={isOpen}
       onClose={onClose}
-      width="w-[380px]"
+      width="w-[340px]"
       title={
         <div className="flex items-center gap-2 text-sm font-bold text-white">
           <Home className="w-4 h-4 text-white/70" />
@@ -48,7 +74,7 @@ export const ProfilePanel: React.FC<ProfilePanelProps> = ({
           <button
             onClick={() => {
               navigator.clipboard.writeText(window.location.href);
-              alert('Room link copied!');
+              toast.success('Room link copied to clipboard!');
             }}
             className="flex items-center gap-1 bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 py-1 rounded-md text-[11px] font-semibold text-white ml-2"
           >
@@ -59,7 +85,7 @@ export const ProfilePanel: React.FC<ProfilePanelProps> = ({
       }
       headerRight={<Users className="w-4 h-4 text-white/60" />}
     >
-      <div className="space-y-5 text-xs text-white">
+      <div className="space-y-4 text-xs text-white">
         {/* Name input */}
         <div className="space-y-1.5">
           <label className="text-white/60 font-semibold">Name</label>
@@ -74,11 +100,11 @@ export const ProfilePanel: React.FC<ProfilePanelProps> = ({
         {/* About input */}
         <div className="space-y-1.5">
           <label className="text-white/60 font-semibold">About</label>
-          <textarea
+          <input
+            type="text"
             value={about}
             onChange={(e) => setAbout(e.target.value)}
             placeholder="Describe your study room"
-            rows={2}
             className="w-full bg-white/5 border border-white/10 rounded-xl p-3 text-xs text-white placeholder-white/30 focus:outline-none focus:border-white/30"
           />
         </div>
@@ -95,46 +121,29 @@ export const ProfilePanel: React.FC<ProfilePanelProps> = ({
           <p className="text-[11px] text-white/40">Must be 4-16 characters long and unique.</p>
         </div>
 
-        <hr className="border-white/10 my-4" />
-
         {/* Toggle switches */}
-        <div className="space-y-4">
+        <div className="space-y-4 pt-1">
           <div className="flex items-center justify-between">
             <span className="font-semibold text-white/90">Enable chat during Pomodoro</span>
-            <input
-              type="checkbox"
-              checked={enableChat}
-              onChange={(e) => setEnableChat(e.target.checked)}
-              className="w-4 h-4 rounded border-white/20 bg-white/10 text-white focus:ring-0 cursor-pointer accent-emerald-500"
-            />
+            <ToggleSwitch checked={enableChat} onChange={setEnableChat} />
           </div>
 
           <div className="flex items-center justify-between">
             <span className="font-semibold text-white/90">Lock room (no new members)</span>
-            <input
-              type="checkbox"
-              checked={lockRoom}
-              onChange={(e) => setLockRoom(e.target.checked)}
-              className="w-4 h-4 rounded border-white/20 bg-white/10 text-white focus:ring-0 cursor-pointer accent-emerald-500"
-            />
+            <ToggleSwitch checked={lockRoom} onChange={setLockRoom} />
           </div>
 
           <div className="space-y-1">
             <div className="flex items-center justify-between">
               <span className="font-semibold text-white/90">Discoverable</span>
-              <input
-                type="checkbox"
-                checked={discoverable}
-                onChange={(e) => setDiscoverable(e.target.checked)}
-                className="w-4 h-4 rounded border-white/20 bg-white/10 text-white focus:ring-0 cursor-pointer accent-emerald-500"
-              />
+              <ToggleSwitch checked={discoverable} onChange={setDiscoverable} />
             </div>
             <p className="text-[11px] text-white/40">Make your room discoverable by others.</p>
           </div>
         </div>
 
         {/* Action Button */}
-        <div className="pt-6 flex justify-end">
+        <div className="pt-4 flex justify-end">
           <PrimaryButton onClick={handleSave} size="sm">
             Save
           </PrimaryButton>

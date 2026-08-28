@@ -30,8 +30,9 @@ export const Layout = () => {
   }, [fetchTasks, fetchHistory, fetchSettings]);
 
   // Is Main DeepStudy Focus Canvas View?
+  // Only /dashboard and /pomodoro show the immersive FocusCanvas workspace.
+  // /study renders StudyPage (AI Hub) in the standard sidebar layout.
   const isFocusView =
-    location.pathname === '/' ||
     location.pathname === '/dashboard' ||
     location.pathname === '/pomodoro';
 

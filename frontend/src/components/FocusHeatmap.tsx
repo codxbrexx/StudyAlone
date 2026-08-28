@@ -15,7 +15,12 @@ const CELL_SIZE = 14;
 const CELL_GAP = 4;
 const WEEKS_TO_SHOW = 52;
 
-export function FocusHeatmap() {
+interface FocusHeatmapProps {
+  variant?: 'dark' | 'light';
+}
+
+export function FocusHeatmap({ variant = 'dark' }: FocusHeatmapProps) {
+  const isLight = variant === 'light';
   const [data, setData] = useState<HeatmapData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -86,11 +91,11 @@ export function FocusHeatmap() {
 
   if (isLoading) {
     return (
-      <Card className="bg-[#0b0b0d] border border-white/10 shadow-2xl order-last lg:col-span-3">
+      <Card className={isLight ? 'bg-white border border-slate-200/80 shadow-2xs order-last lg:col-span-3' : 'bg-[#0b0b0d] border border-white/10 shadow-2xl order-last lg:col-span-3'}>
         <CardContent className="h-48 flex items-center justify-center">
           <div className="flex flex-col gap-2 w-full max-w-md animate-pulse">
-            <div className="h-4 w-32 bg-white/10 rounded mb-4" />
-            <div className="h-28 w-full bg-white/5 rounded-lg" />
+            <div className={`h-4 w-32 rounded mb-4 ${isLight ? 'bg-slate-200' : 'bg-white/10'}`} />
+            <div className={`h-28 w-full rounded-lg ${isLight ? 'bg-slate-100' : 'bg-white/5'}`} />
           </div>
         </CardContent>
       </Card>
@@ -98,21 +103,21 @@ export function FocusHeatmap() {
   }
 
   return (
-    <Card className="bg-[#0b0b0d] border border-white/10 shadow-2xl order-last lg:col-span-3 font-sans text-white">
-      <CardHeader className="p-4 sm:p-6 pb-4 border-b border-white/10">
+    <Card className={isLight ? 'bg-white border border-slate-200/80 shadow-2xs order-last lg:col-span-3 font-sans text-slate-900' : 'bg-[#0b0b0d] border border-white/10 shadow-2xl order-last lg:col-span-3 font-sans text-white'}>
+      <CardHeader className={`p-4 sm:p-6 pb-4 border-b ${isLight ? 'border-slate-100' : 'border-white/10'}`}>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle className="flex items-center gap-2 text-base font-bold text-white">
-              <Flame className="h-5 w-5 text-emerald-400 fill-emerald-400/20" />
+            <CardTitle className={`flex items-center gap-2 text-base font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+              <Flame className={`h-5 w-5 ${isLight ? 'text-emerald-600 fill-emerald-500/20' : 'text-emerald-400 fill-emerald-400/20'}`} />
               Consistency
             </CardTitle>
-            <p className="text-xs text-white/50 font-normal mt-1 pl-7">
+            <p className={`text-xs font-normal mt-1 pl-7 ${isLight ? 'text-slate-500 font-medium' : 'text-white/50'}`}>
               Your focus history over the last year
             </p>
           </div>
 
           {/* Modern Legend */}
-          <div className="flex items-center gap-2 text-[10px] text-white/60 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+          <div className={`flex items-center gap-2 text-[10px] px-3 py-1.5 rounded-full border ${isLight ? 'text-slate-500 bg-slate-50 border-slate-200' : 'text-white/60 bg-white/5 border-white/10'}`}>
             <span>Less</span>
             <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(0)}`} />
             <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(1)}`} />
@@ -126,7 +131,7 @@ export function FocusHeatmap() {
       <CardContent className="p-4 sm:p-6 pt-6 overflow-hidden">
         <div className="flex gap-4">
           {/* Fixed Day Labels */}
-          <div className="flex flex-col justify-between pt-[23px] pb-[6px] text-[10px] font-medium text-white/40 h-[126px]">
+          <div className={`flex flex-col justify-between pt-[23px] pb-[6px] text-[10px] font-medium h-[126px] ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
             <span>Mon</span>
             <span>Wed</span>
             <span>Fri</span>
@@ -136,7 +141,7 @@ export function FocusHeatmap() {
           <div className="flex-1 overflow-x-auto pb-2 scrollbar-hide">
             <div className="flex flex-col gap-1 min-w-max">
               {/* Month Labels Layer */}
-              <div className="relative h-6 w-full text-[11px] font-medium text-white/50">
+              <div className={`relative h-6 w-full text-[11px] font-medium ${isLight ? 'text-slate-400' : 'text-white/50'}`}>
                 {monthLabels.map((m, i) => (
                   <span
                     key={i}

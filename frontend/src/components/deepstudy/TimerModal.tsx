@@ -1,4 +1,5 @@
 import React from 'react';
+import { toast } from 'sonner';
 import { ModalShell } from './ModalShell';
 import { SegmentedTabs } from './SegmentedTabs';
 import { Timer, Info } from 'lucide-react';
@@ -62,12 +63,13 @@ export const TimerModal: React.FC<TimerModalProps> = ({
               <span>Deep Focus</span>
             </div>
             <p className="text-[11px] text-white/50">
-              Requires studyfoc.us{' '}
+              Requires DeepStudy{' '}
               <a
-                href="#extension"
-                onClick={(e) => {
-                  e.preventDefault();
-                  alert('DeepFocus Chrome Extension link: Install from Web Store');
+                href="https://chrome.google.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => {
+                  toast.info('Redirecting to DeepStudy Chrome Extension on Web Store...');
                 }}
                 className="underline hover:text-white"
               >
@@ -80,7 +82,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
             type="checkbox"
             checked={isDeepFocus}
             onChange={(e) => onToggleDeepFocus(e.target.checked)}
-            className="w-4 h-4 rounded border-white/20 bg-white/10 text-white focus:ring-0 cursor-pointer accent-emerald-500"
+            className="w-4 h-4 rounded border-white/20 bg-white/10 focus:ring-0 cursor-pointer accent-blue-500"
           />
         </div>
       </div>

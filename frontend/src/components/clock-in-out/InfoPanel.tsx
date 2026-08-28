@@ -45,16 +45,17 @@ export function InfoPanel({ todayEntry, isToday, todayTotal, selectedDayEntries 
         <div className="text-2xl font-bold font-mono text-[#6E36E4]">
           {isToday
             ? `${String(todayTotal.hours).padStart(2, '0')}h ${String(todayTotal.minutes).padStart(2, '0')}m ${String(todayTotal.seconds).padStart(2, '0')}s`
-            : `${
-                selectedDayEntries.reduce((acc, e) => {
+            : (() => {
+                const totalMs = selectedDayEntries.reduce((acc, e) => {
                   if (e.clockOut) {
-                    const diff = new Date(e.clockOut).getTime() - new Date(e.clockIn).getTime();
-                    return acc + diff;
+                    return acc + (new Date(e.clockOut).getTime() - new Date(e.clockIn).getTime());
                   }
                   return acc;
-                }, 0) /
-                (1000 * 60 * 60)
-              }h`}
+                }, 0);
+                const hrs = Math.floor(totalMs / (1000 * 60 * 60));
+                const mins = Math.floor((totalMs % (1000 * 60 * 60)) / (1000 * 60));
+                return `${hrs}h ${mins}m`;
+              })()}
         </div>
       </div>
     </div>

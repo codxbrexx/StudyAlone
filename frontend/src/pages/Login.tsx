@@ -297,13 +297,13 @@ export function Login() {
       {/* Footer */}
       <footer className="w-full px-6 sm:px-12 py-4 text-center text-[11px] text-[#9C9A92]">
         By continuing, you agree to DeepStudy’s{' '}
-        <a href="#" className="underline hover:text-[#191918] transition-colors">
+        <Link to="/terms-of-service" className="underline hover:text-[#191918] transition-colors">
           Terms of Service
-        </a>{' '}
+        </Link>{' '}
         and{' '}
-        <a href="#" className="underline hover:text-[#191918] transition-colors">
+        <Link to="/privacy-policy" className="underline hover:text-[#191918] transition-colors">
           Privacy Policy
-        </a>
+        </Link>
         .
       </footer>
     </div>
