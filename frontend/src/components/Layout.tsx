@@ -1,4 +1,4 @@
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Sidebar } from '@/components/sidebar/Sidebar';
 import { TopBar } from './TopBar';
 import { useState, useEffect } from 'react';
@@ -7,13 +7,16 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { useTaskStore } from '@/store/useTaskStore';
 import { useHistoryStore } from '@/store/useHistoryStore';
 import { useSettingsStore } from '@/store/useSettingsStore';
+import { useRoomStore } from '@/store/useRoomStore';
 import { useDevice } from '@/context/DeviceContext';
 import { useAuth } from '@/context/AuthContext';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { FocusCanvas } from './deepstudy/FocusCanvas';
+import { ActiveRoomWidget } from '@/components/rooms/ActiveRoomWidget';
 
 export const Layout = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const { user, logout } = useAuth();
   const { deviceType } = useDevice();
   const isScreenSmall = useMediaQuery('(max-width: 1023px)');
@@ -22,6 +25,7 @@ export const Layout = () => {
   const { fetchTasks } = useTaskStore();
   const { fetchHistory } = useHistoryStore();
   const { fetchSettings } = useSettingsStore();
+  const { activeRoom } = useRoomStore();
 
   useEffect(() => {
     fetchTasks();
@@ -93,6 +97,10 @@ export const Layout = () => {
           </main>
         </div>
       </div>
+
+      <ActiveRoomWidget
+        onOpenRoom={() => activeRoom && navigate(`/rooms/${activeRoom._id}`)}
+      />
     </TooltipProvider>
   );
 };

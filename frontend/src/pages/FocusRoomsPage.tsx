@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Plus, Users, Search, RefreshCw, Trophy, SlidersHorizontal, Laptop, Stethoscope, TrendingUp } from 'lucide-react';
+import { Plus, Users, Search, RefreshCw, Trophy, SlidersHorizontal, Globe, Laptop, Stethoscope, TrendingUp } from 'lucide-react';
 import { RoomCard } from '@/components/rooms/RoomCard';
 import { CreateRoomModal } from '@/components/rooms/CreateRoomModal';
 import { useRoomStore } from '@/store/useRoomStore';
 
 const STREAM_TABS = [
   { id: 'all', label: 'All Rooms', icon: SlidersHorizontal },
+  { id: 'general', label: 'General', icon: Globe },
   { id: 'engineering', label: 'Engineering', icon: Laptop },
   { id: 'medical', label: 'Medical', icon: Stethoscope },
   { id: 'commerce', label: 'Commerce', icon: TrendingUp },
@@ -14,6 +16,7 @@ const STREAM_TABS = [
 ];
 
 export function FocusRoomsPage() {
+  const navigate = useNavigate();
   const { rooms, fetchRooms, isLoading, error } = useRoomStore();
   const [selectedStream, setSelectedStream] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -184,7 +187,8 @@ export function FocusRoomsPage() {
             <RoomCard
               key={room._id}
               room={room}
-              onJoin={(roomId) => (window.location.href = `/rooms/${roomId}`)}
+              onJoin={(roomId) => navigate(`/rooms/${roomId}`)}
+              variant="light"
             />
           ))}
         </div>
@@ -194,6 +198,7 @@ export function FocusRoomsPage() {
       <CreateRoomModal
         isOpen={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}
+        onSuccess={(newRoom) => navigate(`/rooms/${newRoom._id}`)}
       />
     </div>
   );

@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Users, Layers, ArrowRight, VolumeX, Headphones, CloudRain, Brain, Coffee, Flame } from 'lucide-react';
-import { useRoomStore } from '@/store/useRoomStore';
+import { useRoomStore, type FocusRoom } from '@/store/useRoomStore';
 import { ModalShell } from '@/components/deepstudy/ModalShell';
+import { toast } from 'sonner';
 
 interface CreateRoomModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onSuccess?: (newRoom: FocusRoom) => void;
 }
 
 const AMBIENT_OPTIONS = [
@@ -17,7 +19,7 @@ const AMBIENT_OPTIONS = [
   { id: 'fireplace', label: 'Fireplace', icon: Flame },
 ];
 
-export function CreateRoomModal({ isOpen, onClose }: CreateRoomModalProps) {
+export function CreateRoomModal({ isOpen, onClose, onSuccess }: CreateRoomModalProps) {
   const { createRoom, isLoading } = useRoomStore();
 
   const [name, setName] = useState('');
@@ -30,21 +32,28 @@ export function CreateRoomModal({ isOpen, onClose }: CreateRoomModalProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) return;
+    if (!name.trim()) {
+      toast.error('Please enter a room title');
+      return;
+    }
 
     try {
-      await createRoom({
+      const room = await createRoom({
         name: name.trim(),
         description: description.trim(),
         stream: stream === 'all' ? null : stream,
         maxParticipants: parseInt(maxParticipants, 10),
         ambientPreset: ambientPreset as any,
       });
-      onClose();
+      toast.success(`Focus Room "${room.name}" created!`);
       setName('');
       setDescription('');
-    } catch (err) {
-      console.error(err);
+      onClose();
+      if (onSuccess) {
+        onSuccess(room);
+      }
+    } catch (err: any) {
+      toast.error(err.message || 'Failed to create focus room');
     }
   };
 

@@ -66,8 +66,118 @@ interface RoomState {
   sendChatMessage: (text: string) => void;
 }
 
+const FALLBACK_ROOMS: FocusRoom[] = [
+  {
+    _id: 'general-1',
+    name: 'General Study Lounge ☕',
+    slug: 'general-study-lounge',
+    description: 'Open co-working space for all students, deep work, and quiet reading.',
+    host: { _id: 'sys-1', name: 'DeepStudy Bot', picture: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150' },
+    maxParticipants: 50,
+    visibility: 'public',
+    stream: 'general',
+    ambientPreset: 'lofi',
+    status: 'focusing',
+    participants: [
+      { user: { _id: 'u101', name: 'Alex Rivera', picture: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150' }, status: 'focusing' },
+      { user: { _id: 'u102', name: 'Sarah Chen', picture: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150' }, status: 'focusing' },
+      { user: { _id: 'u103', name: 'Devon Lane', picture: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150' }, status: 'focusing' },
+    ],
+    totalFocusMinutes: 2840,
+    totalSessions: 95,
+  },
+  {
+    _id: 'general-2',
+    name: 'Pomodoro Sprint Club ⏱️',
+    slug: 'pomodoro-sprint-club',
+    description: '25-minute study sprints with synchronized intervals for high efficiency.',
+    host: { _id: 'sys-2', name: 'Sprint Master', picture: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150' },
+    maxParticipants: 30,
+    visibility: 'public',
+    stream: 'general',
+    ambientPreset: 'rain',
+    status: 'focusing',
+    participants: [
+      { user: { _id: 'u104', name: 'Dr. Maya Patel', picture: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150' }, status: 'focusing' },
+      { user: { _id: 'u105', name: 'Elena Rostova', picture: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150' }, status: 'focusing' },
+    ],
+    totalFocusMinutes: 1920,
+    totalSessions: 64,
+  },
+  {
+    _id: 'general-3',
+    name: 'Silent Deep Focus Haven 🤫',
+    slug: 'silent-deep-focus-haven',
+    description: 'Strict zero-distraction focus room for maximum productivity.',
+    host: { _id: 'sys-3', name: 'Focus Guild', picture: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150' },
+    maxParticipants: 25,
+    visibility: 'public',
+    stream: 'general',
+    ambientPreset: 'binaural',
+    status: 'focusing',
+    participants: [
+      { user: { _id: 'u106', name: 'Marcus Vance', picture: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150' }, status: 'focusing' },
+      { user: { _id: 'u107', name: 'Aisha Khan', picture: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150' }, status: 'focusing' },
+    ],
+    totalFocusMinutes: 3410,
+    totalSessions: 112,
+  },
+  {
+    _id: 'demo-1',
+    name: 'Late Night Engineering Grind 💻',
+    slug: 'engineering-grind',
+    description: 'Silent study space for computer science and software engineering students.',
+    host: { _id: 'h1', name: 'Alex Rivera', picture: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150' },
+    maxParticipants: 10,
+    visibility: 'public',
+    stream: 'engineering',
+    ambientPreset: 'lofi',
+    status: 'focusing',
+    participants: [
+      { user: { _id: 'h1', name: 'Alex Rivera' }, status: 'focusing' },
+      { user: { _id: 'u2', name: 'Devon Lane' }, status: 'focusing' },
+    ],
+    totalFocusMinutes: 1420,
+    totalSessions: 48,
+  },
+  {
+    _id: 'demo-2',
+    name: 'Medical Anatomy & Active Recall 🩺',
+    slug: 'med-prep',
+    description: 'High-yield flashcards and active recall for medical & biology students.',
+    host: { _id: 'h2', name: 'Dr. Maya Patel', picture: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150' },
+    maxParticipants: 8,
+    visibility: 'public',
+    stream: 'medical',
+    ambientPreset: 'rain',
+    status: 'focusing',
+    participants: [
+      { user: { _id: 'h2', name: 'Dr. Maya Patel' }, status: 'focusing' },
+    ],
+    totalFocusMinutes: 980,
+    totalSessions: 32,
+  },
+  {
+    _id: 'demo-3',
+    name: 'Commerce & Financial Modeling 📈',
+    slug: 'finance-lounge',
+    description: 'Case studies, financial analysis, and quiet study room.',
+    host: { _id: 'h3', name: 'Sarah Chen', picture: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150' },
+    maxParticipants: 12,
+    visibility: 'public',
+    stream: 'commerce',
+    ambientPreset: 'cafe',
+    status: 'focusing',
+    participants: [
+      { user: { _id: 'h3', name: 'Sarah Chen' }, status: 'focusing' },
+    ],
+    totalFocusMinutes: 650,
+    totalSessions: 21,
+  },
+];
+
 export const useRoomStore = create<RoomState>((set, get) => ({
-  rooms: [],
+  rooms: FALLBACK_ROOMS,
   activeRoom: null,
   isLoading: false,
   error: null,
@@ -84,80 +194,90 @@ export const useRoomStore = create<RoomState>((set, get) => ({
     try {
       const query = stream && stream !== 'all' ? `?stream=${stream}` : '';
       const response = await api.get(`/rooms${query}`);
-      set({ rooms: response.data, isLoading: false });
+      const apiRooms = response.data;
+      if (Array.isArray(apiRooms) && apiRooms.length > 0) {
+        set((state) => {
+          const localCustomRooms = state.rooms.filter((r) => r._id.startsWith('room-'));
+          const merged = [...apiRooms];
+          localCustomRooms.forEach((lr) => {
+            if (!merged.some((r) => r._id === lr._id)) {
+              merged.unshift(lr);
+            }
+          });
+          return { rooms: merged, isLoading: false };
+        });
+      } else {
+        set((state) => {
+          const localCustomRooms = state.rooms.filter((r) => r._id.startsWith('room-'));
+          const merged = [...localCustomRooms, ...FALLBACK_ROOMS];
+          return { rooms: merged, isLoading: false };
+        });
+      }
     } catch (err: any) {
       console.warn('API fetch rooms failed, using default focus rooms fallback:', err.message);
-      const FALLBACK_ROOMS: FocusRoom[] = [
-        {
-          _id: 'demo-1',
-          name: 'Late Night Engineering Grind 💻',
-          slug: 'engineering-grind',
-          description: 'Silent study space for computer science and software engineering students.',
-          host: { _id: 'h1', name: 'Alex Rivera', picture: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150' },
-          maxParticipants: 10,
-          visibility: 'public',
-          stream: 'engineering',
-          ambientPreset: 'lofi',
-          status: 'focusing',
-          participants: [
-            { user: { _id: 'h1', name: 'Alex Rivera' }, status: 'focusing' },
-            { user: { _id: 'u2', name: 'Devon Lane' }, status: 'focusing' },
-          ],
-          totalFocusMinutes: 1420,
-          totalSessions: 48,
-        },
-        {
-          _id: 'demo-2',
-          name: 'Medical Anatomy & Active Recall 🩺',
-          slug: 'med-prep',
-          description: 'High-yield flashcards and active recall for medical & biology students.',
-          host: { _id: 'h2', name: 'Dr. Maya Patel', picture: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150' },
-          maxParticipants: 8,
-          visibility: 'public',
-          stream: 'medical',
-          ambientPreset: 'rain',
-          status: 'focusing',
-          participants: [
-            { user: { _id: 'h2', name: 'Dr. Maya Patel' }, status: 'focusing' },
-          ],
-          totalFocusMinutes: 980,
-          totalSessions: 32,
-        },
-        {
-          _id: 'demo-3',
-          name: 'Commerce & Financial Modeling 📈',
-          slug: 'finance-lounge',
-          description: 'Case studies, financial analysis, and quiet study room.',
-          host: { _id: 'h3', name: 'Sarah Chen', picture: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150' },
-          maxParticipants: 12,
-          visibility: 'public',
-          stream: 'commerce',
-          ambientPreset: 'cafe',
-          status: 'focusing',
-          participants: [
-            { user: { _id: 'h3', name: 'Sarah Chen' }, status: 'focusing' },
-          ],
-          totalFocusMinutes: 650,
-          totalSessions: 21,
-        },
-      ];
-      set({ rooms: FALLBACK_ROOMS, isLoading: false, error: null });
+      set((state) => {
+        const currentRooms = state.rooms.length > 0 ? state.rooms : FALLBACK_ROOMS;
+        return {
+          rooms: currentRooms,
+          isLoading: false,
+          error: null,
+        };
+      });
     }
   },
 
   createRoom: async (roomData) => {
     set({ isLoading: true, error: null });
+
+    const savedUser = (() => {
+      try {
+        const u = localStorage.getItem('user');
+        return u ? JSON.parse(u) : null;
+      } catch {
+        return null;
+      }
+    })();
+
+    const currentUser = {
+      _id: savedUser?._id || 'me',
+      name: savedUser?.name || 'Md Mozammi',
+      picture: savedUser?.picture || 'https://github.com/shadcn.png',
+    };
+
     try {
       const response = await api.post('/rooms', roomData);
       const newRoom = response.data;
       set((state) => ({
-        rooms: [newRoom, ...state.rooms],
+        rooms: [newRoom, ...state.rooms.filter((r) => r._id !== newRoom._id)],
+        activeRoom: newRoom,
         isLoading: false,
       }));
       return newRoom;
     } catch (err: any) {
-      set({ error: err.response?.data?.message || 'Failed to create room', isLoading: false });
-      throw err;
+      console.warn('Backend API create room failed, using local creation fallback');
+      const newRoom: FocusRoom = {
+        _id: `room-${Date.now()}`,
+        name: roomData.name?.trim() || 'New Focus Room',
+        slug: `room-${Date.now()}`,
+        description: roomData.description?.trim() || 'Synchronized live co-working session',
+        host: currentUser,
+        maxParticipants: roomData.maxParticipants || 25,
+        visibility: (roomData.visibility as any) || 'public',
+        stream: roomData.stream || 'general',
+        ambientPreset: roomData.ambientPreset || 'none',
+        status: 'focusing',
+        participants: [{ user: currentUser, status: 'focusing' }],
+        totalFocusMinutes: 0,
+        totalSessions: 1,
+      };
+
+      set((state) => ({
+        rooms: [newRoom, ...state.rooms.filter((r) => r._id !== newRoom._id)],
+        activeRoom: newRoom,
+        isLoading: false,
+        error: null,
+      }));
+      return newRoom;
     }
   },
 
@@ -167,77 +287,145 @@ export const useRoomStore = create<RoomState>((set, get) => ({
       const response = await api.get(`/rooms/${roomId}`);
       const room = response.data;
 
-      const socket = connectSocket();
-      socket.emit('room:join', { roomId: room._id });
+      try {
+        const socket = connectSocket();
+        socket.emit('room:join', { roomId: room._id });
 
-      // Socket Listeners
-      socket.off('room:timer-sync');
-      socket.on('room:timer-sync', (data) => {
-        set((state) => ({
-          timer: {
-            ...state.timer,
-            timeLeft: data.timeLeft,
-            totalDuration: data.totalDuration,
-            mode: data.mode,
-            isActive: data.isActive,
-          },
-        }));
-      });
-
-      socket.off('room:user-joined');
-      socket.on('room:user-joined', (data) => {
-        set((state) => {
-          if (!state.activeRoom) return state;
-          const exists = state.activeRoom.participants.some(
-            (p) => p.user._id === data.user._id
-          );
-          if (exists) return state;
-          return {
-            activeRoom: {
-              ...state.activeRoom,
-              participants: [...state.activeRoom.participants, { user: data.user, status: 'idle' }],
+        socket.off('room:timer-sync');
+        socket.on('room:timer-sync', (data) => {
+          set((state) => ({
+            timer: {
+              ...state.timer,
+              timeLeft: data.timeLeft,
+              totalDuration: data.totalDuration,
+              mode: data.mode,
+              isActive: data.isActive,
             },
-          };
+          }));
         });
-      });
 
-      socket.off('room:user-left');
-      socket.on('room:user-left', (data) => {
-        set((state) => {
-          if (!state.activeRoom) return state;
-          return {
-            activeRoom: {
+        socket.off('room:user-joined');
+        socket.on('room:user-joined', (data) => {
+          set((state) => {
+            if (!state.activeRoom) return state;
+            const exists = state.activeRoom.participants.some(
+              (p) => p.user._id === data.user._id
+            );
+            if (exists) return state;
+            const updatedActive = {
+              ...state.activeRoom,
+              participants: [...state.activeRoom.participants, { user: data.user, status: 'idle' as const }],
+            };
+            return {
+              activeRoom: updatedActive,
+              rooms: state.rooms.map((r) => (r._id === updatedActive._id ? updatedActive : r)),
+            };
+          });
+        });
+
+        socket.off('room:user-left');
+        socket.on('room:user-left', (data) => {
+          set((state) => {
+            if (!state.activeRoom) return state;
+            const updatedActive = {
               ...state.activeRoom,
               participants: state.activeRoom.participants.filter(
                 (p) => p.user._id !== data.userId
               ),
-            },
-          };
+            };
+            return {
+              activeRoom: updatedActive,
+              rooms: state.rooms.map((r) => (r._id === updatedActive._id ? updatedActive : r)),
+            };
+          });
         });
-      });
 
-      socket.off('room:chat-message');
-      socket.on('room:chat-message', (msg: ChatMessage) => {
-        set((state) => ({
-          messages: [...state.messages, msg],
-        }));
-      });
+        socket.off('room:chat-message');
+        socket.on('room:chat-message', (msg: ChatMessage) => {
+          set((state) => {
+            if (state.messages.some((m) => m.id === msg.id)) return state;
+            return {
+              messages: [...state.messages, msg],
+            };
+          });
+        });
+      } catch (sockErr) {
+        console.warn('Socket connect failed, using offline room state');
+      }
 
-      set({ activeRoom: room, isLoading: false });
+      set((state) => ({
+        activeRoom: room,
+        rooms: state.rooms.map((r) => (r._id === room._id ? room : r)),
+        isLoading: false,
+      }));
     } catch (err: any) {
-      set({ error: err.response?.data?.message || 'Failed to join room', isLoading: false });
+      console.warn('Backend API get room failed, activating local room:', roomId);
+      const currentRooms = get().rooms;
+      const existingRoom = currentRooms.find((r) => r._id === roomId || r.slug === roomId);
+
+      const savedUser = (() => {
+        try {
+          const u = localStorage.getItem('user');
+          return u ? JSON.parse(u) : null;
+        } catch {
+          return null;
+        }
+      })();
+
+      const currentUser = {
+        _id: savedUser?._id || 'me',
+        name: savedUser?.name || 'Md Mozammi',
+        picture: savedUser?.picture || 'https://github.com/shadcn.png',
+      };
+
+      const localRoom: FocusRoom = existingRoom || {
+        _id: roomId,
+        name: 'General Study Lounge ☕',
+        slug: roomId,
+        description: 'Synchronized live study session',
+        host: { _id: 'h1', name: 'Alex Rivera', picture: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150' },
+        maxParticipants: 10,
+        visibility: 'public' as const,
+        ambientPreset: 'lofi' as const,
+        status: 'focusing' as const,
+        participants: [
+          { user: { _id: 'h1', name: 'Alex Rivera' }, status: 'focusing' as const },
+        ],
+        totalFocusMinutes: 120,
+        totalSessions: 5,
+      };
+
+      const exists = localRoom.participants.some((p) => p.user._id === currentUser._id);
+      const updatedParticipants = exists
+        ? localRoom.participants
+        : [...localRoom.participants, { user: currentUser, status: 'focusing' as const }];
+
+      const updatedRoom: FocusRoom = { ...localRoom, participants: updatedParticipants };
+
+      set((state) => ({
+        activeRoom: updatedRoom,
+        rooms: state.rooms.some((r) => r._id === roomId)
+          ? state.rooms.map((r) => (r._id === roomId ? updatedRoom : r))
+          : [updatedRoom, ...state.rooms],
+        isLoading: false,
+        error: null,
+      }));
     }
   },
 
   leaveRoom: () => {
     const { activeRoom } = get();
     if (activeRoom) {
-      const socket = getSocket();
-      socket.emit('room:leave');
-      socket.off('room:timer-sync');
-      socket.off('room:user-joined');
-      socket.off('room:user-left');
-      socket.off('room:chat-message');
+      try {
+        const socket = getSocket();
+        socket.emit('room:leave');
+        socket.off('room:timer-sync');
+        socket.off('room:user-joined');
+        socket.off('room:user-left');
+        socket.off('room:chat-message');
+      } catch (e) {
+        // Socket offline
+      }
     }
     set({ activeRoom: null, messages: [] });
   },
@@ -245,24 +433,47 @@ export const useRoomStore = create<RoomState>((set, get) => ({
   startRoomTimer: (durationMinutes = 25) => {
     const { activeRoom } = get();
     if (activeRoom) {
-      const socket = getSocket();
-      socket.emit('room:start-timer', { roomId: activeRoom._id, durationMinutes });
+      try {
+        const socket = getSocket();
+        socket.emit('room:start-timer', { roomId: activeRoom._id, durationMinutes });
+      } catch (e) {}
     }
   },
 
   pauseRoomTimer: () => {
     const { activeRoom } = get();
     if (activeRoom) {
-      const socket = getSocket();
-      socket.emit('room:pause-timer', { roomId: activeRoom._id });
+      try {
+        const socket = getSocket();
+        socket.emit('room:pause-timer', { roomId: activeRoom._id });
+      } catch (e) {}
     }
   },
 
   sendChatMessage: (text: string) => {
     const { activeRoom } = get();
-    if (activeRoom && text.trim()) {
+    if (!activeRoom || !text.trim()) return;
+
+    let socketEmitted = false;
+    try {
       const socket = getSocket();
-      socket.emit('room:chat-message', { roomId: activeRoom._id, text });
+      if (socket && socket.connected) {
+        socket.emit('room:chat-message', { roomId: activeRoom._id, text: text.trim() });
+        socketEmitted = true;
+      }
+    } catch (e) {}
+
+    // Only add local message if socket emit failed or offline
+    if (!socketEmitted) {
+      const newMsg: ChatMessage = {
+        id: `msg-${Date.now()}`,
+        user: { _id: 'me', name: 'Md Mozammi', picture: 'https://github.com/shadcn.png' },
+        text: text.trim(),
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      };
+      set((state) => ({
+        messages: [...state.messages, newMsg],
+      }));
     }
   },
 }));

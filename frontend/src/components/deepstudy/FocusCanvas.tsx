@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { useTimerStore } from '../../store/useTimerStore';
+import { useRoomStore } from '../../store/useRoomStore';
 import { DEFAULT_FOCUS_SCENES, type FocusScene } from '../../styles/DeepStudyTokens';
 import { PrimaryButton } from './PrimaryButton';
 import { IconButton } from './IconButton';
@@ -16,12 +17,13 @@ import { AccountMenu } from './AccountMenu';
 import { ChatPanel } from './ChatPanel';
 import { CalendarModal } from './CalendarModal';
 import { TaskModal } from './TaskModal';
+import { FocusRoomsModal } from './FocusRoomsModal';
+import { ActiveRoomWidget } from '../rooms/ActiveRoomWidget';
 import {
   Lamp,
   Flame,
   Clock,
   BarChart2,
-  Video,
   ChevronDown,
   Timer as TimerIcon,
   Maximize2,
@@ -36,6 +38,7 @@ import {
   ListTodo,
   X,
   Calendar as CalendarIcon,
+  DoorOpen,
 } from 'lucide-react';
 
 interface FocusCanvasProps {
@@ -49,8 +52,9 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   userInitials = 'MM',
   onLogout,
 }) => {
-  // Timer Store
+  // Stores
   const { timeLeft, isActive, toggleTimer, tick, selectedTag, setSelectedTag } = useTimerStore();
+  const { activeRoom } = useRoomStore();
 
   const navigate = useNavigate();
   // Local state for active overlays
@@ -75,6 +79,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const [isChatPanelOpen, setIsChatPanelOpen] = useState<boolean>(false);
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState<boolean>(false);
   const [isTaskModalOpen, setIsTaskModalOpen] = useState<boolean>(false);
+  const [isFocusRoomsModalOpen, setIsFocusRoomsModalOpen] = useState<boolean>(false);
   const [isRainSoundPlaying, setIsRainSoundPlaying] = useState<boolean>(false);
 
   // Timer Tick Effect
@@ -157,17 +162,10 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
             onClick={() => setIsLeaderboardOpen(true)}
           />
 
-          {/* Camera / Room status button */}
-          <IconButton
-            icon={<Video className="w-4 h-4" />}
-            label="Room Video"
-            onClick={() => toast.info('Room video stream active')}
-          />
-
           {/* Profile Name pill */}
           <button
             onClick={() => setIsProfilePanelOpen(true)}
-            className="flex items-center gap-2 bg-black/40 hover:bg-black/60 border border-white/10 px-4 py-1.5 rounded-xl text-xs font-semibold text-white/90 backdrop-blur-md transition-colors"
+            className="flex items-center gap-2 bg-black/40 hover:bg-black/60 border border-white/10 px-4 py-1.5 rounded-xl text-xs font-semibold text-white/90 backdrop-blur-md transition-colors cursor-pointer"
           >
             <span>{userName}</span>
           </button>
@@ -312,6 +310,12 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         {/* Bottom-Right Utility Dock */}
         <div className="flex items-center gap-3">
           <IconButton
+            icon={<DoorOpen className="w-5 h-5" />}
+            label={activeRoom ? `Focus Room: ${activeRoom.name}` : 'Focus Rooms'}
+            isActive={isFocusRoomsModalOpen || !!activeRoom}
+            onClick={() => setIsFocusRoomsModalOpen(true)}
+          />
+          <IconButton
             icon={<Users className="w-5 h-5" />}
             label="Focus Friends"
             isActive={isFriendsModalOpen}
@@ -339,6 +343,9 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         </div>
       </footer>
 
+      {/* FLOATING BOTTOM-RIGHT ACTIVE ROOM CARD WIDGET */}
+      <ActiveRoomWidget onOpenRoom={() => setIsFocusRoomsModalOpen(true)} positionClassName="bottom-20 right-6" />
+
       {/* OVERLAY MODALS & DRAWERS */}
       <TimerModal
         isOpen={isTimerModalOpen}
@@ -357,6 +364,11 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
       <TaskModal
         isOpen={isTaskModalOpen}
         onClose={() => setIsTaskModalOpen(false)}
+      />
+
+      <FocusRoomsModal
+        isOpen={isFocusRoomsModalOpen}
+        onClose={() => setIsFocusRoomsModalOpen(false)}
       />
 
       <MediaPanel isOpen={isMediaPanelOpen} onClose={() => setIsMediaPanelOpen(false)} />

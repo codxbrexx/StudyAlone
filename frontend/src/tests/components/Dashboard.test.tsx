@@ -55,6 +55,10 @@ vi.mock('@/components/dashboard/WeeklyDigestCard', () => ({
   WeeklyDigestCard: () => <div>WeeklyDigestCard</div>,
 }));
 
+vi.mock('@/components/dashboard/FocusRoomsDashboardSection', () => ({
+  FocusRoomsDashboardSection: () => <div>FocusRoomsDashboardSection</div>,
+}));
+
 describe('Dashboard', () => {
   beforeEach(() => {
     vi.clearAllMocks();

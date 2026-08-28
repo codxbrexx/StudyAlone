@@ -25,16 +25,16 @@ export function RoomTimer() {
   const offset = circumference * (1 - progressPercent / 100);
 
   return (
-    <div className="relative flex flex-col items-center justify-center p-5 sm:p-6 bg-white border border-slate-200/80 rounded-2xl shadow-2xs space-y-4 overflow-hidden text-slate-900">
+    <div className="relative flex flex-col items-center justify-center p-5 sm:p-6 bg-[#141417] border border-white/10 rounded-2xl shadow-xl space-y-4 overflow-hidden text-white font-sans">
       {/* Top Mode & Live Sync Badges */}
       <div className="flex items-center gap-3">
-        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-200 bg-white text-slate-800 text-[11px] font-bold uppercase tracking-wider shadow-2xs">
-          <Flame className="w-3.5 h-3.5 text-[#6E36E4]" />
+        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-neutral-300 text-[11px] font-bold uppercase tracking-wider">
+          <Flame className="w-3.5 h-3.5 text-neutral-400" />
           <span>{timer.mode} Session</span>
         </div>
 
-        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-200 bg-white text-slate-800 text-[11px] font-bold shadow-2xs">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-neutral-300 text-[11px] font-bold">
+          <span className="w-2 h-2 rounded-full bg-white/70" />
           <span>Synced Live</span>
         </div>
       </div>
@@ -47,7 +47,7 @@ export function RoomTimer() {
             cx="50"
             cy="50"
             r={r}
-            stroke="#F1F5F9"
+            stroke="rgba(255, 255, 255, 0.08)"
             strokeWidth="5"
             fill="none"
           />
@@ -56,32 +56,32 @@ export function RoomTimer() {
             cx="50"
             cy="50"
             r={r}
-            stroke="#6E36E4"
+            stroke="#FFFFFF"
             strokeWidth="5"
             fill="none"
             strokeDasharray={circumference}
             strokeDashoffset={offset}
             strokeLinecap="round"
-            style={{ filter: 'drop-shadow(0 0 4px rgba(110, 54, 228, 0.25))' }}
+            style={{ filter: 'drop-shadow(0 0 4px rgba(255, 255, 255, 0.3))' }}
             className="transition-all duration-500 ease-linear"
           />
         </svg>
 
         {/* Inner Text Display */}
         <div className="relative z-10 flex flex-col items-center justify-center select-none">
-          <span className="font-mono text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums text-slate-900 leading-none">
+          <span className="font-mono text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums text-white leading-none">
             {formatTime(timer.timeLeft)}
           </span>
-          <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#6E36E4] mt-1.5">
+          <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-neutral-400 mt-1.5">
             {timer.isActive ? 'FOCUSING' : 'PAUSED'}
           </span>
         </div>
       </div>
 
       {/* XP Bonus Banner */}
-      <div className="flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-700 text-xs font-semibold">
-        <Zap className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-        <span>Co-working Bonus: Earn +15 XP on session complete!</span>
+      <div className="flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-neutral-300 text-xs font-semibold">
+        <Zap className="w-3.5 h-3.5 text-neutral-400" />
+        <span>Co-working Bonus: Earn +15 XP on session complete</span>
       </div>
 
       {/* Control Buttons */}
@@ -91,7 +91,7 @@ export function RoomTimer() {
             {timer.isActive ? (
               <button
                 onClick={pauseRoomTimer}
-                className="bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold px-5 py-2 rounded-xl text-xs shadow-2xs flex items-center gap-2 cursor-pointer"
+                className="bg-white/10 border border-white/15 hover:bg-white/20 text-white font-bold px-5 py-2 rounded-xl text-xs flex items-center gap-2 cursor-pointer transition-colors"
               >
                 <Pause className="w-3.5 h-3.5 fill-current" />
                 <span>Pause Session</span>
@@ -99,7 +99,7 @@ export function RoomTimer() {
             ) : (
               <button
                 onClick={() => startRoomTimer(25)}
-                className="bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-bold px-5 py-2 rounded-xl text-xs shadow-2xs flex items-center gap-2 cursor-pointer"
+                className="bg-white text-slate-900 hover:bg-white/90 font-bold px-5 py-2 rounded-xl text-xs flex items-center gap-2 cursor-pointer transition-colors"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 <span>{timer.timeLeft === timer.totalDuration ? 'Start Focus Session' : 'Resume Session'}</span>
@@ -109,14 +109,14 @@ export function RoomTimer() {
             <button
               onClick={() => startRoomTimer(25)}
               title="Reset Timer to 25m"
-              className="border border-slate-200 hover:bg-slate-50 text-slate-700 p-2 rounded-xl text-xs cursor-pointer"
+              className="bg-white/5 border border-white/10 hover:bg-white/10 text-white p-2 rounded-xl text-xs cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
           </>
         ) : (
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-50 text-slate-600 text-xs font-semibold border border-slate-200">
-            <ShieldCheck className="w-3.5 h-3.5 text-amber-500" />
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/5 text-neutral-400 text-xs font-semibold border border-white/10">
+            <ShieldCheck className="w-3.5 h-3.5 text-neutral-400" />
             <span>Host controls room timer parameters</span>
           </div>
         )}
