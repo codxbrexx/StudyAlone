@@ -67,23 +67,23 @@ export function QuizGenerator() {
   };
 
   return (
-    <div className="h-full flex flex-col bg-white border border-slate-200/80 rounded-2xl shadow-2xs overflow-hidden font-sans text-slate-900">
-      <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+    <div className="h-full flex flex-col bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl overflow-hidden font-sans text-white">
+      <div className="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
+          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center border border-emerald-500/20">
             <HelpCircle className="h-4 w-4" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Interactive Quiz</h3>
-            <p className="text-[11px] text-slate-500 font-medium">Knowledge assessment</p>
+            <h3 className="text-sm font-bold text-white">Interactive DeepStudy Quiz</h3>
+            <p className="text-[11px] text-white/50 font-normal">Active recall assessment</p>
           </div>
         </div>
         <button
           onClick={handleGenerate}
           disabled={loading}
-          className="text-xs font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/80 hover:bg-slate-100 transition-colors disabled:opacity-50 cursor-pointer"
+          className="text-xs font-semibold text-white/80 hover:text-white flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors disabled:opacity-50 cursor-pointer"
         >
-          {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin text-[#6E36E4]" /> : <RefreshCw className="h-3.5 w-3.5" />}
+          {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin text-white" /> : <RefreshCw className="h-3.5 w-3.5" />}
           <span>Generate Quiz</span>
         </button>
       </div>
@@ -91,53 +91,53 @@ export function QuizGenerator() {
       <div className="flex-1 flex flex-col p-6 items-center justify-center">
         {loading ? (
           <div className="text-center space-y-3">
-            <Loader2 className="h-7 w-7 animate-spin mx-auto text-[#6E36E4]" />
-            <p className="text-xs text-slate-500 font-medium">Analyzing notes and generating active recall questions...</p>
+            <Loader2 className="h-7 w-7 animate-spin mx-auto text-white" />
+            <p className="text-xs text-white/50 font-normal">Analyzing study notes and generating active recall questions...</p>
           </div>
         ) : !quizData ? (
-          <div className="text-center space-y-3 max-w-xs">
-            <div className="bg-emerald-50 p-4 rounded-2xl w-fit mx-auto text-emerald-600 border border-emerald-100">
+          <div className="text-center space-y-4 max-w-xs">
+            <div className="bg-emerald-500/10 p-4 rounded-2xl w-fit mx-auto text-emerald-400 border border-emerald-500/20">
               <HelpCircle className="h-7 w-7" />
             </div>
             <div className="space-y-1">
-              <h4 className="font-bold text-sm text-slate-900">Knowledge Check</h4>
-              <p className="text-xs text-slate-500 font-medium leading-relaxed">
+              <h4 className="font-bold text-sm text-white">Knowledge Check</h4>
+              <p className="text-xs text-white/50 font-normal leading-relaxed">
                 Generate a 5-question AI quiz from your uploaded study materials.
               </p>
             </div>
             <button
               onClick={handleGenerate}
-              className="bg-[#6E36E4] hover:bg-[#5B2AC6] text-white font-bold px-5 py-2 rounded-xl text-xs shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1.5"
+              className="bg-white hover:bg-white/90 text-black font-bold px-5 py-2.5 rounded-xl text-xs transition-colors cursor-pointer inline-flex items-center gap-1.5 shadow-lg"
             >
               Start Practice Quiz
             </button>
           </div>
         ) : currentQuestionIndex >= quizData.questions.length ? (
           <div className="text-center space-y-4 w-full">
-            <h3 className="text-lg font-bold text-slate-900">Quiz Completed!</h3>
-            <div className="text-4xl font-bold font-mono text-[#6E36E4] my-2">
+            <h3 className="text-lg font-bold text-white">Quiz Completed!</h3>
+            <div className="text-4xl font-bold font-mono text-white my-2">
               {score} / {quizData.questions.length}
             </div>
-            <p className="text-xs text-slate-500 font-medium max-w-xs mx-auto">
+            <p className="text-xs text-white/60 font-normal max-w-xs mx-auto">
               {score === quizData.questions.length ? 'Perfect score! Exceptional mastery of the subject.' : 
                score > quizData.questions.length / 2 ? 'Great effort! Review missed items to optimize retention.' : 
                'Revisit study notes to reinforce core concepts.'}
             </p>
             <button
               onClick={handleGenerate}
-              className="bg-[#6E36E4] hover:bg-[#5B2AC6] text-white font-bold px-6 py-2.5 rounded-xl text-xs shadow-2xs transition-colors cursor-pointer"
+              className="bg-white hover:bg-white/90 text-black font-bold px-6 py-2.5 rounded-xl text-xs transition-colors cursor-pointer shadow-lg"
             >
               Take Another Quiz
             </button>
           </div>
         ) : (
           <div className="w-full space-y-5">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-400 uppercase tracking-wider">
+            <div className="flex items-center justify-between text-xs font-bold text-white/40 uppercase tracking-wider">
               <span>Question {currentQuestionIndex + 1} of {quizData.questions.length}</span>
-              <span className="text-[#6E36E4]">{quizData.title}</span>
+              <span className="text-white/80">{quizData.title}</span>
             </div>
             
-            <h3 className="text-sm font-bold text-slate-900 leading-snug">
+            <h3 className="text-sm font-bold text-white leading-snug">
               {quizData.questions[currentQuestionIndex].question}
             </h3>
             
@@ -146,14 +146,14 @@ export function QuizGenerator() {
                 const isCorrect = i === quizData.questions[currentQuestionIndex].correctAnswerIndex;
                 const isSelected = i === selectedOption;
                 
-                let btnStyle = "bg-slate-50 border-slate-200/80 text-slate-800 hover:bg-purple-50/50 hover:border-purple-200";
+                let btnStyle = "bg-white/5 border-white/10 text-white/80 hover:bg-white/10 hover:text-white";
                 
                 if (showResult) {
-                  if (isCorrect) btnStyle = "border-emerald-300 bg-emerald-50 text-emerald-900 font-bold";
-                  else if (isSelected && !isCorrect) btnStyle = "border-red-300 bg-red-50 text-red-900 font-bold";
-                  else btnStyle = "opacity-40 border-slate-200 bg-slate-50";
+                  if (isCorrect) btnStyle = "border-emerald-500/50 bg-emerald-500/10 text-emerald-300 font-bold";
+                  else if (isSelected && !isCorrect) btnStyle = "border-red-500/50 bg-red-500/10 text-red-300 font-bold";
+                  else btnStyle = "opacity-40 border-white/10 bg-white/5";
                 } else if (isSelected) {
-                  btnStyle = "border-[#6E36E4] bg-purple-50 text-[#6E36E4] font-bold";
+                  btnStyle = "border-white bg-white text-black font-bold";
                 }
                 
                 return (
@@ -164,17 +164,17 @@ export function QuizGenerator() {
                     className={`w-full text-left p-3.5 rounded-xl border text-xs transition-all ${btnStyle} flex items-center justify-between cursor-pointer`}
                   >
                     <span>{opt}</span>
-                    {showResult && isCorrect && <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />}
-                    {showResult && isSelected && !isCorrect && <XCircle className="h-4 w-4 text-red-600 shrink-0" />}
+                    {showResult && isCorrect && <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />}
+                    {showResult && isSelected && !isCorrect && <XCircle className="h-4 w-4 text-red-400 shrink-0" />}
                   </button>
                 );
               })}
             </div>
             
             {showResult && (
-              <div className="p-3.5 bg-slate-50 border border-slate-200/80 rounded-xl text-xs space-y-1">
-                <span className="font-bold text-slate-900 block">Explanation:</span>
-                <p className="text-slate-600 font-medium leading-relaxed">
+              <div className="p-3.5 bg-white/5 border border-white/10 rounded-xl text-xs space-y-1">
+                <span className="font-bold text-white block">Explanation:</span>
+                <p className="text-white/60 font-normal leading-relaxed">
                   {quizData.questions[currentQuestionIndex].explanation}
                 </p>
               </div>
@@ -184,10 +184,10 @@ export function QuizGenerator() {
       </div>
       
       {quizData && currentQuestionIndex < quizData.questions.length && (
-        <div className="border-t border-slate-100 p-4 bg-slate-50/50">
+        <div className="border-t border-white/10 p-4 bg-white/[0.02]">
           {!showResult ? (
             <button 
-              className="w-full bg-[#6E36E4] hover:bg-[#5B2AC6] text-white font-bold py-2.5 rounded-xl text-xs shadow-2xs transition-colors disabled:opacity-40 cursor-pointer" 
+              className="w-full bg-white hover:bg-white/90 text-black font-bold py-2.5 rounded-xl text-xs transition-colors disabled:opacity-40 cursor-pointer shadow-lg" 
               onClick={handleSubmit} 
               disabled={selectedOption === null}
             >
@@ -195,7 +195,7 @@ export function QuizGenerator() {
             </button>
           ) : (
             <button 
-              className="w-full bg-[#6E36E4] hover:bg-[#5B2AC6] text-white font-bold py-2.5 rounded-xl text-xs shadow-2xs transition-colors cursor-pointer" 
+              className="w-full bg-white hover:bg-white/90 text-black font-bold py-2.5 rounded-xl text-xs transition-colors cursor-pointer shadow-lg" 
               onClick={handleNext}
             >
               {currentQuestionIndex === quizData.questions.length - 1 ? 'Finish Quiz' : 'Next Question'}
