@@ -76,22 +76,21 @@ export function FocusHeatmap() {
     return { weeks: weeksArr, monthLabels: labels };
   }, []);
 
-  // 3. Styling Logic
+  // 3. Styling Logic - Crisp Dark Emerald Tiles
   const getIntensityClass = (count: number) => {
-    if (count === 0) return 'bg-muted/30 border border-border/50';
-    if (count === 1) return 'bg-purple-500/20 border border-purple-500/30';
-    if (count <= 3)
-      return 'bg-purple-500/50 border border-purple-500/60 shadow-[0_0_8px_rgba(147,51,234,0.3)]';
-    return 'bg-purple-500 border border-purple-400 shadow-[0_0_12px_rgba(192,132,252,0.6)]';
+    if (count === 0) return 'bg-white/5 border border-white/5';
+    if (count === 1) return 'bg-emerald-500/20 border border-emerald-500/30';
+    if (count <= 3) return 'bg-emerald-500/50 border border-emerald-500/60 shadow-[0_0_8px_rgba(16,185,129,0.3)]';
+    return 'bg-emerald-400 border border-emerald-300 shadow-[0_0_12px_rgba(52,211,153,0.6)]';
   };
 
   if (isLoading) {
     return (
-      <Card className="bg-card border border-border/50 shadow-sm order-last lg:col-span-3">
+      <Card className="bg-[#0b0b0d] border border-white/10 shadow-2xl order-last lg:col-span-3">
         <CardContent className="h-48 flex items-center justify-center">
           <div className="flex flex-col gap-2 w-full max-w-md animate-pulse">
-            <div className="h-4 w-32 bg-muted rounded mb-4" />
-            <div className="h-28 w-full bg-muted/50 rounded-lg" />
+            <div className="h-4 w-32 bg-white/10 rounded mb-4" />
+            <div className="h-28 w-full bg-white/5 rounded-lg" />
           </div>
         </CardContent>
       </Card>
@@ -99,21 +98,21 @@ export function FocusHeatmap() {
   }
 
   return (
-    <Card className="bg-card border border-border/50 shadow-sm order-last lg:col-span-3">
-      <CardHeader className="p-4 sm:p-6 pb-4 border-b border-border/50">
+    <Card className="bg-[#0b0b0d] border border-white/10 shadow-2xl order-last lg:col-span-3 font-sans text-white">
+      <CardHeader className="p-4 sm:p-6 pb-4 border-b border-white/10">
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle className="flex items-center gap-2 text-lg font-medium text-foreground">
-              <Flame className="h-5 w-5 text-purple-500 fill-purple-500/20" />
+            <CardTitle className="flex items-center gap-2 text-base font-bold text-white">
+              <Flame className="h-5 w-5 text-emerald-400 fill-emerald-400/20" />
               Consistency
             </CardTitle>
-            <p className="text-xs text-muted-foreground mt-1 pl-7">
+            <p className="text-xs text-white/50 font-normal mt-1 pl-7">
               Your focus history over the last year
             </p>
           </div>
 
           {/* Modern Legend */}
-          <div className="flex items-center gap-2 text-[10px] text-muted-foreground bg-muted/30 px-3 py-1.5 rounded-full border border-border/50">
+          <div className="flex items-center gap-2 text-[10px] text-white/60 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
             <span>Less</span>
             <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(0)}`} />
             <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(1)}`} />
@@ -127,7 +126,7 @@ export function FocusHeatmap() {
       <CardContent className="p-4 sm:p-6 pt-6 overflow-hidden">
         <div className="flex gap-4">
           {/* Fixed Day Labels */}
-          <div className="flex flex-col justify-between pt-[23px] pb-[6px] text-[10px] font-medium text-muted-foreground/60 h-[126px]">
+          <div className="flex flex-col justify-between pt-[23px] pb-[6px] text-[10px] font-medium text-white/40 h-[126px]">
             <span>Mon</span>
             <span>Wed</span>
             <span>Fri</span>
@@ -137,11 +136,11 @@ export function FocusHeatmap() {
           <div className="flex-1 overflow-x-auto pb-2 scrollbar-hide">
             <div className="flex flex-col gap-1 min-w-max">
               {/* Month Labels Layer */}
-              <div className="relative h-6 w-full text-[11px] font-medium text-muted-foreground">
+              <div className="relative h-6 w-full text-[11px] font-medium text-white/50">
                 {monthLabels.map((m, i) => (
                   <span
                     key={i}
-                    className="absolute transform transition-colors hover:text-foreground cursor-default whitespace-nowrap"
+                    className="absolute transform transition-colors hover:text-white cursor-default whitespace-nowrap"
                     style={{
                       left: `${m.weekIndex * (CELL_SIZE + CELL_GAP)}px`,
                     }}
@@ -170,12 +169,12 @@ export function FocusHeatmap() {
                             </TooltipTrigger>
                             <TooltipContent
                               side="top"
-                              className="bg-popover border-border text-xs py-1 px-2"
+                              className="bg-[#141417] border-white/10 text-white text-xs py-1 px-2 shadow-xl"
                             >
-                              <span className="font-semibold text-purple-500">
+                              <span className="font-bold text-emerald-400">
                                 {count} sessions
                               </span>
-                              <span className="text-muted-foreground">
+                              <span className="text-white/60">
                                 {' '}
                                 on {format(day, 'MMM do')}
                               </span>

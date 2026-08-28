@@ -133,24 +133,24 @@ export function ClockInOut() {
   const todayTotal = getTodayTotalHours();
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6 p-4 md:p-6 pb-20 font-sans text-slate-900 animate-fade-in">
+    <div className="max-w-7xl mx-auto space-y-6 p-4 md:p-6 pb-20 font-sans text-white animate-fade-in">
       {/* Top Banner Card */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 text-[#6E36E4] border border-purple-100 text-xs font-semibold">
-            <Clock className="w-3.5 h-3.5 text-[#6E36E4]" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-white border border-white/10 text-xs font-semibold">
+            <Clock className="w-3.5 h-3.5 text-white" />
             <span>Attendance & Work Clock</span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-white">
             Work Time Clock
           </h1>
-          <p className="text-xs text-slate-500 font-medium max-w-xl">
+          <p className="text-xs text-white/50 font-normal max-w-xl">
             Log your daily focus sessions, maintain study discipline, and review detailed timeline history.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 bg-slate-50 border border-slate-200/80 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 shrink-0">
-          <ShieldCheck className="w-4 h-4 text-emerald-600" />
+        <div className="flex items-center gap-2 bg-white/5 border border-white/10 px-3.5 py-2 rounded-xl text-xs font-semibold text-white/80 shrink-0">
+          <ShieldCheck className="w-4 h-4 text-emerald-400" />
           <span>Active Session Sync</span>
         </div>
       </div>
