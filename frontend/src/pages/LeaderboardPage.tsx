@@ -11,14 +11,14 @@ const STREAMS = [
 ];
 
 const STREAM_PILL_STYLES: Record<string, { bg: string; text: string; border: string; icon: any }> = {
-  Engineering: { bg: 'bg-blue-50', text: 'text-blue-600', border: 'border-blue-200/80', icon: Laptop },
-  Medical: { bg: 'bg-emerald-50', text: 'text-emerald-600', border: 'border-emerald-200/80', icon: Stethoscope },
-  Commerce: { bg: 'bg-purple-50', text: 'text-purple-600', border: 'border-purple-200/80', icon: TrendingUp },
-  Competitive: { bg: 'bg-rose-50', text: 'text-rose-600', border: 'border-rose-200/80', icon: Trophy },
-  Global: { bg: 'bg-indigo-50', text: 'text-indigo-600', border: 'border-indigo-200/80', icon: Globe },
+  Engineering: { bg: 'bg-blue-500/20', text: 'text-blue-300', border: 'border-blue-500/30', icon: Laptop },
+  Medical: { bg: 'bg-emerald-500/20', text: 'text-emerald-300', border: 'border-emerald-500/30', icon: Stethoscope },
+  Commerce: { bg: 'bg-purple-500/20', text: 'text-purple-300', border: 'border-purple-500/30', icon: TrendingUp },
+  Competitive: { bg: 'bg-rose-500/20', text: 'text-rose-300', border: 'border-rose-500/30', icon: Trophy },
+  Global: { bg: 'bg-indigo-500/20', text: 'text-indigo-300', border: 'border-indigo-500/30', icon: Globe },
 };
 
-// Default fallback list matching exact reference screenshot (leaderboard-ui.png)
+// Default fallback list matching exact reference screenshot
 const DEFAULT_LEADERBOARD_ROWS = [
   {
     rank: 1,
@@ -108,7 +108,6 @@ export function LeaderboardPage() {
     userRankRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Combine rankings with defaults if empty for initial state matching leaderboard-ui.png
   const displayRows = rankings.length > 0
     ? rankings.map((r, idx) => ({
         rank: r.rank,
@@ -126,47 +125,47 @@ export function LeaderboardPage() {
     : DEFAULT_LEADERBOARD_ROWS;
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8 pb-16 px-1 sm:px-0 font-sans text-slate-900">
+    <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8 pb-16 px-1 sm:px-0 font-sans text-white">
       {/* Hero Banner Header Card */}
-      <div className="relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 p-6 sm:p-8 shadow-2xs">
+      <div className="relative overflow-hidden rounded-2xl bg-[#0b0b0d] border border-white/10 p-6 sm:p-8 shadow-2xl">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
           {/* Left Text Header */}
           <div className="space-y-3 max-w-xl text-center lg:text-left">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200/60 shadow-2xs">
-              <Trophy className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-white text-xs font-semibold border border-white/10 shadow-md">
+              <Trophy className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
               <span>Live Study Rankings & Stream Leaderboards</span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
               Stream Leaderboards
             </h1>
 
-            <p className="text-xs sm:text-sm text-slate-500 font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm text-white/50 font-normal leading-relaxed">
               Compete with top students across Engineering, Medical, Commerce, and Competitive study streams.
               Complete focus sessions and host rooms to climb ranks.
             </p>
           </div>
 
-          {/* Center Pedestal 3D Trophy Graphic Element */}
+          {/* Center Pedestal Graphic Element */}
           <div className="flex justify-center items-center py-2 lg:py-0">
             <img
               src="/leaderboard-ui.png"
               alt="Stream Leaderboard Pedestal 1-2-3"
-              className="w-52 sm:w-64 h-auto max-h-36 object-contain drop-shadow-sm"
+              className="w-52 sm:w-64 h-auto max-h-36 object-contain drop-shadow-lg"
             />
           </div>
 
           {/* Right Quick Stats Box */}
-          <div className="flex items-center gap-4 bg-slate-50/80 border border-slate-200/60 p-4 rounded-2xl shrink-0">
-            <div className="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shadow-2xs border border-amber-200/60">
-              <Award className="w-5 h-5 text-amber-600" />
+          <div className="flex items-center gap-4 bg-white/5 border border-white/10 p-4 rounded-2xl shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center border border-amber-400/30">
+              <Award className="w-5 h-5 text-amber-400" />
             </div>
             <div>
-              <p className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Active Competitors</p>
-              <p className="text-2xl font-extrabold text-[#6E36E4] font-mono">
+              <p className="text-[11px] text-white/40 font-bold uppercase tracking-wider">Active Competitors</p>
+              <p className="text-2xl font-extrabold text-white font-mono">
                 {(totalParticipants || 8245).toLocaleString()}
               </p>
-              <p className="text-[11px] text-slate-500 font-medium">Students</p>
+              <p className="text-[11px] text-white/50 font-medium">Students</p>
             </div>
           </div>
         </div>
@@ -175,7 +174,7 @@ export function LeaderboardPage() {
       {/* Filter Controls Row */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         {/* Left Timeframe Selector */}
-        <div className="inline-flex p-1 bg-white border border-slate-200/80 rounded-2xl shadow-2xs gap-1">
+        <div className="inline-flex p-1 bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl gap-1">
           {[
             { id: 'weekly', label: 'Weekly XP' },
             { id: 'monthly', label: 'Monthly XP' },
@@ -186,8 +185,8 @@ export function LeaderboardPage() {
               onClick={() => setPeriod(tab.id as any)}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 period === tab.id
-                  ? 'bg-[#6E36E4] text-white shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                  ? 'bg-white text-black font-bold shadow-md'
+                  : 'text-white/60 hover:text-white hover:bg-white/5'
               }`}
             >
               {tab.label}
@@ -206,11 +205,11 @@ export function LeaderboardPage() {
                 onClick={() => setStream(s.id)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-medium transition-all border shrink-0 flex items-center gap-1.5 cursor-pointer ${
                   isSelected
-                    ? 'bg-purple-50 text-[#6E36E4] border-purple-200 font-bold shadow-2xs'
-                    : 'bg-white border-slate-200/80 text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                    ? 'bg-white text-black border-white font-bold shadow-md'
+                    : 'bg-[#0b0b0d] border-white/10 text-white/60 hover:bg-white/5 hover:text-white'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-black' : 'text-white/60'}`} />
                 <span>{s.label}</span>
               </button>
             );
@@ -219,21 +218,21 @@ export function LeaderboardPage() {
       </div>
 
       {/* Leaderboard Table Card */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl shadow-2xs overflow-hidden">
+      <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
         {/* Table Header Row */}
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div className="p-5 border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Award className="w-4 h-4 text-slate-700" />
-            <h2 className="text-base font-bold text-slate-900">Leaderboard Rankings</h2>
+            <Award className="w-4 h-4 text-white/80" />
+            <h2 className="text-base font-bold text-white">Leaderboard Rankings</h2>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-xs text-slate-400 font-medium hidden sm:inline">
+            <span className="text-xs text-white/40 font-normal hidden sm:inline">
               Showing top 50 competitors
             </span>
             <button
               onClick={scrollToMyRank}
-              className="border border-purple-200 text-[#6E36E4] bg-purple-50/50 hover:bg-purple-100 px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+              className="border border-white/10 text-white bg-white/5 hover:bg-white/10 px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
             >
               <Target className="w-3.5 h-3.5" />
               <span>My Rank</span>
@@ -245,7 +244,7 @@ export function LeaderboardPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-slate-100 text-slate-400 font-bold uppercase tracking-wider text-[10px] bg-slate-50/50">
+              <tr className="border-b border-white/10 text-white/40 font-bold uppercase tracking-wider text-[10px] bg-white/[0.02]">
                 <th className="py-3 px-5 w-16">Rank</th>
                 <th className="py-3 px-5">Student</th>
                 <th className="py-3 px-5">Stream</th>
@@ -255,7 +254,7 @@ export function LeaderboardPage() {
                 <th className="py-3 px-5 text-center">Trend</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-800">
+            <tbody className="divide-y divide-white/10 text-white">
               {displayRows.map((row) => {
                 const streamStyle = STREAM_PILL_STYLES[row.stream] || STREAM_PILL_STYLES['Engineering'];
                 const StreamIcon = streamStyle.icon;
@@ -264,26 +263,26 @@ export function LeaderboardPage() {
                   <tr
                     key={row.rank}
                     ref={row.isYou ? userRankRef : undefined}
-                    className={`hover:bg-slate-50/80 transition-colors ${
-                      row.isYou ? 'bg-amber-50/20 font-semibold' : ''
+                    className={`hover:bg-white/5 transition-colors ${
+                      row.isYou ? 'bg-white/[0.04] font-semibold' : ''
                     }`}
                   >
                     {/* Rank */}
                     <td className="py-4 px-5">
                       {row.rank === 1 ? (
-                        <span className="w-7 h-7 rounded-full bg-amber-100 text-amber-600 font-bold flex items-center justify-center text-xs shadow-2xs border border-amber-200">
+                        <span className="w-7 h-7 rounded-full bg-amber-400/20 text-amber-300 font-bold flex items-center justify-center text-xs border border-amber-400/30">
                           🥇
                         </span>
                       ) : row.rank === 2 ? (
-                        <span className="w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center text-xs shadow-2xs border border-slate-300">
+                        <span className="w-7 h-7 rounded-full bg-white/10 text-white font-bold flex items-center justify-center text-xs border border-white/20">
                           🥈
                         </span>
                       ) : row.rank === 3 ? (
-                        <span className="w-7 h-7 rounded-full bg-amber-800/10 text-amber-800 font-bold flex items-center justify-center text-xs shadow-2xs border border-amber-800/20">
+                        <span className="w-7 h-7 rounded-full bg-amber-700/20 text-amber-400 font-bold flex items-center justify-center text-xs border border-amber-700/30">
                           🥉
                         </span>
                       ) : (
-                        <span className="font-bold text-slate-700 text-xs pl-2">
+                        <span className="font-bold text-white/70 text-xs pl-2">
                           {row.rank}
                         </span>
                       )}
@@ -295,22 +294,22 @@ export function LeaderboardPage() {
                         <img
                           src={row.picture}
                           alt={row.name}
-                          className="w-8 h-8 rounded-full object-cover border border-slate-200"
+                          className="w-8 h-8 rounded-full object-cover border border-white/10"
                         />
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-bold text-slate-900 text-xs">
+                          <span className="font-bold text-white text-xs">
                             {row.name}
                           </span>
 
                           {row.isYou && (
-                            <span className="bg-purple-100 text-[#6E36E4] text-[10px] font-bold px-2 py-0.5 rounded-full">
+                            <span className="bg-white/10 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/10">
                               You
                             </span>
                           )}
 
                           {row.isHost && (
-                            <span className="bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                              <Crown className="w-3 h-3 text-amber-500 fill-amber-500" />
+                            <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                              <Crown className="w-3 h-3 text-amber-300 fill-amber-300" />
                               Room Host
                             </span>
                           )}
@@ -327,34 +326,34 @@ export function LeaderboardPage() {
                     </td>
 
                     {/* XP Earned */}
-                    <td className="py-4 px-5 font-mono font-bold text-[#6E36E4] text-xs">
+                    <td className="py-4 px-5 font-mono font-bold text-white text-xs">
                       {row.xp.toLocaleString()} XP
                     </td>
 
                     {/* Focus Time */}
-                    <td className="py-4 px-5 text-xs text-slate-700 font-medium">
+                    <td className="py-4 px-5 text-xs text-white/70 font-medium">
                       {row.focusTime}
                     </td>
 
                     {/* Sessions */}
-                    <td className="py-4 px-5 text-xs text-slate-700 font-medium pl-6">
+                    <td className="py-4 px-5 text-xs text-white/70 font-medium pl-6">
                       {row.sessions}
                     </td>
 
                     {/* Trend */}
                     <td className="py-4 px-5 text-center">
                       {row.trendDir === 'up' ? (
-                        <span className="inline-flex items-center gap-0.5 text-emerald-600 font-bold text-xs">
+                        <span className="inline-flex items-center gap-0.5 text-emerald-400 font-bold text-xs">
                           <ArrowUpRight className="w-3.5 h-3.5" />
                           {row.trend}
                         </span>
                       ) : row.trendDir === 'down' ? (
-                        <span className="inline-flex items-center gap-0.5 text-rose-500 font-bold text-xs">
+                        <span className="inline-flex items-center gap-0.5 text-rose-400 font-bold text-xs">
                           <ArrowDownRight className="w-3.5 h-3.5" />
                           {row.trend}
                         </span>
                       ) : (
-                        <span className="text-slate-400 font-bold text-xs">
+                        <span className="text-white/40 font-bold text-xs">
                           <Minus className="w-3.5 h-3.5 mx-auto" />
                         </span>
                       )}
@@ -370,50 +369,50 @@ export function LeaderboardPage() {
       {/* Bottom 4 Dashboard User Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Your Rank */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs flex items-center gap-4">
-          <div className="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-            <Star className="w-5 h-5 fill-amber-500 text-amber-500" />
+        <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-5 shadow-2xl flex items-center gap-4">
+          <div className="w-11 h-11 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0 border border-amber-400/30">
+            <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
           </div>
           <div>
-            <p className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Your Rank</p>
-            <p className="text-2xl font-extrabold text-slate-900 font-mono">1</p>
-            <p className="text-xs text-slate-500 font-medium">Keep it up! 🔥</p>
+            <p className="text-[11px] text-white/40 font-semibold uppercase tracking-wider">Your Rank</p>
+            <p className="text-2xl font-extrabold text-white font-mono">1</p>
+            <p className="text-xs text-white/50 font-normal">Keep it up! 🔥</p>
           </div>
         </div>
 
         {/* Card 2: XP This Week */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs flex items-center gap-4">
-          <div className="w-11 h-11 rounded-2xl bg-purple-100 text-[#6E36E4] flex items-center justify-center shrink-0">
-            <Lock className="w-5 h-5 text-[#6E36E4]" />
+        <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-5 shadow-2xl flex items-center gap-4">
+          <div className="w-11 h-11 rounded-2xl bg-white/10 text-white flex items-center justify-center shrink-0 border border-white/10">
+            <Lock className="w-5 h-5 text-white" />
           </div>
           <div>
-            <p className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">XP This Week</p>
-            <p className="text-2xl font-extrabold text-slate-900 font-mono">12,450</p>
-            <p className="text-xs text-emerald-600 font-semibold">+15% from last week</p>
+            <p className="text-[11px] text-white/40 font-semibold uppercase tracking-wider">XP This Week</p>
+            <p className="text-2xl font-extrabold text-white font-mono">12,450</p>
+            <p className="text-xs text-emerald-400 font-semibold">+15% from last week</p>
           </div>
         </div>
 
         {/* Card 3: Focus Time */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs flex items-center gap-4">
-          <div className="w-11 h-11 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-            <Clock className="w-5 h-5 text-blue-600" />
+        <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-5 shadow-2xl flex items-center gap-4">
+          <div className="w-11 h-11 rounded-2xl bg-blue-500/20 text-blue-300 flex items-center justify-center shrink-0 border border-blue-500/30">
+            <Clock className="w-5 h-5 text-blue-400" />
           </div>
           <div>
-            <p className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Focus Time</p>
-            <p className="text-2xl font-extrabold text-slate-900 font-mono">32h 45m</p>
-            <p className="text-xs text-emerald-600 font-semibold">+8h from last week</p>
+            <p className="text-[11px] text-white/40 font-semibold uppercase tracking-wider">Focus Time</p>
+            <p className="text-2xl font-extrabold text-white font-mono">32h 45m</p>
+            <p className="text-xs text-emerald-400 font-semibold">+8h from last week</p>
           </div>
         </div>
 
         {/* Card 4: Current Streak */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs flex items-center gap-4">
-          <div className="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-            <Flame className="w-5 h-5 fill-emerald-500 text-emerald-500" />
+        <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-5 shadow-2xl flex items-center gap-4">
+          <div className="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/30">
+            <Flame className="w-5 h-5 fill-emerald-400 text-emerald-400" />
           </div>
           <div>
-            <p className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Current Streak</p>
-            <p className="text-2xl font-extrabold text-slate-900 font-mono">7 days</p>
-            <p className="text-xs text-emerald-600 font-semibold">Amazing consistency! 🚀</p>
+            <p className="text-[11px] text-white/40 font-semibold uppercase tracking-wider">Current Streak</p>
+            <p className="text-2xl font-extrabold text-white font-mono">7 days</p>
+            <p className="text-xs text-emerald-400 font-semibold">Amazing consistency! 🚀</p>
           </div>
         </div>
       </div>
