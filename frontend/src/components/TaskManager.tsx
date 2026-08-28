@@ -3,6 +3,7 @@ import { Trash2, CheckCircle2, ListTodo } from 'lucide-react';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTaskStore, type Task } from '@/store/useTaskStore';
+import { useTimerStore } from '@/store/useTimerStore';
 
 // Sub-components
 import { TaskStats } from './task-manager/TaskStats';
@@ -14,6 +15,7 @@ const CATEGORIES = ['Work', 'Study', 'Personal', 'Health', 'Coding', 'Creative']
 
 export function TaskManager() {
   const { tasks, addTask, updateTask, deleteTask } = useTaskStore();
+  const { activeTaskTitle, setActiveTaskTitle } = useTimerStore();
 
   const [isAdding, setIsAdding] = useState(false);
   const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
@@ -112,6 +114,15 @@ export function TaskManager() {
     else setIsAdding(true);
   };
 
+  const handlePriorityChange = (id: string, newPriority: 'high' | 'medium' | 'low') => {
+    updateTask(id, { priority: newPriority });
+  };
+
+  const handleSelectTask = (task: Task) => {
+    setActiveTaskTitle(task.title);
+    toast.success(`Active focus task set to "${task.title}"`);
+  };
+
   return (
     <div className="w-full space-y-4 font-sans text-white">
       {/* Top Stats Cards */}
@@ -170,9 +181,12 @@ export function TaskManager() {
                 <TaskItem
                   key={task._id}
                   task={task}
+                  isSelected={activeTaskTitle === task.title}
                   onToggle={handleToggleComplete}
                   onEdit={handleEditClick}
                   onDelete={deleteTask}
+                  onSelectTask={handleSelectTask}
+                  onPriorityChange={handlePriorityChange}
                 />
               ))}
             </div>
@@ -203,7 +217,7 @@ export function TaskManager() {
                       onClick={() => handleToggleComplete(task)}
                       className="text-white/50 hover:text-white transition-colors cursor-pointer"
                     >
-                      <CheckCircle2 className="w-4 h-4" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                     </button>
                     <span className="line-through text-white/40">{task.title}</span>
                   </div>

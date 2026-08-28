@@ -9,11 +9,12 @@ import {
   Users,
   MessageSquare,
   Globe,
-  CheckSquare,
   Grid,
   LogOut,
   ChevronRight,
   ExternalLink,
+  Puzzle,
+  FileText,
 } from 'lucide-react';
 
 interface AccountMenuProps {
@@ -34,7 +35,6 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
   onOpenProfile,
   onOpenFriends,
   onOpenSettings,
-  onOpenCalendar,
   onLogout,
 }) => {
   const menuRef = useRef<HTMLDivElement>(null);
@@ -53,19 +53,19 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
 
   if (!isOpen) return null;
 
-  const menuItems = [
+  const section1 = [
     {
       label: 'Upgrade to Plus',
-      icon: <Crown className="w-4 h-4 text-amber-400" />,
+      icon: <Crown className="w-4 h-4 text-white/80" />,
       isExternal: false,
       onClick: () => {
-        toast.info('DeepStudy Plus is active for your account! Enjoy unlimited focus features.');
+        toast.info('DeepStudy Plus is active for your account!');
         onClose();
       },
     },
     {
       label: 'Public profile',
-      icon: <User className="w-4 h-4" />,
+      icon: <User className="w-4 h-4 text-white/80" />,
       isExternal: false,
       onClick: () => {
         if (onOpenProfile) onOpenProfile();
@@ -73,27 +73,8 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
       },
     },
     {
-      label: 'Focus Calendar',
-      icon: <CheckSquare className="w-4 h-4 text-emerald-400" />,
-      isExternal: false,
-      onClick: () => {
-        if (onOpenCalendar) onOpenCalendar();
-        else window.location.href = '/calendar';
-        onClose();
-      },
-    },
-    {
-      label: 'Study AI Assistant',
-      icon: <Grid className="w-4 h-4 text-purple-400" />,
-      isExternal: false,
-      onClick: () => {
-        window.location.href = '/study';
-        onClose();
-      },
-    },
-    {
       label: 'Find study room',
-      icon: <Search className="w-4 h-4 text-blue-400" />,
+      icon: <Search className="w-4 h-4 text-white/80" />,
       isExternal: false,
       onClick: () => {
         window.location.href = '/rooms';
@@ -101,26 +82,8 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
       },
     },
     {
-      label: 'Tasks & Todo',
-      icon: <CheckSquare className="w-4 h-4 text-indigo-400" />,
-      isExternal: false,
-      onClick: () => {
-        window.location.href = '/tasks';
-        onClose();
-      },
-    },
-    {
-      label: 'Shift Clock In / Out',
-      icon: <Globe className="w-4 h-4 text-rose-400" />,
-      isExternal: false,
-      onClick: () => {
-        window.location.href = '/clock';
-        onClose();
-      },
-    },
-    {
       label: 'App settings',
-      icon: <Settings className="w-4 h-4" />,
+      icon: <Settings className="w-4 h-4 text-white/80" />,
       isExternal: false,
       onClick: () => {
         if (onOpenSettings) onOpenSettings();
@@ -130,35 +93,50 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
     },
     {
       label: 'Manage friends',
-      icon: <Users className="w-4 h-4 text-emerald-300" />,
+      icon: <Users className="w-4 h-4 text-white/80" />,
       isExternal: false,
       onClick: () => {
         if (onOpenFriends) onOpenFriends();
         onClose();
       },
     },
+  ];
+
+  const section2 = [
     {
-      label: 'Discord Community',
-      icon: <MessageSquare className="w-4 h-4 text-[#5865F2]" />,
+      label: 'Discord',
+      icon: <MessageSquare className="w-4 h-4 text-white/80" />,
       isExternal: true,
       onClick: () => window.open('https://discord.gg', '_blank'),
     },
     {
       label: 'Chrome extension',
-      icon: <Globe className="w-4 h-4 text-amber-300" />,
+      icon: <Puzzle className="w-4 h-4 text-white/80" />,
       isExternal: true,
       onClick: () => window.open('https://chrome.google.com', '_blank'),
     },
     {
       label: 'Notion pomodoro timer',
-      icon: <ExternalLink className="w-4 h-4 text-slate-300" />,
+      icon: <FileText className="w-4 h-4 text-white/80" />,
       isExternal: true,
       onClick: () => window.open('https://notion.so', '_blank'),
     },
     {
-      label: 'Logout',
-      icon: <LogOut className="w-4 h-4 text-red-400" />,
+      label: 'Our apps',
+      icon: <Grid className="w-4 h-4 text-white/80" />,
       isExternal: false,
+      onClick: () => {
+        toast.info('Explore all DeepStudy productivity apps!');
+        onClose();
+      },
+    },
+  ];
+
+  const section3 = [
+    {
+      label: 'Logout',
+      icon: <LogOut className="w-4 h-4 text-white/80" />,
+      isExternal: true,
       onClick: () => {
         if (onLogout) onLogout();
         onClose();
@@ -169,26 +147,46 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
   return (
     <div
       ref={menuRef}
-      className="absolute top-16 right-6 z-50 w-72 bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl overflow-hidden text-white font-sans backdrop-blur-xl"
+      className="fixed top-16 right-6 z-50 w-72 bg-[#1c2227]/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden text-white font-sans select-none"
     >
       {/* Menu Header */}
-      <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
+      <div className="flex items-center justify-between px-4 py-3.5 border-b border-white/10">
         <span className="font-bold text-sm text-white truncate">{userName}</span>
         <button
           onClick={onClose}
-          className="text-white/50 hover:text-white transition-colors p-1 rounded-md"
+          className="text-white/50 hover:text-white transition-colors p-1 rounded-md cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
       </div>
 
-      {/* Menu List */}
-      <div className="py-2">
-        {menuItems.map((item, idx) => (
+      {/* Section 1 */}
+      <div className="py-1">
+        {section1.map((item, idx) => (
           <button
             key={idx}
             onClick={item.onClick}
-            className="w-full flex items-center justify-between px-5 py-2.5 text-xs font-semibold hover:bg-white/10 transition-colors text-white/90 hover:text-white border-b border-white/5 last:border-0"
+            className="w-full flex items-center justify-between px-4 py-2.5 text-xs font-medium hover:bg-white/10 transition-colors text-white/90 hover:text-white cursor-pointer"
+          >
+            <div className="flex items-center gap-3">
+              {item.icon}
+              <span>{item.label}</span>
+            </div>
+            <ChevronRight className="w-3.5 h-3.5 text-white/40" />
+          </button>
+        ))}
+      </div>
+
+      {/* Section Divider 1 */}
+      <div className="border-t border-white/10" />
+
+      {/* Section 2 */}
+      <div className="py-1">
+        {section2.map((item, idx) => (
+          <button
+            key={idx}
+            onClick={item.onClick}
+            className="w-full flex items-center justify-between px-4 py-2.5 text-xs font-medium hover:bg-white/10 transition-colors text-white/90 hover:text-white cursor-pointer"
           >
             <div className="flex items-center gap-3">
               {item.icon}
@@ -199,6 +197,26 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
             ) : (
               <ChevronRight className="w-3.5 h-3.5 text-white/40" />
             )}
+          </button>
+        ))}
+      </div>
+
+      {/* Section Divider 2 */}
+      <div className="border-t border-white/10" />
+
+      {/* Section 3 (Logout) */}
+      <div className="py-1">
+        {section3.map((item, idx) => (
+          <button
+            key={idx}
+            onClick={item.onClick}
+            className="w-full flex items-center justify-between px-4 py-2.5 text-xs font-medium hover:bg-white/10 transition-colors text-white/90 hover:text-white cursor-pointer"
+          >
+            <div className="flex items-center gap-3">
+              {item.icon}
+              <span>{item.label}</span>
+            </div>
+            <ExternalLink className="w-3.5 h-3.5 text-white/40" />
           </button>
         ))}
       </div>

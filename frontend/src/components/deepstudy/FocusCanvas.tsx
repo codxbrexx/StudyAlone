@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { useTimerStore } from '../../store/useTimerStore';
 import { useRoomStore } from '../../store/useRoomStore';
+import { useTaskStore } from '../../store/useTaskStore';
 import { DEFAULT_FOCUS_SCENES, type FocusScene } from '../../styles/DeepStudyTokens';
 import { PrimaryButton } from './PrimaryButton';
 import { IconButton } from './IconButton';
@@ -18,7 +19,9 @@ import { ChatPanel } from './ChatPanel';
 import { CalendarModal } from './CalendarModal';
 import { TaskModal } from './TaskModal';
 import { FocusRoomsModal } from './FocusRoomsModal';
+import { RealTimeClockModal } from './RealTimeClockModal';
 import { ActiveRoomWidget } from '../rooms/ActiveRoomWidget';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Lamp,
   Flame,
@@ -39,6 +42,12 @@ import {
   X,
   Calendar as CalendarIcon,
   DoorOpen,
+  Radio,
+  Video,
+  Trophy,
+  Activity,
+  Flag,
+  ExternalLink,
 } from 'lucide-react';
 
 interface FocusCanvasProps {
@@ -53,8 +62,24 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   onLogout,
 }) => {
   // Stores
-  const { timeLeft, isActive, toggleTimer, tick, selectedTag, setSelectedTag } = useTimerStore();
+  const { mode, setMode, timeLeft, isActive, toggleTimer, tick, selectedTag, setSelectedTag, activeTaskTitle, setActiveTaskTitle, addTime, subtractTime } = useTimerStore();
   const { activeRoom } = useRoomStore();
+  const { tasks, fetchTasks } = useTaskStore();
+
+  // Fetch tasks on mount
+  useEffect(() => {
+    fetchTasks();
+  }, []);
+
+  // Sync active task title with top uncompleted task if none selected
+  useEffect(() => {
+    if (!activeTaskTitle) {
+      const firstActive = tasks.find((t) => !t.isCompleted);
+      if (firstActive) {
+        setActiveTaskTitle(firstActive.title);
+      }
+    }
+  }, [tasks, activeTaskTitle]);
 
   const navigate = useNavigate();
   // Local state for active overlays
@@ -81,6 +106,19 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const [isTaskModalOpen, setIsTaskModalOpen] = useState<boolean>(false);
   const [isFocusRoomsModalOpen, setIsFocusRoomsModalOpen] = useState<boolean>(false);
   const [isRainSoundPlaying, setIsRainSoundPlaying] = useState<boolean>(false);
+  const [isStreakPopoverOpen, setIsStreakPopoverOpen] = useState<boolean>(false);
+  const [isClockedIn, setIsClockedIn] = useState<boolean>(false);
+  const [isMinimalDisplayMode, setIsMinimalDisplayMode] = useState<boolean>(false);
+  const [isRealTimeMode, setIsRealTimeMode] = useState<boolean>(false);
+  const [currentTime, setCurrentTime] = useState<Date>(new Date());
+
+  // Real-Time Clock Interval
+  useEffect(() => {
+    const clockInterval = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    return () => clearInterval(clockInterval);
+  }, []);
 
   // Timer Tick Effect
   useEffect(() => {
@@ -117,7 +155,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
       <div className="absolute inset-0 bg-black/20" />
 
       {/* TOP BAR */}
-      <header className="relative z-30 flex items-center justify-between px-8 py-6">
+      {!isMinimalDisplayMode && (
+        <header className="relative z-30 flex items-center justify-between px-8 py-6">
         {/* Top-Left Branding & Status */}
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2.5 font-bold tracking-tight text-xl text-white drop-shadow-md">
@@ -125,47 +164,102 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
             <span>DeepStudy</span>
           </div>
 
-          {/* Deep Focus Green Pill */}
-          <div className="flex items-center gap-1.5 bg-emerald-500 border border-emerald-400 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-white/90 animate-pulse" />
+          {/* Deep Focus Dark Pill */}
+          <div className="flex items-center gap-1.5 bg-black/35 border border-white/10 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-xs backdrop-blur-md">
+            <Radio className="w-3.5 h-3.5 text-white/80" />
             <span>Deep Focus</span>
           </div>
+
+          {/* Clock In / Clock Out Pill */}
+          <button
+            onClick={() => {
+              setIsClockedIn(!isClockedIn);
+              if (!isClockedIn) {
+                toast.success('Clocked in! Focus session logged.');
+              } else {
+                toast.info('Clocked out. Session saved!');
+              }
+            }}
+            className={`flex items-center gap-2 text-xs font-semibold px-3.5 py-1 rounded-full shadow-xs backdrop-blur-md transition-all cursor-pointer ${
+              isClockedIn
+                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 ring-1 ring-emerald-500/30'
+                : 'bg-black/35 hover:bg-black/55 text-white/70 hover:text-white border border-white/10'
+            }`}
+          >
+            <span className={`w-2 h-2 rounded-full ${isClockedIn ? 'bg-emerald-400 animate-pulse' : 'bg-white/40'}`} />
+            <span>{isClockedIn ? 'Clocked In' : 'Clock In'}</span>
+          </button>
         </div>
 
         {/* Top-Right Utility Cluster */}
-        <div className="flex items-center gap-2">
-          {/* Streak pill */}
-          <div className="flex items-center gap-1.5 bg-black/40 border border-white/10 px-3 py-1.5 rounded-xl text-xs font-semibold text-white/90 backdrop-blur-md">
-            <Flame className="w-3.5 h-3.5 text-amber-400" />
+        <div className="flex items-center gap-2 relative">
+          {/* Streak pill button */}
+          <button
+            onClick={() => setIsStreakPopoverOpen(!isStreakPopoverOpen)}
+            className="h-9 flex items-center gap-1.5 bg-black/35 hover:bg-black/55 border border-white/10 px-3 rounded-xl text-xs font-semibold text-white backdrop-blur-md transition-colors cursor-pointer"
+          >
+            <Flame className="w-3.5 h-3.5 text-white fill-white/20" />
             <span>1</span>
-          </div>
+          </button>
 
-          {/* Focus time today pill */}
-          <div className="flex items-center gap-1.5 bg-black/40 border border-white/10 px-3 py-1.5 rounded-xl text-xs font-semibold text-white/90 backdrop-blur-md">
-            <Clock className="w-3.5 h-3.5 text-white/70" />
-            <span>0m</span>
-          </div>
+          {/* Floating Streak Popover Card matching Reference Screenshot */}
+          <AnimatePresence>
+            {isStreakPopoverOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -10, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -10, scale: 0.96 }}
+                transition={{ duration: 0.15 }}
+                className="fixed top-16 right-52 z-50 w-64 bg-[#2b3136]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-5 text-white shadow-2xl select-none font-sans space-y-3"
+              >
+                <p className="text-xs font-semibold text-white/70">You are on</p>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="text-4xl font-extrabold text-white tracking-tight">1</h3>
+                    <p className="text-xs text-white/60 font-medium">streak day</p>
+                  </div>
+                  <Flame className="w-12 h-12 text-amber-500 fill-amber-500 drop-shadow-md" />
+                </div>
 
-          {/* Calendar popup trigger button */}
+                <div className="bg-[#21262a] border border-white/5 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold mt-2">
+                  <span className="text-white/70">Best Streak</span>
+                  <div className="flex items-center gap-1.5 text-white">
+                    <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                    <span>1 day</span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Activities / Analytics trigger button (Placed directly left of Leaderboard icon) */}
           <IconButton
-            icon={<CalendarIcon className="w-4 h-4" />}
-            label="Focus Calendar"
-            isActive={isCalendarModalOpen}
-            onClick={() => setIsCalendarModalOpen(true)}
+            icon={<Activity className="w-4 h-4 text-white/80" />}
+            label="Activities"
+            isActive={isActivitiesModalOpen}
+            onClick={() => setIsActivitiesModalOpen(true)}
           />
 
           {/* Leaderboard trigger button */}
           <IconButton
-            icon={<BarChart2 className="w-4 h-4" />}
+            icon={<BarChart2 className="w-4 h-4 text-white/80" />}
             label="Leaderboard"
             isActive={isLeaderboardOpen}
             onClick={() => setIsLeaderboardOpen(true)}
           />
 
+          {/* Video Camera / Focus Rooms trigger button */}
+          <IconButton
+            icon={<Video className="w-4 h-4 text-white/80" />}
+            label="Focus Rooms"
+            isActive={isFocusRoomsModalOpen}
+            onClick={() => setIsFocusRoomsModalOpen(true)}
+          />
+
           {/* Profile Name pill */}
           <button
             onClick={() => setIsProfilePanelOpen(true)}
-            className="flex items-center gap-2 bg-black/40 hover:bg-black/60 border border-white/10 px-4 py-1.5 rounded-xl text-xs font-semibold text-white/90 backdrop-blur-md transition-colors cursor-pointer"
+            className="h-9 flex items-center gap-2 bg-black/35 hover:bg-black/55 border border-white/10 px-3.5 rounded-xl text-xs font-semibold text-white backdrop-blur-md transition-colors cursor-pointer"
           >
             <span>{userName}</span>
           </button>
@@ -173,156 +267,266 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
           {/* Avatar Dropdown Trigger */}
           <button
             onClick={() => setIsAccountMenuOpen(!isAccountMenuOpen)}
-            className="w-9 h-9 rounded-full bg-white text-black font-extrabold text-xs flex items-center justify-center shadow-md hover:scale-105 transition-transform cursor-pointer"
+            className="h-9 w-9 rounded-full bg-black text-white font-extrabold text-xs flex items-center justify-center border border-white/20 shadow-md hover:scale-105 transition-transform cursor-pointer"
           >
             {userInitials}
           </button>
         </div>
       </header>
+      )}
 
       {/* CENTER FOCUS WORKSPACE */}
-      <main className="relative z-20 h-[calc(100vh-160px)] flex flex-col items-center justify-center text-center space-y-6">
-        {/* Tag Selector Pill */}
-        <div className="relative">
-          <button
-            onClick={() => setIsTagOpen(!isTagOpen)}
-            className="flex items-center gap-2 bg-black/50 hover:bg-black/70 border border-white/15 px-4 py-1.5 rounded-full text-xs font-semibold text-white/90 backdrop-blur-md transition-all cursor-pointer"
-          >
-            <span>{selectedTag ? selectedTag : 'Select a tag'}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-white/60" />
-          </button>
-
-          {/* Tag Dropdown Menu */}
-          {isTagOpen && (
-            <div className="absolute top-10 left-1/2 -translate-x-1/2 w-44 bg-[#0c0c0e] border border-white/10 rounded-xl py-2 shadow-2xl z-40 text-xs">
-              {tagsList.map((tag) => (
-                <button
-                  key={tag}
-                  onClick={() => {
-                    setSelectedTag(tag);
-                    setIsTagOpen(false);
-                  }}
-                  className="w-full text-left px-4 py-1.5 text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                >
-                  {tag}
-                </button>
-              ))}
+      <main className="relative z-20 h-[calc(100vh-160px)] flex flex-col items-center justify-center text-center space-y-5">
+        {isRealTimeMode ? (
+          <div className="flex flex-col items-center justify-center space-y-3">
+            {/* Giant Live Real Time Hours & Minutes */}
+            <div className="font-sans font-extrabold tracking-tight text-white drop-shadow-2xl leading-none select-none text-[140px] sm:text-[180px]">
+              {String(currentTime.getHours()).padStart(2, '0')}
+              <span className="animate-pulse px-1 text-white/80">:</span>
+              {String(currentTime.getMinutes()).padStart(2, '0')}
             </div>
-          )}
-        </div>
 
-        {/* Massive Centered Timer Numerals */}
-        <div className="text-[140px] sm:text-[180px] font-extrabold tracking-tighter text-white drop-shadow-2xl leading-none select-none">
-          {formattedTime}
-        </div>
+            {/* Live Seconds & AM/PM */}
+            <div className="flex items-center gap-3 text-white/80 font-mono font-bold text-xl sm:text-2xl pt-1">
+              <span className="bg-white/10 border border-white/15 px-3.5 py-1 rounded-xl text-white">
+                :{String(currentTime.getSeconds()).padStart(2, '0')}
+              </span>
+              <span className="bg-white/10 border border-white/15 px-3.5 py-1 rounded-xl uppercase">
+                {currentTime.getHours() >= 12 ? 'PM' : 'AM'}
+              </span>
+            </div>
 
-        {/* Current Task Editable Prompt */}
-        <div className="flex items-center gap-2 text-sm font-semibold text-white/90 bg-black/30 border border-white/10 px-5 py-2 rounded-full backdrop-blur-md">
-          <ListTodo className="w-4 h-4 text-white/70" />
-          {isEditingTask ? (
-            <input
-              type="text"
-              autoFocus
-              value={taskText}
-              onChange={(e) => setTaskText(e.target.value)}
-              onBlur={() => setIsEditingTask(false)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') setIsEditingTask(false);
+            {/* Live Date */}
+            <div className="text-white/80 font-semibold text-sm sm:text-base pt-2">
+              {currentTime.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
+            </div>
+          </div>
+        ) : (
+          <>
+            {/* Tag Selector Pill */}
+            {!isMinimalDisplayMode && (
+              <div className="relative">
+                <button
+                  onClick={() => setIsTagOpen(!isTagOpen)}
+                  className="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 px-4 py-1.5 rounded-full text-xs font-semibold text-white backdrop-blur-md transition-all cursor-pointer"
+                >
+                  <span>{selectedTag ? selectedTag : 'Select a tag'}</span>
+                  <ChevronDown className="w-3.5 h-3.5 text-white/70" />
+                </button>
+
+                {/* Tag Dropdown Menu */}
+                {isTagOpen && (
+                  <div className="absolute top-10 left-1/2 -translate-x-1/2 w-44 bg-[#0c0c0e] border border-white/10 rounded-xl py-2 shadow-2xl z-40 text-xs">
+                    {tagsList.map((tag) => (
+                      <button
+                        key={tag}
+                        onClick={() => {
+                          setSelectedTag(tag);
+                          setIsTagOpen(false);
+                        }}
+                        className="w-full text-left px-4 py-1.5 text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                      >
+                        {tag}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* 3 Interactive Mode Preset Dots (Only visible in Timer modes, hidden in Stopwatch mode) */}
+            {!isMinimalDisplayMode && mode !== 'stopwatch' && (
+              <div className="flex items-center gap-3 pt-1">
+                <button
+                  onClick={() => setMode('pomodoro')}
+                  className={`w-3.5 h-3.5 rounded-full transition-all cursor-pointer ${
+                    mode === 'pomodoro'
+                      ? 'bg-white shadow-md ring-2 ring-white/50 scale-110'
+                      : 'bg-white/30 hover:bg-white/60'
+                  }`}
+                  title="25 min Pomodoro"
+                />
+                <button
+                  onClick={() => setMode('short-break')}
+                  className={`w-3.5 h-3.5 rounded-full transition-all cursor-pointer ${
+                    mode === 'short-break'
+                      ? 'bg-white shadow-md ring-2 ring-white/50 scale-110'
+                      : 'bg-white/30 hover:bg-white/60'
+                  }`}
+                  title="5 min Short Break"
+                />
+                <button
+                  onClick={() => setMode('long-break')}
+                  className={`w-3.5 h-3.5 rounded-full transition-all cursor-pointer ${
+                    mode === 'long-break'
+                      ? 'bg-white shadow-md ring-2 ring-white/50 scale-110'
+                      : 'bg-white/30 hover:bg-white/60'
+                  }`}
+                  title="15 min Long Break"
+                />
+              </div>
+            )}
+
+            {/* Centered Timer Numerals */}
+            <div
+              onClick={() => {
+                if (isMinimalDisplayMode) toggleTimer();
               }}
-              className="bg-transparent border-b border-white text-white focus:outline-none text-center"
-            />
-          ) : (
-            <span
-              onClick={() => setIsEditingTask(true)}
-              className="cursor-pointer hover:text-white transition-colors"
+              className={`font-sans font-extrabold tracking-tight text-white drop-shadow-2xl leading-none select-none text-[140px] sm:text-[180px] ${
+                isMinimalDisplayMode ? 'cursor-pointer' : ''
+              }`}
+              title={isMinimalDisplayMode ? 'Click to Start/Pause' : ''}
             >
-              {taskText}
-            </span>
-          )}
-        </div>
+              {formattedTime}
+            </div>
 
-        {/* Controls Row */}
-        <div className="flex items-center gap-4 pt-2">
-          {/* Left: Timer/Stopwatch Modal Toggle */}
-          <IconButton
-            icon={<TimerIcon className="w-5 h-5" />}
-            size="lg"
-            label="Timer Settings"
-            onClick={() => setIsTimerModalOpen(true)}
-          />
+            {/* Minute Adjustment Pills (-5, -1, +1, +5, +10) - Hidden in Stopwatch mode */}
+            {!isMinimalDisplayMode && mode !== 'stopwatch' && (
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-white/80">
+                <button
+                  onClick={() => subtractTime(300)}
+                  className="bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
+                  title="Subtract 5 minutes"
+                >
+                  -5
+                </button>
+                <button
+                  onClick={() => subtractTime(60)}
+                  className="bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
+                  title="Subtract 1 minute"
+                >
+                  -1
+                </button>
+                <span className="text-white/30 text-xs font-bold px-1">|</span>
+                <button
+                  onClick={() => addTime(60)}
+                  className="bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
+                  title="Add 1 minute"
+                >
+                  +1
+                </button>
+                <button
+                  onClick={() => addTime(300)}
+                  className="bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
+                  title="Add 5 minutes"
+                >
+                  +5
+                </button>
+                <button
+                  onClick={() => addTime(600)}
+                  className="bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
+                  title="Add 10 minutes"
+                >
+                  +10
+                </button>
+              </div>
+            )}
 
-          {/* Center: Large White Start/Pause Button */}
-          <PrimaryButton size="lg" onClick={toggleTimer} className="min-w-[160px]">
-            {isActive ? 'Pause' : 'Start'}
-          </PrimaryButton>
+            {/* Current Task Prompt */}
+            {!isMinimalDisplayMode && (
+              <div
+                onClick={() => setIsTaskModalOpen(true)}
+                className="flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-white bg-white/5 hover:bg-white/15 px-4 py-1.5 rounded-full border border-white/10 backdrop-blur-md transition-colors cursor-pointer"
+              >
+                <Flag className="w-3.5 h-3.5 text-white/70" />
+                <span>{activeTaskTitle || 'bncvg'}</span>
+              </div>
+            )}
 
-          {/* Right: Pop-out external window action */}
-          <IconButton
-            icon={<Maximize2 className="w-5 h-5" />}
-            size="lg"
-            label="Fullscreen / Pop-out"
-            onClick={() => {
-              if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen();
-              } else {
-                document.exitFullscreen();
-              }
-            }}
-          />
-        </div>
+            {/* Controls Row */}
+            {!isMinimalDisplayMode && (
+              <div className="flex items-center gap-4 pt-2">
+                {/* Left: Stopwatch / Timer Mode Toggle */}
+                <IconButton
+                  icon={<TimerIcon className="w-5 h-5 text-white/80" />}
+                  size="lg"
+                  label={mode === 'stopwatch' ? 'Stopwatch Active' : 'Switch to Stopwatch'}
+                  isActive={mode === 'stopwatch'}
+                  activeClassName="bg-white text-slate-900 font-bold shadow-lg"
+                  onClick={() => {
+                    if (mode === 'stopwatch') {
+                      setMode('pomodoro');
+                      toast.info('Switched to Pomodoro mode (25m)');
+                    } else {
+                      setMode('stopwatch');
+                      toast.success('Switched to Stopwatch mode (00:00)');
+                    }
+                  }}
+                />
+
+                {/* Center: Large White Start/Pause Button */}
+                <PrimaryButton size="lg" onClick={toggleTimer} className="min-w-[160px]">
+                  {isActive ? 'Pause' : 'Start'}
+                </PrimaryButton>
+
+                {/* Right: Pop-out external window / fullscreen action */}
+                <IconButton
+                  icon={<ExternalLink className="w-5 h-5 text-white/80" />}
+                  size="lg"
+                  label="External Window"
+                  onClick={() => {
+                    if (!document.fullscreenElement) {
+                      document.documentElement.requestFullscreen();
+                    } else {
+                      document.exitFullscreen();
+                    }
+                  }}
+                />
+              </div>
+            )}
+          </>
+        )}
       </main>
 
       {/* BOTTOM DOCK NAVIGATION */}
       <footer className="relative z-30 flex items-center justify-between px-8 py-6">
         {/* Bottom-Left Utility Dock */}
-        <div className="flex items-center gap-3">
-          <IconButton
-            icon={<ListTodo className="w-5 h-5" />}
-            label="Focus Tasks"
-            isActive={isTaskModalOpen}
-            onClick={() => setIsTaskModalOpen(true)}
-          />
-          <IconButton
-            icon={<CloudRain className="w-5 h-5" />}
-            label="Weather Sounds"
-            isActive={isRainSoundPlaying}
-            onClick={() => setIsRainSoundPlaying(!isRainSoundPlaying)}
-          />
-          <IconButton
-            icon={isMediaPanelOpen ? <X className="w-5 h-5" /> : <Music className="w-5 h-5" />}
-            label="Media Player"
-            isActive={isMediaPanelOpen}
-            onClick={() => setIsMediaPanelOpen(!isMediaPanelOpen)}
-          />
-          <IconButton
-            icon={<ImageIcon className="w-5 h-5" />}
-            label="Focus Scene Picker"
-            isActive={isScenePickerOpen}
-            onClick={() => setIsScenePickerOpen(true)}
-          />
-          <IconButton
-            icon={<FileText className="w-5 h-5" />}
-            label="Notes & Tasks"
-            onClick={() => navigate('/tasks')}
-          />
-        </div>
+        {!isMinimalDisplayMode ? (
+          <div className="flex items-center gap-3">
+            <IconButton
+              icon={<ListTodo className="w-5 h-5" />}
+              label="Focus Tasks"
+              isActive={isTaskModalOpen}
+              onClick={() => setIsTaskModalOpen(true)}
+            />
+            <IconButton
+              icon={<CloudRain className="w-5 h-5" />}
+              label="Weather Sounds"
+              isActive={isRainSoundPlaying}
+              onClick={() => setIsRainSoundPlaying(!isRainSoundPlaying)}
+            />
+            <IconButton
+              icon={isMediaPanelOpen ? <X className="w-5 h-5" /> : <Music className="w-5 h-5" />}
+              label="Media Player"
+              isActive={isMediaPanelOpen}
+              onClick={() => setIsMediaPanelOpen(!isMediaPanelOpen)}
+            />
+            <IconButton
+              icon={<ImageIcon className="w-5 h-5" />}
+              label="Focus Scene Picker"
+              isActive={isScenePickerOpen}
+              onClick={() => setIsScenePickerOpen(true)}
+            />
+            <IconButton
+              icon={<FileText className="w-5 h-5" />}
+              label="Notes & Tasks"
+              onClick={() => navigate('/tasks')}
+            />
+          </div>
+        ) : (
+          <div />
+        )}
 
         {/* Bottom-Right Utility Dock */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <IconButton
-            icon={<DoorOpen className="w-5 h-5" />}
-            label={activeRoom ? `Focus Room: ${activeRoom.name}` : 'Focus Rooms'}
-            isActive={isFocusRoomsModalOpen || !!activeRoom}
-            onClick={() => setIsFocusRoomsModalOpen(true)}
-          />
-          <IconButton
-            icon={<Users className="w-5 h-5" />}
+            icon={<Users className="w-5 h-5 text-white/80" />}
             label="Focus Friends"
             isActive={isFriendsModalOpen}
             onClick={() => setIsFriendsModalOpen(true)}
           />
           <IconButton
-            icon={<MessageSquare className="w-5 h-5" />}
+            icon={<MessageSquare className="w-5 h-5 text-white/80" />}
             label="Room Chat"
             isActive={isChatPanelOpen}
             onClick={() => setIsChatPanelOpen(!isChatPanelOpen)}
@@ -331,14 +535,22 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
             icon={<Zap className="w-5 h-5" />}
             label="Deep Focus Mode"
             isActive={isDeepFocus}
-            activeClassName="bg-rose-400/20 border-rose-400/30 text-rose-300"
+            activeClassName="bg-[#f2d5e5] text-slate-900 font-bold shadow-lg"
             onClick={() => setIsDeepFocus(!isDeepFocus)}
           />
           <IconButton
-            icon={<History className="w-5 h-5" />}
-            label="Activities Summary"
-            isActive={isActivitiesModalOpen}
-            onClick={() => setIsActivitiesModalOpen(true)}
+            icon={<History className="w-5 h-5 text-white/80" />}
+            label={isRealTimeMode ? "Focus Timer View" : "Real-Time Clock View"}
+            isActive={isRealTimeMode}
+            activeClassName="bg-white text-slate-900 font-bold shadow-lg"
+            onClick={() => {
+              setIsRealTimeMode(!isRealTimeMode);
+              if (!isRealTimeMode) {
+                toast.info('Switched to Real-Time Clock Mode');
+              } else {
+                toast.info('Returned to Focus Timer View');
+              }
+            }}
           />
         </div>
       </footer>
@@ -350,8 +562,11 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
       <TimerModal
         isOpen={isTimerModalOpen}
         onClose={() => setIsTimerModalOpen(false)}
-        mode={timerMode}
-        onModeChange={setTimerMode}
+        mode={mode === 'stopwatch' ? 'stopwatch' : 'timer'}
+        onModeChange={(m) => {
+          setTimerMode(m);
+          setMode(m === 'stopwatch' ? 'stopwatch' : 'pomodoro');
+        }}
         isDeepFocus={isDeepFocus}
         onToggleDeepFocus={setIsDeepFocus}
       />
