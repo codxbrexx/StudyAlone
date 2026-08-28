@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+pnpm-lock.yaml
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+build/
+out/
+.vite/
+frontend/dist/
+frontend/build/
+
+# TypeScript
+*.tsbuildinfo
+
+# Linting cache
+.eslintcache
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor directories and files
+.idea/
+.vscode/
+*.suo
+*.ntvs
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+
+# Testing
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Uploads & Data
+uploads/
+backend/uploads/
+backend/data/
+
+# Temporary files
+tmp/
+temp/
+graphify-out/
+.tempmediaStorage/

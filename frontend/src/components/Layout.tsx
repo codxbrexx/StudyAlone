@@ -1,0 +1,98 @@
+import { Outlet, useLocation } from 'react-router-dom';
+import { Sidebar } from '@/components/sidebar/Sidebar';
+import { TopBar } from './TopBar';
+import { useState, useEffect } from 'react';
+import { Toaster as Sonner } from '@/components/ui/sonner';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import { useTaskStore } from '@/store/useTaskStore';
+import { useHistoryStore } from '@/store/useHistoryStore';
+import { useSettingsStore } from '@/store/useSettingsStore';
+import { useDevice } from '@/context/DeviceContext';
+import { useAuth } from '@/context/AuthContext';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { FocusCanvas } from './deepstudy/FocusCanvas';
+
+export const Layout = () => {
+  const location = useLocation();
+  const { user, logout } = useAuth();
+  const { deviceType } = useDevice();
+  const isScreenSmall = useMediaQuery('(max-width: 1023px)');
+  const [sidebarOpen, setSidebarOpen] = useState(deviceType === 'desktop' && !isScreenSmall);
+
+  const { fetchTasks } = useTaskStore();
+  const { fetchHistory } = useHistoryStore();
+  const { fetchSettings } = useSettingsStore();
+
+  useEffect(() => {
+    fetchTasks();
+    fetchHistory();
+    fetchSettings();
+  }, [fetchTasks, fetchHistory, fetchSettings]);
+
+  // Is Main DeepStudy Focus Canvas View?
+  const isFocusView =
+    location.pathname === '/' ||
+    location.pathname === '/dashboard' ||
+    location.pathname === '/pomodoro';
+
+  if (isFocusView) {
+    const initials = user?.name
+      ? user.name
+          .split(' ')
+          .map((n) => n[0])
+          .join('')
+          .toUpperCase()
+      : 'DS';
+
+    return (
+      <TooltipProvider>
+        <Sonner />
+        <FocusCanvas
+          userName={user?.name || 'Md Mozammi'}
+          userInitials={initials}
+          onLogout={logout}
+        />
+      </TooltipProvider>
+    );
+  }
+
+  return (
+    <TooltipProvider>
+      <Sonner />
+      <div className="min-h-screen flex w-full font-sans bg-[#08080a] text-white relative">
+        {sidebarOpen && (deviceType === 'mobile' || deviceType === 'tablet' || isScreenSmall) && (
+          <div
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-30 lg:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+
+        <Sidebar open={sidebarOpen} onOpenChange={setSidebarOpen} />
+
+        <div
+          className={`flex-1 flex flex-col transition-all duration-300 ml-0 ${
+            sidebarOpen ? 'lg:ml-72' : 'lg:ml-20'
+          }`}
+        >
+          <div
+            className={
+              sidebarOpen && (deviceType === 'mobile' || deviceType === 'tablet' || isScreenSmall)
+                ? 'hidden lg:block'
+                : ''
+            }
+          >
+            <TopBar onMenuClick={() => setSidebarOpen(true)} />
+          </div>
+          <main className="flex-1 p-4 md:p-6 pb-24 lg:pb-6 overflow-x-hidden overflow-y-auto bg-[#0b0b0d]">
+            <div className="max-w-7xl mx-auto h-full flex flex-col">
+              <div className="flex-1">
+                <Outlet />
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </TooltipProvider>
+  );
+};
+

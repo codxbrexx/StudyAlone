@@ -1,0 +1,31 @@
+# robots.txt — DeepStudy
+# https://deepstudy.app
+
+User-agent: *
+
+# Allow all public-facing pages
+Allow: /$
+Allow: /login
+Allow: /register
+Allow: /privacy-policy
+Allow: /terms-of-service
+Allow: /cookie-settings
+
+# Block authenticated app routes
+Disallow: /dashboard
+Disallow: /pomodoro
+Disallow: /tasks
+Disallow: /analytics
+Disallow: /calendar
+Disallow: /clock
+Disallow: /spotify
+Disallow: /settings
+Disallow: /profile
+Disallow: /admin
+Disallow: /callback
+
+# Block build artifacts
+Disallow: /assets/
+
+# Sitemap location
+Sitemap: https://deepstudy.app/sitemap.xml
