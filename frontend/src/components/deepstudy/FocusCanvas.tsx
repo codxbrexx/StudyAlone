@@ -15,6 +15,7 @@ import { ProfilePanel } from './ProfilePanel';
 import { AccountMenu } from './AccountMenu';
 import { ChatPanel } from './ChatPanel';
 import { CalendarModal } from './CalendarModal';
+import { TaskModal } from './TaskModal';
 import {
   Lamp,
   Flame,
@@ -73,6 +74,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState<boolean>(false);
   const [isChatPanelOpen, setIsChatPanelOpen] = useState<boolean>(false);
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState<boolean>(false);
+  const [isTaskModalOpen, setIsTaskModalOpen] = useState<boolean>(false);
   const [isRainSoundPlaying, setIsRainSoundPlaying] = useState<boolean>(false);
 
   // Timer Tick Effect
@@ -277,6 +279,12 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         {/* Bottom-Left Utility Dock */}
         <div className="flex items-center gap-3">
           <IconButton
+            icon={<ListTodo className="w-5 h-5" />}
+            label="Focus Tasks"
+            isActive={isTaskModalOpen}
+            onClick={() => setIsTaskModalOpen(true)}
+          />
+          <IconButton
             icon={<CloudRain className="w-5 h-5" />}
             label="Weather Sounds"
             isActive={isRainSoundPlaying}
@@ -344,6 +352,11 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
       <CalendarModal
         isOpen={isCalendarModalOpen}
         onClose={() => setIsCalendarModalOpen(false)}
+      />
+
+      <TaskModal
+        isOpen={isTaskModalOpen}
+        onClose={() => setIsTaskModalOpen(false)}
       />
 
       <MediaPanel isOpen={isMediaPanelOpen} onClose={() => setIsMediaPanelOpen(false)} />

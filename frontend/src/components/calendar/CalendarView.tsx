@@ -7,7 +7,6 @@ import {
   Plus,
   Loader2,
   Sparkles,
-  Calendar as CalendarIcon,
   Clock,
   BookOpen,
 } from 'lucide-react';
@@ -22,8 +21,6 @@ import {
   addMonths,
   subMonths,
   parseISO,
-  isAfter,
-  isBefore,
 } from 'date-fns';
 import { CalendarEventDialog } from './CalendarEventDialog';
 import { toast } from 'sonner';
@@ -110,7 +107,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
       },
       onSuccess: () => {
         queryClient?.invalidateQueries({ queryKey: ['tasks'] });
-        toast.success('Event scheduled successfully (+25 XP)');
+        toast.success('Event scheduled (+25 XP)');
         setIsDialogOpen(false);
       },
       onError: () => {
@@ -196,56 +193,56 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
   const paddingDays = Array.from({ length: startDay });
 
   const categoryPills: Record<string, string> = {
-    Sprint: 'bg-purple-500/20 text-purple-300 border-purple-500/30 font-bold',
-    Review: 'bg-blue-500/20 text-blue-300 border-blue-500/30 font-bold',
-    Deadline: 'bg-rose-500/20 text-rose-300 border-rose-500/30 font-bold',
-    'Deep Work': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30 font-bold',
-    Work: 'bg-white/10 text-white/90 border-white/10 font-bold',
+    Sprint: 'bg-white/10 text-white border-white/20 font-bold',
+    Review: 'bg-white/5 text-white/80 border-white/10 font-bold',
+    Deadline: 'bg-white/10 text-white border-white/20 font-bold',
+    Exam: 'bg-white/10 text-white border-white/20 font-bold',
+    'Deep Work': 'bg-white/15 text-white border-white/20 font-bold',
+    Work: 'bg-white/5 text-white/70 border-white/10 font-bold',
   };
 
-  const CATEGORIES = ['All', 'Deep Work', 'Sprint', 'Review', 'Deadline', 'Work'];
+  const CATEGORIES = ['All', 'Sprint', 'Review', 'Deadline', 'Exam', 'Deep Work'];
 
-  const getEventsForDay = (date: Date) => {
-    return tasks.filter((task: any) => {
-      if (activeCategoryFilter !== 'All' && task.category !== activeCategoryFilter) {
-        return false;
-      }
-      if (!task.dueDate && !task.deadline) return false;
+  const filteredTasks = tasks.filter((t: any) => {
+    if (activeCategoryFilter === 'All') return true;
+    return t.category === activeCategoryFilter;
+  });
 
-      const start = task.dueDate ? parseISO(task.dueDate) : parseISO(task.deadline);
-      const end = task.deadline ? parseISO(task.deadline) : start;
-
-      return (
-        isSameDay(date, start) ||
-        isSameDay(date, end) ||
-        (isAfter(date, start) && isBefore(date, end))
-      );
+  const getEventsForDay = (day: Date) => {
+    return filteredTasks.filter((t: any) => {
+      const targetDate = t.dueDate || t.deadline;
+      if (!targetDate) return false;
+      return isSameDay(parseISO(targetDate), day);
     });
   };
 
   const selectedDayEvents = getEventsForDay(selectedDate);
 
   return (
-    <div className={cn('space-y-4 font-sans text-white select-none', className)}>
-      {/* Calendar Card Container */}
-      <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl p-5 space-y-4">
-        {/* Header Bar */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
-          {/* Month Navigator */}
+    <div
+      className={cn(
+        'w-full bg-[#0a0a0c] border border-white/10 rounded-2xl shadow-xl p-4 sm:p-6 font-sans text-white select-none',
+        className
+      )}
+    >
+      <div className="space-y-4">
+        {/* Calendar Header Controls */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 bg-black/60 p-1.5 rounded-xl border border-white/10">
+            <h2 className="text-lg font-extrabold tracking-tight text-white min-w-[140px]">
+              {format(currentDate, 'MMMM yyyy')}
+            </h2>
+
+            <div className="flex items-center gap-1">
               <button
                 onClick={handlePrevMonth}
-                className="p-1.5 text-white/60 hover:text-white hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="text-xs font-extrabold min-w-[120px] text-center text-white uppercase tracking-wider">
-                {format(currentDate, 'MMMM yyyy')}
-              </span>
               <button
                 onClick={handleNextMonth}
-                className="p-1.5 text-white/60 hover:text-white hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -265,7 +262,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
 
           {/* Category Filter Pills */}
           {!isCompact && (
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
@@ -277,7 +274,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
                       : 'bg-black/40 text-white/70 border-white/10 hover:bg-white/10 hover:text-white'
                   )}
                 >
-                  {cat === 'Deep Work' && <Sparkles className="w-3 h-3 text-emerald-400" />}
+                  {cat === 'Deep Work' && <Sparkles className="w-3 h-3 text-white/80" />}
                   <span>{cat}</span>
                 </button>
               ))}
@@ -287,7 +284,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
           {/* Add Event CTA */}
           <button
             onClick={() => handleOpenAddEvent()}
-            className="bg-emerald-500 hover:bg-emerald-400 text-white font-bold px-4 py-2 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-md shrink-0"
+            className="bg-white hover:bg-white/90 text-black font-bold px-4 py-2 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-md shrink-0"
           >
             <Plus className="w-4 h-4 stroke-[3]" />
             <span>Add Event</span>
@@ -306,7 +303,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
         {/* Calendar Day Grid */}
         {isLoading ? (
           <div className="h-64 flex items-center justify-center">
-            <Loader2 className="w-8 h-8 animate-spin text-emerald-400" />
+            <Loader2 className="w-8 h-8 animate-spin text-white/60" />
           </div>
         ) : (
           <div className="grid grid-cols-7 gap-1">
@@ -314,7 +311,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
               <div key={`empty-${i}`} className="h-14 sm:h-20 border border-transparent" />
             ))}
 
-            {days.map((day, i) => {
+            {days.map((day) => {
               const isToday = isSameDay(day, new Date());
               const isSelected = isSameDay(day, selectedDate);
               const dayEvents = getEventsForDay(day);
@@ -328,7 +325,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
                     'p-1.5 rounded-xl border flex flex-col justify-between transition-all cursor-pointer relative group text-left',
                     isCompact ? 'h-14 sm:h-16' : 'h-16 sm:h-22',
                     isSelected
-                      ? 'bg-emerald-500/20 border-emerald-500 text-white shadow-lg'
+                      ? 'bg-white/20 border-white text-white shadow-lg'
                       : isToday
                       ? 'bg-white/10 border-white/30 text-white'
                       : 'bg-black/30 border-white/5 hover:border-white/20 hover:bg-white/5 text-white/80'
@@ -339,16 +336,16 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
                       className={cn(
                         'text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full transition-colors',
                         isSelected
-                          ? 'bg-emerald-500 text-white shadow-xs'
+                          ? 'bg-white text-black shadow-xs'
                           : isToday
-                          ? 'bg-white text-black font-extrabold'
+                          ? 'bg-white/20 text-white font-extrabold'
                           : 'text-white/70 group-hover:text-white'
                       )}
                     >
                       {format(day, 'd')}
                     </span>
                     {hasEvents && (
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-xs" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-white shadow-xs" />
                     )}
                   </div>
 
@@ -388,61 +385,61 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
             animate={{ opacity: 1, y: 0 }}
             className="mt-4 pt-4 border-t border-white/10 bg-black/40 rounded-2xl p-4 space-y-3"
           >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-emerald-400" />
-                  <h3 className="text-xs font-extrabold text-white uppercase tracking-wider">
-                    Schedule for {format(selectedDate, 'EEEE, MMMM d, yyyy')}
-                  </h3>
-                </div>
-                <button
-                  onClick={() => handleOpenAddEvent(selectedDate)}
-                  className="text-[11px] font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/20 transition-colors cursor-pointer"
-                >
-                  <Plus className="w-3 h-3" />
-                  <span>Schedule Event</span>
-                </button>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-white/70" />
+                <h3 className="text-xs font-extrabold text-white uppercase tracking-wider">
+                  Schedule for {format(selectedDate, 'EEEE, MMMM d, yyyy')}
+                </h3>
               </div>
+              <button
+                onClick={() => handleOpenAddEvent(selectedDate)}
+                className="text-[11px] font-bold text-white hover:text-white/80 flex items-center gap-1 px-2.5 py-1 rounded-xl bg-white/10 border border-white/20 transition-colors cursor-pointer"
+              >
+                <Plus className="w-3 h-3" />
+                <span>Schedule Event</span>
+              </button>
+            </div>
 
-              {selectedDayEvents.length === 0 ? (
-                <div className="py-4 text-center text-xs text-white/40">
-                  No sessions scheduled for this date. Click "+ Schedule Event" to add one!
-                </div>
-              ) : (
-                <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
-                  {selectedDayEvents.map((evt: any) => (
-                    <div
-                      key={evt._id}
-                      onClick={(e) => handleEventItemClick(e, evt)}
-                      className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 transition-all cursor-pointer"
-                    >
-                      <div className="space-y-0.5">
-                        <h4 className="text-xs font-bold text-white">{evt.title}</h4>
-                        {evt.description && (
-                          <p className="text-[11px] text-white/50 line-clamp-1">{evt.description}</p>
-                        )}
-                        <div className="flex items-center gap-2 text-[10px] text-white/40 pt-0.5">
-                          <Clock className="w-3 h-3 text-white/40" />
-                          <span>
-                            {evt.isAllDay ? 'All Day' : format(parseISO(evt.dueDate || evt.deadline), 'p')}
-                          </span>
-                        </div>
+            {selectedDayEvents.length === 0 ? (
+              <div className="py-4 text-center text-xs text-white/40">
+                No sessions scheduled for this date. Click "+ Schedule Event" to add one!
+              </div>
+            ) : (
+              <div className="space-y-2 max-h-48 overflow-y-auto pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {selectedDayEvents.map((evt: any) => (
+                  <div
+                    key={evt._id}
+                    onClick={(e) => handleEventItemClick(e, evt)}
+                    className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 transition-all cursor-pointer"
+                  >
+                    <div className="space-y-0.5">
+                      <h4 className="text-xs font-bold text-white">{evt.title}</h4>
+                      {evt.description && (
+                        <p className="text-[11px] text-white/50 line-clamp-1">{evt.description}</p>
+                      )}
+                      <div className="flex items-center gap-2 text-[10px] text-white/40 pt-0.5">
+                        <Clock className="w-3 h-3 text-white/40" />
+                        <span>
+                          {evt.isAllDay ? 'All Day' : format(parseISO(evt.dueDate || evt.deadline), 'p')}
+                        </span>
                       </div>
-
-                      <span
-                        className={cn(
-                          'text-[10px] px-2.5 py-1 rounded-full border shrink-0 font-bold',
-                          categoryPills[evt.category] || categoryPills.Work
-                        )}
-                      >
-                        {evt.category || 'Work'}
-                      </span>
                     </div>
-                  ))}
-                </div>
-              )}
-            </motion.div>
-          )}
+
+                    <span
+                      className={cn(
+                        'text-[10px] px-2.5 py-1 rounded-full border shrink-0 font-bold',
+                        categoryPills[evt.category] || categoryPills.Work
+                      )}
+                    >
+                      {evt.category || 'Work'}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </motion.div>
+        )}
       </div>
 
       <CalendarEventDialog
