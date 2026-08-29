@@ -84,6 +84,20 @@ function registerRoomHandlers(io, socket) {
     });
   });
 
+  // Opt-in shared task. Only the title the user explicitly chose to share is relayed;
+  // the rest of their task list never leaves their own client.
+  socket.on("room:share-task", ({ roomId, title }) => {
+    const sharedTask =
+      typeof title === "string" && title.trim()
+        ? title.trim().substring(0, 80)
+        : null;
+
+    io.to(roomId).emit("room:participant-task", {
+      userId: user._id,
+      sharedTask,
+    });
+  });
+
   // Handle room chat messages
   socket.on("room:chat-message", ({ roomId, text }) => {
     if (!text || !text.trim()) return;

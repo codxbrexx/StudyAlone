@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Lamp, Radio, Flame, Trophy, Activity, BarChart2, Video } from 'lucide-react';
+import { Lamp, Radio, Flame, Trophy, Activity, BarChart2, Video, ChevronDown } from 'lucide-react';
 import { IconButton } from '../IconButton';
 import { toast } from 'sonner';
-import { useAuth } from '@/context/AuthContext';
+import { useRoomStore } from '@/store/useRoomStore';
+import { ProfileDropdown } from '../ProfileDropdown';
+import { useNavigate } from 'react-router-dom';
 
 interface TopUtilityBarProps {
   isMinimalDisplayMode: boolean;
@@ -34,10 +36,19 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   isFocusRoomsModalOpen,
   setIsFocusRoomsModalOpen,
   userName,
-  setIsProfilePanelOpen,
 }) => {
-  const { user } = useAuth();
+  const navigate = useNavigate();
+  const activeRoom = useRoomStore((s) => s.activeRoom);
+  const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
+
   if (isMinimalDisplayMode) return null;
+
+  const initials = (userName || 'MM')
+    .split(' ')
+    .map((n) => n[0])
+    .join('')
+    .substring(0, 2)
+    .toUpperCase();
 
   return (
     <header className="relative z-30 flex items-center justify-between px-8 py-6">
@@ -77,12 +88,25 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
 
       {/* Top-Right Utility Cluster */}
       <div className="flex items-center gap-2 relative">
+        {/* Active Room Status Pill in Top-Right */}
+        {activeRoom && (
+          <button
+            onClick={() => navigate(`/rooms/${activeRoom._id}`)}
+            className="h-9 flex items-center gap-1.5 bg-purple-500/20 border border-purple-500/40 text-purple-200 px-3 rounded-xl text-xs font-semibold backdrop-blur-md hover:bg-purple-500/30 transition-all cursor-pointer shadow-md"
+            title="Return to Active Room"
+          >
+            <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse" />
+            <span className="truncate max-w-[110px]">{activeRoom.name}</span>
+            <ChevronDown className="w-3.5 h-3.5 text-purple-300 opacity-80" />
+          </button>
+        )}
+
         {/* Streak pill button */}
         <button
           onClick={() => setIsStreakPopoverOpen(!isStreakPopoverOpen)}
-          className="h-9 flex items-center gap-1.5 bg-black/35 hover:bg-black/55 border border-white/10 px-3 rounded-xl text-xs font-semibold text-white backdrop-blur-md transition-colors cursor-pointer"
+          className="h-9 px-3 flex items-center gap-1.5 bg-black/15 hover:bg-black/25 border border-white/5 rounded-xl text-xs font-semibold text-white backdrop-blur-md transition-colors cursor-pointer shadow-sm"
         >
-          <Flame className="w-3.5 h-3.5 text-white fill-white/20" />
+          <Flame className="w-3.5 h-3.5 text-white fill-white" />
           <span>1</span>
         </button>
 
@@ -137,13 +161,32 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
           onClick={() => setIsFocusRoomsModalOpen(true)}
         />
 
-        <button
-          onClick={() => setIsProfilePanelOpen(true)}
-          className="h-9 flex items-center gap-2 bg-black/35 hover:bg-black/55 border border-white/10 pl-1.5 pr-3.5 rounded-xl text-xs font-semibold text-white backdrop-blur-md transition-colors cursor-pointer"
-        >
-          <img src={user?.picture || '/profilelogo.png'} className="w-6 h-6 rounded-lg object-cover border border-white/10" alt="Profile" />
-          <span>{userName}</span>
-        </button>
+        {/* Profile Button matching reference screenshot (split into name and avatar) */}
+        <div className="relative flex items-center">
+          {/* Name Pill */}
+          <button
+            onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
+            className="h-9 px-3.5 flex items-center justify-center bg-black/15 hover:bg-black/25 border border-white/5 text-white font-semibold rounded-xl backdrop-blur-md transition-all cursor-pointer shadow-sm"
+          >
+            <span className="truncate max-w-[140px] tracking-tight text-sm font-medium">{userName}</span>
+          </button>
+
+          {/* Avatar Circle */}
+          <button
+            onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
+            className="w-10 h-10 ml-2 rounded-full bg-[#1b232a] text-white font-extrabold text-sm flex items-center justify-center ring-2 ring-[#408fff] hover:ring-[#5b9eff] shadow-md transition-all cursor-pointer overflow-hidden"
+            title={userName}
+          >
+            <span>{initials}</span>
+          </button>
+
+          {/* Profile Dropdown Menu Popover */}
+          <ProfileDropdown
+            isOpen={isProfileDropdownOpen}
+            onClose={() => setIsProfileDropdownOpen(false)}
+            onOpenFocusRooms={() => setIsFocusRoomsModalOpen(true)}
+          />
+        </div>
       </div>
     </header>
   );

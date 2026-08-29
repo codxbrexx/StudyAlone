@@ -155,4 +155,97 @@ export const DEEPSTUDY_TOKENS = {
     primaryButtonBg: '#ffffff',
     primaryButtonText: '#000000',
   },
+
+  /**
+   * Focus Room layer tokens. The room reuses the colours above — these only add the
+   * geometry and translucency values the immersive room shell needs so no component
+   * hardcodes its own rail/panel width. See index.css `.focusroom-glass`.
+   */
+  room: {
+    background: '#07090C',
+    overlay: 'rgba(5, 8, 12, 0.32)',
+    panel: 'rgba(12, 15, 18, 0.72)',
+    panelStrong: 'rgba(12, 15, 18, 0.88)',
+    panelBorder: 'rgba(255, 255, 255, 0.1)',
+    shadow: '0 10px 40px rgba(0, 0, 0, 0.24)',
+    railWidth: 112,
+    stackWidth: 340,
+    safeArea: 20,
+    radius: { sm: 10, md: 14, lg: 18 },
+  },
 };
+
+/** Participant counts at which the rail changes rendering strategy. */
+export const ROOM_RAIL_THRESHOLDS = {
+  /** Up to this many participants render as full cards. */
+  fullCards: 8,
+  /** Above this, the rail collapses to an avatar stack + drawer. */
+  compact: 20,
+};
+
+/**
+ * Focus Room design tokens, transcribed from the feature specification in
+ * `current_implementation /focusroom/FOCUSROOM_DESIGN_SYSTEM.md` and
+ * `FOCUSROOM_JOIN_UI.md` §31. The Focus Room owns this palette — it is intentionally
+ * distinct from the dashboard's, because the spec defines its own.
+ *
+ * The matching CSS custom properties live on `.focusroom-scope` in index.css; use those
+ * for styling and these for values that have to reach JavaScript (geometry, timings).
+ */
+export const FOCUSROOM_TOKENS = {
+  color: {
+    background: '#07090C',
+    /** Contrast overlay over the scene. Spec range: rgba(5,8,12,0.22–0.40). */
+    overlay: 'rgba(5, 8, 12, 0.32)',
+    panel: 'rgba(12, 15, 18, 0.72)',
+    /** Opaque fallback where backdrop-filter is unsupported. */
+    panelStrong: 'rgba(12, 15, 18, 0.88)',
+    panelBorder: 'rgba(255, 255, 255, 0.1)',
+    text: '#F5F7FA',
+    textSecondary: '#9AA3AD',
+    textMuted: '#727A84',
+    /** The single room accent. */
+    accent: '#D6E6FF',
+    accentStrong: '#AFCFFF',
+    success: '#5BD38B',
+    warning: '#F4C95D',
+    danger: '#EF7272',
+    info: '#8AB7FF',
+  },
+  shadow: '0 10px 40px rgba(0, 0, 0, 0.24)',
+  radius: { sm: 10, md: 14, lg: 18, pill: 999 },
+  /** Avatar diameters, in px. */
+  avatar: { xs: 24, sm: 32, md: 40, lg: 56, xl: 80 },
+  presenceDot: 7,
+  geometry: {
+    /** Spec: 88–140px expanded. */
+    railWidth: 112,
+    /** Spec: 300–360px desktop, 280–320px tablet. */
+    stackWidth: 340,
+    stackWidthTablet: 300,
+    /** Spec: 16–24px desktop, 12–20px tablet, 10–16px mobile. */
+    safeArea: 20,
+    safeAreaTablet: 16,
+    safeAreaMobile: 12,
+    panelHeaderHeight: 48,
+  },
+  /** Layer model from FOCUSROOM_JOIN_UI.md §5. */
+  z: {
+    background: 0,
+    contrast: 1,
+    ambient: 10,
+    rail: 20,
+    panels: 30,
+    header: 40,
+    controlBar: 50,
+    popover: 60,
+    profileModal: 70,
+    toast: 80,
+  },
+  /** Motion durations in ms. Timer digits are never animated. */
+  motion: { hover: 140, panel: 200, modal: 240 },
+  backdrop: { color: 'rgba(0, 0, 0, 0.56)', blur: '8px' },
+} as const;
+
+/** Presence grace period before a disconnected participant is shown as gone (spec §29). */
+export const ROOM_PRESENCE_GRACE_MS = 30_000;

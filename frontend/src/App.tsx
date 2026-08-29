@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { DeviceProvider } from './context/DeviceContext';
 import { AuthProvider } from './context/AuthContext';
@@ -102,6 +102,16 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 
 const queryClient = new QueryClient();
 
+/**
+ * The Focus Room docs specify /focus-room/:roomId. The app ships /rooms/:roomId as the
+ * canonical URL, so keep the documented path working as an alias rather than renaming
+ * every navigate() call site.
+ */
+const FocusRoomAliasRedirect = () => {
+  const { roomId } = useParams();
+  return <Navigate to={roomId ? `/rooms/${roomId}` : '/rooms'} replace />;
+};
+
 const App = () => {
   return (
     <DeviceProvider>
@@ -131,6 +141,9 @@ const App = () => {
                         <Route path="/pomodoro" element={<PomodoroTimer />} />
                         <Route path="/rooms" element={<FocusRoomsPage />} />
                         <Route path="/rooms/:roomId" element={<FocusRoomPage />} />
+                        {/* Documented Focus Room paths — aliases of the canonical /rooms URLs. */}
+                        <Route path="/focus-room" element={<Navigate to="/rooms" replace />} />
+                        <Route path="/focus-room/:roomId" element={<FocusRoomAliasRedirect />} />
                         <Route path="/leaderboard" element={<LeaderboardPage />} />
                         <Route path="/analytics" element={<Analytics />} />
                         <Route path="/clock" element={<ClockInOut />} />

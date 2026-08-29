@@ -37,9 +37,15 @@ export const Layout = () => {
   // Is Main DeepStudy Focus Canvas View?
   // Only /dashboard and /pomodoro show the immersive FocusCanvas workspace.
   // /study renders StudyPage (AI Hub) in the standard sidebar layout.
+  //
+  // A Focus Room detail page (/rooms/:roomId) is also immersive, but supplies its own
+  // shell via <Outlet /> rather than FocusCanvas. The /rooms lobby stays in the
+  // standard sidebar layout.
+  const isRoomDetail = /^\/(rooms|focus-room)\/[^/]+$/.test(location.pathname);
   const isFocusView =
     location.pathname === '/dashboard' ||
-    location.pathname === '/pomodoro';
+    location.pathname === '/pomodoro' ||
+    isRoomDetail;
 
   if (isFocusView) {
     const initials = user?.name
@@ -53,11 +59,15 @@ export const Layout = () => {
     return (
       <TooltipProvider>
         <Sonner />
-        <FocusCanvas
-          userName={user?.name || 'Md Mozammi'}
-          userInitials={initials}
-          onLogout={logout}
-        />
+        {isRoomDetail ? (
+          <Outlet />
+        ) : (
+          <FocusCanvas
+            userName={user?.name || 'Md Mozammi'}
+            userInitials={initials}
+            onLogout={logout}
+          />
+        )}
         <NotesModal />
       </TooltipProvider>
     );

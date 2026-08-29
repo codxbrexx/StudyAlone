@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Users, Layers, ArrowRight, VolumeX, Headphones, CloudRain, Brain, Coffee, Flame } from 'lucide-react';
+import { Users, ArrowRight, VolumeX, Headphones, CloudRain, Brain, Coffee, Flame } from 'lucide-react';
 import { useRoomStore, type FocusRoom } from '@/store/useRoomStore';
 import { ModalShell } from '@/components/deepstudy/ModalShell';
 import { toast } from 'sonner';
@@ -24,7 +24,6 @@ export function CreateRoomModal({ isOpen, onClose, onSuccess }: CreateRoomModalP
 
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [stream, setStream] = useState('all');
   const [maxParticipants, setMaxParticipants] = useState('25');
   const [ambientPreset, setAmbientPreset] = useState('none');
 
@@ -41,7 +40,6 @@ export function CreateRoomModal({ isOpen, onClose, onSuccess }: CreateRoomModalP
       const room = await createRoom({
         name: name.trim(),
         description: description.trim(),
-        stream: stream === 'all' ? null : stream,
         maxParticipants: parseInt(maxParticipants, 10),
         ambientPreset: ambientPreset as any,
       });
@@ -101,41 +99,21 @@ export function CreateRoomModal({ isOpen, onClose, onSuccess }: CreateRoomModalP
           />
         </div>
 
-        {/* Stream & Capacity Controls */}
-        <div className="grid grid-cols-2 gap-4">
-          <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-white/80 flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-white/50" />
-              Study Stream
-            </label>
-            <select
-              value={stream}
-              onChange={(e) => setStream(e.target.value)}
-              className="h-10 bg-[#141417] border border-white/10 text-white rounded-xl text-xs px-3 w-full font-medium focus:outline-none focus:border-white/40 transition-colors"
-            >
-              <option value="all">All Streams</option>
-              <option value="engineering">Engineering</option>
-              <option value="medical">Medical</option>
-              <option value="commerce">Commerce</option>
-              <option value="competitive">Competitive Exams</option>
-            </select>
-          </div>
-
-          <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-white/80 flex items-center gap-1.5">
-              <Users className="w-3.5 h-3.5 text-white/50" />
-              Max Capacity
-            </label>
-            <select
-              value={maxParticipants}
-              onChange={(e) => setMaxParticipants(e.target.value)}
-              className="h-10 bg-[#141417] border border-white/10 text-white rounded-xl text-xs px-3 w-full font-medium focus:outline-none focus:border-white/40 transition-colors"
-            >
-              <option value="10">10 Co-workers</option>
-              <option value="25">25 Co-workers</option>
-              <option value="50">50 Co-workers</option>
-            </select>
-          </div>
+        {/* Capacity Control */}
+        <div className="space-y-1.5">
+          <label className="text-xs font-semibold text-white/80 flex items-center gap-1.5">
+            <Users className="w-3.5 h-3.5 text-white/50" />
+            Max Capacity
+          </label>
+          <select
+            value={maxParticipants}
+            onChange={(e) => setMaxParticipants(e.target.value)}
+            className="h-10 bg-[#141417] border border-white/10 text-white rounded-xl text-xs px-3 w-full font-medium focus:outline-none focus:border-white/40 transition-colors"
+          >
+            <option value="10">10 Co-workers</option>
+            <option value="25">25 Co-workers</option>
+            <option value="50">50 Co-workers</option>
+          </select>
         </div>
 
         {/* Ambient Sound Selection Grid */}

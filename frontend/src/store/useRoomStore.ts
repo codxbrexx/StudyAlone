@@ -8,8 +8,15 @@ export interface Participant {
     name: string;
     picture?: string;
   };
-  status?: 'focusing' | 'break' | 'idle' | 'away';
+  status?: 'focusing' | 'break' | 'idle' | 'away' | 'reconnecting';
   isMuted?: boolean;
+  isCameraOn?: boolean;
+  isScreenSharing?: boolean;
+  streak?: number;
+  level?: number;
+  xp?: number;
+  /** Present only when the participant explicitly opted to share their current task. */
+  sharedTask?: string | null;
 }
 
 export interface FocusRoom {
@@ -26,7 +33,14 @@ export interface FocusRoom {
   visibility: 'public' | 'private' | 'stream';
   stream?: string | null;
   ambientPreset: 'none' | 'lofi' | 'rain' | 'binaural' | 'cafe' | 'fireplace' | 'forest';
-  status: 'waiting' | 'focusing' | 'break' | 'closed';
+  status: 'focusing' | 'break' | 'waiting' | 'closed';
+  /** Timer durations in minutes, set at room creation. Absent on older rooms. */
+  settings?: {
+    focusDuration?: number;
+    shortBreakDuration?: number;
+    longBreakDuration?: number;
+    autoStart?: boolean;
+  };
   participants: Participant[];
   totalFocusMinutes: number;
   totalSessions: number;
@@ -41,6 +55,8 @@ export interface ChatMessage {
   };
   text: string;
   timestamp: string;
+  /** 'system' renders muted (joins, leaves, session events). Defaults to a normal message. */
+  kind?: 'user' | 'system';
 }
 
 interface RoomState {
@@ -48,6 +64,9 @@ interface RoomState {
   activeRoom: FocusRoom | null;
   isLoading: boolean;
   error: string | null;
+  isMuted: boolean;
+  isCameraOn: boolean;
+  isScreenSharing: boolean;
   timer: {
     timeLeft: number;
     totalDuration: number;
@@ -63,8 +82,27 @@ interface RoomState {
   leaveRoom: () => void;
   startRoomTimer: (durationMinutes?: number) => void;
   pauseRoomTimer: () => void;
+  resetRoomTimer: (durationMinutes?: number) => void;
+  setParticipantStatus: (status: Participant['status'], isMuted?: boolean, isCameraOn?: boolean, isScreenSharing?: boolean) => void;
+  toggleMic: () => void;
+  toggleCamera: () => void;
+  toggleScreenShare: () => void;
+  /** Shares one task title with the room, or clears it with `null`. */
+  shareCurrentTask: (title: string | null) => void;
   sendChatMessage: (text: string) => void;
 }
+
+/**
+ * Room events (joins, leaves, session completion) surface as muted system lines in the
+ * chat transcript rather than a modal or a banner, per the Focus Room UX docs.
+ */
+const buildSystemMessage = (text: string): ChatMessage => ({
+  id: `sys-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+  user: { _id: 'system', name: 'Room' },
+  text,
+  timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+  kind: 'system',
+});
 
 const FALLBACK_ROOMS: FocusRoom[] = [
   {
@@ -181,6 +219,9 @@ export const useRoomStore = create<RoomState>((set, get) => ({
   activeRoom: null,
   isLoading: false,
   error: null,
+  isMuted: true,
+  isCameraOn: false,
+  isScreenSharing: false,
   timer: {
     timeLeft: 25 * 60,
     totalDuration: 25 * 60,
@@ -319,6 +360,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
             return {
               activeRoom: updatedActive,
               rooms: state.rooms.map((r) => (r._id === updatedActive._id ? updatedActive : r)),
+              messages: [...state.messages, buildSystemMessage(`${data.user.name} joined`)],
             };
           });
         });
@@ -327,6 +369,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
         socket.on('room:user-left', (data) => {
           set((state) => {
             if (!state.activeRoom) return state;
+            const leaving = state.activeRoom.participants.find((p) => p.user._id === data.userId);
             const updatedActive = {
               ...state.activeRoom,
               participants: state.activeRoom.participants.filter(
@@ -336,8 +379,70 @@ export const useRoomStore = create<RoomState>((set, get) => ({
             return {
               activeRoom: updatedActive,
               rooms: state.rooms.map((r) => (r._id === updatedActive._id ? updatedActive : r)),
+              messages: leaving
+                ? [...state.messages, buildSystemMessage(`${leaving.user.name} left`)]
+                : state.messages,
             };
           });
+        });
+
+        // Presence: mic / focus-break changes are already broadcast by the server,
+        // this keeps the participant rail's dots and mic icons live.
+        socket.off('room:participant-status');
+        socket.on('room:participant-status', (data) => {
+          set((state) => {
+            if (!state.activeRoom) return state;
+            const updatedActive = {
+              ...state.activeRoom,
+              participants: state.activeRoom.participants.map((p) =>
+                p.user._id === data.userId
+                  ? {
+                      ...p,
+                      status: data.status ?? p.status,
+                      isMuted: typeof data.isMuted === 'boolean' ? data.isMuted : p.isMuted,
+                      isCameraOn: typeof data.isCameraOn === 'boolean' ? data.isCameraOn : p.isCameraOn,
+                      isScreenSharing: typeof data.isScreenSharing === 'boolean' ? data.isScreenSharing : p.isScreenSharing,
+                    }
+                  : p
+              ),
+            };
+            return {
+              activeRoom: updatedActive,
+              rooms: state.rooms.map((r) => (r._id === updatedActive._id ? updatedActive : r)),
+            };
+          });
+        });
+
+        // Opt-in shared task (spec §16). Only participants who explicitly shared a task
+        // appear with one; clearing sends null.
+        socket.off('room:participant-task');
+        socket.on('room:participant-task', (data) => {
+          set((state) => {
+            if (!state.activeRoom) return state;
+            const updatedActive = {
+              ...state.activeRoom,
+              participants: state.activeRoom.participants.map((p) =>
+                p.user._id === data.userId ? { ...p, sharedTask: data.sharedTask ?? null } : p
+              ),
+            };
+            return {
+              activeRoom: updatedActive,
+              rooms: state.rooms.map((r) => (r._id === updatedActive._id ? updatedActive : r)),
+            };
+          });
+        });
+
+        // The server stops sending timer-sync once a session ends, so settle the
+        // display here rather than leaving the last tick frozen on screen.
+        socket.off('room:timer-complete');
+        socket.on('room:timer-complete', (data) => {
+          set((state) => ({
+            timer: { ...state.timer, timeLeft: 0, isActive: false },
+            messages: [
+              ...state.messages,
+              buildSystemMessage(data?.message || 'Session complete'),
+            ],
+          }));
         });
 
         socket.off('room:chat-message');
@@ -423,6 +528,9 @@ export const useRoomStore = create<RoomState>((set, get) => ({
         socket.off('room:user-joined');
         socket.off('room:user-left');
         socket.off('room:chat-message');
+        socket.off('room:participant-status');
+        socket.off('room:participant-task');
+        socket.off('room:timer-complete');
       } catch (e) {
         // Socket offline
       }
@@ -447,6 +555,62 @@ export const useRoomStore = create<RoomState>((set, get) => ({
         const socket = getSocket();
         socket.emit('room:pause-timer', { roomId: activeRoom._id });
       } catch (e) {}
+    }
+  },
+
+  resetRoomTimer: (durationMinutes = 25) => {
+    const { activeRoom } = get();
+    if (activeRoom) {
+      try {
+        const socket = getSocket();
+        socket.emit('room:reset-timer', { roomId: activeRoom._id, durationMinutes });
+      } catch {
+        console.warn('Socket unavailable: reset timer not sent');
+      }
+    }
+  },
+
+  setParticipantStatus: (status, isMuted, isCameraOn, isScreenSharing) => {
+    const { activeRoom } = get();
+    if (!activeRoom) return;
+    try {
+      const socket = getSocket();
+      socket.emit('room:status-update', { roomId: activeRoom._id, status, isMuted, isCameraOn, isScreenSharing });
+    } catch {
+      console.warn('Socket unavailable: presence update not sent');
+    }
+  },
+
+  toggleMic: () => {
+    const next = !get().isMuted;
+    set({ isMuted: next });
+    get().setParticipantStatus('focusing', next, get().isCameraOn, get().isScreenSharing);
+  },
+
+  toggleCamera: () => {
+    const next = !get().isCameraOn;
+    set({ isCameraOn: next });
+    get().setParticipantStatus('focusing', get().isMuted, next, get().isScreenSharing);
+  },
+
+  toggleScreenShare: () => {
+    const next = !get().isScreenSharing;
+    set({ isScreenSharing: next });
+    get().setParticipantStatus('focusing', get().isMuted, get().isCameraOn, next);
+  },
+
+  /**
+   * Shares one task title with the room, or clears it with `null`. Tasks are private by
+   * default (spec §15); this only ever sends the single title the user opted to share.
+   */
+  shareCurrentTask: (title) => {
+    const { activeRoom } = get();
+    if (!activeRoom) return;
+    try {
+      const socket = getSocket();
+      socket.emit('room:share-task', { roomId: activeRoom._id, title });
+    } catch {
+      console.warn('Socket unavailable: shared task not sent');
     }
   },
 

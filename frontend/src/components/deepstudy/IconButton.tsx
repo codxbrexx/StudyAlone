@@ -20,18 +20,18 @@ export const IconButton: React.FC<IconButtonProps> = ({
 }) => {
   const sizeClasses = {
     sm: 'w-8 h-8 p-1.5 rounded-lg text-xs',
-    md: 'w-9 h-9 p-2 rounded-xl text-sm',
-    lg: 'w-12 h-12 p-3 rounded-2xl text-base',
+    md: 'w-10 h-10 p-2 rounded-xl text-sm',
+    lg: 'w-10 h-10 p-3 rounded-2xl text-base',
   };
 
   return (
     <button
       title={label}
       aria-label={label}
-      className={`inline-flex items-center justify-center transition-all cursor-pointer ${sizeClasses[size]} ${
+      className={`inline-flex items-center justify-center transition-all cursor-pointer shadow-sm ${sizeClasses[size]} ${
         isActive
           ? activeClassName
-          : 'bg-black/40 hover:bg-black/60 text-white/80 hover:text-white border border-white/10 backdrop-blur-md'
+          : 'bg-black/15 hover:bg-black/35 text-white border border-white/5 backdrop-blur-md'
       } ${className}`}
       {...props}
     >
