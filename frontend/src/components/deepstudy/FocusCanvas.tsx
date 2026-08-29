@@ -62,7 +62,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   onLogout,
 }) => {
   // Stores
-  const { mode, setMode, timeLeft, isActive, toggleTimer, tick, selectedTag, setSelectedTag, activeTaskTitle, setActiveTaskTitle, addTime, subtractTime } = useTimerStore();
+  const { mode, setMode, setTimeLeft, setTotalDuration, setIsActive, timeLeft, isActive, toggleTimer, tick, selectedTag, setSelectedTag, activeTaskTitle, setActiveTaskTitle, addTime, subtractTime } = useTimerStore();
   const { activeRoom } = useRoomStore();
   const { tasks, fetchTasks } = useTaskStore();
 
@@ -334,35 +334,56 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
               </div>
             )}
 
-            {/* 3 Interactive Mode Preset Dots (Only visible in Timer modes, hidden in Stopwatch mode) */}
-            {!isMinimalDisplayMode && mode !== 'stopwatch' && (
-              <div className="flex items-center gap-3 pt-1">
+            {/* 3 Interactive Mode Preset Dots (Dot 1 = 25m, Dot 2 = 5m, Dot 3 = 15m) */}
+            {!isMinimalDisplayMode && (
+              <div className="flex items-center gap-3 pt-1 relative z-30">
+                {/* 1st Dot: 25 min Focus */}
                 <button
-                  onClick={() => setMode('pomodoro')}
-                  className={`w-3.5 h-3.5 rounded-full transition-all cursor-pointer ${
+                  onClick={() => {
+                    setMode('pomodoro');
+                    setTimeLeft(25 * 60);
+                    setTotalDuration(25 * 60);
+                    setIsActive(false);
+                    toast.info('25m Focus');
+                  }}
+                  className={`w-4 h-4 rounded-full transition-all cursor-pointer shadow-md ${
                     mode === 'pomodoro'
-                      ? 'bg-white shadow-md ring-2 ring-white/50 scale-110'
-                      : 'bg-white/30 hover:bg-white/60'
+                      ? 'bg-white ring-2 ring-white/60 scale-110'
+                      : 'bg-white/35 hover:bg-white/70'
                   }`}
-                  title="25 min Pomodoro"
+                  title="1st Dot: Set to 25 min Focus"
                 />
+                {/* 2nd Dot: 5 min Short Break */}
                 <button
-                  onClick={() => setMode('short-break')}
-                  className={`w-3.5 h-3.5 rounded-full transition-all cursor-pointer ${
+                  onClick={() => {
+                    setMode('short-break');
+                    setTimeLeft(5 * 60);
+                    setTotalDuration(5 * 60);
+                    setIsActive(false);
+                    toast.info('5m Break');
+                  }}
+                  className={`w-4 h-4 rounded-full transition-all cursor-pointer shadow-md ${
                     mode === 'short-break'
-                      ? 'bg-white shadow-md ring-2 ring-white/50 scale-110'
-                      : 'bg-white/30 hover:bg-white/60'
+                      ? 'bg-white ring-2 ring-white/60 scale-110'
+                      : 'bg-white/35 hover:bg-white/70'
                   }`}
-                  title="5 min Short Break"
+                  title="2nd Dot: Set to 5 min Short Break"
                 />
+                {/* 3rd Dot: 15 min Long Break */}
                 <button
-                  onClick={() => setMode('long-break')}
-                  className={`w-3.5 h-3.5 rounded-full transition-all cursor-pointer ${
+                  onClick={() => {
+                    setMode('long-break');
+                    setTimeLeft(15 * 60);
+                    setTotalDuration(15 * 60);
+                    setIsActive(false);
+                    toast.info('15m Break');
+                  }}
+                  className={`w-4 h-4 rounded-full transition-all cursor-pointer shadow-md ${
                     mode === 'long-break'
-                      ? 'bg-white shadow-md ring-2 ring-white/50 scale-110'
-                      : 'bg-white/30 hover:bg-white/60'
+                      ? 'bg-white ring-2 ring-white/60 scale-110'
+                      : 'bg-white/35 hover:bg-white/70'
                   }`}
-                  title="15 min Long Break"
+                  title="3rd Dot: Set to 15 min Long Break"
                 />
               </div>
             )}
