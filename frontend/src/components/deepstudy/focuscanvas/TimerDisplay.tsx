@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Tag, Flag, Timer as TimerIcon, PictureInPicture2 } from 'lucide-react';
+import { Tag, Flag, Timer as TimerIcon, PictureInPicture2, Sliders } from 'lucide-react';
 import { toast } from 'sonner';
 import type { FocusScene } from '../../../styles/DeepStudyTokens';
 import { PrimaryButton } from '../PrimaryButton';
@@ -266,22 +266,12 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
       {/* Controls Row */}
       {!isMinimalDisplayMode && (
         <div className="flex items-center gap-4 pt-4">
-          {/* Left: Stopwatch / Timer Mode Toggle */}
+          {/* Left: Focus & Timer Settings Card */}
           <IconButton
-            icon={<TimerIcon className="w-5 h-5 text-white/80" />}
+            icon={<Sliders className="w-5 h-5 text-white/80" />}
             size="lg"
-            label={mode === 'stopwatch' ? 'Stopwatch Active' : 'Switch to Stopwatch'}
-            isActive={mode === 'stopwatch'}
-            activeClassName="bg-white text-slate-900 font-bold shadow-lg"
-            onClick={() => {
-              if (mode === 'stopwatch') {
-                setMode('pomodoro');
-                toast.info('Switched to Pomodoro mode (25m)');
-              } else {
-                setMode('stopwatch');
-                toast.success('Switched to Stopwatch mode (00:00)');
-              }
-            }}
+            label="Focus & Timer Settings"
+            onClick={() => setIsTimerModalOpen(true)}
           />
 
           {/* Center: Large White Start/Pause Button */}

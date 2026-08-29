@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Lamp, Flame, Trophy, Activity, BarChart2, Video, ChevronDown, LogOut, Users } from 'lucide-react';
+import { Lamp, Flame, Trophy, Activity, BarChart2, Video, ChevronDown, LogOut, Users, Clock } from 'lucide-react';
 import { IconButton } from '../IconButton';
 import { toast } from 'sonner';
 import { useRoomStore } from '@/store/useRoomStore';
@@ -9,8 +9,6 @@ import { RoomSettingsModal } from '../../rooms/focusroom/RoomSettingsModal';
 
 interface TopUtilityBarProps {
   isMinimalDisplayMode: boolean;
-  isClockedIn: boolean;
-  setIsClockedIn: (val: boolean) => void;
   isStreakPopoverOpen: boolean;
   setIsStreakPopoverOpen: (val: boolean) => void;
   isActivitiesModalOpen: boolean;
@@ -21,12 +19,12 @@ interface TopUtilityBarProps {
   setIsFocusRoomsModalOpen: (val: boolean) => void;
   userName: string;
   setIsProfilePanelOpen: (val: boolean) => void;
+  isClockedIn?: boolean;
+  setIsClockedIn?: (val: boolean) => void;
 }
 
 export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   isMinimalDisplayMode,
-  isClockedIn,
-  setIsClockedIn,
   isStreakPopoverOpen,
   setIsStreakPopoverOpen,
   isActivitiesModalOpen,
@@ -36,6 +34,8 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   isFocusRoomsModalOpen,
   setIsFocusRoomsModalOpen,
   userName,
+  isClockedIn = false,
+  setIsClockedIn,
 }) => {
   const activeRoom = useRoomStore((s) => s.activeRoom);
   const leaveRoom = useRoomStore((s) => s.leaveRoom);
@@ -54,32 +54,11 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
 
   return (
     <header className="relative z-30 flex items-center justify-between px-8 py-6">
-      {/* Top-Left Branding & Status */}
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-2.5 font-bold tracking-tight text-xl text-white drop-shadow-md">
           <Lamp className="w-6 h-6 text-white/90" />
           <span>DeepStudy</span>
         </div>
-
-
-        {/* Clock In / Clock Out Pill */}
-        <button
-          onClick={() => {
-            setIsClockedIn(!isClockedIn);
-            if (!isClockedIn) {
-              toast.success('Clocked in! Focus session logged.');
-            } else {
-              toast.info('Clocked out. Session saved!');
-            }
-          }}
-          className={`flex items-center gap-2 text-xs font-semibold px-3.5 py-1 rounded-full shadow-xs backdrop-blur-md transition-all cursor-pointer ${isClockedIn
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 ring-1 ring-emerald-500/30'
-              : 'bg-black/35 hover:bg-black/55 text-white/70 hover:text-white border border-white/10'
-            }`}
-        >
-          <span className={`w-2 h-2 rounded-full ${isClockedIn ? 'bg-emerald-400 animate-pulse' : 'bg-white/40'}`} />
-          <span>{isClockedIn ? 'Clocked In' : 'Clock In'}</span>
-        </button>
       </div>
 
       {/* Top-Right Utility Cluster */}
@@ -186,6 +165,30 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
           isActive={isFocusRoomsModalOpen}
           onClick={() => setIsFocusRoomsModalOpen(true)}
         />
+
+        {/* Clock In / Clock Out Navigation Pill */}
+        <button
+          onClick={() => {
+            if (setIsClockedIn) {
+              const nextState = !isClockedIn;
+              setIsClockedIn(nextState);
+              if (nextState) {
+                toast.success('Clocked in! Focus session logged.');
+              } else {
+                toast.info('Clocked out. Session saved!');
+              }
+            }
+          }}
+          className={`h-9 px-3 flex items-center gap-1.5 rounded-xl text-xs font-semibold backdrop-blur-md transition-all cursor-pointer shadow-sm ${
+            isClockedIn
+              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30'
+              : 'bg-black/15 hover:bg-black/25 text-white/80 hover:text-white border border-white/5'
+          }`}
+          title={isClockedIn ? 'Click to Clock Out' : 'Click to Clock In'}
+        >
+          <Clock className="w-3.5 h-3.5" />
+          <span>{isClockedIn ? 'Clocked In' : 'Clock In'}</span>
+        </button>
 
         {/* Profile Button matching reference screenshot (split into name and avatar) */}
         <div className="relative flex items-center gap-1.5 ml-1">

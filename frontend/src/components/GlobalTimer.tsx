@@ -82,7 +82,7 @@ export function GlobalTimer() {
 
   // specific effect for completion
   useEffect(() => {
-    if (isActive && timeLeft <= 0) {
+    if (isActive && mode !== 'stopwatch' && timeLeft <= 0) {
       const handleComplete = () => {
         setIsActive(false);
         if (settings.soundEnabled && audioRef.current) {

@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { ModalShell } from './ModalShell';
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { Timer, Info, ChevronDown, ChevronUp, Trash2, Plus, ArrowUpCircle } from 'lucide-react';
+import { Timer, Info, ChevronDown, ChevronUp, Trash2, Plus, ArrowUpCircle, Check } from 'lucide-react';
 import { useTimerStore } from '@/store/useTimerStore';
 import { timerPresetService } from '@/services/timerPresetService';
 
@@ -29,7 +28,21 @@ interface TimerModalProps {
   onModeChange: (mode: 'timer' | 'stopwatch') => void;
   isDeepFocus: boolean;
   onToggleDeepFocus: (enabled: boolean) => void;
+  isClockedIn?: boolean;
+  setIsClockedIn?: (val: boolean) => void;
 }
+
+const Checkbox: React.FC<{ checked: boolean; onChange: (checked: boolean) => void }> = ({ checked, onChange }) => (
+  <button
+    type="button"
+    onClick={() => onChange(!checked)}
+    className={`w-4 h-4 rounded transition-all flex items-center justify-center cursor-pointer ${
+      checked ? 'bg-white border border-white' : 'bg-transparent border border-white/40 hover:border-white'
+    }`}
+  >
+    {checked && <Check className="w-3 h-3 text-black stroke-[3]" />}
+  </button>
+);
 
 export const TimerModal: React.FC<TimerModalProps> = ({
   isOpen,
@@ -39,11 +52,13 @@ export const TimerModal: React.FC<TimerModalProps> = ({
   isDeepFocus,
   onToggleDeepFocus,
 }) => {
-  const { setMode, setTotalDuration } = useTimerStore();
+  const { mode: storeMode, setMode, setTotalDuration } = useTimerStore();
 
   const [presets, setPresets] = useState<PresetItem[]>(DEFAULT_PRESETS);
-  const [selectedPreset, setSelectedPreset] = useState<PresetItem>(DEFAULT_PRESETS[0]);
+  const [selectedPreset, setSelectedPreset] = useState<PresetItem>(DEFAULT_PRESETS[1] || DEFAULT_PRESETS[0]);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+  const isStopwatchMode = storeMode === 'stopwatch' || mode === 'stopwatch';
 
   useEffect(() => {
     const fetchPresets = async () => {
@@ -87,7 +102,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
     const name = prompt('Enter preset name (e.g. Sprint):');
     if (!name) return;
     const mins = parseInt(prompt('Enter pomodoro minutes:', '30') || '30', 10);
-    
+
     try {
       const savedPreset = await timerPresetService.createPreset({
         name,
@@ -95,7 +110,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
         shortBreak: 5,
         longBreak: 15,
       });
-      
+
       const newPreset: PresetItem = {
         id: savedPreset._id,
         name: savedPreset.name,
@@ -104,7 +119,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
         longBreak: savedPreset.longBreak,
         removable: true,
       };
-      
+
       setPresets([...presets, newPreset]);
       handleSelectPreset(newPreset);
     } catch (error) {
@@ -113,22 +128,22 @@ export const TimerModal: React.FC<TimerModalProps> = ({
   };
 
   return (
-    <ModalShell isOpen={isOpen} onClose={onClose} maxWidth="max-w-md" title="">
+    <ModalShell isOpen={isOpen} onClose={onClose} maxWidth="max-w-[420px]" title="">
       <div className="space-y-6 pt-1 font-sans text-white select-none">
-        {/* Top Header Tabs: Focus Timer vs Stopwatch */}
-        <div className="bg-white/5 p-1 rounded-2xl border border-white/10 flex items-center justify-between">
+        {/* Top Header Tabs: Focus Timer vs Stopwatch matching screenshot */}
+        <div className="bg-[#181a1d] p-1 rounded-xl flex items-center justify-between border border-white/10">
           <button
             onClick={() => {
               onModeChange('timer');
               setMode('pomodoro');
             }}
-            className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-              mode === 'timer'
-                ? 'bg-white/20 text-white font-bold shadow-md'
+            className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+              !isStopwatchMode
+                ? 'bg-[#2f3238] text-white font-bold shadow-md'
                 : 'text-white/60 hover:text-white'
             }`}
           >
-            <Timer className="w-4 h-4" />
+            <Timer className="w-3.5 h-3.5" />
             <span>Focus Timer</span>
           </button>
           <button
@@ -136,137 +151,128 @@ export const TimerModal: React.FC<TimerModalProps> = ({
               onModeChange('stopwatch');
               setMode('stopwatch');
             }}
-            className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-              mode === 'stopwatch'
-                ? 'bg-white/20 text-white font-bold shadow-md'
+            className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+              isStopwatchMode
+                ? 'bg-[#2f3238] text-white font-bold shadow-md'
                 : 'text-white/60 hover:text-white'
             }`}
           >
-            <Timer className="w-4 h-4" />
+            <Timer className="w-3.5 h-3.5" />
             <span>Stopwatch</span>
           </button>
         </div>
 
-        {mode === 'timer' ? (
-          <>
-            {/* Preset Selector Dropdown Row */}
-            <div className="flex items-center justify-between relative pt-1">
-              <span className="text-sm font-semibold text-white/90">Preset:</span>
+        {/* Preset Selector Dropdown Row matching screenshot */}
+        <div className="flex items-center justify-between relative pt-1">
+          <span className="text-sm font-semibold text-white">Preset:</span>
 
-              <div className="relative">
-                <button
-                  onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                  className="flex items-center gap-2 bg-[#121417] hover:bg-[#1a1d21] border border-white/20 px-4 py-2 rounded-xl text-xs font-semibold text-white transition-all cursor-pointer min-w-[240px] justify-between shadow-lg"
-                >
-                  <span>
-                    {selectedPreset.name}{' '}
-                    <span className="text-white/50 text-[11px] font-mono ml-1">
-                      {selectedPreset.pomodoro}m · {selectedPreset.shortBreak}m · {selectedPreset.longBreak}m
-                    </span>
-                  </span>
-                  {isDropdownOpen ? (
-                    <ChevronUp className="w-4 h-4 text-white/70" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 text-white/70" />
-                  )}
-                </button>
-
-                {/* Dropdown Menu matching User Reference Screenshot */}
-                {isDropdownOpen && (
-                  <div className="absolute top-11 right-0 w-[280px] bg-[#0d0e11] border border-white/20 rounded-2xl py-2 shadow-2xl z-50 text-xs space-y-1 overflow-hidden">
-                    {presets.map((preset) => (
-                      <div
-                        key={preset.id}
-                        onClick={() => handleSelectPreset(preset)}
-                        className="flex items-center justify-between px-4 py-2.5 hover:bg-white/10 transition-colors cursor-pointer text-white/90 hover:text-white"
-                      >
-                        <div className="truncate">
-                          <span className="font-bold">{preset.name}</span>
-                          <span className="text-white/40 text-[10px] font-mono ml-2">
-                            {preset.pomodoro}m · {preset.shortBreak}m · {preset.longBreak}m
-                          </span>
-                        </div>
-
-                        {preset.removable && (
-                          <button
-                            onClick={(e) => handleDeletePreset(e, preset.id)}
-                            className="text-white/30 hover:text-red-400 p-1 transition-colors"
-                            title="Remove preset"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        )}
-                      </div>
-                    ))}
-
-                    <div className="border-t border-white/10 pt-1">
-                      <button
-                        onClick={handleAddCustom}
-                        className="w-full flex items-center gap-2 px-4 py-2.5 text-xs text-white/80 hover:text-white hover:bg-white/10 transition-colors font-semibold"
-                      >
-                        <Plus className="w-4 h-4" />
-                        <span>Add Custom Preset</span>
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Deep Focus Toggle */}
-            <div className="flex items-center justify-between pt-1">
-              <div className="space-y-0.5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-white/90">
-                  <Info className="w-4 h-4 text-white/70" />
-                  <span>Deep Focus</span>
-                </div>
-                <p className="text-[11px] text-white/40">
-                  Requires{' '}
-                  <a
-                    href="https://chrome.google.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => {
-                      toast.info('Redirecting to Chrome Web Store...');
-                    }}
-                    className="underline hover:text-white"
-                  >
-                   DeepStudy  extension
-                  </a>
-                </p>
-              </div>
-
-              <label className="relative inline-flex items-center cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={isDeepFocus}
-                  onChange={(e) => onToggleDeepFocus(e.target.checked)}
-                  className="sr-only peer"
-                />
-                <div className="w-9 h-5 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600" />
-              </label>
-            </div>
-          </>
-        ) : (
-          <div className="pt-6 pb-4 flex flex-col items-center text-center space-y-4">
-            <div className="bg-white/10 p-3 rounded-full mb-2 border border-white/20">
-              <ArrowUpCircle className="w-8 h-8 text-white" />
-            </div>
-            <h3 className="text-lg font-bold text-white">Stopwatch Mode</h3>
-            <p className="text-xs text-white/60 max-w-[250px]">
-              The timer will count up from zero. Perfect for open-ended study sessions or tracking deep work blocks.
-            </p>
+          <div className="relative">
             <button
-              onClick={() => {
-                onClose();
-                toast.success('Stopwatch ready! Click the timer to start.');
-              }}
-              className="mt-4 bg-white text-black font-bold px-6 py-2 rounded-lg text-sm hover:bg-white/90 hover:scale-105 transition-all shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+              className="flex items-center gap-2 bg-[#1a1c20] hover:bg-[#22252b] border border-white/20 px-3.5 py-2 rounded-xl text-xs font-medium text-white transition-all cursor-pointer min-w-[250px] justify-between shadow-md"
             >
-              Start Stopwatch
+              <span className="truncate">
+                {selectedPreset.name}{' '}
+                <span className="text-white/40 text-[11px] font-mono ml-1">
+                  {selectedPreset.pomodoro}m · {selectedPreset.shortBreak}m · {selectedPreset.longBreak}m
+                </span>
+              </span>
+              {isDropdownOpen ? (
+                <ChevronUp className="w-3.5 h-3.5 text-white/70" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5 text-white/70" />
+              )}
             </button>
+
+            {/* Dropdown Menu matching User Reference Screenshot */}
+            {isDropdownOpen && (
+              <div className="absolute top-11 right-0 w-[270px] bg-[#121417] border border-white/20 rounded-2xl py-2 shadow-2xl z-50 text-xs space-y-1 overflow-hidden">
+                {presets.map((preset) => (
+                  <div
+                    key={preset.id}
+                    onClick={() => handleSelectPreset(preset)}
+                    className="flex items-center justify-between px-4 py-2.5 hover:bg-white/10 transition-colors cursor-pointer text-white/90 hover:text-white"
+                  >
+                    <div className="truncate">
+                      <span className="font-bold">{preset.name}</span>
+                      <span className="text-white/40 text-[10px] font-mono ml-2">
+                        {preset.pomodoro}m · {preset.shortBreak}m · {preset.longBreak}m
+                      </span>
+                    </div>
+
+                    {preset.removable && (
+                      <button
+                        onClick={(e) => handleDeletePreset(e, preset.id)}
+                        className="text-white/30 hover:text-red-400 p-1 transition-colors"
+                        title="Remove preset"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+
+                <div className="border-t border-white/10 pt-1">
+                  <button
+                    onClick={handleAddCustom}
+                    className="w-full flex items-center gap-2 px-4 py-2.5 text-xs text-white/80 hover:text-white hover:bg-white/10 transition-colors font-semibold"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>Add Custom Preset</span>
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
-        )}
+        </div>
+
+        {/* Count Up Timer Row (Stopwatch toggle) matching screenshot */}
+        <div className="flex items-center justify-between pt-1">
+          <div className="flex items-center gap-2 text-xs font-semibold text-white/90">
+            <ArrowUpCircle className="w-4 h-4 text-white/70" />
+            <span>Count up timer</span>
+          </div>
+          <Checkbox
+            checked={isStopwatchMode}
+            onChange={(checked) => {
+              if (checked) {
+                onModeChange('stopwatch');
+                setMode('stopwatch');
+              } else {
+                onModeChange('timer');
+                setMode('pomodoro');
+              }
+            }}
+          />
+        </div>
+
+        {/* Deep Focus Row matching screenshot */}
+        <div className="space-y-1 pt-1">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-xs font-semibold text-white/90">
+              <Info className="w-4 h-4 text-white/70" />
+              <span>Deep Focus</span>
+            </div>
+            <Checkbox
+              checked={isDeepFocus}
+              onChange={(checked) => onToggleDeepFocus(checked)}
+            />
+          </div>
+          <p className="text-[11px] text-white/40 pl-6">
+            Requires{' '}
+            <a
+              href="https://chrome.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                toast.info('Redirecting to Chrome Web Store...');
+              }}
+              className="underline hover:text-white"
+            >
+              studyfoc.us Chrome extension
+            </a>
+          </p>
+        </div>
       </div>
     </ModalShell>
   );

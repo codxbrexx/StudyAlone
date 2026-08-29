@@ -129,8 +129,6 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
 
       <TopUtilityBar
         isMinimalDisplayMode={isMinimalDisplayMode}
-        isClockedIn={isClockedIn}
-        setIsClockedIn={setIsClockedIn}
         isStreakPopoverOpen={isStreakPopoverOpen}
         setIsStreakPopoverOpen={setIsStreakPopoverOpen}
         isActivitiesModalOpen={isActivitiesModalOpen}
@@ -141,6 +139,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         setIsFocusRoomsModalOpen={setIsFocusRoomsModalOpen}
         userName={userName}
         setIsProfilePanelOpen={setIsProfilePanelOpen}
+        isClockedIn={isClockedIn}
+        setIsClockedIn={setIsClockedIn}
       />
 
       {/* Main Timer Display */}
@@ -230,6 +230,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         }}
         isDeepFocus={isDeepFocus}
         onToggleDeepFocus={setIsDeepFocus}
+        isClockedIn={isClockedIn}
+        setIsClockedIn={setIsClockedIn}
       />
 
       <CalendarModal
