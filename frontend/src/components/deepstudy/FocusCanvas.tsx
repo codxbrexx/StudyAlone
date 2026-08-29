@@ -218,6 +218,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
             addTime={addTime}
             setIsTaskModalOpen={setIsTaskModalOpen}
             setIsTimerModalOpen={setIsTimerModalOpen}
+            currentScene={currentScene}
           />
         )}
       </main>

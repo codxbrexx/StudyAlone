@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
-import { Tag, Flag, Timer as TimerIcon, ExternalLink } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { Tag, Flag, Timer as TimerIcon, ExternalLink, PictureInPicture2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { FocusScene } from '../../../styles/DeepStudyTokens';
 import { PrimaryButton } from '../PrimaryButton';
 import { IconButton } from '../IconButton';
 
@@ -22,6 +24,7 @@ interface TimerDisplayProps {
   addTime: (time: number) => void;
   setIsTaskModalOpen: (open: boolean) => void;
   setIsTimerModalOpen: (open: boolean) => void;
+  currentScene: FocusScene;
 }
 
 export const TimerDisplay: React.FC<TimerDisplayProps> = ({
@@ -42,10 +45,84 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
   addTime,
   setIsTaskModalOpen,
   setIsTimerModalOpen,
+  currentScene,
 }) => {
   const [isTagOpen, setIsTagOpen] = useState(false);
+  const [pipWindow, setPipWindow] = useState<Window | null>(null);
+  const [pipContainer, setPipContainer] = useState<HTMLElement | null>(null);
+  const [realTime, setRealTime] = useState<Date>(new Date());
 
-  return (
+  useEffect(() => {
+    if (!pipWindow) return;
+    const interval = setInterval(() => {
+      setRealTime(new Date());
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [pipWindow]);
+
+  const togglePip = async () => {
+    if (pipWindow) {
+      pipWindow.close();
+      return;
+    }
+
+    if (!('documentPictureInPicture' in window)) {
+      toast.error('Picture-in-Picture is not supported in this browser.');
+      return;
+    }
+
+    try {
+      const pip = await (window as any).documentPictureInPicture.requestWindow({
+        width: 320,
+        height: 240,
+      });
+
+      // Copy styles for Tailwind
+      const styleSheets = Array.from(document.styleSheets);
+      styleSheets.forEach((styleSheet) => {
+        try {
+          if (styleSheet.href) {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = styleSheet.href;
+            pip.document.head.appendChild(link);
+          } else if (styleSheet.cssRules) {
+            const style = document.createElement('style');
+            Array.from(styleSheet.cssRules).forEach((rule) => {
+              style.appendChild(document.createTextNode(rule.cssText));
+            });
+            pip.document.head.appendChild(style);
+          }
+        } catch (e) {
+          // Ignore CORS errors
+        }
+      });
+
+      pip.document.body.className = "bg-slate-900 flex items-center justify-center font-sans text-white h-screen w-screen overflow-hidden select-none m-0";
+
+      const container = pip.document.createElement('div');
+      container.style.width = '100%';
+      container.style.height = '100%';
+      container.style.display = 'flex';
+      container.style.flexDirection = 'column';
+      container.style.alignItems = 'center';
+      container.style.justifyContent = 'center';
+      pip.document.body.appendChild(container);
+      
+      setPipContainer(container);
+      setPipWindow(pip);
+
+      pip.addEventListener('pagehide', () => {
+        setPipWindow(null);
+        setPipContainer(null);
+      });
+    } catch (error) {
+      console.error(error);
+      toast.error('Failed to enter Picture-in-Picture mode.');
+    }
+  };
+
+  const timerContent = (
     <div className="relative z-10 flex flex-col items-center justify-center flex-1 transition-all duration-500 ease-in-out">
       {/* Activity Tag Pill */}
       {!isMinimalDisplayMode && mode !== 'stopwatch' && (
@@ -212,21 +289,65 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
             {isActive ? 'Pause' : 'Start'}
           </PrimaryButton>
 
-          {/* Right: Pop-out external window / fullscreen action */}
+          {/* Right: Pop-out external window / PiP action */}
           <IconButton
-            icon={<ExternalLink className="w-5 h-5 text-white/80" />}
+            icon={<PictureInPicture2 className="w-5 h-5 text-white/80" />}
             size="lg"
-            label="External Window"
-            onClick={() => {
-              if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen();
-              } else {
-                document.exitFullscreen();
-              }
-            }}
+            label={pipWindow ? "Close Mini Player" : "Mini Player (PiP)"}
+            isActive={!!pipWindow}
+            activeClassName="bg-white text-slate-900 font-bold shadow-lg"
+            onClick={togglePip}
           />
         </div>
       )}
     </div>
+  );
+
+  const pipContent = (
+    <div className="flex flex-col items-center justify-center h-full w-full relative overflow-hidden">
+      {/* Blurred Scene Background */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center scale-110"
+        style={{
+          backgroundImage: `url(${currentScene.thumbnail || currentScene.src})`,
+          filter: 'blur(16px) brightness(60%)'
+        }}
+      />
+      {/* Dim overlay */}
+      <div className="absolute inset-0 bg-black/30" />
+
+      {/* Real time top right */}
+      <div className="absolute top-4 right-5 text-white/90 font-bold text-sm tracking-wide z-10">
+        {realTime.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
+      </div>
+      
+      {/* Huge Timer */}
+      <div className="font-sans font-extrabold tracking-tight text-white drop-shadow-2xl leading-none text-7xl sm:text-[90px] mb-8 z-10">
+        {formattedTime}
+      </div>
+      
+      {/* Start / Pause Button */}
+      <button 
+        onClick={toggleTimer} 
+        className="z-10 px-10 py-2.5 rounded-full text-slate-900 bg-white hover:bg-gray-100 font-bold shadow-lg transition-transform hover:scale-105 active:scale-95"
+      >
+        {isActive ? 'Pause' : 'Start'}
+      </button>
+    </div>
+  );
+
+  return pipContainer ? (
+    <>
+      <div className="flex flex-col items-center justify-center space-y-4 opacity-50 animate-pulse">
+        <PictureInPicture2 className="w-12 h-12 text-white/40" />
+        <p className="text-white/60 font-semibold tracking-wide">Playing in Mini Player</p>
+        <PrimaryButton onClick={togglePip} className="bg-white/10 hover:bg-white/20 border-white/20">
+          Restore Timer
+        </PrimaryButton>
+      </div>
+      {createPortal(pipContent, pipContainer)}
+    </>
+  ) : (
+    timerContent
   );
 };
