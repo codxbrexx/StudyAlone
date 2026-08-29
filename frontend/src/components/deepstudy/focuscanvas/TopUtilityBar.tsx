@@ -146,21 +146,21 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
         </AnimatePresence>
 
         <IconButton
-          icon={<Activity className="w-4 h-4 text-white/80" />}
+          icon={<Activity className="w-4 h-4" />}
           label="Activities"
           isActive={isActivitiesModalOpen}
           onClick={() => setIsActivitiesModalOpen(true)}
         />
 
         <IconButton
-          icon={<BarChart2 className="w-4 h-4 text-white/80" />}
+          icon={<BarChart2 className="w-4 h-4" />}
           label="Leaderboard"
           isActive={isLeaderboardOpen}
           onClick={() => setIsLeaderboardOpen(true)}
         />
 
         <IconButton
-          icon={<Video className="w-4 h-4 text-white/80" />}
+          icon={<Video className="w-4 h-4" />}
           label="Focus Rooms"
           isActive={isFocusRoomsModalOpen}
           onClick={() => setIsFocusRoomsModalOpen(true)}

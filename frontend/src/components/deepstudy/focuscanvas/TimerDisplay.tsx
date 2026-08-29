@@ -334,7 +334,7 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
         <div className="flex items-center gap-4 pt-4">
           {/* Left: Focus & Timer Settings Card */}
           <IconButton
-            icon={<Sliders className="w-5 h-5 text-white/80" />}
+            icon={<Sliders className="w-5 h-5" />}
             size="lg"
             label="Focus & Timer Settings"
             onClick={() => setIsTimerModalOpen(true)}
@@ -347,7 +347,7 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
 
           {/* Right: Pop-out external window / PiP action */}
           <IconButton
-            icon={<PictureInPicture2 className="w-5 h-5 text-white/80" />}
+            icon={<PictureInPicture2 className="w-5 h-5" />}
             size="lg"
             label={pipWindow ? "Close Mini Player" : "Mini Player (PiP)"}
             isActive={!!pipWindow}

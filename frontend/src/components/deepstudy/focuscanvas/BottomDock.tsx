@@ -21,10 +21,12 @@ interface BottomDockProps {
   isMinimalDisplayMode: boolean;
   isTaskModalOpen: boolean;
   setIsTaskModalOpen: (val: boolean) => void;
-  isRainSoundPlaying: boolean;
-  setIsRainSoundPlaying: (val: boolean) => void;
-  isMediaPanelOpen: boolean;
-  setIsMediaPanelOpen: (val: boolean) => void;
+  isRainSoundPlaying?: boolean;
+  setIsRainSoundPlaying?: (val: boolean) => void;
+  isWhiteNoisesOpen?: boolean;
+  setIsWhiteNoisesOpen?: (val: boolean) => void;
+  isMediaPanelOpen?: boolean;
+  setIsMediaPanelOpen?: (val: boolean) => void;
   isScenePickerOpen: boolean;
   setIsScenePickerOpen: (val: boolean) => void;
   isFriendsModalOpen: boolean;
@@ -42,9 +44,11 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   isMinimalDisplayMode,
   isTaskModalOpen,
   setIsTaskModalOpen,
-  isRainSoundPlaying,
+  isRainSoundPlaying = false,
   setIsRainSoundPlaying,
-  isMediaPanelOpen,
+  isWhiteNoisesOpen = false,
+  setIsWhiteNoisesOpen,
+  isMediaPanelOpen = false,
   setIsMediaPanelOpen,
   isScenePickerOpen,
   setIsScenePickerOpen,
@@ -75,28 +79,28 @@ export const BottomDock: React.FC<BottomDockProps> = ({
         {!isMinimalDisplayMode && (
           <div className="flex items-center gap-3">
             <IconButton
-              icon={<ListTodo className="w-5 h-5" />}
-              label="Focus Tasks"
-              isActive={isTaskModalOpen}
-              onClick={() => setIsTaskModalOpen(true)}
-            />
-            <IconButton
               icon={<CloudRain className="w-5 h-5" />}
-              label="Weather Sounds"
-              isActive={isRainSoundPlaying}
-              onClick={() => setIsRainSoundPlaying(!isRainSoundPlaying)}
+              label="White Noises"
+              isActive={!!isWhiteNoisesOpen}
+              onClick={() => setIsWhiteNoisesOpen && setIsWhiteNoisesOpen(!isWhiteNoisesOpen)}
             />
             <IconButton
               icon={isMediaPanelOpen ? <X className="w-5 h-5" /> : <Music className="w-5 h-5" />}
               label="Media Player"
-              isActive={isMediaPanelOpen}
-              onClick={() => setIsMediaPanelOpen(!isMediaPanelOpen)}
+              isActive={!!isMediaPanelOpen}
+              onClick={() => setIsMediaPanelOpen && setIsMediaPanelOpen(!isMediaPanelOpen)}
             />
             <IconButton
               icon={<ImageIcon className="w-5 h-5" />}
               label="Focus Scene Picker"
               isActive={isScenePickerOpen}
               onClick={() => setIsScenePickerOpen(true)}
+            />
+            <IconButton
+              icon={<ListTodo className="w-5 h-5" />}
+              label="Focus Tasks"
+              isActive={isTaskModalOpen}
+              onClick={() => setIsTaskModalOpen(true)}
             />
             <IconButton
               icon={useNoteStore((s) => s.isNotesModalOpen) ? <X className="w-5 h-5" /> : <StickyNote className="w-5 h-5" />}
@@ -137,13 +141,13 @@ export const BottomDock: React.FC<BottomDockProps> = ({
       <div className="w-1/3 flex justify-end pointer-events-auto">
         <div className="flex items-center gap-2.5">
           <IconButton
-            icon={<Users className="w-5 h-5 text-white/80" />}
+            icon={<Users className="w-5 h-5" />}
             label="Focus Friends"
             isActive={isFriendsModalOpen}
             onClick={() => setIsFriendsModalOpen(true)}
           />
           <IconButton
-            icon={<MessageSquare className="w-5 h-5 text-white/80" />}
+            icon={<MessageSquare className="w-5 h-5" />}
             label="Global Chat"
             isActive={isChatPanelOpen}
             onClick={() => setIsChatPanelOpen(true)}
@@ -156,7 +160,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
             onClick={() => setIsDeepFocus(!isDeepFocus)}
           />
           <IconButton
-            icon={<History className="w-5 h-5 text-white/80" />}
+            icon={<History className="w-5 h-5" />}
             label={isRealTimeMode ? "Focus Timer View" : "Real-Time Clock View"}
             isActive={isRealTimeMode}
             activeClassName="bg-white text-slate-900 font-bold shadow-lg"

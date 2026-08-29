@@ -17,6 +17,7 @@ import { CalendarModal } from './CalendarModal';
 import { TaskModal } from './TaskModal';
 import { FocusRoomsModal } from './FocusRoomsModal';
 import { PlusModal } from './PlusModal';
+import { WhiteNoisesModal } from './WhiteNoisesModal';
 
 import { BackgroundRenderer } from './focuscanvas/BackgroundRenderer';
 import { TopUtilityBar } from './focuscanvas/TopUtilityBar';
@@ -82,6 +83,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const [isTaskModalOpen, setIsTaskModalOpen] = useState<boolean>(false);
   const [isFocusRoomsModalOpen, setIsFocusRoomsModalOpen] = useState<boolean>(false);
   const [isRainSoundPlaying, setIsRainSoundPlaying] = useState<boolean>(false);
+  const [isWhiteNoisesOpen, setIsWhiteNoisesOpen] = useState<boolean>(false);
   const [isStreakPopoverOpen, setIsStreakPopoverOpen] = useState<boolean>(false);
   const [isClockedIn, setIsClockedIn] = useState<boolean>(false);
   const [selectedWeather, setSelectedWeather] = useState<string>('none');
@@ -195,6 +197,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         setIsTaskModalOpen={setIsTaskModalOpen}
         isRainSoundPlaying={isRainSoundPlaying}
         setIsRainSoundPlaying={setIsRainSoundPlaying}
+        isWhiteNoisesOpen={isWhiteNoisesOpen}
+        setIsWhiteNoisesOpen={setIsWhiteNoisesOpen}
         isMediaPanelOpen={isMediaPanelOpen}
         setIsMediaPanelOpen={setIsMediaPanelOpen}
         isScenePickerOpen={isScenePickerOpen}
@@ -208,6 +212,15 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         isRealTimeMode={isRealTimeMode}
         setIsRealTimeMode={setIsRealTimeMode}
         activeRoom={activeRoom}
+      />
+
+      <WhiteNoisesModal
+        isOpen={isWhiteNoisesOpen}
+        onClose={() => setIsWhiteNoisesOpen(false)}
+        onOpenPlusModal={() => {
+          setIsWhiteNoisesOpen(false);
+          setIsPlusModalOpen(true);
+        }}
       />
 
       {/* FOCUS ROOM OVERLAYS */}

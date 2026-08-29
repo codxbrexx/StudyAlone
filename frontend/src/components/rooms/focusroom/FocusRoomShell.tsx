@@ -8,6 +8,7 @@ import { ParticipantProfileModal } from './ParticipantProfileModal';
 import { resolveRoomScene } from './roomScenes';
 import { DEFAULT_FOCUS_SCENES, type FocusScene } from '@/styles/DeepStudyTokens';
 import type { FocusRoom, Participant } from '@/store/useRoomStore';
+import { WhiteNoisesModal } from '../../deepstudy/WhiteNoisesModal';
 import { X, Check } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -25,6 +26,7 @@ export const FocusRoomShell: React.FC<FocusRoomShellProps> = ({
   const [isRosterOpen, setIsRosterOpen] = useState(false);
   const [profileUserId, setProfileUserId] = useState<string | null>(null);
   const [isScenePickerOpen, setIsScenePickerOpen] = useState(false);
+  const [isWhiteNoisesOpen, setIsWhiteNoisesOpen] = useState(false);
   const [customScene, setCustomScene] = useState<FocusScene | null>(null);
 
   const defaultScene = useMemo(() => resolveRoomScene(room.ambientPreset), [room.ambientPreset]);
@@ -76,7 +78,12 @@ export const FocusRoomShell: React.FC<FocusRoomShellProps> = ({
       {/* Layer 40 — Bottom Control Bar */}
       <RoomControlBar
         onOpenScenePicker={() => setIsScenePickerOpen(true)}
-        onOpenAudioSettings={() => toast.info('Ambient audio sound preset toggled.')}
+        onOpenAudioSettings={() => setIsWhiteNoisesOpen(true)}
+      />
+
+      <WhiteNoisesModal
+        isOpen={isWhiteNoisesOpen}
+        onClose={() => setIsWhiteNoisesOpen(false)}
       />
 
       {/* Participant Profile Modal */}
