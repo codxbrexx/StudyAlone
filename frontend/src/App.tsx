@@ -65,6 +65,9 @@ const FocusRoomPage = lazy(() =>
 const LeaderboardPage = lazy(() =>
   import('./pages/LeaderboardPage').then((module) => ({ default: module.LeaderboardPage }))
 );
+const NotesPage = lazy(() =>
+  import('./pages/NotesPage').then((module) => ({ default: module.NotesPage }))
+);
 
 // Admin Components
 const AdminShell = lazy(() =>
@@ -136,6 +139,7 @@ const App = () => {
                         <Route path="/clock" element={<ClockInOut />} />
                         <Route path="/spotify" element={<SpotifyPanel />} />
                         <Route path="/calendar" element={<Calendar />} />
+                        <Route path="/notes" element={<NotesPage />} />
                         <Route path="/study" element={<StudyPage />} />
                         <Route path="/settings" element={<Settings />} />
                         <Route path="/profile" element={<Profile />} />

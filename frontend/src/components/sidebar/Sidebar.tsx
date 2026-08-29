@@ -1,7 +1,6 @@
 import {
   LayoutDashboard,
   Timer,
-  ListTodo,
   BarChart2,
   Clock,
   Calendar as CalendarIcon,
@@ -14,6 +13,7 @@ import {
   Trophy,
   User,
   Settings as SettingsIcon,
+  StickyNote,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
@@ -34,7 +34,7 @@ const MENU_ITEMS = [
   { path: '/rooms', label: 'Focus Rooms', icon: Users },
   { path: '/leaderboard', label: 'Leaderboards', icon: Trophy },
   { path: '/clock', label: 'Clock In/Out', icon: Clock },
-  { path: '/tasks', label: 'Tasks', icon: ListTodo },
+  { path: '/notes', label: 'Notes', icon: StickyNote },
   { path: '/study', label: 'Study AI', icon: BookOpen },
   { path: '/analytics', label: 'Analytics', icon: BarChart2 },
   { path: '/calendar', label: 'Calendar', icon: CalendarIcon },

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { ModalShell } from './ModalShell';
-import { SegmentedTabs } from './SegmentedTabs';
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { Timer, Info, ChevronDown, ChevronUp, Trash2, Plus, ArrowUpCircle } from 'lucide-react';
 import { useTimerStore } from '@/store/useTimerStore';
 import { timerPresetService } from '@/services/timerPresetService';
@@ -44,7 +44,6 @@ export const TimerModal: React.FC<TimerModalProps> = ({
   const [presets, setPresets] = useState<PresetItem[]>(DEFAULT_PRESETS);
   const [selectedPreset, setSelectedPreset] = useState<PresetItem>(DEFAULT_PRESETS[0]);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isCountUp, setIsCountUp] = useState(false);
 
   useEffect(() => {
     const fetchPresets = async () => {

@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Share2, LogOut, Crown, Target, Zap, Sparkles, Users, Flame, Headphones } from 'lucide-react';
+import { ArrowLeft, Share2, LogOut, Crown, Target, Zap, Sparkles, Users, Flame } from 'lucide-react';
 import { RoomTimer } from '@/components/rooms/RoomTimer';
 import { RoomChat } from '@/components/rooms/RoomChat';
-import { ParticipantList } from '@/components/rooms/ParticipantList';
 import { useRoomStore } from '@/store/useRoomStore';
 import { useAuth } from '@/context/AuthContext';
 import { toast } from 'sonner';

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Music, X, PlayCircle, ListVideo, Link as LinkIcon } from 'lucide-react';
+import { X, PlayCircle, ListVideo, Link as LinkIcon } from 'lucide-react';
 
 interface MediaPanelProps {
   isOpen: boolean;

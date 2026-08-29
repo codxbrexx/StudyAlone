@@ -8,7 +8,6 @@ import {
   Settings,
   Users,
   MessageSquare,
-  Globe,
   Grid,
   LogOut,
   ChevronRight,

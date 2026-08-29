@@ -22,7 +22,8 @@ const studyProfileRoutes = require("./routes/studyProfileRoutes");
 const roomRoutes = require("./routes/roomRoutes");
 const xpRoutes = require("./routes/xpRoutes");
 const leaderboardRoutes = require("./routes/leaderboardRoutes");
-const timerPresetRoutes = require("./routes/timerPresetRoutes");
+const timerPresetRoutes = require('./routes/timerPresetRoutes');
+const noteRoutes = require('./routes/noteRoutes');
 
 const app = express();
 app.set("trust proxy", 1);
@@ -115,7 +116,8 @@ app.use("/api/ai", aiRoutes);
 app.use("/api/study-profile", studyProfileRoutes);
 app.use("/api/xp", xpRoutes);
 app.use("/api/leaderboard", leaderboardRoutes);
-app.use("/api/presets", timerPresetRoutes);
+app.use('/api/presets', timerPresetRoutes);
+app.use('/api/notes', noteRoutes);
 
 app.get(["/favicon.ico", "/favicon.png"], (req, res) => res.status(204).end());
 

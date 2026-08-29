@@ -45,6 +45,14 @@ const MODE_CONFIG: Record<
     tagText: 'text-sky-700',
     motivation: 'Step away and recharge completely.',
   },
+  stopwatch: {
+    label: 'Stopwatch',
+    ringColor: '#64748b',
+    statusColor: 'text-slate-600',
+    tagBg: 'bg-slate-50 border border-slate-100',
+    tagText: 'text-slate-700',
+    motivation: 'Count up. Every second of effort matters.',
+  },
 };
 
 function FinishTimeDisplay({ timeLeft }: { timeLeft: number }) {

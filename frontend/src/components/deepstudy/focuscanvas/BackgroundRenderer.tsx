@@ -1,13 +1,9 @@
 import React from 'react';
 import { WeatherOverlay } from '../WeatherOverlay';
+import type { FocusScene } from '../../../styles/DeepStudyTokens';
 
 interface BackgroundRendererProps {
-  currentScene: {
-    id: string;
-    src: string;
-    thumbnail?: string;
-    type: 'still' | 'motion';
-  };
+  currentScene: FocusScene;
   sceneBrightness: number;
   sceneBlur: number;
   selectedWeather: string;

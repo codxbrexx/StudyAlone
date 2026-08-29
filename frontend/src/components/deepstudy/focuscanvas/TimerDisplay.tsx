@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Tag, Flag, Timer as TimerIcon, ExternalLink, PictureInPicture2 } from 'lucide-react';
+import { Tag, Flag, Timer as TimerIcon, PictureInPicture2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { FocusScene } from '../../../styles/DeepStudyTokens';
+import type { FocusScene } from '../../../styles/DeepStudyTokens';
 import { PrimaryButton } from '../PrimaryButton';
 import { IconButton } from '../IconButton';
 

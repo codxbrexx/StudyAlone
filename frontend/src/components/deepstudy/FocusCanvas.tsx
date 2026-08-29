@@ -2,11 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { useTimerStore } from '../../store/useTimerStore';
-import { useRoomStore } from '../../store/useRoomStore';
 import { useTaskStore } from '../../store/useTaskStore';
 import { DEFAULT_FOCUS_SCENES, type FocusScene } from '../../styles/DeepStudyTokens';
-import { PrimaryButton } from './PrimaryButton';
-import { IconButton } from './IconButton';
 import { TimerModal } from './TimerModal';
 import { MediaPanel } from './MediaPanel';
 import { ScenePickerModal } from './ScenePickerModal';
@@ -19,42 +16,13 @@ import { ChatPanel } from './ChatPanel';
 import { CalendarModal } from './CalendarModal';
 import { TaskModal } from './TaskModal';
 import { FocusRoomsModal } from './FocusRoomsModal';
-import { RealTimeClockModal } from './RealTimeClockModal';
-import { WeatherOverlay } from './WeatherOverlay';
 import { PlusModal } from './PlusModal';
 import { ActiveRoomWidget } from '../rooms/ActiveRoomWidget';
-import { motion, AnimatePresence } from 'framer-motion';
 import { BackgroundRenderer } from './focuscanvas/BackgroundRenderer';
 import { TopUtilityBar } from './focuscanvas/TopUtilityBar';
 import { TimerDisplay } from './focuscanvas/TimerDisplay';
 import { BottomDock } from './focuscanvas/BottomDock';
-import {
-  Lamp,
-  Flame,
-  Clock,
-  BarChart2,
-  ChevronDown,
-  Timer as TimerIcon,
-  Maximize2,
-  CloudRain,
-  Music,
-  Image as ImageIcon,
-  FileText,
-  Users,
-  MessageSquare,
-  Zap,
-  History,
-  ListTodo,
-  X,
-  Calendar as CalendarIcon,
-  DoorOpen,
-  Radio,
-  Video,
-  Trophy,
-  Activity,
-  Flag,
-  ExternalLink,
-} from 'lucide-react';
+
 
 interface FocusCanvasProps {
   userName?: string;
@@ -64,12 +32,10 @@ interface FocusCanvasProps {
 
 export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   userName = 'Md Mozammi',
-  userInitials = 'MM',
   onLogout,
 }) => {
   // Stores
   const { mode, setMode, setTimeLeft, setTotalDuration, setIsActive, timeLeft, isActive, toggleTimer, tick, selectedTag, setSelectedTag, activeTaskTitle, setActiveTaskTitle, addTime, subtractTime } = useTimerStore();
-  const { activeRoom } = useRoomStore();
   const { tasks, fetchTasks } = useTaskStore();
 
   // Fetch tasks on mount
@@ -91,13 +57,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   // Local state for active overlays
   const [currentScene, setCurrentScene] = useState<FocusScene>(DEFAULT_FOCUS_SCENES[0]);
   const [sceneBrightness, setSceneBrightness] = useState<number>(75);
-  const [taskText, setTaskText] = useState<string>('What are you working on?');
-  const [isEditingTask, setIsEditingTask] = useState<boolean>(false);
-  const [isTagOpen, setIsTagOpen] = useState<boolean>(false);
-
-  // Modals & Panels visibility
   const [isTimerModalOpen, setIsTimerModalOpen] = useState<boolean>(false);
-  const [timerMode, setTimerMode] = useState<'timer' | 'stopwatch'>('timer');
   const [isDeepFocus, setIsDeepFocus] = useState<boolean>(true);
 
   const [isMediaPanelOpen, setIsMediaPanelOpen] = useState<boolean>(false);
@@ -117,7 +77,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const [selectedWeather, setSelectedWeather] = useState<string>('none');
   const [isPlusModalOpen, setIsPlusModalOpen] = useState<boolean>(false);
   const [sceneBlur, setSceneBlur] = useState<number>(0);
-  const [isMinimalDisplayMode, setIsMinimalDisplayMode] = useState<boolean>(false);
+  const [isMinimalDisplayMode] = useState<boolean>(false);
   const [isRealTimeMode, setIsRealTimeMode] = useState<boolean>(false);
   const [currentTime, setCurrentTime] = useState<Date>(new Date());
 
@@ -252,7 +212,6 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         onClose={() => setIsTimerModalOpen(false)}
         mode={mode === 'stopwatch' ? 'stopwatch' : 'timer'}
         onModeChange={(m) => {
-          setTimerMode(m);
           setMode(m === 'stopwatch' ? 'stopwatch' : 'pomodoro');
         }}
         isDeepFocus={isDeepFocus}

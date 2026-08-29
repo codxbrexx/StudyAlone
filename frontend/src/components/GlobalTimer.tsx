@@ -36,6 +36,7 @@ export function GlobalTimer() {
       pomodoro: settings.pomodoroDuration * 60,
       'short-break': settings.shortBreakDuration * 60,
       'long-break': settings.longBreakDuration * 60,
+      stopwatch: 0,
     };
 
     // If not active, update the logical duration for the current mode
@@ -53,24 +54,31 @@ export function GlobalTimer() {
     let interval: ReturnType<typeof setInterval>;
 
     if (isActive) {
-      const endTime = Date.now() + useTimerStore.getState().timeLeft * 1000;
-
-      interval = setInterval(() => {
-        const now = Date.now();
-        const secondsRemaining = Math.ceil((endTime - now) / 1000);
-
-        const { setTimeLeft } = useTimerStore.getState();
-
-        if (secondsRemaining <= 0) {
-          setTimeLeft(0);
-        } else {
-          setTimeLeft(secondsRemaining);
-        }
-      }, 1000);
+      if (mode === 'stopwatch') {
+        // Count UP: track elapsed seconds from when we started
+        const startTime = Date.now() - useTimerStore.getState().timeLeft * 1000;
+        interval = setInterval(() => {
+          const elapsed = Math.floor((Date.now() - startTime) / 1000);
+          useTimerStore.getState().setTimeLeft(elapsed);
+        }, 1000);
+      } else {
+        // Count DOWN: track remaining seconds to endTime
+        const endTime = Date.now() + useTimerStore.getState().timeLeft * 1000;
+        interval = setInterval(() => {
+          const now = Date.now();
+          const secondsRemaining = Math.ceil((endTime - now) / 1000);
+          const { setTimeLeft } = useTimerStore.getState();
+          if (secondsRemaining <= 0) {
+            setTimeLeft(0);
+          } else {
+            setTimeLeft(secondsRemaining);
+          }
+        }, 1000);
+      }
     }
 
     return () => clearInterval(interval);
-  }, [isActive]);
+  }, [isActive, mode]);
 
   // specific effect for completion
   useEffect(() => {
@@ -93,21 +101,23 @@ export function GlobalTimer() {
               1000
         );
 
-        // Save to history
-        addSession({
-          type: mode,
-          duration:
-            mode === 'pomodoro'
-              ? settings.pomodoroDuration
-              : mode === 'short-break'
-                ? settings.shortBreakDuration
-                : settings.longBreakDuration,
-          startTime,
-          endTime,
-          tag: selectedTag,
-          taskId: selectedTaskId === 'none' ? undefined : selectedTaskId,
-          mood: undefined,
-        });
+        // Save to history (stopwatch sessions are not saved as pomodoro history)
+        if (mode !== 'stopwatch') {
+          addSession({
+            type: mode as 'pomodoro' | 'short-break' | 'long-break',
+            duration:
+              mode === 'pomodoro'
+                ? settings.pomodoroDuration
+                : mode === 'short-break'
+                  ? settings.shortBreakDuration
+                  : settings.longBreakDuration,
+            startTime,
+            endTime,
+            tag: selectedTag,
+            taskId: selectedTaskId === 'none' ? undefined : selectedTaskId,
+            mood: undefined,
+          });
+        }
 
         // Determine what finished
         if (mode === 'pomodoro') {

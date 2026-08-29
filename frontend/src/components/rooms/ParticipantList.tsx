@@ -1,4 +1,4 @@
-import { Users, Crown, Flame, Mic, MicOff, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Users, Crown, Flame, Mic, MicOff, CheckCircle2 } from 'lucide-react';
 import type { Participant } from '@/store/useRoomStore';
 import { useAuth } from '@/context/AuthContext';
 
