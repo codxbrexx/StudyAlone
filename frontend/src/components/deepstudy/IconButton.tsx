@@ -31,7 +31,7 @@ export const IconButton: React.FC<IconButtonProps> = ({
       className={`inline-flex items-center justify-center transition-all cursor-pointer shadow-sm ${sizeClasses[size]} ${
         isActive
           ? activeClassName
-          : 'bg-black/15 hover:bg-black/35 text-white border border-white/5 backdrop-blur-md'
+          : 'bg-black/25 hover:bg-black/35 text-white border border-white/5 backdrop-blur-md'
       } ${className}`}
       {...props}
     >

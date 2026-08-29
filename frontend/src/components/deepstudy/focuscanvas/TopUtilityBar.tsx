@@ -5,7 +5,7 @@ import { IconButton } from '../IconButton';
 import { toast } from 'sonner';
 import { useRoomStore } from '@/store/useRoomStore';
 import { ProfileDropdown } from '../ProfileDropdown';
-import { RoomSettingsModal } from '../../rooms/focusroom/RoomSettingsModal';
+import { RoomSettingsPopover } from '../../rooms/focusroom/RoomSettingsPopover';
 
 interface TopUtilityBarProps {
   isMinimalDisplayMode: boolean;
@@ -109,7 +109,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
         {/* Streak pill button */}
         <button
           onClick={() => setIsStreakPopoverOpen(!isStreakPopoverOpen)}
-          className="h-9 px-3 flex items-center gap-1.5 bg-black/15 hover:bg-black/25 border border-white/5 rounded-xl text-xs font-semibold text-white backdrop-blur-md transition-colors cursor-pointer shadow-sm"
+          className="h-9 px-3 flex items-center gap-1.5 bg-black/25 hover:bg-black/35 border border-white/5 rounded-xl text-xs font-semibold text-white backdrop-blur-md transition-colors cursor-pointer shadow-sm"
         >
           <Flame className="w-3.5 h-3.5 text-white fill-white" />
           <span>1</span>
@@ -182,7 +182,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
           className={`h-9 px-3 flex items-center gap-1.5 rounded-xl text-xs font-semibold backdrop-blur-md transition-all cursor-pointer shadow-sm ${
             isClockedIn
               ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30'
-              : 'bg-black/15 hover:bg-black/25 text-white/80 hover:text-white border border-white/5'
+              : 'bg-black/25 hover:bg-black/35 text-white/80 hover:text-white border border-white/5'
           }`}
           title={isClockedIn ? 'Click to Clock Out' : 'Click to Clock In'}
         >
@@ -190,39 +190,49 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
           <span>{isClockedIn ? 'Clocked In' : 'Clock In'}</span>
         </button>
 
-        {/* Profile Button matching reference screenshot (split into name and avatar) */}
+        {/* Profile & Room Utility cluster matching reference screenshot */}
         <div className="relative flex items-center gap-1.5 ml-1">
-          {/* Name Pill */}
+          {/* Name Pill -> Opens Room Settings Popover Card in Top Right */}
           <button
-            onClick={() => setIsRoomSettingsModalOpen(true)}
-            className="h-9 px-3.5 flex items-center justify-center bg-black/15 hover:bg-black/25 border border-white/5 text-white font-semibold rounded-xl backdrop-blur-md transition-all cursor-pointer shadow-sm"
+            onClick={() => {
+              setIsRoomSettingsModalOpen(!isRoomSettingsModalOpen);
+              setIsProfileDropdownOpen(false);
+            }}
+            className="h-9 px-3.5 flex items-center justify-center bg-black/25 hover:bg-black/35 border border-white/5 text-white font-semibold rounded-xl backdrop-blur-md transition-all cursor-pointer shadow-sm"
           >
             <span className="truncate max-w-[140px] tracking-tight text-sm font-medium">{userName}</span>
           </button>
 
-          {/* Avatar Circle */}
+          {/* Avatar Circle -> Opens Profile Dropdown Menu in Top Right */}
           <button
-            onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
+            onClick={() => {
+              setIsProfileDropdownOpen(!isProfileDropdownOpen);
+              setIsRoomSettingsModalOpen(false);
+            }}
             className="w-10 h-10 ml-2 rounded-full bg-[#1b232a] text-white font-extrabold text-sm flex items-center justify-center ring-2 ring-[#408fff] hover:ring-[#5b9eff] shadow-md transition-all cursor-pointer overflow-hidden"
             title={userName}
           >
             <span>{initials}</span>
           </button>
 
-          {/* Profile Dropdown Menu Popover */}
+          {/* Top-Right Floating Popover for Room Handle & Room Settings (Name Pill) */}
+          <RoomSettingsPopover
+            isOpen={isRoomSettingsModalOpen}
+            onClose={() => setIsRoomSettingsModalOpen(false)}
+            roomName={activeRoom?.name || userName}
+          />
+
+          {/* Top-Right Floating Popover for Profile Menu (Avatar Circle) */}
           <ProfileDropdown
             isOpen={isProfileDropdownOpen}
             onClose={() => setIsProfileDropdownOpen(false)}
             onOpenFocusRooms={() => setIsFocusRoomsModalOpen(true)}
+            onOpenRoomSettings={() => {
+              setIsProfileDropdownOpen(false);
+              setIsRoomSettingsModalOpen(true);
+            }}
           />
         </div>
-
-        {/* Room Settings Modal */}
-        <RoomSettingsModal
-          isOpen={isRoomSettingsModalOpen}
-          onClose={() => setIsRoomSettingsModalOpen(false)}
-          roomName={activeRoom?.name || userName}
-        />
       </div>
     </header>
   );
