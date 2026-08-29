@@ -8,12 +8,12 @@ const { sanitizeBody } = require('../middleware/sanitizeMiddleware');
 router
   .route('/')
   .get(protect, apiLimiter, getNotes)
-  .post(protect, apiLimiter, sanitizeBody(), createNote);
+  .post(protect, apiLimiter, sanitizeBody(['content']), createNote);
 
 router
   .route('/:id')
   .get(protect, apiLimiter, getNote)
-  .put(protect, apiLimiter, sanitizeBody(), updateNote)
+  .put(protect, apiLimiter, sanitizeBody(['content']), updateNote)
   .delete(protect, apiLimiter, deleteNote);
 
 module.exports = router;

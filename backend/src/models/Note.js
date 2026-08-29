@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+const mongoose = require('mongoose');
 
 const noteSchema = new mongoose.Schema(
   {
@@ -17,6 +17,10 @@ const noteSchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+    folder: {
+      type: String,
+      default: 'General',
+    },
     tags: {
       type: [String],
       default: [],
@@ -27,10 +31,12 @@ const noteSchema = new mongoose.Schema(
     },
     color: {
       type: String,
-      default: 'default', // 'default' | 'yellow' | 'green' | 'blue' | 'pink'
+      default: 'default',
     },
   },
   { timestamps: true }
 );
 
-export const Note = mongoose.model('Note', noteSchema);
+const Note = mongoose.model('Note', noteSchema);
+
+module.exports = Note;

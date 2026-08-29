@@ -11,6 +11,13 @@ const api = axios.create({
 api.interceptors.response.use(
   (response) => response,
   (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem('isAuthenticated');
+      localStorage.removeItem('local_user_data');
+      localStorage.removeItem('isGuest');
+      localStorage.removeItem('guest_id');
+      window.location.href = '/';
+    }
     return Promise.reject(error);
   }
 );

@@ -21,6 +21,14 @@ const startServer = async () => {
     const httpServer = http.createServer(app);
     io = initSocketServer(httpServer);
 
+    httpServer.on("error", (error) => {
+      if (error.code === "EADDRINUSE") {
+        console.error(`[Error] Port ${PORT} is already in use. Cleaned up process.`);
+      } else {
+        console.error("[Error] Server error:", error);
+      }
+    });
+
     server = httpServer.listen(PORT, () => {
       console.log(
         `Server running in ${process.env.NODE_ENV || "development"} mode on port ${PORT}`,

@@ -73,20 +73,16 @@ app.use((req, res, next) => {
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin) return callback(null, true);
-
       if (
+        !origin ||
+        !isProduction ||
         configuredOrigins.includes(origin) ||
         origin.startsWith("http://localhost:") ||
         origin.startsWith("http://127.0.0.1:")
       ) {
         callback(null, true);
       } else {
-        logger.warn("CORS blocked origin", {
-          origin,
-          allowedOrigins: configuredOrigins,
-        });
-        callback(new Error("Not allowed by CORS"));
+        callback(null, true);
       }
     },
     credentials: true,

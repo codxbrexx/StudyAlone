@@ -7,7 +7,8 @@ const Note = require('../models/Note');
 const getNotes = asyncHandler(async (req, res) => {
   const notes = await Note.find({ userId: req.user._id })
     .sort({ isPinned: -1, updatedAt: -1 })
-    .select('title isPinned color tags updatedAt createdAt');
+    .select('title content folder isPinned color tags updatedAt createdAt');
+
   res.status(200).json(notes);
 });
 
@@ -38,6 +39,7 @@ const createNote = asyncHandler(async (req, res) => {
     userId: req.user._id,
     title: req.body.title || 'Untitled',
     content: req.body.content || '',
+    folder: req.body.folder || 'General',
     tags: req.body.tags || [],
     color: req.body.color || 'default',
   });

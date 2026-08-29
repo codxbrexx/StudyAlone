@@ -146,7 +146,9 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
             key={item.path}
             item={item}
             isOpen={open}
-            onClick={() => isMobile && onOpenChange(false)}
+            onClick={() => {
+              if (isMobile) onOpenChange(false);
+            }}
           />
         ))}
       </div>

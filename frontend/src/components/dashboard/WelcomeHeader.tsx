@@ -3,6 +3,7 @@ import { Target, Layers } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import { getLevelInfo, getProgressPercent } from '@/utils/levelUtils';
+import { useNoteStore } from '@/store/useNoteStore';
 import { useAiStore } from '@/store/useAiStore';
 
 interface WelcomeHeaderProps {
@@ -76,12 +77,12 @@ export function WelcomeHeader({ user, settings, randomQuote, points }: WelcomeHe
               <Target className="mr-2 h-5 w-5" /> Start Session
             </Button>
             <Button
-              onClick={() => navigate('/tasks')}
+              onClick={() => useNoteStore.getState().setIsNotesModalOpen(true)}
               variant="outline"
               size="sm"
               className="rounded-full hover:border-purple-500 hover:text-purple-500 dark:hover:text-purple-400 hover:border bg-background border border-border/50 px-8"
             >
-              View Tasks
+              View Notes
             </Button>
           </div>
         </div>

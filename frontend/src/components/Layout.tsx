@@ -13,6 +13,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { FocusCanvas } from './deepstudy/FocusCanvas';
 import { ActiveRoomWidget } from '@/components/rooms/ActiveRoomWidget';
+import { NotesModal } from './deepstudy/NotesModal';
 
 export const Layout = () => {
   const location = useLocation();
@@ -57,6 +58,7 @@ export const Layout = () => {
           userInitials={initials}
           onLogout={logout}
         />
+        <NotesModal />
       </TooltipProvider>
     );
   }
@@ -101,6 +103,7 @@ export const Layout = () => {
       <ActiveRoomWidget
         onOpenRoom={() => activeRoom && navigate(`/rooms/${activeRoom._id}`)}
       />
+      <NotesModal />
     </TooltipProvider>
   );
 };

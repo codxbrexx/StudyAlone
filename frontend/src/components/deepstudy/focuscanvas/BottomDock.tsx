@@ -1,13 +1,13 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { useNoteStore } from '@/store/useNoteStore';
 import { IconButton } from '../IconButton';
 import {
   ListTodo,
   CloudRain,
   Music,
-  Image as ImageIcon,
-  FileText,
+  ImageIcon,
+  StickyNote,
   Users,
   MessageSquare,
   X,
@@ -54,8 +54,6 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   isRealTimeMode,
   setIsRealTimeMode,
 }) => {
-  const navigate = useNavigate();
-
   return (
     <footer className="relative z-30 flex items-center justify-between px-8 py-6">
       {/* Bottom-Left Utility Dock */}
@@ -86,9 +84,13 @@ export const BottomDock: React.FC<BottomDockProps> = ({
             onClick={() => setIsScenePickerOpen(true)}
           />
           <IconButton
-            icon={<FileText className="w-5 h-5" />}
-            label="Notes & Tasks"
-            onClick={() => navigate('/tasks')}
+            icon={useNoteStore((s) => s.isNotesModalOpen) ? <X className="w-5 h-5" /> : <StickyNote className="w-5 h-5" />}
+            label="Notes Workspace"
+            isActive={useNoteStore((s) => s.isNotesModalOpen)}
+            onClick={() => {
+              const current = useNoteStore.getState().isNotesModalOpen;
+              useNoteStore.getState().setIsNotesModalOpen(!current);
+            }}
           />
         </div>
       ) : (

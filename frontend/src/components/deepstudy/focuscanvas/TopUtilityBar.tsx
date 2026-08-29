@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Lamp, Radio, Flame, Trophy, Activity, BarChart2, Video } from 'lucide-react';
 import { IconButton } from '../IconButton';
 import { toast } from 'sonner';
+import { useAuth } from '@/context/AuthContext';
 
 interface TopUtilityBarProps {
   isMinimalDisplayMode: boolean;
@@ -35,6 +36,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   userName,
   setIsProfilePanelOpen,
 }) => {
+  const { user } = useAuth();
   if (isMinimalDisplayMode) return null;
 
   return (
@@ -137,8 +139,9 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
 
         <button
           onClick={() => setIsProfilePanelOpen(true)}
-          className="h-9 flex items-center gap-2 bg-black/35 hover:bg-black/55 border border-white/10 px-3.5 rounded-xl text-xs font-semibold text-white backdrop-blur-md transition-colors cursor-pointer"
+          className="h-9 flex items-center gap-2 bg-black/35 hover:bg-black/55 border border-white/10 pl-1.5 pr-3.5 rounded-xl text-xs font-semibold text-white backdrop-blur-md transition-colors cursor-pointer"
         >
+          <img src={user?.picture || '/profilelogo.png'} className="w-6 h-6 rounded-lg object-cover border border-white/10" alt="Profile" />
           <span>{userName}</span>
         </button>
       </div>
