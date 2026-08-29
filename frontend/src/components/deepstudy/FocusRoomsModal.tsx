@@ -37,10 +37,9 @@ export const FocusRoomsModal: React.FC<FocusRoomsModalProps> = ({ isOpen, onClos
   const handleConfirmJoin = async () => {
     if (selectedInviteRoom) {
       await joinRoom(selectedInviteRoom._id);
-      const targetId = selectedInviteRoom.slug || selectedInviteRoom._id;
       setSelectedInviteRoom(null);
       onClose();
-      navigate(`/rooms/${targetId}`);
+      navigate('/dashboard');
     }
   };
 

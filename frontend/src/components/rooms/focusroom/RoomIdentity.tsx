@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Home, Share2, Users } from 'lucide-react';
+import { Home, Share2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { FocusRoom } from '@/store/useRoomStore';
 import { toast } from 'sonner';
@@ -7,12 +7,14 @@ import { toast } from 'sonner';
 interface RoomIdentityProps {
   room: FocusRoom;
   onLeaveRoom: () => void;
+  onNavigateToRoom?: () => void;
 }
 
-export const RoomIdentity: React.FC<RoomIdentityProps> = ({ room }) => {
+export const RoomIdentity: React.FC<RoomIdentityProps> = ({ room, onLeaveRoom, onNavigateToRoom }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const roomName = room.name || 'Focus Room';
+  const participants = room.participants || [];
 
   const handleShare = async () => {
     const link = `${window.location.origin}/rooms/${room.slug || room._id}`;
@@ -46,11 +48,25 @@ export const RoomIdentity: React.FC<RoomIdentityProps> = ({ room }) => {
           >
             {/* Header */}
             <div className="flex items-center justify-between mb-5">
-              <div className="flex items-center gap-3">
+              <button 
+                onClick={onNavigateToRoom}
+                className="flex items-center gap-2 hover:bg-white/10 p-1 -ml-1 rounded-lg transition-colors cursor-pointer text-left"
+              >
                 <Home className="w-4 h-4 text-white/90" />
                 <h3 className="font-bold text-[15px] text-white tracking-tight truncate max-w-[140px]">
                   {roomName}
                 </h3>
+              </button>
+
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={onLeaveRoom}
+                  className="text-rose-400 hover:text-rose-300 transition-colors cursor-pointer flex items-center justify-center"
+                  title="Leave Room"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                </button>
+
                 <button
                   onClick={handleShare}
                   className="px-2.5 py-1 rounded-md bg-[#3c5068] hover:bg-[#4b6380] text-white/90 font-medium text-[11px] flex items-center gap-1.5 cursor-pointer transition-colors"
@@ -59,79 +75,47 @@ export const RoomIdentity: React.FC<RoomIdentityProps> = ({ room }) => {
                   <span>Share</span>
                 </button>
               </div>
-
-              <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-white/70" />
-              </div>
             </div>
 
-            {/* Form Fields */}
-            <div className="space-y-4">
-              <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-white/70">Name</label>
-                <input
-                  type="text"
-                  defaultValue={roomName}
-                  className="w-full bg-[#344558] border border-white/5 focus:border-white/20 rounded-lg px-3 py-2 text-xs text-white placeholder:text-white/40 focus:outline-none transition-colors font-medium"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-white/70">About</label>
-                <input
-                  type="text"
-                  defaultValue={room.description || ''}
-                  placeholder="Describe your study room"
-                  className="w-full bg-[#344558] border border-white/5 focus:border-white/20 rounded-lg px-3 py-2 text-xs text-white placeholder:text-white/40 focus:outline-none transition-colors font-medium"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-white/70">Room handle</label>
-                <input
-                  type="text"
-                  defaultValue={room.slug || `study-nest-${room._id.substring(0, 8)}`}
-                  className="w-full bg-[#344558] border border-white/5 focus:border-white/20 rounded-lg px-3 py-2 text-xs text-white focus:outline-none transition-colors font-medium"
-                />
-                <p className="text-[10px] text-white/50">Must be 4-16 characters long and unique.</p>
-              </div>
-            </div>
-
-            {/* Toggles */}
-            <div className="mt-5 space-y-4 border-t border-white/5 pt-4">
-              <div className="flex items-center justify-between">
-                <span className="text-[13px] font-medium text-white/80">Enable chat during Pomodoro</span>
-                <div className="w-9 h-5 bg-white/20 rounded-full relative cursor-pointer">
-                  <div className="w-4 h-4 bg-white rounded-full absolute left-0.5 top-0.5" />
+            {/* Participants List */}
+            <div className="space-y-3 max-h-48 overflow-y-auto [scrollbar-width:none]">
+              {participants.length === 0 ? (
+                <div className="text-center py-3 text-neutral-400 text-[11px]">
+                  No members online
                 </div>
-              </div>
+              ) : (
+                participants.map((p: any, idx: number) => {
+                  const pName = p.user?.name || `Member ${idx + 1}`;
+                  const pInitials = pName
+                    .split(' ')
+                    .map((n: string) => n[0])
+                    .join('')
+                    .substring(0, 2)
+                    .toUpperCase();
 
-              <div className="flex items-center justify-between">
-                <span className="text-[13px] font-medium text-white/80">Lock room (no new members)</span>
-                <div className="w-9 h-5 bg-white/20 rounded-full relative cursor-pointer">
-                  <div className="w-4 h-4 bg-white rounded-full absolute left-0.5 top-0.5" />
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <div>
-                  <span className="text-[13px] font-medium text-white/80 block">Discoverable</span>
-                  <span className="text-[10px] text-white/50">Make your room discoverable by others.</span>
-                </div>
-                <div className="w-9 h-5 bg-white/20 rounded-full relative cursor-pointer">
-                  <div className="w-4 h-4 bg-white rounded-full absolute left-0.5 top-0.5" />
-                </div>
-              </div>
-            </div>
-
-            {/* Actions */}
-            <div className="mt-5 flex justify-end">
-              <button
-                onClick={() => setIsOpen(false)}
-                className="px-5 py-2 bg-white hover:bg-white/90 text-black font-bold text-[13px] rounded-lg transition-colors cursor-pointer"
-              >
-                Save
-              </button>
+                  return (
+                    <div
+                      key={idx}
+                      className="flex items-center gap-3 py-1"
+                    >
+                      {p.user?.picture ? (
+                        <img
+                          src={p.user.picture}
+                          alt={pName}
+                          className="w-6 h-6 rounded-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-6 h-6 rounded-full bg-black text-white font-extrabold text-[9px] flex items-center justify-center border border-white/20">
+                          {pInitials}
+                        </div>
+                      )}
+                      <span className="font-semibold text-sm text-white truncate">
+                        {pName}
+                      </span>
+                    </div>
+                  );
+                })
+              )}
             </div>
           </motion.div>
         )}

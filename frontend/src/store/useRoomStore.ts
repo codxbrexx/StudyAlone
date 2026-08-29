@@ -17,6 +17,7 @@ export interface Participant {
   xp?: number;
   /** Present only when the participant explicitly opted to share their current task. */
   sharedTask?: string | null;
+  joinedAt?: string;
 }
 
 export interface FocusRoom {
@@ -355,7 +356,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
             if (exists) return state;
             const updatedActive = {
               ...state.activeRoom,
-              participants: [...state.activeRoom.participants, { user: data.user, status: 'idle' as const }],
+              participants: [...state.activeRoom.participants, { user: data.user, status: 'idle' as const, joinedAt: new Date().toISOString() }],
             };
             return {
               activeRoom: updatedActive,
@@ -502,8 +503,11 @@ export const useRoomStore = create<RoomState>((set, get) => ({
 
       const exists = localRoom.participants.some((p) => p.user._id === currentUser._id);
       const updatedParticipants = exists
-        ? localRoom.participants
-        : [...localRoom.participants, { user: currentUser, status: 'focusing' as const }];
+        ? localRoom.participants.map(p => p.joinedAt ? p : { ...p, joinedAt: new Date().toISOString() })
+        : [
+            ...localRoom.participants.map(p => p.joinedAt ? p : { ...p, joinedAt: new Date().toISOString() }), 
+            { user: currentUser, status: 'focusing' as const, joinedAt: new Date().toISOString() }
+          ];
 
       const updatedRoom: FocusRoom = { ...localRoom, participants: updatedParticipants };
 

@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useRoomStore } from '@/store/useRoomStore';
-import { useAuth } from '@/context/AuthContext';
-import { FocusRoomShell } from '@/components/rooms/focusroom/FocusRoomShell';
 import { JoinRoomInvitation } from '@/components/rooms/JoinRoomInvitation';
 
 export function FocusRoomPage() {
   const { roomId } = useParams<{ roomId: string }>();
   const navigate = useNavigate();
   const { rooms, fetchRooms, activeRoom, joinRoom, isLoading, error } = useRoomStore();
-  const { user } = useAuth();
-  const [hasAcceptedJoin, setHasAcceptedJoin] = useState(false);
+
+  const isAlreadyJoined = activeRoom && (activeRoom._id === roomId || activeRoom.slug === roomId);
+  const [hasAcceptedJoin] = useState(!!isAlreadyJoined);
 
   useEffect(() => {
     fetchRooms();
@@ -23,12 +22,18 @@ export function FocusRoomPage() {
     if (roomId) {
       await joinRoom(roomId);
     }
-    setHasAcceptedJoin(true);
+    navigate('/dashboard');
   };
 
   const handleDeclineJoin = () => {
     navigate('/dashboard');
   };
+
+  useEffect(() => {
+    if (hasAcceptedJoin) {
+      navigate('/dashboard');
+    }
+  }, [hasAcceptedJoin, navigate]);
 
   // If user has not clicked "Join" on the invitation card yet, show JoinRoomInvitation overlay!
   if (!hasAcceptedJoin) {
@@ -51,22 +56,10 @@ export function FocusRoomPage() {
     );
   }
 
-  if (isLoading || !activeRoom) {
-    return (
-      <div className="fixed inset-0 z-50 bg-[#07090c] flex flex-col items-center justify-center space-y-3 font-sans text-white">
-        <div className="w-8 h-8 border-2 border-purple-500 border-t-transparent rounded-full animate-spin" />
-        <p className="text-xs text-white/60 font-medium">Entering focus room...</p>
-      </div>
-    );
-  }
-
   return (
-    <div className="fixed inset-0 z-50 w-screen h-screen overflow-hidden bg-[#07090c]">
-      <FocusRoomShell
-        room={activeRoom}
-        participants={activeRoom.participants || []}
-        currentUserId={user?._id || 'me'}
-      />
+    <div className="fixed inset-0 z-50 bg-[#07090c] flex flex-col items-center justify-center space-y-3 font-sans text-white">
+      <div className="w-8 h-8 border-2 border-purple-500 border-t-transparent rounded-full animate-spin" />
+      <p className="text-xs text-white/60 font-medium">Entering focus room...</p>
     </div>
   );
 }

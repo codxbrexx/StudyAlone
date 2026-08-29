@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Lamp, Radio, Flame, Trophy, Activity, BarChart2, Video, ChevronDown } from 'lucide-react';
+import { Lamp, Flame, Trophy, Activity, BarChart2, Video, ChevronDown, LogOut, Users } from 'lucide-react';
 import { IconButton } from '../IconButton';
 import { toast } from 'sonner';
 import { useRoomStore } from '@/store/useRoomStore';
 import { ProfileDropdown } from '../ProfileDropdown';
-import { useNavigate } from 'react-router-dom';
+import { RoomSettingsModal } from '../../rooms/focusroom/RoomSettingsModal';
 
 interface TopUtilityBarProps {
   isMinimalDisplayMode: boolean;
@@ -37,9 +37,11 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   setIsFocusRoomsModalOpen,
   userName,
 }) => {
-  const navigate = useNavigate();
   const activeRoom = useRoomStore((s) => s.activeRoom);
+  const leaveRoom = useRoomStore((s) => s.leaveRoom);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
+  const [isRoomSettingsModalOpen, setIsRoomSettingsModalOpen] = useState(false);
+  const [isRoomMenuOpen, setIsRoomMenuOpen] = useState(false);
 
   if (isMinimalDisplayMode) return null;
 
@@ -59,11 +61,6 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
           <span>DeepStudy</span>
         </div>
 
-        {/* Deep Focus Dark Pill */}
-        <div className="flex items-center gap-1.5 bg-black/35 border border-white/10 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-xs backdrop-blur-md">
-          <Radio className="w-3.5 h-3.5 text-white/80" />
-          <span>Deep Focus</span>
-        </div>
 
         {/* Clock In / Clock Out Pill */}
         <button
@@ -75,11 +72,10 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
               toast.info('Clocked out. Session saved!');
             }
           }}
-          className={`flex items-center gap-2 text-xs font-semibold px-3.5 py-1 rounded-full shadow-xs backdrop-blur-md transition-all cursor-pointer ${
-            isClockedIn
+          className={`flex items-center gap-2 text-xs font-semibold px-3.5 py-1 rounded-full shadow-xs backdrop-blur-md transition-all cursor-pointer ${isClockedIn
               ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 ring-1 ring-emerald-500/30'
               : 'bg-black/35 hover:bg-black/55 text-white/70 hover:text-white border border-white/10'
-          }`}
+            }`}
         >
           <span className={`w-2 h-2 rounded-full ${isClockedIn ? 'bg-emerald-400 animate-pulse' : 'bg-white/40'}`} />
           <span>{isClockedIn ? 'Clocked In' : 'Clock In'}</span>
@@ -90,15 +86,45 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
       <div className="flex items-center gap-2 relative">
         {/* Active Room Status Pill in Top-Right */}
         {activeRoom && (
-          <button
-            onClick={() => navigate(`/rooms/${activeRoom._id}`)}
-            className="h-9 flex items-center gap-1.5 bg-purple-500/20 border border-purple-500/40 text-purple-200 px-3 rounded-xl text-xs font-semibold backdrop-blur-md hover:bg-purple-500/30 transition-all cursor-pointer shadow-md"
-            title="Return to Active Room"
-          >
-            <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse" />
-            <span className="truncate max-w-[110px]">{activeRoom.name}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-purple-300 opacity-80" />
-          </button>
+          <div className="relative">
+            <button
+              onClick={() => setIsRoomMenuOpen(!isRoomMenuOpen)}
+              className="h-9 flex items-center gap-1.5 bg-purple-500/20 border border-purple-500/40 text-purple-200 px-3 rounded-xl text-xs font-semibold backdrop-blur-md hover:bg-purple-500/30 transition-all cursor-pointer shadow-md"
+              title="Room Menu"
+            >
+              <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse" />
+              <span className="truncate max-w-[110px]">{activeRoom.name}</span>
+              <ChevronDown className={`w-3.5 h-3.5 text-purple-300 opacity-80 transition-transform ${isRoomMenuOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            <AnimatePresence>
+              {isRoomMenuOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute right-0 top-11 w-48 bg-[#0b0b0d] border border-white/10 rounded-xl shadow-2xl py-1 z-50 text-white font-sans overflow-hidden"
+                >
+                  <div className="px-3 py-2 border-b border-white/5 flex items-center gap-2 text-xs text-white/70">
+                    <Users className="w-3.5 h-3.5" />
+                    <span>{activeRoom.participants?.length || 1} members joined</span>
+                  </div>
+                  <button
+                    onClick={() => {
+                      leaveRoom();
+                      setIsRoomMenuOpen(false);
+                      toast.success('Left focus room');
+                    }}
+                    className="w-full text-left px-3 py-2 text-sm text-rose-400 hover:bg-rose-500/10 transition-colors flex items-center gap-2"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span>Leave Room</span>
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         )}
 
         {/* Streak pill button */}
@@ -162,10 +188,10 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
         />
 
         {/* Profile Button matching reference screenshot (split into name and avatar) */}
-        <div className="relative flex items-center">
+        <div className="relative flex items-center gap-1.5 ml-1">
           {/* Name Pill */}
           <button
-            onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
+            onClick={() => setIsRoomSettingsModalOpen(true)}
             className="h-9 px-3.5 flex items-center justify-center bg-black/15 hover:bg-black/25 border border-white/5 text-white font-semibold rounded-xl backdrop-blur-md transition-all cursor-pointer shadow-sm"
           >
             <span className="truncate max-w-[140px] tracking-tight text-sm font-medium">{userName}</span>
@@ -187,6 +213,13 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
             onOpenFocusRooms={() => setIsFocusRoomsModalOpen(true)}
           />
         </div>
+
+        {/* Room Settings Modal */}
+        <RoomSettingsModal
+          isOpen={isRoomSettingsModalOpen}
+          onClose={() => setIsRoomSettingsModalOpen(false)}
+          roomName={activeRoom?.name || userName}
+        />
       </div>
     </header>
   );

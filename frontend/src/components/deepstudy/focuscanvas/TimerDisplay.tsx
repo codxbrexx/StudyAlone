@@ -256,7 +256,7 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
       {!isMinimalDisplayMode && (
         <div
           onClick={() => setIsTaskModalOpen(true)}
-          className="flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-white bg-white/5 hover:bg-white/15 px-4 py-1.5 rounded-full border border-white/10 backdrop-blur-md transition-colors cursor-pointer mt-4"
+          className="flex items-center gap-2 text-md font-semibold text-white/90 hover:text-white hover:bg-white/15 px-4 py-1.5 rounded-md transition-colors cursor-pointer mt-4"
         >
           <Flag className="w-3.5 h-3.5 text-white/70" />
           <span>{activeTaskTitle}</span>

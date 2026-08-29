@@ -51,7 +51,7 @@ export const ModalShell: React.FC<ModalShellProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className={`relative w-full ${maxWidth} bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl overflow-hidden z-10 text-white font-sans ${className}`}
+            className={`relative w-full ${maxWidth} bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl z-10 text-white font-sans ${className}`}
           >
             {/* Header */}
             {(title || headerRight) && (

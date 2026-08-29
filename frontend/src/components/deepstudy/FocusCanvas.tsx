@@ -17,18 +17,22 @@ import { CalendarModal } from './CalendarModal';
 import { TaskModal } from './TaskModal';
 import { FocusRoomsModal } from './FocusRoomsModal';
 import { PlusModal } from './PlusModal';
-import { ActiveRoomWidget } from '../rooms/ActiveRoomWidget';
+
 import { BackgroundRenderer } from './focuscanvas/BackgroundRenderer';
 import { TopUtilityBar } from './focuscanvas/TopUtilityBar';
 import { TimerDisplay } from './focuscanvas/TimerDisplay';
 import { BottomDock } from './focuscanvas/BottomDock';
-
+import { useRoomStore } from '../../store/useRoomStore';
+import { FloatingParticipantsList } from '../rooms/focusroom/FloatingParticipantsList';
+import { RoomChat } from '../rooms/focusroom/RoomChat';
 
 interface FocusCanvasProps {
   userName?: string;
   userInitials?: string;
   onLogout?: () => void;
 }
+
+import { resolveRoomScene } from '../rooms/focusroom/roomScenes';
 
 export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   userName = 'Md Mozammi',
@@ -37,6 +41,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   // Stores
   const { mode, setMode, setTimeLeft, setTotalDuration, setIsActive, timeLeft, isActive, toggleTimer, tick, selectedTag, setSelectedTag, activeTaskTitle, setActiveTaskTitle, addTime, subtractTime } = useTimerStore();
   const { tasks, fetchTasks } = useTaskStore();
+  const activeRoom = useRoomStore((s) => s.activeRoom);
 
   // Fetch tasks on mount
   useEffect(() => {
@@ -56,6 +61,10 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const navigate = useNavigate();
   // Local state for active overlays
   const [currentScene, setCurrentScene] = useState<FocusScene>(DEFAULT_FOCUS_SCENES[0]);
+
+  // Override background scene if in a focus room
+  const activeScene = activeRoom ? resolveRoomScene(activeRoom.ambientPreset) : currentScene;
+
   const [sceneBrightness, setSceneBrightness] = useState<number>(75);
   const [isTimerModalOpen, setIsTimerModalOpen] = useState<boolean>(false);
   const [isDeepFocus, setIsDeepFocus] = useState<boolean>(true);
@@ -112,7 +121,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-black font-sans text-white select-none">
       <BackgroundRenderer
-        currentScene={currentScene}
+        currentScene={activeScene}
         sceneBrightness={sceneBrightness}
         sceneBlur={sceneBlur}
         selectedWeather={selectedWeather}
@@ -134,22 +143,21 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         setIsProfilePanelOpen={setIsProfilePanelOpen}
       />
 
-      <main className="relative z-20 flex flex-col items-center justify-center h-[calc(100vh-160px)] -mt-8">
+      {/* Main Timer Display */}
+      <main className="relative z-20 flex flex-col items-center justify-center h-[calc(100vh-160px)] -mt-2">
         {isRealTimeMode ? (
-          <div className="flex flex-col items-center justify-center space-y-3">
-            {/* Giant Live Real Time Hours & Minutes */}
-            <div className="font-sans font-extrabold tracking-tight text-white drop-shadow-2xl leading-none select-none text-[140px] sm:text-[180px]">
-              {String(currentTime.getHours()).padStart(2, '0')}
-              <span className="animate-pulse px-1 text-white/80">:</span>
-              {String(currentTime.getMinutes()).padStart(2, '0')}
-            </div>
-
-            {/* Live Seconds & AM/PM */}
-            <div className="flex items-center gap-3 text-white/80 font-mono font-bold text-xl sm:text-2xl pt-1">
-              <span className="bg-white/10 border border-white/15 px-3.5 py-1 rounded-xl text-white">
+          <div className="flex flex-col items-center justify-center animate-fade-in select-none">
+            {/* Real-time Clock */}
+            <div className="text-white/90 text-8xl md:text-[140px] font-bold tracking-tighter tabular-nums drop-shadow-2xl flex items-baseline">
+              {String(currentTime.getHours() % 12 || 12).padStart(2, '0')}
+              <span className="text-white/70 mx-1">:</span>
+              <span className="text-white/90">
+                {String(currentTime.getMinutes()).padStart(2, '0')}
+              </span>
+              <span className="text-4xl md:text-6xl text-white/50 ml-2 animate-pulse font-light">
                 :{String(currentTime.getSeconds()).padStart(2, '0')}
               </span>
-              <span className="bg-white/10 border border-white/15 px-3.5 py-1 rounded-xl uppercase">
+              <span className="bg-white/10 border border-white/15 px-3.5 py-1 rounded-xl uppercase text-2xl ml-4">
                 {currentTime.getHours() >= 12 ? 'PM' : 'AM'}
               </span>
             </div>
@@ -178,7 +186,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
             addTime={addTime}
             setIsTaskModalOpen={setIsTaskModalOpen}
             setIsTimerModalOpen={setIsTimerModalOpen}
-            currentScene={currentScene}
+            currentScene={activeScene}
           />
         )}
       </main>
@@ -201,10 +209,16 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         setIsDeepFocus={setIsDeepFocus}
         isRealTimeMode={isRealTimeMode}
         setIsRealTimeMode={setIsRealTimeMode}
+        activeRoom={activeRoom}
       />
 
-      {/* FLOATING BOTTOM-RIGHT ACTIVE ROOM CARD WIDGET */}
-      <ActiveRoomWidget onOpenRoom={() => setIsFocusRoomsModalOpen(true)} positionClassName="bottom-20 right-6" />
+      {/* FOCUS ROOM OVERLAYS */}
+      {activeRoom && (
+        <>
+          <FloatingParticipantsList participants={activeRoom.participants || []} />
+          <RoomChat />
+        </>
+      )}
 
       {/* OVERLAY MODALS & DRAWERS */}
       <TimerModal
@@ -252,9 +266,9 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         }}
       />
 
-      <PlusModal 
-        isOpen={isPlusModalOpen} 
-        onClose={() => setIsPlusModalOpen(false)} 
+      <PlusModal
+        isOpen={isPlusModalOpen}
+        onClose={() => setIsPlusModalOpen(false)}
       />
 
       <FriendsModal isOpen={isFriendsModalOpen} onClose={() => setIsFriendsModalOpen(false)} />
