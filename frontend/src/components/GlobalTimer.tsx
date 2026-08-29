@@ -102,7 +102,7 @@ export function GlobalTimer() {
         );
 
         // Save to history (stopwatch sessions are not saved as pomodoro history)
-        if (mode !== 'stopwatch') {
+        if ((mode as string) !== 'stopwatch') {
           addSession({
             type: mode as 'pomodoro' | 'short-break' | 'long-break',
             duration:

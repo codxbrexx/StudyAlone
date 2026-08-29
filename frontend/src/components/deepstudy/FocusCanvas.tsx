@@ -39,13 +39,14 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   onLogout,
 }) => {
   // Stores
-  const { mode, setMode, setTimeLeft, setTotalDuration, setIsActive, timeLeft, isActive, toggleTimer, tick, selectedTag, setSelectedTag, activeTaskTitle, setActiveTaskTitle, addTime, subtractTime } = useTimerStore();
+  const { mode, setMode, setTimeLeft, setTotalDuration, setIsActive, timeLeft, isActive, toggleTimer, tick, selectedTag, setSelectedTag, activeTaskTitle, setActiveTaskTitle, addTime, subtractTime, fetchUserTags } = useTimerStore();
   const { tasks, fetchTasks } = useTaskStore();
   const activeRoom = useRoomStore((s) => s.activeRoom);
 
-  // Fetch tasks on mount
+  // Fetch tasks and user tags on mount
   useEffect(() => {
     fetchTasks();
+    fetchUserTags();
   }, []);
 
   // Sync active task title with top uncompleted task if none selected
@@ -116,8 +117,6 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const seconds = timeLeft % 60;
   const formattedTime = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 
-  const tagsList = ['Study', 'Coding', 'Reading', 'Design', 'Writing', 'Deep Work'];
-
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-black font-sans text-white select-none">
       <BackgroundRenderer
@@ -173,7 +172,6 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
             mode={mode}
             formattedTime={formattedTime}
             selectedTag={selectedTag}
-            tagsList={tagsList}
             activeTaskTitle={activeTaskTitle}
             isActive={isActive}
             setSelectedTag={setSelectedTag}

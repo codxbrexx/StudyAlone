@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Tag, Flag, Timer as TimerIcon, PictureInPicture2, Sliders } from 'lucide-react';
+import { Tag, Flag, PictureInPicture2, Sliders, Plus, Trash2 } from 'lucide-react';
+import { useTimerStore } from '@/store/useTimerStore';
 import { toast } from 'sonner';
 import type { FocusScene } from '../../../styles/DeepStudyTokens';
 import { PrimaryButton } from '../PrimaryButton';
@@ -11,7 +12,6 @@ interface TimerDisplayProps {
   mode: string;
   formattedTime: string;
   selectedTag: string;
-  tagsList: string[];
   activeTaskTitle: string;
   isActive: boolean;
   setSelectedTag: (tag: string) => void;
@@ -32,7 +32,6 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
   mode,
   formattedTime,
   selectedTag,
-  tagsList,
   activeTaskTitle,
   isActive,
   setSelectedTag,
@@ -122,34 +121,101 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
     }
   };
 
+  const { userTags, addUserTag, removeUserTag } = useTimerStore();
+  const [newDropdownTag, setNewDropdownTag] = useState('');
+  const [isCreatingTagInDropdown, setIsCreatingTagInDropdown] = useState(false);
+
+  const handleCreateNewTagSubmit = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!newDropdownTag || !newDropdownTag.trim()) return;
+    const created = await addUserTag(newDropdownTag.trim());
+    if (created) {
+      toast.success(`Tag "${created.name}" created!`);
+      setNewDropdownTag('');
+      setIsCreatingTagInDropdown(false);
+      setIsTagOpen(false);
+    } else {
+      toast.error('Failed to create tag');
+    }
+  };
+
   const timerContent = (
     <div className="relative z-10 flex flex-col items-center justify-center flex-1 transition-all duration-500 ease-in-out">
       {/* Activity Tag Pill */}
       {!isMinimalDisplayMode && mode !== 'stopwatch' && (
         <div className="relative mb-4 z-50">
           <button
-            onClick={() => setIsTagOpen(!isTagOpen)}
+            onClick={() => {
+              setIsTagOpen(!isTagOpen);
+              setIsCreatingTagInDropdown(false);
+            }}
             className="flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/10 px-4 py-1.5 rounded-full text-xs font-bold text-white transition-all cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.1)]"
           >
             <Tag className="w-3.5 h-3.5 opacity-70" />
-            <span>{selectedTag}</span>
+            <span>{selectedTag || '+ Add Tag'}</span>
           </button>
 
           {/* Tag Dropdown Menu */}
           {isTagOpen && (
-            <div className="absolute top-10 left-1/2 -translate-x-1/2 w-44 bg-[#0c0c0e] border border-white/10 rounded-xl py-2 shadow-2xl z-40 text-xs">
-              {tagsList.map((tag) => (
-                <button
-                  key={tag}
-                  onClick={() => {
-                    setSelectedTag(tag);
-                    setIsTagOpen(false);
-                  }}
-                  className="w-full text-left px-4 py-1.5 text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                >
-                  {tag}
-                </button>
-              ))}
+            <div className="absolute top-10 left-1/2 -translate-x-1/2 w-52 bg-[#0c0c0e] border border-white/10 rounded-xl py-2 shadow-2xl z-40 text-xs">
+              {userTags.length === 0 && !isCreatingTagInDropdown ? (
+                <div className="px-4 py-2 text-white/50 text-center italic text-[11px]">
+                  No custom tags yet
+                </div>
+              ) : (
+                userTags.map((tag) => (
+                  <div
+                    key={tag._id}
+                    onClick={() => {
+                      setSelectedTag(tag.name);
+                      setIsTagOpen(false);
+                    }}
+                    className="flex items-center justify-between px-3 py-1.5 text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer group"
+                  >
+                    <span className="truncate font-medium">{tag.name}</span>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        removeUserTag(tag._id);
+                        toast.info(`Tag "${tag.name}" removed`);
+                      }}
+                      className="text-white/30 hover:text-red-400 p-1 transition-colors opacity-0 group-hover:opacity-100"
+                      title="Delete tag"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ))
+              )}
+
+              <div className="border-t border-white/10 pt-1.5 mt-1 px-2">
+                {isCreatingTagInDropdown ? (
+                  <form onSubmit={handleCreateNewTagSubmit} className="flex items-center gap-1.5">
+                    <input
+                      type="text"
+                      autoFocus
+                      placeholder="Tag name..."
+                      value={newDropdownTag}
+                      onChange={(e) => setNewDropdownTag(e.target.value)}
+                      className="w-full bg-white/10 border border-white/20 rounded px-2 py-1 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-white/50"
+                    />
+                    <button
+                      type="submit"
+                      className="bg-white/20 hover:bg-white/30 text-white font-bold px-2 py-1 rounded text-[11px]"
+                    >
+                      Add
+                    </button>
+                  </form>
+                ) : (
+                  <button
+                    onClick={() => setIsCreatingTagInDropdown(true)}
+                    className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 bg-white/10 hover:bg-white/20 rounded-lg text-xs font-semibold text-white transition-colors cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Add New Tag</span>
+                  </button>
+                )}
+              </div>
             </div>
           )}
         </div>

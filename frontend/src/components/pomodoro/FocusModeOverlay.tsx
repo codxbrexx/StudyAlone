@@ -11,6 +11,8 @@ import {
 } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import type { TimerMode } from '@/store/useTimerStore';
+import { useTimerStore } from '@/store/useTimerStore';
+import type { TagItem } from '@/services/tagService';
 
 interface FocusModeOverlayProps {
   mode: TimerMode;
@@ -49,6 +51,7 @@ export function FocusModeOverlay({
   setSelectedTag,
   formatTime,
 }: FocusModeOverlayProps) {
+  const userTags = useTimerStore((s) => s.userTags);
   const progress = ((totalDuration - timeLeft) / totalDuration) * 100;
 
   const r = 45;
@@ -207,14 +210,14 @@ export function FocusModeOverlay({
                 Session Tag
               </span>
               <div className="flex flex-wrap gap-2">
-                {['Study', 'Work', 'Code', 'Write', 'Read'].map((tag) => (
+                {userTags.map((tag: TagItem) => (
                   <Badge
-                    key={tag}
-                    variant={selectedTag === tag ? 'default' : 'outline'}
-                    onClick={() => setSelectedTag(tag)}
-                    className={`px-4 py-1.5 cursor-pointer text-sm font-normal rounded-full transition-all border duration-300 ${selectedTag === tag ? 'bg-primary text-primary-foreground border-purple-500 hover:text-purple-500' : 'border-border hover:border-primary/50 hover:text-primary hover:bg-primary/5 text-muted-foreground'}`}
+                    key={tag._id}
+                    variant={selectedTag === tag.name ? 'default' : 'outline'}
+                    onClick={() => setSelectedTag(tag.name)}
+                    className={`px-4 py-1.5 cursor-pointer text-sm font-normal rounded-full transition-all border duration-300 ${selectedTag === tag.name ? 'bg-primary text-primary-foreground border-purple-500 hover:text-purple-500' : 'border-border hover:border-primary/50 hover:text-primary hover:bg-primary/5 text-muted-foreground'}`}
                   >
-                    {tag}
+                    {tag.name}
                   </Badge>
                 ))}
               </div>
