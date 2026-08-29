@@ -1,0 +1,147 @@
+import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Lamp, Radio, Flame, Trophy, Activity, BarChart2, Video } from 'lucide-react';
+import { IconButton } from '../IconButton';
+import { toast } from 'sonner';
+
+interface TopUtilityBarProps {
+  isMinimalDisplayMode: boolean;
+  isClockedIn: boolean;
+  setIsClockedIn: (val: boolean) => void;
+  isStreakPopoverOpen: boolean;
+  setIsStreakPopoverOpen: (val: boolean) => void;
+  isActivitiesModalOpen: boolean;
+  setIsActivitiesModalOpen: (val: boolean) => void;
+  isLeaderboardOpen: boolean;
+  setIsLeaderboardOpen: (val: boolean) => void;
+  isFocusRoomsModalOpen: boolean;
+  setIsFocusRoomsModalOpen: (val: boolean) => void;
+  userName: string;
+  setIsProfilePanelOpen: (val: boolean) => void;
+}
+
+export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
+  isMinimalDisplayMode,
+  isClockedIn,
+  setIsClockedIn,
+  isStreakPopoverOpen,
+  setIsStreakPopoverOpen,
+  isActivitiesModalOpen,
+  setIsActivitiesModalOpen,
+  isLeaderboardOpen,
+  setIsLeaderboardOpen,
+  isFocusRoomsModalOpen,
+  setIsFocusRoomsModalOpen,
+  userName,
+  setIsProfilePanelOpen,
+}) => {
+  if (isMinimalDisplayMode) return null;
+
+  return (
+    <header className="relative z-30 flex items-center justify-between px-8 py-6">
+      {/* Top-Left Branding & Status */}
+      <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2.5 font-bold tracking-tight text-xl text-white drop-shadow-md">
+          <Lamp className="w-6 h-6 text-white/90" />
+          <span>DeepStudy</span>
+        </div>
+
+        {/* Deep Focus Dark Pill */}
+        <div className="flex items-center gap-1.5 bg-black/35 border border-white/10 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-xs backdrop-blur-md">
+          <Radio className="w-3.5 h-3.5 text-white/80" />
+          <span>Deep Focus</span>
+        </div>
+
+        {/* Clock In / Clock Out Pill */}
+        <button
+          onClick={() => {
+            setIsClockedIn(!isClockedIn);
+            if (!isClockedIn) {
+              toast.success('Clocked in! Focus session logged.');
+            } else {
+              toast.info('Clocked out. Session saved!');
+            }
+          }}
+          className={`flex items-center gap-2 text-xs font-semibold px-3.5 py-1 rounded-full shadow-xs backdrop-blur-md transition-all cursor-pointer ${
+            isClockedIn
+              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 ring-1 ring-emerald-500/30'
+              : 'bg-black/35 hover:bg-black/55 text-white/70 hover:text-white border border-white/10'
+          }`}
+        >
+          <span className={`w-2 h-2 rounded-full ${isClockedIn ? 'bg-emerald-400 animate-pulse' : 'bg-white/40'}`} />
+          <span>{isClockedIn ? 'Clocked In' : 'Clock In'}</span>
+        </button>
+      </div>
+
+      {/* Top-Right Utility Cluster */}
+      <div className="flex items-center gap-2 relative">
+        {/* Streak pill button */}
+        <button
+          onClick={() => setIsStreakPopoverOpen(!isStreakPopoverOpen)}
+          className="h-9 flex items-center gap-1.5 bg-black/35 hover:bg-black/55 border border-white/10 px-3 rounded-xl text-xs font-semibold text-white backdrop-blur-md transition-colors cursor-pointer"
+        >
+          <Flame className="w-3.5 h-3.5 text-white fill-white/20" />
+          <span>1</span>
+        </button>
+
+        {/* Floating Streak Popover Card */}
+        <AnimatePresence>
+          {isStreakPopoverOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.96 }}
+              transition={{ duration: 0.15 }}
+              className="fixed top-16 right-52 z-50 w-64 bg-[#2b3136]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-5 text-white shadow-2xl select-none font-sans space-y-3"
+            >
+              <p className="text-xs font-semibold text-white/70">You are on</p>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-4xl font-extrabold text-white tracking-tight">1</h3>
+                  <p className="text-xs text-white/60 font-medium">streak day</p>
+                </div>
+                <Flame className="w-12 h-12 text-amber-500 fill-amber-500 drop-shadow-md" />
+              </div>
+
+              <div className="bg-[#21262a] border border-white/5 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold mt-2">
+                <span className="text-white/70">Best Streak</span>
+                <div className="flex items-center gap-1.5 text-white">
+                  <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                  <span>1 day</span>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <IconButton
+          icon={<Activity className="w-4 h-4 text-white/80" />}
+          label="Activities"
+          isActive={isActivitiesModalOpen}
+          onClick={() => setIsActivitiesModalOpen(true)}
+        />
+
+        <IconButton
+          icon={<BarChart2 className="w-4 h-4 text-white/80" />}
+          label="Leaderboard"
+          isActive={isLeaderboardOpen}
+          onClick={() => setIsLeaderboardOpen(true)}
+        />
+
+        <IconButton
+          icon={<Video className="w-4 h-4 text-white/80" />}
+          label="Focus Rooms"
+          isActive={isFocusRoomsModalOpen}
+          onClick={() => setIsFocusRoomsModalOpen(true)}
+        />
+
+        <button
+          onClick={() => setIsProfilePanelOpen(true)}
+          className="h-9 flex items-center gap-2 bg-black/35 hover:bg-black/55 border border-white/10 px-3.5 rounded-xl text-xs font-semibold text-white backdrop-blur-md transition-colors cursor-pointer"
+        >
+          <span>{userName}</span>
+        </button>
+      </div>
+    </header>
+  );
+};
