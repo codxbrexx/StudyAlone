@@ -41,7 +41,7 @@ export const useTimerStore = create<TimerState>((set) => ({
   totalDuration: DEFAULT_DURATIONS['pomodoro'],
   selectedTag: 'Study',
   selectedTaskId: 'none',
-  activeTaskTitle: 'bncvg',
+  activeTaskTitle: '',
   lastSessionId: undefined,
 
   setSelectedTag: (tag) => set({ selectedTag: tag }),

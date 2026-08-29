@@ -20,6 +20,8 @@ import { CalendarModal } from './CalendarModal';
 import { TaskModal } from './TaskModal';
 import { FocusRoomsModal } from './FocusRoomsModal';
 import { RealTimeClockModal } from './RealTimeClockModal';
+import { WeatherOverlay } from './WeatherOverlay';
+import { PlusModal } from './PlusModal';
 import { ActiveRoomWidget } from '../rooms/ActiveRoomWidget';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -108,6 +110,9 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const [isRainSoundPlaying, setIsRainSoundPlaying] = useState<boolean>(false);
   const [isStreakPopoverOpen, setIsStreakPopoverOpen] = useState<boolean>(false);
   const [isClockedIn, setIsClockedIn] = useState<boolean>(false);
+  const [selectedWeather, setSelectedWeather] = useState<string>('none');
+  const [isPlusModalOpen, setIsPlusModalOpen] = useState<boolean>(false);
+  const [sceneBlur, setSceneBlur] = useState<number>(0);
   const [isMinimalDisplayMode, setIsMinimalDisplayMode] = useState<boolean>(false);
   const [isRealTimeMode, setIsRealTimeMode] = useState<boolean>(false);
   const [currentTime, setCurrentTime] = useState<Date>(new Date());
@@ -142,14 +147,43 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
 
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-black font-sans text-white select-none">
-      {/* Background Focus Scene Image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center transition-all duration-700 ease-in-out"
-        style={{
-          backgroundImage: `url(${currentScene.src})`,
-          filter: `brightness(${sceneBrightness}%)`,
-        }}
-      />
+      {/* Background Focus Scene (Motion Video or Still Image) */}
+      {currentScene.type === 'motion' && currentScene.src.endsWith('.mp4') ? (
+        <div className="absolute inset-0 overflow-hidden">
+          <div
+            className="absolute inset-0 bg-cover bg-center transition-all duration-700 ease-in-out scale-105"
+            style={{
+              backgroundImage: `url(${currentScene.thumbnail || currentScene.src})`,
+              filter: `brightness(${sceneBrightness}%) blur(${sceneBlur}px)`,
+            }}
+          />
+          <video
+            key={currentScene.id}
+            src={currentScene.src}
+            autoPlay
+            loop
+            muted
+            playsInline
+            onCanPlay={(e) => {
+              e.currentTarget.play().catch(() => {});
+            }}
+            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out"
+            style={{ filter: `brightness(${sceneBrightness}%) blur(${sceneBlur}px)` }}
+          />
+        </div>
+      ) : (
+        <div
+          key={currentScene.id}
+          className="absolute inset-0 bg-cover bg-center transition-all duration-700 ease-in-out"
+          style={{
+            backgroundImage: `url(${currentScene.src})`,
+            filter: `brightness(${sceneBrightness}%) blur(${sceneBlur}px)`,
+          }}
+        />
+      )}
+
+      {/* Weather Effect Canvas Overlay */}
+      <WeatherOverlay type={selectedWeather} />
 
       {/* Dim Overlay */}
       <div className="absolute inset-0 bg-black/20" />
@@ -450,7 +484,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
                 className="flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-white bg-white/5 hover:bg-white/15 px-4 py-1.5 rounded-full border border-white/10 backdrop-blur-md transition-colors cursor-pointer"
               >
                 <Flag className="w-3.5 h-3.5 text-white/70" />
-                <span>{activeTaskTitle || 'bncvg'}</span>
+                <span>{activeTaskTitle}</span>
               </div>
             )}
 
@@ -616,6 +650,19 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         onSelectScene={setCurrentScene}
         sceneBrightness={sceneBrightness}
         onChangeBrightness={setSceneBrightness}
+        sceneBlur={sceneBlur}
+        onChangeBlur={setSceneBlur}
+        selectedWeather={selectedWeather}
+        onSelectWeather={setSelectedWeather}
+        onOpenPlusModal={() => {
+          setIsScenePickerOpen(false);
+          setIsPlusModalOpen(true);
+        }}
+      />
+
+      <PlusModal 
+        isOpen={isPlusModalOpen} 
+        onClose={() => setIsPlusModalOpen(false)} 
       />
 
       <FriendsModal isOpen={isFriendsModalOpen} onClose={() => setIsFriendsModalOpen(false)} />
@@ -623,6 +670,16 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
       <ActivitiesSummaryModal
         isOpen={isActivitiesModalOpen}
         onClose={() => setIsActivitiesModalOpen(false)}
+        isClockedIn={isClockedIn}
+        onToggleClockIn={() => {
+          const nextState = !isClockedIn;
+          setIsClockedIn(nextState);
+          if (nextState) {
+            toast.success('Clocked in! Focus session logged.');
+          } else {
+            toast.info('Clocked out. Session saved!');
+          }
+        }}
       />
 
       <LeaderboardModal isOpen={isLeaderboardOpen} onClose={() => setIsLeaderboardOpen(false)} />

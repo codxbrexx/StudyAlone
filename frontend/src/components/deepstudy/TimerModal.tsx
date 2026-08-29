@@ -218,7 +218,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
                 }}
                 className="underline hover:text-white"
               >
-                studyfoc.us extension
+               DeepStudy  extension
               </a>
             </p>
           </div>
