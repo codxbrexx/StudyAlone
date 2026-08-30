@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Star, Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 import { useLeaderboardStore } from '@/store/useLeaderboardStore';
 import type { LeaderboardUser } from '@/store/useLeaderboardStore';
+import { useAuth } from '@/context/AuthContext';
 
 interface GiftItem {
   id: string;
@@ -100,21 +102,28 @@ export const SendGiftModal: React.FC<SendGiftModalProps> = ({
   onClose,
 }) => {
   const { sendGift } = useLeaderboardStore();
-  const [userCoins, setUserCoins] = useState(10);
+  const { user, updateUser } = useAuth();
+  const userCoins = user?.points ?? 0;
   const [sendingGiftId, setSendingGiftId] = useState<string | null>(null);
 
   if (!isOpen || !targetUser) return null;
 
   const handleSelectGift = async (gift: GiftItem) => {
     if (userCoins < gift.cost) {
-      alert("You don't have enough coins!");
+      toast.error("You don't have enough coins to send this gift!");
       return;
     }
 
     setSendingGiftId(gift.id);
     try {
-      await sendGift(targetUser.userId, targetUser.name);
-      setUserCoins((prev) => Math.max(0, prev - gift.cost));
+      await sendGift(targetUser.userId, targetUser.name, {
+        giftId: gift.id,
+        giftName: gift.name,
+        emoji: gift.emoji || '',
+        cost: gift.cost,
+      });
+      // Optimistically deduct coins from local user state
+      updateUser({ points: Math.max(0, userCoins - gift.cost) });
       setTimeout(() => {
         setSendingGiftId(null);
         onClose();

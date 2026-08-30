@@ -11,10 +11,14 @@ interface User {
   name: string;
   email: string;
   picture?: string;
+  bio?: string;
+  country?: string;
+  countryFlag?: string;
   isGuest?: boolean;
   role?: 'admin' | 'user';
   points?: number;
   badges?: string[];
+  streak?: number;
 }
 
 interface AuthContextType {
@@ -49,22 +53,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const checkAuth = async () => {
       const isGuest = localStorage.getItem('isGuest') === 'true';
-      const hasAuthFlag = localStorage.getItem('isAuthenticated') === 'true';
-
-      if (!hasAuthFlag && !isGuest) {
-        setIsLoading(false);
-        return;
-      }
 
       try {
         const { data } = await api.get('/auth/profile');
         if (!isGuest) localStorage.setItem('isAuthenticated', 'true');
 
-        // DEV: Grant admin role to specific email for testing
-        if (data.email === 'adminali@gmail.com') {
-          data.role = 'admin';
-        }
-
+        // Role is trusted from backend only — never assigned client-side
         // Merge with local changes if present
         const savedUserRaw = localStorage.getItem('local_user_data');
         let mergedUser = data;
@@ -92,7 +86,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           useHistoryStore.getState().fetchHistory().catch(() => {}),
         ]);
       } catch {
-        if (isGuest || hasAuthFlag) {
+        if (isGuest || localStorage.getItem('isAuthenticated') === 'true') {
           const savedId = localStorage.getItem('guest_id') || 'local-user';
           const savedUserRaw = localStorage.getItem('local_user_data');
           let fallbackUser: User = {

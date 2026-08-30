@@ -1,8 +1,6 @@
 import {
   LayoutDashboard,
-  Timer,
   BarChart2,
-  Clock,
   Calendar as CalendarIcon,
   Music,
   ShieldCheck,
@@ -30,14 +28,12 @@ interface SidebarProps {
 
 const MENU_ITEMS = [
   { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { path: '/pomodoro', label: 'Pomodoro', icon: Timer },
+  { path: '/tasks', label: 'Tasks', icon: StickyNote },
   { path: '/rooms', label: 'Focus Rooms', icon: Users },
   { path: '/leaderboard', label: 'Leaderboards', icon: Trophy },
-  { path: '/clock', label: 'Clock In/Out', icon: Clock },
-  { path: '/notes', label: 'Notes', icon: StickyNote },
-  { path: '/study', label: 'Study AI', icon: BookOpen },
   { path: '/analytics', label: 'Analytics', icon: BarChart2 },
   { path: '/calendar', label: 'Calendar', icon: CalendarIcon },
+  { path: '/study', label: 'Study AI', icon: BookOpen },
   { path: '/spotify', label: 'Spotify', icon: Music },
 ];
 

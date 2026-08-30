@@ -74,6 +74,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
   useEffect(() => {
     if (isOpen && user) {
+      setProfileData(null);
       fetchUserProfile(user.userId);
     }
   }, [isOpen, user]);
@@ -87,40 +88,30 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
         setProfileData(res.data.data);
         setIsFriend(!!res.data.data.isFriend);
       }
-    } catch (err) {
-      // Fallback data matching reference screenshots
-      const fallbackProfile: UserProfileData = {
-        userId: user?.userId || 'u_default',
-        name: user?.name || 'Nikhitha N',
+    } catch {
+      // Use minimal data from the leaderboard row prop; do not fabricate stats
+      setProfileData({
+        userId: user?.userId || '',
+        name: user?.name || '',
         avatar: user?.avatar || user?.picture || '',
-        bio: user?.bio || 'Focusing on deep work & growth',
-        flag: user?.flag || '🇮🇳',
-        level: 19,
-        currentXp: 4820,
-        nextLevelXp: 4847,
-        xpToNext: 127,
+        bio: user?.bio || '',
+        flag: user?.flag || '',
+        level: 0,
+        currentXp: 0,
+        nextLevelXp: 100,
+        xpToNext: 100,
         isFriend: false,
         stats: {
-          currentStreak: 8,
-          bestStreak: 8,
-          totalHours: '90h 25m',
-          pomodorosCompleted: 148,
-          thisWeekPomodoros: 44,
-          dailyAverage: '2h 27m',
+          currentStreak: 0,
+          bestStreak: 0,
+          totalHours: '—',
+          pomodorosCompleted: 0,
+          thisWeekPomodoros: 0,
+          dailyAverage: '—',
         },
-        giftsCount: user?.gifts || 1,
-        receivedGifts: [
-          {
-            giftId: 'pizza',
-            giftName: 'Pizza',
-            emoji: '🍕',
-            cost: 1,
-            senderName: 'arish',
-            bgColor: 'bg-[#ffd166]',
-          },
-        ],
-      };
-      setProfileData(fallbackProfile);
+        giftsCount: user?.gifts || 0,
+        receivedGifts: [],
+      });
       setIsFriend(false);
     }
   };
@@ -166,31 +157,22 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
     .substring(0, 2)
     .toUpperCase();
 
-  const level = profileData?.level || 19;
-  const currentXp = profileData?.currentXp || 4820;
-  const nextLevelXp = profileData?.nextLevelXp || 4847;
-  const xpToNext = profileData?.xpToNext || 127;
-  const progressPercent = Math.min(100, Math.max(5, (currentXp / nextLevelXp) * 100));
+  const level = profileData?.level ?? 0;
+  const currentXp = profileData?.currentXp ?? 0;
+  const nextLevelXp = profileData?.nextLevelXp ?? 100;
+  const xpToNext = profileData?.xpToNext ?? 100;
+  const progressPercent = nextLevelXp > 0 ? Math.min(100, Math.max(0, (currentXp / nextLevelXp) * 100)) : 0;
 
   const stats = profileData?.stats || {
-    currentStreak: 8,
-    bestStreak: 8,
-    totalHours: '90h 25m',
-    pomodorosCompleted: 148,
-    thisWeekPomodoros: 44,
-    dailyAverage: '2h 27m',
+    currentStreak: 0,
+    bestStreak: 0,
+    totalHours: '—',
+    pomodorosCompleted: 0,
+    thisWeekPomodoros: 0,
+    dailyAverage: '—',
   };
 
-  const giftsList = profileData?.receivedGifts || [
-    {
-      giftId: 'pizza',
-      giftName: 'Pizza',
-      emoji: '🍕',
-      cost: 1,
-      senderName: 'arish',
-      bgColor: 'bg-[#ffd166]',
-    },
-  ];
+  const giftsList = profileData?.receivedGifts || [];
 
   return (
     <AnimatePresence>

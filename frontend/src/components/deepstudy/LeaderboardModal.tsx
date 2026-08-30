@@ -18,6 +18,7 @@ import { useLeaderboardStore } from '@/store/useLeaderboardStore';
 import type { Trend, LeaderboardUser } from '@/store/useLeaderboardStore';
 import { SendGiftModal } from './SendGiftModal';
 import { UserProfileModal } from './UserProfileModal';
+import { useAuth } from '@/context/AuthContext';
 
 interface LeaderboardModalProps {
   isOpen: boolean;
@@ -57,23 +58,18 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
 
   if (!isOpen) return null;
 
-  // Smooth rankings filter depending on scope (Global vs Friends)
-  const displayedRankings =
-    scope === 'friends'
-      ? storeRankings.filter((u) => (u.gifts && u.gifts > 0) || u.trend === 'up').length > 0
-        ? storeRankings.filter((u) => (u.gifts && u.gifts > 0) || u.trend === 'up')
-        : storeRankings.slice(0, 3)
-      : storeRankings;
+  const { user } = useAuth();
+  const displayedRankings = storeRankings;
 
-  const currentUserPosition: LeaderboardUser = storeUserRank || {
-    rank: 8,
-    userId: 'current_user',
-    name: 'Md Mozammil Ali',
-    avatar: 'https://github.com/shadcn.png',
-    focusedTime: '3h 15m',
+  const currentUserPosition: LeaderboardUser | null = storeUserRank || (user ? {
+    rank: 0,
+    userId: (user as any)._id || (user as any).userId || 'current_user',
+    name: user.name || 'User',
+    avatar: user.picture || 'https://github.com/shadcn.png',
+    focusedTime: '0h 0m',
     gifts: 0,
     trend: 'neutral',
-  };
+  } : null);
 
   const formatDateDisplay = () => {
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -300,36 +296,38 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
             </div>
 
             {/* Sticky Current User Row Footer Bar */}
-            <div
-              onClick={() => setSelectedProfileUser(currentUserPosition)}
-              className="mt-2 bg-[#1a1d24] border border-white/10 hover:border-white/20 rounded-2xl p-3 flex items-center justify-between text-xs font-bold text-white shadow-xl cursor-pointer group/me transition-all"
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-white/60 pl-2 font-black">{currentUserPosition.rank}</span>
-                <img
-                  src={currentUserPosition.avatar || currentUserPosition.picture || 'https://github.com/shadcn.png'}
-                  alt={currentUserPosition.name}
-                  className="w-8 h-8 rounded-full object-cover ring-2 ring-white/20 group-hover/me:ring-emerald-400/50"
-                />
-                <span className="text-white font-bold group-hover/me:text-emerald-400 transition-colors">
-                  {currentUserPosition.name}
-                </span>
+            {currentUserPosition && (
+              <div
+                onClick={() => setSelectedProfileUser(currentUserPosition)}
+                className="mt-2 bg-[#1a1d24] border border-white/10 hover:border-white/20 rounded-2xl p-3 flex items-center justify-between text-xs font-bold text-white shadow-xl cursor-pointer group/me transition-all"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="text-white/60 pl-2 font-black">{currentUserPosition.rank || '-'}</span>
+                  <img
+                    src={currentUserPosition.avatar || currentUserPosition.picture || 'https://github.com/shadcn.png'}
+                    alt={currentUserPosition.name}
+                    className="w-8 h-8 rounded-full object-cover ring-2 ring-white/20 group-hover/me:ring-emerald-400/50"
+                  />
+                  <span className="text-white font-bold group-hover/me:text-emerald-400 transition-colors">
+                    {currentUserPosition.name}
+                  </span>
+                </div>
+                <div className="flex items-center gap-4 pr-2 font-bold">
+                  <span>{currentUserPosition.focusedTime}</span>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setGiftTargetUser(currentUserPosition);
+                    }}
+                    className="flex items-center gap-1 hover:text-amber-400 transition-colors cursor-pointer"
+                  >
+                    <Gift className="w-4 h-4 text-amber-400" />
+                    {currentUserPosition.gifts ? <span>{currentUserPosition.gifts}</span> : null}
+                  </button>
+                </div>
               </div>
-              <div className="flex items-center gap-4 pr-2 font-bold">
-                <span>{currentUserPosition.focusedTime}</span>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setGiftTargetUser(currentUserPosition);
-                  }}
-                  className="flex items-center gap-1 hover:text-amber-400 transition-colors cursor-pointer"
-                >
-                  <Gift className="w-4 h-4 text-amber-400" />
-                  {currentUserPosition.gifts ? <span>{currentUserPosition.gifts}</span> : null}
-                </button>
-              </div>
-            </div>
+            )}
           </motion.div>
 
           {/* Leaderboard Rules Modal Popup */}

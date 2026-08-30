@@ -6,6 +6,18 @@ interface WeatherOverlayProps {
   type: WeatherType | string;
 }
 
+interface WeatherParticle {
+  x: number;
+  y: number;
+  length: number;
+  speed: number;
+  radius: number;
+  angle: number;
+  rotationSpeed: number;
+  opacity: number;
+  color: string;
+}
+
 export const WeatherOverlay: React.FC<WeatherOverlayProps> = ({ type }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -31,7 +43,7 @@ export const WeatherOverlay: React.FC<WeatherOverlayProps> = ({ type }) => {
     window.addEventListener('resize', handleResize);
 
     // Particle definitions based on weather type
-    const particles: any[] = [];
+    const particles: WeatherParticle[] = [];
     const count = type === 'heavy-rain' ? 180 : type === 'rain' ? 100 : 50;
 
     for (let i = 0; i < count; i++) {

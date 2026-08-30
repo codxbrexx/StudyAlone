@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { toast } from 'sonner';
 import { useTimerStore } from '../../store/useTimerStore';
 import { useTaskStore } from '../../store/useTaskStore';
+import { useHistoryStore } from '../../store/useHistoryStore';
 import { DEFAULT_FOCUS_SCENES, type FocusScene } from '../../styles/DeepStudyTokens';
 import { TimerModal } from './TimerModal';
 import { MediaPanel } from './MediaPanel';
@@ -46,6 +45,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   // Stores
   const { mode, setMode, setTimeLeft, setTotalDuration, setIsActive, timeLeft, isActive, toggleTimer, tick, selectedTag, setSelectedTag, activeTaskTitle, setActiveTaskTitle, addTime, subtractTime, fetchUserTags } = useTimerStore();
   const { tasks, fetchTasks } = useTaskStore();
+  const { clockEntries, addClockEntry, updateClockEntry } = useHistoryStore();
+  const { user, updateUser } = useAuth();
   const activeRoom = useRoomStore((s) => s.activeRoom);
 
   // Fetch tasks and user tags on mount
@@ -64,7 +65,6 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
     }
   }, [tasks, activeTaskTitle]);
 
-  const navigate = useNavigate();
   // Local state for active overlays
   const [currentScene, setCurrentScene] = useState<FocusScene>(DEFAULT_FOCUS_SCENES[0]);
 
@@ -89,13 +89,13 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const [isRainSoundPlaying, setIsRainSoundPlaying] = useState<boolean>(false);
   const [isWhiteNoisesOpen, setIsWhiteNoisesOpen] = useState<boolean>(false);
   const [isStreakPopoverOpen, setIsStreakPopoverOpen] = useState<boolean>(false);
-  const [isClockedIn, setIsClockedIn] = useState<boolean>(false);
+  const isClockedIn = clockEntries.some((e) => !e.clockOut);
+  const activeClock = clockEntries.find((e) => !e.clockOut);
   const [selectedWeather, setSelectedWeather] = useState<string>('none');
   const [isPlusModalOpen, setIsPlusModalOpen] = useState<boolean>(false);
   const [isOwnProfileModalOpen, setIsOwnProfileModalOpen] = useState<boolean>(false);
   const [isEditProfileModalOpen, setIsEditProfileModalOpen] = useState<boolean>(false);
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState<boolean>(false);
-  const { user } = useAuth();
   const [sceneBlur, setSceneBlur] = useState<number>(0);
   const [isMinimalDisplayMode] = useState<boolean>(false);
   const [isRealTimeMode, setIsRealTimeMode] = useState<boolean>(false);
@@ -149,7 +149,6 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         userName={userName}
         setIsProfilePanelOpen={setIsProfilePanelOpen}
         isClockedIn={isClockedIn}
-        setIsClockedIn={setIsClockedIn}
         onOpenOwnProfile={() => setIsOwnProfileModalOpen(true)}
         onOpenSettings={() => setIsSettingsModalOpen(true)}
       />
@@ -252,7 +251,6 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         isDeepFocus={isDeepFocus}
         onToggleDeepFocus={setIsDeepFocus}
         isClockedIn={isClockedIn}
-        setIsClockedIn={setIsClockedIn}
       />
 
       <CalendarModal
@@ -300,13 +298,25 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         isOpen={isActivitiesModalOpen}
         onClose={() => setIsActivitiesModalOpen(false)}
         isClockedIn={isClockedIn}
-        onToggleClockIn={() => {
-          const nextState = !isClockedIn;
-          setIsClockedIn(nextState);
-          if (nextState) {
-            toast.success('Clocked in! Focus session logged.');
-          } else {
-            toast.info('Clocked out. Session saved!');
+        onToggleClockIn={async () => {
+          if (!isClockedIn) {
+            // Clock In — call backend
+            try {
+              await addClockEntry({
+                clockIn: new Date(),
+                date: new Date().toLocaleDateString('en-CA'),
+                breakTime: 0,
+              });
+            } catch {
+              // toast already handled inside addClockEntry
+            }
+          } else if (activeClock) {
+            // Clock Out — call backend
+            try {
+              await updateClockEntry(activeClock.id, { clockOut: new Date(), breakTime: 0 });
+            } catch {
+              // toast already handled inside updateClockEntry
+            }
           }
         }}
       />
@@ -347,7 +357,10 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
       <ProfilePanel
         isOpen={isProfilePanelOpen}
         onClose={() => setIsProfilePanelOpen(false)}
-        user={{ name: userName, about: '', roomHandle: 'study-nest-8750-ve7' }}
+        user={{ name: userName, about: user?.bio || '', roomHandle: 'study-nest-8750-ve7' }}
+        onSave={(data) => {
+          updateUser({ name: data.name, bio: data.about });
+        }}
       />
 
       <AccountMenu
@@ -360,7 +373,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         }}
         onOpenFriends={() => setIsFriendsModalOpen(true)}
         onOpenCalendar={() => setIsCalendarModalOpen(true)}
-        onOpenSettings={() => navigate('/settings')}
+        onOpenSettings={() => setIsSettingsModalOpen(true)}
         onLogout={onLogout}
       />
 

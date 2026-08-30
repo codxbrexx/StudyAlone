@@ -120,7 +120,7 @@ interface LeaderboardState {
   navigateDate: (direction: 'prev' | 'next') => void;
   setIsRulesModalOpen: (isOpen: boolean) => void;
   fetchLeaderboard: () => Promise<void>;
-  sendGift: (targetUserId: string, targetUserName: string) => Promise<void>;
+  sendGift: (targetUserId: string, targetUserName: string, giftPayload?: { giftId: string; giftName: string; emoji: string; cost: number }) => Promise<void>;
 }
 
 export const useLeaderboardStore = create<LeaderboardState>((set, get) => ({
@@ -222,8 +222,8 @@ export const useLeaderboardStore = create<LeaderboardState>((set, get) => ({
     }
   },
 
-  sendGift: async (targetUserId: string, targetUserName: string) => {
-    // Instant optimistic update in Zustand store rankings & userRank
+  sendGift: async (targetUserId, targetUserName, giftPayload) => {
+    // Optimistic UI update
     set((state) => ({
       rankings: state.rankings.map((user) =>
         user.userId === targetUserId
@@ -236,16 +236,23 @@ export const useLeaderboardStore = create<LeaderboardState>((set, get) => ({
           : state.userRank,
     }));
 
-    toast.success(`🎁 Sent gift to ${targetUserName}!`);
+    toast.success(`🎁 Sent ${giftPayload?.giftName || 'gift'} to ${targetUserName}!`);
 
     try {
       await axios.post(
         '/api/leaderboard/gift',
-        { receiverId: targetUserId },
+        {
+          receiverId: targetUserId,
+          giftId: giftPayload?.giftId,
+          giftName: giftPayload?.giftName,
+          emoji: giftPayload?.emoji,
+          cost: giftPayload?.cost ?? 1,
+        },
         { withCredentials: true }
       );
     } catch (err: any) {
-      console.log('Optimistic gift increment applied for:', targetUserName);
+      // Optimistic update already applied — silently handle failure
+      console.error('Gift API error:', err?.response?.data?.message || err.message);
     }
   },
 }));

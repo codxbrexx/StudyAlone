@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Check, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { toast } from 'sonner';
 
 interface PlusModalProps {
   isOpen: boolean;
@@ -10,8 +11,23 @@ interface PlusModalProps {
 export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('yearly');
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
+  const [isSubscribing, setIsSubscribing] = useState<string | null>(null);
 
   if (!isOpen) return null;
+
+  const handleSubscribe = async (plan: 'plus' | 'premium') => {
+    setIsSubscribing(plan);
+    // Payment not yet integrated — show clear messaging and contact option
+    await new Promise((r) => setTimeout(r, 600));
+    const price = plan === 'plus'
+      ? (billingCycle === 'yearly' ? '$9.99/yr' : '$1.99/mo')
+      : (billingCycle === 'yearly' ? '$19.99/yr' : '$3.99/mo');
+    toast.info(
+      `🚀 ${plan === 'plus' ? 'Plus' : 'Premium'} (${price}) — Payment coming soon! Email us at support@deepstudy.app to get early access.`,
+      { duration: 6000 }
+    );
+    setIsSubscribing(null);
+  };
 
   const faqs = [
     {
@@ -20,11 +36,11 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
     },
     {
       question: 'What payment methods do you accept?',
-      answer: 'We accept credit cards, Apple Pay, and Google Pay.',
+      answer: 'We accept major credit and debit cards. More payment methods coming soon.',
     },
     {
       question: 'How do I cancel?',
-      answer: "Go to Edit Profile → scroll down → click 'Open Portal'.",
+      answer: 'Email support@deepstudy.app and we will process your cancellation within 24 hours.',
     },
     {
       question: 'Can I switch between plans?',
@@ -44,7 +60,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
     },
     {
       question: 'Do you offer student discounts?',
-      answer: 'Yes, we offer a 50% discount for students. Please contact our support team with your .edu email address to claim it.',
+      answer: 'Yes, we offer a 50% discount for students. Contact support@deepstudy.app with your .edu email to claim it.',
     },
   ];
 
@@ -148,6 +164,13 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
                   </li>
                 ))}
               </ul>
+              <button
+                onClick={() => handleSubscribe('plus')}
+                disabled={isSubscribing === 'plus'}
+                className="mt-6 w-full py-3 rounded-xl bg-[#FFB800] hover:bg-[#e6a600] text-black font-extrabold text-sm transition-all shadow-[0_0_20px_rgba(255,184,0,0.3)] hover:scale-[1.02] disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                {isSubscribing === 'plus' ? 'Processing…' : `Get Plus — ${billingCycle === 'yearly' ? '$9.99/yr' : '$1.99/mo'}`}
+              </button>
             </div>
 
             {/* Premium Plan (Pink Theme) */}
@@ -172,6 +195,13 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
                   </li>
                 ))}
               </ul>
+              <button
+                onClick={() => handleSubscribe('premium')}
+                disabled={isSubscribing === 'premium'}
+                className="mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white font-extrabold text-sm transition-all shadow-[0_0_20px_rgba(236,72,153,0.3)] hover:scale-[1.02] disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                {isSubscribing === 'premium' ? 'Processing…' : `Get Premium — ${billingCycle === 'yearly' ? '$19.99/yr' : '$3.99/mo'}`}
+              </button>
             </div>
           </div>
 
@@ -182,8 +212,12 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
               <span className="text-xl">👉</span> 
               <span>Lifetime access just <span className="font-bold text-white px-1 bg-white/10 rounded-sm">$19.99</span>. Offer ends on <span className="font-bold text-[#FFB800]">Aug 31</span>.</span>
             </div>
-            <button className="bg-white text-black font-bold px-6 py-2 rounded-lg text-sm hover:bg-white/90 hover:scale-105 transition-all shadow-[0_0_20px_rgba(255,255,255,0.3)] whitespace-nowrap z-10">
-              Get now
+            <button
+              onClick={() => handleSubscribe('plus')}
+              disabled={!!isSubscribing}
+              className="bg-white text-black font-bold px-6 py-2 rounded-lg text-sm hover:bg-white/90 hover:scale-105 transition-all shadow-[0_0_20px_rgba(255,255,255,0.3)] whitespace-nowrap z-10 disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {isSubscribing ? 'Processing…' : 'Get now'}
             </button>
           </div>
 

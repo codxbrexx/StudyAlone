@@ -11,6 +11,7 @@ export interface PomodoroSession {
   tag?: string;
   mood?: string;
   taskId?: string;
+  note?: string;
 }
 
 export interface ClockEntry {
@@ -29,6 +30,7 @@ interface HistoryState {
   fetchHistory: () => Promise<void>;
   addSession: (session: PomodoroSession) => Promise<string | undefined>;
   updateSession: (id: string, updates: Partial<PomodoroSession>) => Promise<void>;
+  deleteSession: (id: string) => Promise<void>;
 
   // Clock In/Out
   clockIn: () => Promise<void>;
@@ -165,10 +167,34 @@ export const useHistoryStore = create<HistoryState>((set) => ({
     try {
       await api.patch(`/sessions/${id}`, updates);
       set((state) => ({
-        sessions: state.sessions.map((s) => (s.id === id ? { ...s, ...updates } : s)), // In simpler implementation, this might not map fields perfectly if backend returns diff structure, but fine for mood.
+        sessions: state.sessions.map((s) => (s.id === id ? { ...s, ...updates } : s)),
       }));
     } catch (error) {
       console.error('Failed to update session', error);
+    }
+  },
+
+  deleteSession: async (id) => {
+    const isGuest = localStorage.getItem('isGuest') === 'true';
+    if (isGuest) {
+      set((state) => {
+        const updated = state.sessions.filter((s) => s.id !== id);
+        localStorage.setItem('guest-sessions', JSON.stringify(updated));
+        return { sessions: updated };
+      });
+      toast.success('Session deleted');
+      return;
+    }
+
+    try {
+      await api.delete(`/sessions/${id}`);
+      set((state) => ({
+        sessions: state.sessions.filter((s) => (s.id || (s as any)._id) !== id),
+      }));
+      toast.success('Session deleted');
+    } catch (error) {
+      console.error('Failed to delete session', error);
+      toast.error('Failed to delete session');
     }
   },
 
