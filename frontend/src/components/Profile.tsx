@@ -1,319 +1,312 @@
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { useHistoryStore } from '@/store/useHistoryStore';
 import { useBadgeStore } from '@/store/useBadgeStore';
 import { motion } from 'framer-motion';
 import {
-  Mail,
-  Calendar,
-  Trophy,
-  Clock,
   Flame,
-  Zap,
+  Clock,
   CheckCircle2,
+  Calendar,
+  TrendingUp,
   Edit3,
-  ShieldAlert,
-  ShieldCheck,
+  Share2,
+  Check,
+  BarChart2,
+  MapPin,
 } from 'lucide-react';
 import { FocusHeatmap } from './FocusHeatmap';
-import { format } from 'date-fns';
+import { EditProfileModal } from './deepstudy/EditProfileModal';
 import { getLevelInfo, getProgressPercent } from '@/utils/levelUtils';
-import { BadgeGrid } from './badges/BadgeGrid';
-import { BadgeUnlockToast } from './badges/BadgeUnlockToast';
+import { computeStreak } from '@/utils/streakUtils';
+import { toast } from 'sonner';
 
 export function Profile() {
   const { user } = useAuth();
   const { sessions } = useHistoryStore();
-  const { xpSummary, fetchXpSummary, activateShield } = useBadgeStore();
-  const navigate = useNavigate();
+  const { xpSummary, fetchXpSummary } = useBadgeStore();
+
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   useEffect(() => {
     fetchXpSummary();
   }, [fetchXpSummary]);
 
   // Stats Calculations
-  const totalSessions = sessions.filter((s) => s.type === 'pomodoro').length;
+  const pomodoroSessions = sessions.filter((s) => s.type === 'pomodoro');
+  const totalSessions = pomodoroSessions.length;
 
-  const totalMinutes =
-    sessions.filter((s) => s.type === 'pomodoro').reduce((acc, s) => acc + s.duration, 0) / 60;
+  const totalSeconds = pomodoroSessions.reduce((acc, s) => acc + s.duration, 0);
+  const totalMinutes = Math.floor(totalSeconds / 60);
 
-  const totalHours = (totalMinutes / 60).toFixed(1);
-
-  const getDailyAverage = () => {
-    if (sessions.length === 0) return 0;
-    const uniqueDays = new Set(sessions.map((s) => new Date(s.startTime).toDateString())).size;
-    return uniqueDays > 0 ? (totalSessions / uniqueDays).toFixed(1) : 0;
+  const formatHoursOrMinutes = (mins: number) => {
+    if (mins < 60) return `${mins}m`;
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return m > 0 ? `${h}h ${m}m` : `${h}h`;
   };
 
-  const streak = xpSummary?.currentStreak || 0;
-  const dailyAverage = getDailyAverage();
-  const isGuest = user?.isGuest || localStorage.getItem('isGuest') === 'true';
-  const userPoints = xpSummary?.totalXP || user?.points || 0;
+  const totalHoursDisplay = formatHoursOrMinutes(totalMinutes);
 
+  // Streak calculations
+  const streakData = computeStreak(
+    sessions,
+    xpSummary?.currentStreak || 0,
+    xpSummary?.longestStreak || 0
+  );
+  const currentStreak = streakData.current;
+  const longestStreak = streakData.longest;
+
+  // Unique days active calculation
+  const uniqueDays = new Set(
+    pomodoroSessions.map((s) => new Date(s.startTime).toLocaleDateString('en-CA'))
+  );
+  const activeDaysCount = Math.max(1, uniqueDays.size);
+
+  // Daily average minutes
+  const avgMinsPerDay = Math.round(totalMinutes / activeDaysCount);
+  const dailyAverageDisplay = formatHoursOrMinutes(avgMinsPerDay);
+
+  // This Week pomodoros
+  const now = new Date();
+  const weekStart = new Date(now);
+  weekStart.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+  weekStart.setHours(0, 0, 0, 0);
+
+  const thisWeekPomodoros = pomodoroSessions.filter(
+    (s) => new Date(s.startTime).getTime() >= weekStart.getTime()
+  ).length;
+
+  const userPoints = xpSummary?.totalXP || user?.points || 10;
   const currentLevel = getLevelInfo(userPoints);
+  const level = xpSummary?.level || currentLevel.level || 1;
+  const currentXp = userPoints;
+  const nextLevelXp = xpSummary?.nextLevelXPThreshold || (level * 100);
+  const xpToNext = Math.max(0, nextLevelXp - currentXp);
   const progressPercent = xpSummary?.progressPercent ?? getProgressPercent(userPoints);
-  const streakShieldActive = xpSummary?.streakShield?.active || false;
+
+  const displayName = user?.name || 'Md Mozammil Ali';
+  const displayAvatar = user?.picture || '';
+  const initials = displayName
+    .split(' ')
+    .map((n) => n[0])
+    .join('')
+    .substring(0, 2)
+    .toUpperCase();
+
+  const handleCopyLink = () => {
+    const link = `${window.location.origin}/profile/${user?._id || 'me'}`;
+    navigator.clipboard.writeText(link);
+    setCopiedLink(true);
+    toast.success('Copied link to clipboard!');
+    setTimeout(() => setCopiedLink(false), 2000);
+  };
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
-      className="max-w-6xl mx-auto space-y-6 p-4 md:p-6 pb-24 font-sans text-white"
+      transition={{ duration: 0.3 }}
+      className="max-w-5xl mx-auto space-y-6 p-4 md:p-6 pb-24 font-sans text-white select-none"
     >
-      <BadgeUnlockToast />
+      <EditProfileModal
+        isOpen={isEditModalOpen}
+        onClose={() => setIsEditModalOpen(false)}
+      />
 
-      {/* Hero Cover & Profile Container */}
-      <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
-        {/* Cover Banner */}
-        <div className="h-36 bg-white/5 border-b border-white/10 relative overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:24px_24px]" />
-        </div>
-
-        {/* Profile Details */}
-        <div className="px-6 pb-6 relative z-10">
-          <div className="flex flex-col md:flex-row items-center md:items-end -mt-14 gap-5">
-            {/* Avatar */}
-            <div className="w-28 h-28 rounded-2xl border-4 border-[#0b0b0d] bg-[#0b0b0d] shadow-2xl overflow-hidden shrink-0 relative z-20">
-              <img
-                src={user?.picture || '/profilelogo.png'}
-                alt={user?.name}
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            {/* User Info */}
-            <div className="flex-1 min-w-0 text-center md:text-left space-y-1">
-              <div className="flex items-center justify-center md:justify-start gap-3">
-                <h1 className="text-2xl font-bold tracking-tight text-white">
-                  {user?.name || 'Focus User'}
-                </h1>
-                {user?.role === 'admin' && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-white border border-white/10 text-xs font-bold uppercase tracking-wider">
-                    Admin
-                  </span>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs font-medium text-white/60">
-                <div className="flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-white/40" />
-                  <span>{user?.email || 'No email provided'}</span>
-                </div>
-                <div className="hidden md:block w-px h-3 bg-white/10" />
-                <div className="flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-white/40" />
-                  <span>
-                    Member since {new Date().toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}
-                  </span>
-                </div>
-                <div className="hidden md:block w-px h-3 bg-white/10" />
-                <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${
-                  isGuest ? 'bg-amber-400/20 text-amber-300 border-amber-400/30' : 'bg-emerald-400/20 text-emerald-300 border-emerald-400/30'
-                }`}>
-                  {isGuest ? 'Guest Account' : 'Pro Member'}
-                </span>
-              </div>
-            </div>
-
-            {/* Edit Action Button */}
-            <div className="pt-2 md:pt-0">
-              <button
-                onClick={() => navigate('/profile/edit')}
-                className="bg-white hover:bg-white/90 text-black font-bold px-5 py-2.5 rounded-xl text-xs shadow-lg transition-colors flex items-center gap-2 cursor-pointer"
-              >
-                <Edit3 className="w-4 h-4" />
-                <span>Edit Profile</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Stats Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard
-          icon={Clock}
-          label="Focus Hours"
-          value={totalHours}
-          subvalue="hrs"
-          color="text-blue-400"
-          bg="bg-blue-500/10 border-blue-500/20"
-          trend="Top performance"
-        />
-        <StatCard
-          icon={CheckCircle2}
-          label="Sessions"
-          value={totalSessions}
-          subvalue="total"
-          color="text-emerald-400"
-          bg="bg-emerald-500/10 border-emerald-500/20"
-          trend="Regular worker"
-        />
-        <StatCard
-          icon={Flame}
-          label="Day Streak"
-          value={streak}
-          subvalue="days"
-          color="text-amber-400"
-          bg="bg-amber-500/10 border-amber-500/20"
-          trend="Active streak"
-        />
-        <StatCard
-          icon={Trophy}
-          label="Daily Avg"
-          value={dailyAverage}
-          subvalue="sess"
-          color="text-purple-400"
-          bg="bg-purple-500/10 border-purple-500/20"
-          trend="Consistent"
-        />
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Heatmap & Recent Sessions */}
-        <div className="lg:col-span-2 space-y-6">
-          <FocusHeatmap />
-
-          {/* Recent Activity Card */}
-          <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <h3 className="font-bold text-base text-white flex items-center gap-2">
-                <Zap className="w-4 h-4 text-amber-400" />
-                Recent Work Sessions
-              </h3>
-            </div>
-
-            <div className="space-y-2">
-              {sessions.slice(0, 5).map((session, i) => (
-                <div
-                  key={i}
-                  className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10"
-                >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                        session.type === 'pomodoro'
-                          ? 'bg-white/10 text-white border border-white/10'
-                          : 'bg-blue-500/10 text-blue-400 border border-blue-500/20'
-                      }`}
-                    >
-                      {session.type === 'pomodoro' ? (
-                        <Flame className="w-4 h-4" />
-                      ) : (
-                        <Clock className="w-4 h-4" />
-                      )}
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-white capitalize">
-                        {session.type === 'pomodoro' ? 'Deep Focus Session' : session.type.replace('-', ' ')}
-                      </p>
-                      <p className="text-[10px] text-white/40 font-medium">
-                        {format(new Date(session.startTime), 'MMM d, h:mm a')}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-bold font-mono text-white">
-                    {Math.floor(session.duration / 60)}m
-                  </span>
-                </div>
-              ))}
-              {sessions.length === 0 && (
-                <div className="text-center py-8 text-white/40 bg-white/5 rounded-xl border border-white/10 space-y-1">
-                  <Clock className="w-8 h-8 mx-auto text-white/30" />
-                  <p className="text-xs font-bold text-white/60">No sessions recorded yet</p>
-                </div>
-              )}
-            </div>
+      {/* Outer Card Shell matching the modal design */}
+      <div className="bg-[#0b0c0e] border border-white/10 rounded-3xl p-6 md:p-8 shadow-2xl space-y-7">
+        {/* Top Bar: Profile Title & Action Pills */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div className="flex items-center gap-3">
+            <h1 className="text-lg md:text-xl font-bold tracking-tight text-white">
+              {displayName}'s profile
+            </h1>
+            <button
+              onClick={() => setIsEditModalOpen(true)}
+              className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white/90 transition-all cursor-pointer shadow-sm hover:scale-105"
+            >
+              <Edit3 className="w-3.5 h-3.5" />
+              <span>Edit</span>
+            </button>
+            <button
+              onClick={handleCopyLink}
+              className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white/90 transition-all cursor-pointer shadow-sm hover:scale-105"
+            >
+              {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5" />}
+              <span>{copiedLink ? 'Copied!' : 'Copy link'}</span>
+            </button>
           </div>
         </div>
 
-        {/* Gamification Level & Streak Shield Card */}
-        <div className="space-y-6">
-          <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-6 shadow-2xl space-y-4">
-            <div className="border-b border-white/10 pb-3">
-              <span className="text-xs font-bold text-white/40 uppercase tracking-wider block mb-1">
-                Gamification Rank
-              </span>
-              <div className="flex items-center justify-between">
-                <h3 className="text-xl font-bold text-white tracking-tight">
-                  {currentLevel.name}
-                </h3>
-                <span className="px-2.5 py-1 rounded-xl bg-white/10 text-white border border-white/10 text-xs font-bold">
-                  LVL {xpSummary?.level || currentLevel.level}
-                </span>
-              </div>
-            </div>
+        {/* User Identity & Level Section */}
+        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 pt-1">
+          {/* Avatar Circle */}
+          <div className="w-24 h-24 rounded-full bg-black ring-2 ring-white/20 flex items-center justify-center text-white font-extrabold text-2xl overflow-hidden shrink-0 shadow-2xl">
+            {displayAvatar && !displayAvatar.includes('shadcn') ? (
+              <img src={displayAvatar} alt={displayName} className="w-full h-full object-cover" />
+            ) : (
+              <span>{initials}</span>
+            )}
+          </div>
 
-            {/* Progress Bar */}
-            <div className="space-y-1.5 pt-1">
-              <div className="h-2.5 w-full bg-white/10 rounded-full overflow-hidden">
+          {/* User Name & XP Bar */}
+          <div className="flex-1 w-full space-y-2 text-center sm:text-left">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+              {displayName}
+            </h2>
+
+            {/* Level & XP to Next */}
+            <div className="space-y-1 max-w-xl">
+              <div className="flex items-center justify-between text-xs font-semibold">
+                <span className="text-white/90 font-bold">Lv. {level}</span>
+                <span className="text-white/50">{xpToNext} XP to next</span>
+              </div>
+
+              {/* Progress Line */}
+              <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-white rounded-full transition-all duration-1000"
-                  style={{ width: `${progressPercent}%` }}
+                  className="bg-white/40 h-full rounded-full transition-all duration-500"
+                  style={{ width: `${Math.max(5, progressPercent)}%` }}
                 />
               </div>
-              <div className="flex justify-between items-center text-xs font-bold font-mono text-white/50">
-                <span className="text-white">{userPoints.toLocaleString()} XP</span>
-                {xpSummary?.nextLevelXPThreshold && (
-                  <span>Next: {xpSummary.nextLevelXPThreshold.toLocaleString()} XP</span>
-                )}
+              <div className="text-right text-[10px] font-bold text-white/40 font-mono">
+                {currentXp} / {nextLevelXp} XP
               </div>
             </div>
 
-            {/* Streak Shield Control */}
-            <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                {streakShieldActive ? (
-                  <ShieldCheck className="w-5 h-5 text-emerald-400" />
-                ) : (
-                  <ShieldAlert className="w-5 h-5 text-amber-400" />
-                )}
-                <div>
-                  <span className="text-xs font-bold block text-white">Streak Shield</span>
-                  <span className="text-[10px] text-white/40 font-medium">
-                    {streakShieldActive ? 'Active Protection' : 'Inactive'}
-                  </span>
-                </div>
-              </div>
-
-              {!streakShieldActive && (
-                <button
-                  onClick={activateShield}
-                  className="px-3 py-1.5 text-xs font-bold bg-amber-400/20 text-amber-300 hover:bg-amber-400/30 border border-amber-400/30 rounded-xl transition cursor-pointer"
-                >
-                  Activate
-                </button>
-              )}
+            {/* Coins / Points Row */}
+            <div className="pt-1 text-xs font-bold text-white/70 flex items-center justify-center sm:justify-start gap-1.5">
+              <span>Your coins:</span>
+              <span className="text-white font-extrabold text-sm">{userPoints}</span>
             </div>
           </div>
         </div>
-      </div>
 
-      <BadgeGrid />
+        {/* --- STATS SECTION --- */}
+        <div className="space-y-4 pt-2">
+          <div className="flex items-center gap-2">
+            <BarChart2 className="w-5 h-5 text-white/90" />
+            <h2 className="text-xl font-extrabold text-white tracking-tight">Stats</h2>
+          </div>
+
+          {/* 6 Vibrant Gradient Stat Cards Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {/* 1. Current Streak */}
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#FF5E36] to-[#FF2E00] p-4 sm:p-5 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32 md:h-36 transition-transform hover:scale-[1.02]">
+              <div className="flex items-start justify-between">
+                <span className="text-xs font-bold tracking-wide text-white/90">Current Streak</span>
+                <Flame className="w-6 h-6 text-white/40 fill-white/20" />
+              </div>
+              <div>
+                <div className="text-3xl md:text-4xl font-black text-white leading-none font-sans">
+                  {currentStreak}
+                </div>
+                <span className="text-[10px] md:text-[11px] font-extrabold text-white/80 uppercase tracking-wider block mt-1.5">
+                  DAYS
+                </span>
+              </div>
+            </div>
+
+            {/* 2. Best Streak */}
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#FF5E36] to-[#FF2E00] p-4 sm:p-5 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32 md:h-36 transition-transform hover:scale-[1.02]">
+              <div className="flex items-start justify-between">
+                <span className="text-xs font-bold tracking-wide text-white/90">Best Streak</span>
+                <Flame className="w-6 h-6 text-white/40 fill-white/20" />
+              </div>
+              <div>
+                <div className="text-3xl md:text-4xl font-black text-white leading-none font-sans">
+                  {longestStreak}
+                </div>
+                <span className="text-[10px] md:text-[11px] font-extrabold text-white/80 uppercase tracking-wider block mt-1.5">
+                  DAYS
+                </span>
+              </div>
+            </div>
+
+            {/* 3. Total Hours */}
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#00D26A] to-[#00A854] p-4 sm:p-5 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32 md:h-36 transition-transform hover:scale-[1.02]">
+              <div className="flex items-start justify-between">
+                <span className="text-xs font-bold tracking-wide text-white/90">Total hours</span>
+                <Clock className="w-6 h-6 text-white/40" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <div className="text-2xl md:text-3xl font-black text-white leading-none font-sans">
+                    {totalHoursDisplay}
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full bg-amber-400 text-black text-[10px] font-extrabold italic shadow-sm">
+                    Plus
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* 4. Pomodoros Completed */}
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#8A5CF6] to-[#6D28D9] p-4 sm:p-5 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32 md:h-36 transition-transform hover:scale-[1.02]">
+              <div className="flex items-start justify-between">
+                <span className="text-xs font-bold tracking-wide text-white/90">
+                  Pomodoros Completed
+                </span>
+                <CheckCircle2 className="w-6 h-6 text-white/40" />
+              </div>
+              <div>
+                <div className="text-3xl md:text-4xl font-black text-white leading-none font-sans">
+                  {totalSessions}
+                </div>
+              </div>
+            </div>
+
+            {/* 5. This Week */}
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#00B2FF] to-[#0072FF] p-4 sm:p-5 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32 md:h-36 transition-transform hover:scale-[1.02]">
+              <div className="flex items-start justify-between">
+                <span className="text-xs font-bold tracking-wide text-white/90">This Week</span>
+                <Calendar className="w-6 h-6 text-white/40" />
+              </div>
+              <div>
+                <div className="text-3xl md:text-4xl font-black text-white leading-none font-sans">
+                  {thisWeekPomodoros}
+                </div>
+                <span className="text-[10px] md:text-[11px] font-extrabold text-white/80 uppercase tracking-wider block mt-1.5">
+                  POMODOROS
+                </span>
+              </div>
+            </div>
+
+            {/* 6. Daily Average */}
+            <div className="relative overflow-hidden bg-gradient-to-br from-[#00C6FF] to-[#0072FF] p-4 sm:p-5 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32 md:h-36 transition-transform hover:scale-[1.02]">
+              <div className="flex items-start justify-between">
+                <span className="text-xs font-bold tracking-wide text-white/90">Daily average</span>
+                <TrendingUp className="w-6 h-6 text-white/40" />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <div className="text-2xl md:text-3xl font-black text-white leading-none font-sans">
+                    {dailyAverageDisplay}
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full bg-amber-400 text-black text-[10px] font-extrabold italic shadow-sm">
+                    Plus
+                  </span>
+                </div>
+                <span className="text-[10px] md:text-[11px] font-extrabold text-white/80 uppercase tracking-wider block mt-1.5">
+                  LAST {activeDaysCount} DAYS
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* --- HEATMAP SECTION --- */}
+        <div className="space-y-4 pt-4">
+          <div className="flex items-center gap-2">
+            <MapPin className="w-5 h-5 text-white/90" />
+            <h2 className="text-xl font-extrabold text-white tracking-tight">Heatmap</h2>
+          </div>
+
+          <FocusHeatmap />
+        </div>
+      </div>
     </motion.div>
-  );
-}
-
-function StatCard({ icon: Icon, label, value, subvalue, color, bg, trend }: any) {
-  return (
-    <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-5 shadow-2xl space-y-3">
-      <div className="flex items-center justify-between">
-        <div className={`p-2.5 rounded-xl border ${bg}`}>
-          <Icon className={`w-5 h-5 ${color}`} />
-        </div>
-        {trend && (
-          <span className="text-[10px] font-semibold text-white/50 bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10">
-            {trend}
-          </span>
-        )}
-      </div>
-      <div>
-        <div className="text-2xl font-bold font-mono text-white">{value}</div>
-        <div className="text-xs font-semibold text-white/50 uppercase tracking-wider mt-0.5">
-          {label} · {subvalue}
-        </div>
-      </div>
-    </div>
   );
 }

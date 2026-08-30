@@ -8,6 +8,24 @@ export interface PomodoroSettings {
   longBreakDuration: number;
   autoStartBreak: boolean;
   autoStartPomodoro: boolean;
+  longBreakInterval: number;
+  autoMiniTimer: boolean;
+  use24HourClock: boolean;
+  enablePrepareTime: boolean;
+  tickingSound: boolean;
+  tickingVolume: number;
+  tickingSpeed: 'Slow' | 'Normal' | 'Fast';
+  alarmEnabled: boolean;
+  alarmSound: string;
+  alarmVolume: number;
+  alarmRepeat: number;
+  font: string;
+  deepFocusMode: boolean;
+  deepFocusTab: 'allow' | 'block';
+  allowedSites: string[];
+  blockedSites: string[];
+  showWidget: boolean;
+  motivationQuotes: string[];
   soundEnabled: boolean;
   motivationalQuotes: boolean;
   strictMode: boolean;
@@ -28,11 +46,29 @@ const defaultSettings: PomodoroSettings = {
   longBreakDuration: 15,
   autoStartBreak: false,
   autoStartPomodoro: false,
+  longBreakInterval: 4,
+  autoMiniTimer: true,
+  use24HourClock: true,
+  enablePrepareTime: false,
+  tickingSound: false,
+  tickingVolume: 50,
+  tickingSpeed: 'Normal',
+  alarmEnabled: true,
+  alarmSound: 'Bell',
+  alarmVolume: 70,
+  alarmRepeat: 1,
+  font: 'Open Sans',
+  deepFocusMode: false,
+  deepFocusTab: 'allow',
+  allowedSites: [],
+  blockedSites: [],
+  showWidget: true,
+  motivationQuotes: [],
   soundEnabled: true,
   motivationalQuotes: true,
   strictMode: false,
   dailyGoal: 8,
-  theme: 'light',
+  theme: 'dark',
 };
 
 export const useSettingsStore = create<SettingsState>((set, get) => ({
@@ -46,7 +82,9 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       if (isGuest) {
         const local = localStorage.getItem('guest-settings');
         if (local) {
-          set({ settings: JSON.parse(local) });
+          try {
+            set({ settings: { ...defaultSettings, ...JSON.parse(local) } });
+          } catch {}
         }
       } else {
         const { data } = await api.get('/auth/profile');
@@ -54,20 +92,12 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
         set({
           settings: {
             ...defaultSettings,
+            ...backendSettings,
             pomodoroDuration: backendSettings.focusDuration ?? defaultSettings.pomodoroDuration,
-            shortBreakDuration:
-              backendSettings.shortBreakDuration ?? defaultSettings.shortBreakDuration,
-            longBreakDuration:
-              backendSettings.longBreakDuration ?? defaultSettings.longBreakDuration,
+            shortBreakDuration: backendSettings.shortBreakDuration ?? defaultSettings.shortBreakDuration,
+            longBreakDuration: backendSettings.longBreakDuration ?? defaultSettings.longBreakDuration,
             autoStartBreak: backendSettings.autoStartBreak ?? defaultSettings.autoStartBreak,
-            autoStartPomodoro:
-              backendSettings.autoStartSession ?? defaultSettings.autoStartPomodoro,
-            motivationalQuotes:
-              backendSettings.motivationalQuotes ?? defaultSettings.motivationalQuotes,
-            dailyGoal: backendSettings.dailyGoal ?? defaultSettings.dailyGoal,
-            theme: backendSettings.theme ?? defaultSettings.theme,
-            soundEnabled: backendSettings.soundEnabled ?? defaultSettings.soundEnabled,
-            strictMode: backendSettings.strictMode ?? defaultSettings.strictMode,
+            autoStartPomodoro: backendSettings.autoStartSession ?? defaultSettings.autoStartPomodoro,
           },
         });
       }
@@ -83,26 +113,27 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     const updated = { ...previousSettings, ...newSettings };
     set({ settings: updated });
 
+    // Apply font dynamically if changed
+    if (newSettings.font) {
+      document.body.style.fontFamily = `"${newSettings.font}", sans-serif`;
+    }
+
     const isGuest = localStorage.getItem('isGuest') === 'true';
     if (isGuest) {
       localStorage.setItem('guest-settings', JSON.stringify(updated));
-      toast.success('Settings saved (Guest)');
+      toast.success('Settings saved');
       return;
     }
 
     try {
       const backendPayload = {
         settings: {
+          ...updated,
           focusDuration: updated.pomodoroDuration,
           shortBreakDuration: updated.shortBreakDuration,
           longBreakDuration: updated.longBreakDuration,
           autoStartBreak: updated.autoStartBreak,
           autoStartSession: updated.autoStartPomodoro,
-          motivationalQuotes: updated.motivationalQuotes,
-          dailyGoal: updated.dailyGoal,
-          theme: updated.theme,
-          soundEnabled: updated.soundEnabled,
-          strictMode: updated.strictMode,
         },
       };
 

@@ -20,6 +20,8 @@ interface ProfileDropdownProps {
   onClose: () => void;
   onOpenFocusRooms?: () => void;
   onOpenRoomSettings?: () => void;
+  onOpenOwnProfile?: () => void;
+  onOpenSettings?: () => void;
 }
 
 export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
@@ -27,6 +29,8 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
   onClose,
   onOpenFocusRooms,
   onOpenRoomSettings,
+  onOpenOwnProfile,
+  onOpenSettings,
 }) => {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
@@ -87,7 +91,11 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
           {/* Public Profile */}
           <button
             onClick={() => {
-              navigate('/profile');
+              if (onOpenOwnProfile) {
+                onOpenOwnProfile();
+              } else {
+                navigate('/profile');
+              }
               onClose();
             }}
             className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer group"
@@ -138,7 +146,11 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
           {/* App Settings */}
           <button
             onClick={() => {
-              navigate('/settings');
+              if (onOpenSettings) {
+                onOpenSettings();
+              } else {
+                navigate('/settings');
+              }
               onClose();
             }}
             className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer group"

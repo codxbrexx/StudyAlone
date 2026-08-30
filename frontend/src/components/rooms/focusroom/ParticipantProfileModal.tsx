@@ -1,6 +1,9 @@
 import React from 'react';
 import { X, Flame, Shield, Award, UserPlus, Copy, Check, CheckSquare } from 'lucide-react';
 import type { Participant } from '@/store/useRoomStore';
+import { useHistoryStore } from '@/store/useHistoryStore';
+import { useBadgeStore } from '@/store/useBadgeStore';
+import { computeStreak } from '@/utils/streakUtils';
 import { toast } from 'sonner';
 
 interface ParticipantProfileModalProps {
@@ -17,12 +20,21 @@ export const ParticipantProfileModal: React.FC<ParticipantProfileModalProps> = (
   isMe,
 }) => {
   const [copied, setCopied] = React.useState(false);
+  const { sessions } = useHistoryStore();
+  const { xpSummary } = useBadgeStore();
+
+  const myStreak = computeStreak(
+    sessions,
+    xpSummary?.currentStreak || 0,
+    xpSummary?.longestStreak || 0
+  ).current;
 
   if (!isOpen || !participant) return null;
 
   const user = participant.user;
   const name = user?.name || 'Scholar';
   const status = participant.status || 'focusing';
+  const displayStreak = isMe ? myStreak : (participant.streak ?? 1);
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.origin + `/profile/${user._id}`);
@@ -78,7 +90,7 @@ export const ParticipantProfileModal: React.FC<ParticipantProfileModalProps> = (
           <div className="bg-white/5 p-2.5 rounded-xl text-center border border-white/5">
             <div className="flex items-center justify-center gap-1 text-amber-400 text-xs font-bold">
               <Flame className="w-3.5 h-3.5 fill-amber-400" />
-              <span>{participant.streak || 10}</span>
+              <span>{displayStreak}</span>
             </div>
             <span className="text-[10px] text-white/50 block mt-0.5">Day Streak</span>
           </div>

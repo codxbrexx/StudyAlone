@@ -16,8 +16,12 @@ import { ChatPanel } from './ChatPanel';
 import { CalendarModal } from './CalendarModal';
 import { TaskModal } from './TaskModal';
 import { FocusRoomsModal } from './FocusRoomsModal';
+import { UserProfileModal } from './UserProfileModal';
+import { EditProfileModal } from './EditProfileModal';
+import { SettingsModal } from './SettingsModal';
 import { PlusModal } from './PlusModal';
 import { WhiteNoisesModal } from './WhiteNoisesModal';
+import { useAuth } from '@/context/AuthContext';
 
 import { BackgroundRenderer } from './focuscanvas/BackgroundRenderer';
 import { TopUtilityBar } from './focuscanvas/TopUtilityBar';
@@ -88,6 +92,10 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const [isClockedIn, setIsClockedIn] = useState<boolean>(false);
   const [selectedWeather, setSelectedWeather] = useState<string>('none');
   const [isPlusModalOpen, setIsPlusModalOpen] = useState<boolean>(false);
+  const [isOwnProfileModalOpen, setIsOwnProfileModalOpen] = useState<boolean>(false);
+  const [isEditProfileModalOpen, setIsEditProfileModalOpen] = useState<boolean>(false);
+  const [isSettingsModalOpen, setIsSettingsModalOpen] = useState<boolean>(false);
+  const { user } = useAuth();
   const [sceneBlur, setSceneBlur] = useState<number>(0);
   const [isMinimalDisplayMode] = useState<boolean>(false);
   const [isRealTimeMode, setIsRealTimeMode] = useState<boolean>(false);
@@ -142,6 +150,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         setIsProfilePanelOpen={setIsProfilePanelOpen}
         isClockedIn={isClockedIn}
         setIsClockedIn={setIsClockedIn}
+        onOpenOwnProfile={() => setIsOwnProfileModalOpen(true)}
+        onOpenSettings={() => setIsSettingsModalOpen(true)}
       />
 
       {/* Main Timer Display */}
@@ -158,8 +168,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
               <span className="text-4xl md:text-6xl text-white/50 ml-2 animate-pulse font-light">
                 :{String(currentTime.getSeconds()).padStart(2, '0')}
               </span>
-              <span className="bg-white/10 border border-white/15 px-3.5 py-1 rounded-xl uppercase text-2xl ml-4">
-                {currentTime.getHours() >= 12 ? 'PM' : 'AM'}
+              <span className="bg-white/10 border border-white/15  px-4 py-2 rounded-xl uppercase text-2xl ml-4">
+                {currentTime.getHours() >= 12 ? 'Pm' : 'Am'}
               </span>
             </div>
 
@@ -303,6 +313,37 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
 
       <LeaderboardModal isOpen={isLeaderboardOpen} onClose={() => setIsLeaderboardOpen(false)} />
 
+      <UserProfileModal
+        isOpen={isOwnProfileModalOpen}
+        onClose={() => setIsOwnProfileModalOpen(false)}
+        user={{
+          userId: user?._id || 'me',
+          name: user?.name || userName,
+          avatar: user?.picture || '',
+          picture: user?.picture || '',
+          points: user?.points || 10,
+          gifts: 5,
+        }}
+        onOpenEditProfile={() => {
+          setIsOwnProfileModalOpen(false);
+          setIsEditProfileModalOpen(true);
+        }}
+      />
+
+      <EditProfileModal
+        isOpen={isEditProfileModalOpen}
+        onClose={() => setIsEditProfileModalOpen(false)}
+        onOpenPublicProfile={() => {
+          setIsEditProfileModalOpen(false);
+          setIsOwnProfileModalOpen(true);
+        }}
+      />
+
+      <SettingsModal
+        isOpen={isSettingsModalOpen}
+        onClose={() => setIsSettingsModalOpen(false)}
+      />
+
       <ProfilePanel
         isOpen={isProfilePanelOpen}
         onClose={() => setIsProfilePanelOpen(false)}
@@ -313,7 +354,10 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         isOpen={isAccountMenuOpen}
         onClose={() => setIsAccountMenuOpen(false)}
         userName={userName}
-        onOpenProfile={() => setIsProfilePanelOpen(true)}
+        onOpenProfile={() => {
+          setIsAccountMenuOpen(false);
+          setIsOwnProfileModalOpen(true);
+        }}
         onOpenFriends={() => setIsFriendsModalOpen(true)}
         onOpenCalendar={() => setIsCalendarModalOpen(true)}
         onOpenSettings={() => navigate('/settings')}

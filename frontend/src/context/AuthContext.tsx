@@ -27,6 +27,7 @@ interface AuthContextType {
   loginAsGuest: () => Promise<void>;
   googleLogin: (token: string) => Promise<void>;
   refreshUser: () => Promise<void>;
+  updateUser: (updatedData: Partial<User>) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -35,6 +36,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+
+  const updateUser = (updatedData: Partial<User>) => {
+    setUser((prev) => {
+      if (!prev) return null;
+      const newUser = { ...prev, ...updatedData };
+      localStorage.setItem('local_user_data', JSON.stringify(newUser));
+      return newUser;
+    });
+  };
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -55,7 +65,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           data.role = 'admin';
         }
 
-        setUser(data);
+        // Merge with local changes if present
+        const savedUserRaw = localStorage.getItem('local_user_data');
+        let mergedUser = data;
+        if (savedUserRaw) {
+          try {
+            const saved = JSON.parse(savedUserRaw);
+            if (saved._id === data._id) {
+              mergedUser = {
+                ...data,
+                name: saved.name || data.name,
+                picture: saved.picture || data.picture,
+              };
+            }
+          } catch {}
+        }
+
+        setUser(mergedUser);
+        localStorage.setItem('local_user_data', JSON.stringify(mergedUser));
         setIsAuthenticated(true);
 
         // Hydrate all stores after authentication
@@ -282,8 +309,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         data.role = 'admin';
       }
       setUser(data);
+      localStorage.setItem('local_user_data', JSON.stringify(data));
     } catch (error) {
       console.error('Failed to refresh user:', error);
+      const savedUserRaw = localStorage.getItem('local_user_data');
+      if (savedUserRaw) {
+        try {
+          setUser(JSON.parse(savedUserRaw));
+        } catch {}
+      }
     }
   };
 
@@ -299,6 +333,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         loginAsGuest,
         googleLogin,
         refreshUser,
+        updateUser,
       }}
     >
       {children}

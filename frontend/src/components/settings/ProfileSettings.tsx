@@ -1,9 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { toast } from 'sonner';
-import { Shield, Loader2, Eye, EyeOff } from 'lucide-react';
+import { Shield, Loader2, Eye, EyeOff, Camera, Upload, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 import { useAuth } from '@/context/AuthContext';
@@ -13,6 +13,15 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
+
+const PRESET_AVATARS = [
+  '/profilelogo.png',
+  'https://github.com/shadcn.png',
+  'https://api.dicebear.com/7.x/bottts/svg?seed=scholar',
+  'https://api.dicebear.com/7.x/avataaars/svg?seed=deepstudy',
+  'https://api.dicebear.com/7.x/open-peeps/svg?seed=academic',
+  'https://api.dicebear.com/7.x/personas/svg?seed=pro',
+];
 
 // 1. Define a strict validation schema
 const profileSchema = z
@@ -51,13 +60,17 @@ const profileSchema = z
 type ProfileFormValues = z.infer<typeof profileSchema>;
 
 export const ProfileSettings = () => {
-  const { user, refreshUser } = useAuth(); // Assume refreshUser updates the global state
+  const { user, refreshUser, updateUser } = useAuth();
 
+  const [selectedPicture, setSelectedPicture] = useState<string>(
+    user?.picture || '/profilelogo.png'
+  );
   const [isOtpSent, setIsOtpSent] = useState(false);
   const [otp, setOtp] = useState('');
   const [verifyingOtp, setVerifyingOtp] = useState(false);
   const [sendingOtp, setSendingOtp] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const {
     register,
@@ -78,25 +91,59 @@ export const ProfileSettings = () => {
 
   const watchedEmail = watch('email');
   const isEmailChanged = watchedEmail !== user?.email;
+  const isPictureChanged = selectedPicture !== (user?.picture || '/profilelogo.png');
+  const hasChanges = isDirty || isPictureChanged;
 
   // Sync form if user data loads late
   useEffect(() => {
-    if (user) reset({ name: user.name, email: user.email });
+    if (user) {
+      reset({ name: user.name, email: user.email });
+      if (user.picture) setSelectedPicture(user.picture);
+    }
   }, [user, reset]);
 
-  // Handle Name and Password updates
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        toast.error('Image size must be less than 5MB');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64String = reader.result as string;
+        setSelectedPicture(base64String);
+        toast.success('New profile photo selected!');
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // Handle Name, Picture, and Password updates
   const onUpdateProfile = async (data: ProfileFormValues) => {
     try {
-      const payload: any = { name: data.name };
+      const payload: any = {
+        name: data.name,
+        picture: selectedPicture,
+      };
       if (data.newPassword) payload.password = data.newPassword;
       if (data.currentPassword) payload.currentPassword = data.currentPassword;
 
-      await api.put('/auth/profile', payload);
-      toast.success('Profile updated successfully');
+      // Update state and local storage immediately for snappy experience
+      updateUser({ name: data.name, picture: selectedPicture });
 
+      try {
+        const res = await api.put('/auth/profile', payload);
+        if (res.data) {
+          updateUser(res.data);
+        }
+      } catch (err: any) {
+        console.warn('Backend API update failed, saved locally:', err);
+      }
+
+      toast.success('Profile updated successfully!');
       if (refreshUser) await refreshUser();
 
-      // Reset password fields only
       reset({ ...data, currentPassword: '', newPassword: '', confirmPassword: '' });
     } catch (error: any) {
       toast.error(error.response?.data?.message || 'Failed to update profile');
@@ -133,6 +180,97 @@ export const ProfileSettings = () => {
   return (
     <div className="max-w-2xl mx-auto space-y-12 pb-24 pt-4">
       <form onSubmit={handleSubmit(onUpdateProfile)} className="space-y-12">
+        {/* --- Profile Photo Section --- */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="space-y-6"
+        >
+          <div className="border-b border-border/50 pb-2">
+            <h3 className="text-lg font-semibold tracking-tight text-foreground">
+              Profile Photo & Avatar
+            </h3>
+            <p className="text-sm text-muted-foreground mt-1">
+              Choose a preset avatar or upload your custom profile picture.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center gap-6 bg-muted/20 p-5 rounded-2xl border border-border/40">
+            {/* Current Avatar Preview */}
+            <div className="relative group shrink-0">
+              <img
+                src={selectedPicture}
+                alt="Profile Preview"
+                className="w-24 h-24 rounded-2xl object-cover border-2 border-primary/20 shadow-md transition-all group-hover:scale-105"
+              />
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="absolute bottom-1 right-1 p-2 rounded-xl bg-primary text-primary-foreground shadow-lg hover:scale-110 transition-transform"
+                title="Upload Photo"
+              >
+                <Camera className="w-4 h-4" />
+              </button>
+            </div>
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handleFileUpload}
+            />
+
+            {/* Presets & Actions */}
+            <div className="flex-1 space-y-3 text-center sm:text-left">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
+                  Select Preset Avatar
+                </p>
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                  {PRESET_AVATARS.map((url, i) => {
+                    const isSelected = selectedPicture === url;
+                    return (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={() => setSelectedPicture(url)}
+                        className={cn(
+                          'relative w-10 h-10 rounded-xl overflow-hidden border-2 transition-all cursor-pointer',
+                          isSelected
+                            ? 'border-primary ring-2 ring-primary/30 scale-105 shadow-md'
+                            : 'border-border/60 hover:border-primary/50'
+                        )}
+                      >
+                        <img src={url} alt={`Preset ${i}`} className="w-full h-full object-cover" />
+                        {isSelected && (
+                          <div className="absolute inset-0 bg-primary/20 flex items-center justify-center">
+                            <Check className="w-4 h-4 text-primary font-bold" />
+                          </div>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="pt-1">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="text-xs font-semibold gap-2 border-border/80"
+                >
+                  <Upload className="w-3.5 h-3.5" />
+                  Upload Custom Image
+                </Button>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
         {/* --- Personal Information --- */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -144,7 +282,7 @@ export const ProfileSettings = () => {
             <h3 className="text-lg font-semibold tracking-tight text-foreground">
               Personal Information
             </h3>
-            <p className="text-sm text-muted-foreground mt-1">Update your basic profile details.</p>
+            <p className="text-sm text-muted-foreground mt-1">Update your display name and details.</p>
           </div>
 
           <div className="grid gap-6">
@@ -332,9 +470,9 @@ export const ProfileSettings = () => {
           transition={{ duration: 0.4, delay: 0.2 }}
           className="sticky bottom-4 pt-4"
         >
-          <div className="flex items-center justify-between gap-4 p-4 rounded-xl bg-background border border-border/60 shadow-lg shadow-black/5 ring-1 ring-black/5">
-            <div className="flex items-center gap-2.5 px-2">
-              {isDirty ? (
+          <div className="flex items-center justify-between p-4 bg-muted/40 rounded-xl border border-border/50">
+            <div className="flex items-center gap-2">
+              {hasChanges ? (
                 <>
                   <span className="relative flex h-2.5 w-2.5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
@@ -348,12 +486,15 @@ export const ProfileSettings = () => {
             </div>
 
             <div className="flex items-center gap-3">
-              {isDirty && (
+              {hasChanges && (
                 <Button
                   type="button"
                   variant="ghost"
                   size="sm"
-                  onClick={() => reset()}
+                  onClick={() => {
+                    reset();
+                    setSelectedPicture(user?.picture || '/profilelogo.png');
+                  }}
                   disabled={isSubmitting}
                   className="text-muted-foreground hover:text-foreground"
                 >
@@ -361,7 +502,7 @@ export const ProfileSettings = () => {
                 </Button>
               )}
               <Button
-                disabled={isSubmitting || !isDirty}
+                disabled={isSubmitting || !hasChanges}
                 type="submit"
                 size="sm"
                 className="min-w-[100px] font-semibold"

@@ -219,6 +219,8 @@ const getUserProfile = asyncHandler(async (req, res) => {
     name: req.user.name,
     email: req.user.email,
     picture: req.user.picture,
+    bio: req.user.bio || "",
+    country: req.user.country || req.user.countryFlag || "Select your country...",
     role: req.user.role,
     settings: req.user.settings,
     points: req.user.points,
@@ -238,6 +240,18 @@ const updateUserProfile = asyncHandler(async (req, res) => {
     user.name = req.body.name || user.name;
     user.email = req.body.email || user.email;
 
+    if (req.body.picture !== undefined) {
+      user.picture = req.body.picture;
+    }
+
+    if (req.body.bio !== undefined) {
+      user.bio = req.body.bio;
+    }
+
+    if (req.body.country !== undefined) {
+      user.country = req.body.country;
+    }
+
     if (req.body.password) {
       user.password = req.body.password;
     }
@@ -245,7 +259,7 @@ const updateUserProfile = asyncHandler(async (req, res) => {
     // Explicitly handle settings update
     if (req.body.settings) {
       const newSettings = {
-        ...(user.settings ? user.settings.toObject() : {}),
+        ...(user.settings ? (user.settings.toObject ? user.settings.toObject() : user.settings) : {}),
         ...req.body.settings,
       };
       user.settings = newSettings;
@@ -257,7 +271,14 @@ const updateUserProfile = asyncHandler(async (req, res) => {
       _id: updatedUser._id,
       name: updatedUser.name,
       email: updatedUser.email,
+      picture: updatedUser.picture,
+      bio: updatedUser.bio,
+      country: updatedUser.country,
+      role: updatedUser.role,
+      isGuest: updatedUser.isGuest,
       settings: updatedUser.settings,
+      points: updatedUser.points,
+      badges: updatedUser.badges,
     });
   } else {
     res.status(404);

@@ -10,14 +10,15 @@ import {
   CheckCircle2,
   Calendar,
   TrendingUp,
-  Lock,
   Star,
   Loader2,
   Share2,
+  Pencil,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import axios from 'axios';
 import type { LeaderboardUser } from '@/store/useLeaderboardStore';
+import { FocusHeatmap } from '../FocusHeatmap';
 
 interface GiftReceivedItem {
   giftId?: string;
@@ -54,9 +55,10 @@ interface UserProfileData {
 
 interface UserProfileModalProps {
   isOpen: boolean;
-  user: LeaderboardUser | null;
+  user: (Partial<LeaderboardUser> & { userId: string; name: string; avatar?: string; picture?: string; points?: number; gifts?: number }) | null;
   onClose: () => void;
   onOpenSendGift?: (user: LeaderboardUser) => void;
+  onOpenEditProfile?: () => void;
 }
 
 export const UserProfileModal: React.FC<UserProfileModalProps> = ({
@@ -64,6 +66,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   user,
   onClose,
   onOpenSendGift,
+  onOpenEditProfile,
 }) => {
   const [profileData, setProfileData] = useState<UserProfileData | null>(null);
   const [isFriend, setIsFriend] = useState(false);
@@ -189,8 +192,6 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
     },
   ];
 
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -223,13 +224,28 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 type="button"
                 onClick={() => {
                   onClose();
-                  if (onOpenSendGift) onOpenSendGift(user);
+                  if (onOpenSendGift) onOpenSendGift(user as LeaderboardUser);
                 }}
                 className="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/15 flex items-center gap-1.5 cursor-pointer transition-all shadow-sm"
               >
                 <Gift className="w-3.5 h-3.5 text-amber-400" />
                 <span>Send Gift</span>
               </button>
+
+              {/* Edit Button */}
+              {onOpenEditProfile && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenEditProfile();
+                  }}
+                  className="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/15 flex items-center gap-1.5 cursor-pointer transition-all shadow-sm"
+                >
+                  <Pencil className="w-3.5 h-3.5 text-white/80" />
+                  <span>Edit</span>
+                </button>
+              )}
 
               {/* Copy Link Button */}
               <button
@@ -324,149 +340,98 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             </div>
           </div>
 
-          {/* Stats Grid Section (Matching Reference Image 2) */}
+          {/* Stats Grid Section (Matching Reference Image) */}
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-white tracking-wide flex items-center gap-2">
+            <h4 className="text-sm font-extrabold text-white tracking-wide flex items-center gap-2">
               <span className="text-base">📊</span> Stats
             </h4>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {/* Current Streak */}
-              <div className="bg-gradient-to-br from-[#ff5252] to-[#ff7b00] p-4 rounded-2xl text-white shadow-lg space-y-1 relative overflow-hidden">
-                <div className="flex items-center justify-between text-[11px] font-bold opacity-90">
-                  <span>Current Streak</span>
-                  <Flame className="w-4 h-4 text-white/90 fill-white/20" />
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
+              {/* 1. Current Streak */}
+              <div className="relative overflow-hidden bg-gradient-to-br from-[#FF5E36] to-[#FF2E00] p-4 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32">
+                <div className="flex items-start justify-between">
+                  <span className="text-xs font-bold tracking-wide text-white/90">Current Streak</span>
+                  <Flame className="w-5 h-5 text-white/40 fill-white/20" />
                 </div>
-                <div className="text-2xl font-black">{stats.currentStreak}</div>
-                <div className="text-[9px] font-extrabold tracking-widest opacity-80 uppercase">
-                  DAYS
-                </div>
-              </div>
-
-              {/* Best Streak */}
-              <div className="bg-gradient-to-br from-[#ff7b00] to-[#ff5252] p-4 rounded-2xl text-white shadow-lg space-y-1 relative overflow-hidden">
-                <div className="flex items-center justify-between text-[11px] font-bold opacity-90">
-                  <span>Best Streak</span>
-                  <Flame className="w-4 h-4 text-white/90 fill-white/20" />
-                </div>
-                <div className="text-2xl font-black">{stats.bestStreak}</div>
-                <div className="text-[9px] font-extrabold tracking-widest opacity-80 uppercase">
-                  DAYS
+                <div>
+                  <div className="text-3xl font-black text-white leading-none font-sans">{stats.currentStreak}</div>
+                  <span className="text-[10px] font-extrabold text-white/80 uppercase tracking-wider block mt-1">DAYS</span>
                 </div>
               </div>
 
-              {/* Total hours (Blurred text + Plus Badge) */}
-              <div className="bg-gradient-to-br from-[#00c853] to-[#00b0ff] p-4 rounded-2xl text-white shadow-lg space-y-1 relative overflow-hidden">
-                <div className="flex items-center justify-between text-[11px] font-bold opacity-90">
-                  <span>Total hours</span>
-                  <Clock className="w-4 h-4 text-white/90" />
+              {/* 2. Best Streak */}
+              <div className="relative overflow-hidden bg-gradient-to-br from-[#FF5E36] to-[#FF2E00] p-4 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32">
+                <div className="flex items-start justify-between">
+                  <span className="text-xs font-bold tracking-wide text-white/90">Best Streak</span>
+                  <Flame className="w-5 h-5 text-white/40 fill-white/20" />
                 </div>
-                <div className="flex items-center justify-between gap-1 pt-0.5">
-                  <span className="text-xl font-black blur-[5px] select-none filter tracking-tight">
-                    {stats.totalHours}
-                  </span>
-                  <span className="bg-white/25 border border-white/30 text-white font-extrabold italic text-[9px] px-2 py-0.5 rounded-full shadow-sm">
-                    Plus
-                  </span>
+                <div>
+                  <div className="text-3xl font-black text-white leading-none font-sans">{stats.bestStreak}</div>
+                  <span className="text-[10px] font-extrabold text-white/80 uppercase tracking-wider block mt-1">DAYS</span>
                 </div>
               </div>
 
-              {/* Pomodoros Completed */}
-              <div className="bg-gradient-to-br from-[#7c4dff] to-[#651fff] p-4 rounded-2xl text-white shadow-lg space-y-1 relative overflow-hidden">
-                <div className="flex items-center justify-between text-[11px] font-bold opacity-90">
-                  <span>Pomodoros Completed</span>
-                  <CheckCircle2 className="w-4 h-4 text-white/90" />
+              {/* 3. Total Hours */}
+              <div className="relative overflow-hidden bg-gradient-to-br from-[#00D26A] to-[#00A854] p-4 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32">
+                <div className="flex items-start justify-between">
+                  <span className="text-xs font-bold tracking-wide text-white/90">Total hours</span>
+                  <Clock className="w-5 h-5 text-white/40" />
                 </div>
-                <div className="text-2xl font-black">{stats.pomodorosCompleted}</div>
-              </div>
-            </div>
-
-            {/* Lower row stats (3 cards) */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {/* This Week */}
-              <div className="bg-gradient-to-br from-[#00b0ff] to-[#00e5ff] p-4 rounded-2xl text-white shadow-lg space-y-1 relative overflow-hidden">
-                <div className="flex items-center justify-between text-[11px] font-bold opacity-90">
-                  <span>This Week</span>
-                  <Calendar className="w-4 h-4 text-white/90" />
-                </div>
-                <div className="text-2xl font-black">{stats.thisWeekPomodoros}</div>
-                <div className="text-[9px] font-extrabold tracking-widest opacity-80 uppercase">
-                  POMODOROS
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <div className="text-2xl font-black text-white leading-none font-sans">{stats.totalHours}</div>
+                    <span className="px-2 py-0.5 rounded-full bg-amber-400 text-black text-[9px] font-extrabold italic shadow-sm">Plus</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Daily average (Blurred text + Plus Badge) */}
-              <div className="bg-gradient-to-br from-[#00e5ff] to-[#1de9b6] p-4 rounded-2xl text-white shadow-lg space-y-1 relative overflow-hidden">
-                <div className="flex items-center justify-between text-[11px] font-bold opacity-90">
-                  <span>Daily average</span>
-                  <TrendingUp className="w-4 h-4 text-white/90" />
+              {/* 4. Pomodoros Completed */}
+              <div className="relative overflow-hidden bg-gradient-to-br from-[#8A5CF6] to-[#6D28D9] p-4 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32">
+                <div className="flex items-start justify-between">
+                  <span className="text-xs font-bold tracking-wide text-white/90">Pomodoros Completed</span>
+                  <CheckCircle2 className="w-5 h-5 text-white/40" />
                 </div>
-                <div className="flex items-center gap-2 pt-0.5">
-                  <span className="text-xl font-black blur-[5px] select-none filter tracking-tight">
-                    {stats.dailyAverage}
-                  </span>
-                  <span className="bg-white/25 border border-white/30 text-white font-extrabold italic text-[9px] px-2 py-0.5 rounded-full shadow-sm">
-                    Plus
-                  </span>
-                </div>
-                <div className="text-[9px] font-extrabold tracking-widest opacity-80 uppercase">
-                  LAST 30 DAYS
+                <div>
+                  <div className="text-3xl font-black text-white leading-none font-sans">{stats.pomodorosCompleted}</div>
                 </div>
               </div>
 
-              {/* Gifts Sent Card */}
-              <div className="bg-gradient-to-br from-[#ff2a85] to-[#ff527b] p-4 rounded-2xl text-white shadow-lg space-y-1 relative overflow-hidden">
-                <div className="flex items-center justify-between text-[11px] font-bold opacity-90">
-                  <span>Gifts Sent</span>
-                  <Gift className="w-4 h-4 text-white/90" />
+              {/* 5. This Week */}
+              <div className="relative overflow-hidden bg-gradient-to-br from-[#00B2FF] to-[#0072FF] p-4 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32">
+                <div className="flex items-start justify-between">
+                  <span className="text-xs font-bold tracking-wide text-white/90">This Week</span>
+                  <Calendar className="w-5 h-5 text-white/40" />
                 </div>
-                <div className="flex items-center gap-2 text-2xl font-black pt-0.5">
-                  <Gift className="w-6 h-6 text-white shrink-0" />
-                  <span>{profileData?.giftsCount || 50}</span>
+                <div>
+                  <div className="text-3xl font-black text-white leading-none font-sans">{stats.thisWeekPomodoros}</div>
+                  <span className="text-[10px] font-extrabold text-white/80 uppercase tracking-wider block mt-1">POMODOROS</span>
+                </div>
+              </div>
+
+              {/* 6. Daily Average */}
+              <div className="relative overflow-hidden bg-gradient-to-br from-[#00C6FF] to-[#0072FF] p-4 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32">
+                <div className="flex items-start justify-between">
+                  <span className="text-xs font-bold tracking-wide text-white/90">Daily average</span>
+                  <TrendingUp className="w-5 h-5 text-white/40" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <div className="text-2xl font-black text-white leading-none font-sans">{stats.dailyAverage}</div>
+                    <span className="px-2 py-0.5 rounded-full bg-amber-400 text-black text-[9px] font-extrabold italic shadow-sm">Plus</span>
+                  </div>
+                  <span className="text-[10px] font-extrabold text-white/80 uppercase tracking-wider block mt-1">LAST 30 DAYS</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Heatmap Section (Matching Reference Image 1) */}
+          {/* Heatmap Section */}
           <div className="space-y-3 pt-2">
-            <h4 className="text-sm font-bold text-white tracking-wide flex items-center gap-2">
+            <h4 className="text-sm font-extrabold text-white tracking-wide flex items-center gap-2">
               <span className="text-base">🗺️</span> Heatmap
             </h4>
 
-            <div className="relative bg-black/40 border border-white/10 rounded-2xl p-4 overflow-hidden min-h-[140px] flex flex-col justify-center">
-              {/* Month headers */}
-              <div className="grid grid-cols-12 text-[10px] font-extrabold text-white/40 mb-2 text-center select-none blur-[2px] opacity-40">
-                {months.map((m) => (
-                  <span key={m}>{m}</span>
-                ))}
-              </div>
-
-              {/* GitHub-style Contribution Grid */}
-              <div className="grid grid-cols-24 sm:grid-cols-48 gap-1 opacity-40 blur-[4px] select-none">
-                {Array.from({ length: 96 }).map((_, i) => {
-                  const colors = [
-                    'bg-white/5',
-                    'bg-emerald-900/60',
-                    'bg-emerald-700',
-                    'bg-emerald-500',
-                    'bg-emerald-400',
-                  ];
-                  const col = colors[(i * 7) % colors.length];
-                  return <div key={i} className={`w-2.5 h-2.5 rounded-sm ${col}`} />;
-                })}
-              </div>
-
-              {/* Circular Lock Disc & Label (Exact Match Image 1) */}
-              <div className="absolute inset-0 bg-black/50 backdrop-blur-[4px] flex flex-col items-center justify-center text-center select-none">
-                <div className="w-12 h-12 rounded-full bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shadow-xl">
-                  <Lock className="w-5 h-5 text-white" />
-                </div>
-                <span className="text-xs font-bold text-white tracking-wide mt-2">
-                  Unlock History
-                </span>
-              </div>
-            </div>
+            <FocusHeatmap />
           </div>
 
           {/* Gifts Received Section (Matching Reference Image 2) */}

@@ -4,6 +4,9 @@ import { Flame, Trophy, Activity, BarChart2, Video, ChevronDown, LogOut, Users, 
 import { IconButton } from '../IconButton';
 import { toast } from 'sonner';
 import { useRoomStore } from '@/store/useRoomStore';
+import { useHistoryStore } from '@/store/useHistoryStore';
+import { useBadgeStore } from '@/store/useBadgeStore';
+import { computeStreak } from '@/utils/streakUtils';
 import { ProfileDropdown } from '../ProfileDropdown';
 import { RoomSettingsPopover } from '../../rooms/focusroom/RoomSettingsPopover';
 
@@ -21,6 +24,8 @@ interface TopUtilityBarProps {
   setIsProfilePanelOpen: (val: boolean) => void;
   isClockedIn?: boolean;
   setIsClockedIn?: (val: boolean) => void;
+  onOpenOwnProfile?: () => void;
+  onOpenSettings?: () => void;
 }
 
 export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
@@ -36,9 +41,22 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   userName,
   isClockedIn = false,
   setIsClockedIn,
+  onOpenOwnProfile,
+  onOpenSettings,
 }) => {
   const activeRoom = useRoomStore((s) => s.activeRoom);
   const leaveRoom = useRoomStore((s) => s.leaveRoom);
+  const { sessions } = useHistoryStore();
+  const { xpSummary } = useBadgeStore();
+
+  const streakData = computeStreak(
+    sessions,
+    xpSummary?.currentStreak || 0,
+    xpSummary?.longestStreak || 0
+  );
+  const currentStreak = streakData.current;
+  const longestStreak = streakData.longest;
+
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
   const [isRoomSettingsModalOpen, setIsRoomSettingsModalOpen] = useState(false);
   const [isRoomMenuOpen, setIsRoomMenuOpen] = useState(false);
@@ -114,8 +132,8 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
           onClick={() => setIsStreakPopoverOpen(!isStreakPopoverOpen)}
           className="h-9 px-3 flex items-center gap-1.5 bg-black/25 hover:bg-black/35 border border-white/5 rounded-xl text-xs font-semibold text-white backdrop-blur-md transition-colors cursor-pointer shadow-sm"
         >
-          <Flame className="w-3.5 h-3.5 text-white fill-white" />
-          <span>1</span>
+          <Flame className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+          <span>{currentStreak}</span>
         </button>
 
         {/* Floating Streak Popover Card */}
@@ -128,11 +146,13 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
               transition={{ duration: 0.15 }}
               className="fixed top-16 right-52 z-50 w-64 bg-[#2b3136]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-5 text-white shadow-2xl select-none font-sans space-y-3"
             >
-              <p className="text-xs font-semibold text-white/70">You are on</p>
+              <p className="text-xs font-semibold text-white/70">You are on a</p>
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-4xl font-extrabold text-white tracking-tight">1</h3>
-                  <p className="text-xs text-white/60 font-medium">streak day</p>
+                  <h3 className="text-4xl font-extrabold text-white tracking-tight">{currentStreak}</h3>
+                  <p className="text-xs text-white/60 font-medium">
+                    {currentStreak === 1 ? 'streak day' : 'streak days'}
+                  </p>
                 </div>
                 <Flame className="w-12 h-12 text-amber-500 fill-amber-500 drop-shadow-md" />
               </div>
@@ -141,7 +161,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                 <span className="text-white/70">Best Streak</span>
                 <div className="flex items-center gap-1.5 text-white">
                   <Trophy className="w-3.5 h-3.5 text-amber-400" />
-                  <span>1 day</span>
+                  <span>{longestStreak} {longestStreak === 1 ? 'day' : 'days'}</span>
                 </div>
               </div>
             </motion.div>
@@ -233,6 +253,8 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
               setIsProfileDropdownOpen(false);
               setIsRoomSettingsModalOpen(true);
             }}
+            onOpenOwnProfile={onOpenOwnProfile}
+            onOpenSettings={onOpenSettings}
           />
         </div>
       </div>

@@ -1,52 +1,29 @@
 import { useHistoryStore } from '@/store/useHistoryStore';
+import { useBadgeStore } from '@/store/useBadgeStore';
+import { computeStreak } from '@/utils/streakUtils';
 import { useMemo } from 'react';
 import { Flame } from 'lucide-react';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-function computeStreak(sessions: { type: string; startTime: Date }[]) {
-  const focusDays = new Set<string>();
-  sessions.forEach((s) => {
-    if (s.type === 'pomodoro') {
-      focusDays.add(new Date(s.startTime).toLocaleDateString('en-CA'));
-    }
-  });
-
-  let current = 0;
-  const today = new Date();
-  const cursor = new Date(today);
-  while (true) {
-    const key = cursor.toLocaleDateString('en-CA');
-    if (focusDays.has(key)) {
-      current++;
-      cursor.setDate(cursor.getDate() - 1);
-    } else break;
-  }
-
-  const allDays = Array.from(focusDays)
-    .map((d) => new Date(d))
-    .sort((a, b) => a.getTime() - b.getTime());
-
-  let streak = allDays.length > 0 ? 1 : 0;
-  let longest = streak;
-  for (let i = 1; i < allDays.length; i++) {
-    const diff = (allDays[i].getTime() - allDays[i - 1].getTime()) / 86400000;
-    if (diff === 1) {
-      streak++;
-      longest = Math.max(longest, streak);
-    } else {
-      streak = 1;
-    }
-  }
-
-  return { current, longest };
-}
-
 export const StreakCard = () => {
   const { sessions } = useHistoryStore();
-  const { current, longest } = useMemo(() => computeStreak(sessions), [sessions]);
+  const { xpSummary } = useBadgeStore();
+
+  const streakData = useMemo(
+    () =>
+      computeStreak(
+        sessions,
+        xpSummary?.currentStreak || 0,
+        xpSummary?.longestStreak || 0
+      ),
+    [sessions, xpSummary]
+  );
+
+  const { current, longest, todayCompleted: todayDone, focusDaysSet: focusDays, weeklyActiveCount: weeklyCount } = streakData;
 
   const today = new Date();
+  const todayKey = today.toLocaleDateString('en-CA');
   const weekStart = new Date(today);
   weekStart.setDate(today.getDate() - ((today.getDay() + 6) % 7));
 
@@ -55,18 +32,6 @@ export const StreakCard = () => {
     d.setDate(weekStart.getDate() + i);
     return d;
   });
-
-  const focusDays = useMemo(() => {
-    const set = new Set<string>();
-    sessions.forEach((s) => {
-      if (s.type === 'pomodoro') set.add(new Date(s.startTime).toLocaleDateString('en-CA'));
-    });
-    return set;
-  }, [sessions]);
-
-  const todayKey = today.toLocaleDateString('en-CA');
-  const todayDone = focusDays.has(todayKey);
-  const weeklyCount = weekDays.filter((d) => focusDays.has(d.toLocaleDateString('en-CA'))).length;
 
   return (
     <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-4 font-sans text-slate-900">

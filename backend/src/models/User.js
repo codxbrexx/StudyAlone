@@ -56,6 +56,7 @@ const userSchema = mongoose.Schema(
     longestStreak: { type: Number, default: 0 },
     lastFocusDate: { type: Date, default: null },
     bio: { type: String, default: "" },
+    country: { type: String, default: "" },
     countryFlag: { type: String, default: "🇮🇳" },
     giftsCount: { type: Number, default: 0 },
     receivedGifts: [
