@@ -4,7 +4,6 @@ import {
   UploadCloud,
   FileText,
   Loader2,
-  Sparkles,
   BookOpen,
   MessageSquareText,
   BrainCircuit,
@@ -79,7 +78,6 @@ export function StudyPage() {
       <div className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-2xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 text-[#6E36E4] border border-purple-100 text-xs font-semibold">
-            <Sparkles className="w-3.5 h-3.5 text-[#6E36E4]" />
             <span>AI Study Hub</span>
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">

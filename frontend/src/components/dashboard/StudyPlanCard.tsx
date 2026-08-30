@@ -61,7 +61,6 @@ export function StudyPlanCard() {
               onClick={() => navigate('/settings?tab=study')}
               className="bg-white border border-slate-200 hover:bg-slate-50 text-[#6E36E4] font-bold px-6 py-2.5 rounded-xl text-xs transition-colors flex items-center gap-2 cursor-pointer"
             >
-              <Sparkles className="h-4 w-4 text-[#6E36E4]" />
               <span>AI Quick Setup</span>
             </button>
           </div>

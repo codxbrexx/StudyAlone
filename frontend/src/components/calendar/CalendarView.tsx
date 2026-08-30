@@ -274,7 +274,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
                       : 'bg-black/40 text-white/70 border-white/10 hover:bg-white/10 hover:text-white'
                   )}
                 >
-                  {cat === 'Deep Work' && <Sparkles className="w-3 h-3 text-white/80" />}
+                  {cat === 'Deep Work'}
                   <span>{cat}</span>
                 </button>
               ))}

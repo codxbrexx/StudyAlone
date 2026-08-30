@@ -1,6 +1,11 @@
 import { Suspense } from 'react';
 import { ModernHero } from '../components/landing-page-modern/hero/ModernHero';
 import { DetailedFeaturesSection } from '../components/landing-page-modern/detailed-features/DetailedFeaturesSection';
+import { LandingVideoShowcase } from '../components/landing-page-modern/LandingVideoShowcase';
+import { ComparisonSection } from '../components/landing-page-modern/ComparisonSection';
+import { RoadmapSection } from '../components/landing-page-modern/RoadmapSection';
+import { FAQSection } from '../components/landing-page-modern/FAQSection';
+import { AuthPricingSection } from '../components/auth/AuthPricingSection';
 import { FinalCTASection } from '../components/landing-page-modern/cta/FinalCTASection';
 import { FooterSection } from '../components/landing-page-modern/footer/FooterSection';
 import { Loader } from '../components/ui/Loader';
@@ -27,15 +32,33 @@ export function LandingPageModern() {
             DeepStudy — Free Pomodoro Timer, Task Manager &amp; Productivity Dashboard
           </h1>
           <main aria-label="DeepStudy productivity app landing page">
+            {/* Hero Section */}
             <ModernHero />
 
             {/* Social proof strip */}
             <SocialProofStrip />
 
+            {/* Interactive Video Showcase */}
+            <LandingVideoShowcase />
+
             {/* Detailed feature deep-dives */}
             <div aria-label="Detailed features">
               <DetailedFeaturesSection />
             </div>
+
+            {/* Comparison Matrix */}
+            <ComparisonSection />
+
+            {/* Embedded Pricing Section */}
+            <div id="pricing" className="py-12 bg-white/50 border-y border-slate-200/60">
+              <AuthPricingSection />
+            </div>
+
+            {/* Innovation Roadmap */}
+            <RoadmapSection />
+
+            {/* Interactive FAQ */}
+            <FAQSection />
 
             <FinalCTASection />
             <FooterSection />

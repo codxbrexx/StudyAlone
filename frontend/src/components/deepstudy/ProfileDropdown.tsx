@@ -80,7 +80,6 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
             className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-neutral-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer group"
           >
             <div className="flex items-center gap-2.5">
-              <Sparkles className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform" />
               <span className="font-semibold text-white">Upgrade to Plus</span>
             </div>
             <ChevronRight className="w-3.5 h-3.5 text-white/40 group-hover:text-white" />

@@ -70,7 +70,6 @@ export function FocusRoomsDashboardSection() {
         <div className="p-4 rounded-2xl bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200/80 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-[#6E36E4] text-white flex items-center justify-center shrink-0 shadow-md">
-              <Sparkles className="w-4 h-4" />
             </div>
             <div>
               <span className="text-[10px] uppercase font-bold text-[#6E36E4] tracking-wider">Currently Joined</span>

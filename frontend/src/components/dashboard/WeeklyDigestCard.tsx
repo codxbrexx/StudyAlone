@@ -53,7 +53,6 @@ export function WeeklyDigestCard() {
       <Card className="bg-card border border-border/50 shadow-sm overflow-hidden">
         <CardHeader className="p-4 sm:p-6 pb-3 flex flex-row items-center justify-between">
           <CardTitle className="flex items-center gap-2 text-lg font-medium">
-            <Sparkles className="h-5 w-5 text-indigo-500" />
             AI Weekly Digest
           </CardTitle>
 

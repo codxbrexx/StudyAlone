@@ -15,10 +15,6 @@ export function AuthPricingSection() {
     <section className="w-full max-w-7xl mx-auto px-6 sm:px-12 py-16 sm:py-24 border-t border-[#E6E4DF] bg-[#FAF9F5] select-none">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white text-[#191918] text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm rounded-full border border-[#E6E4DF]">
-          <span>DeepStudy Plans & Pricing</span>
-        </div>
-
         <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#191918]">
           Eliminate Noise. Amplify Results.
         </h2>
@@ -106,9 +102,7 @@ export function AuthPricingSection() {
 
         {/* Card 2: DeepStudy Plus (Light Yellow Theme) */}
         <div className="bg-[#FFFDF5] border-2 border-amber-300 rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_8px_28px_rgba(251,191,36,0.15)] hover:shadow-[0_16px_40px_rgba(251,191,36,0.25)] transition-all duration-300 relative">
-          <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-amber-400 text-amber-950 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">
-            <Sparkles className="w-3 h-3 fill-current" />
-            <span>Best Value</span>
+          <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-amber-400 text-amber-950 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">            <span>Best Value</span>
           </div>
 
           <div>

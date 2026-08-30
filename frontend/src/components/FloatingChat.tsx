@@ -60,9 +60,6 @@ export function FloatingChat() {
             {/* Header */}
             <div className="p-4 border-b border-border/50 bg-card/50 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center">
-                  <Sparkles className="w-4 h-4 text-purple-500" />
-                </div>
                 <div>
                   <h3 className="font-medium text-sm">Study Coach AI</h3>
                   <p className="text-xs text-muted-foreground">Always here to help</p>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, X, Check } from 'lucide-react';
+import { X, Check } from 'lucide-react';
 import { useAiStore } from '@/store/useAiStore';
 
 interface AdaptiveTimerSuggestionProps {
@@ -36,9 +36,6 @@ export function AdaptiveTimerSuggestion({ onApply }: AdaptiveTimerSuggestionProp
       >
         <div className="bg-primary/10 border border-primary/20 rounded-xl p-3 flex items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="bg-primary/20 p-1.5 rounded-full mt-0.5">
-              <Sparkles className="h-4 w-4 text-primary" />
-            </div>
             <div>
               <p className="text-sm font-medium text-foreground">AI Timer Suggestion</p>
               <p className="text-xs text-muted-foreground mt-0.5">

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { MessageSquare, Users, Send, Crown, Flame, Sparkles } from 'lucide-react';
+import { MessageSquare, Users, Send, Crown, Flame } from 'lucide-react';
 import { useRoomStore, type Participant } from '@/store/useRoomStore';
 import { useAuth } from '@/context/AuthContext';
 
@@ -78,7 +78,6 @@ export function RoomChat({ participants = [], hostId }: RoomChatProps) {
         </div>
 
         <div className="flex items-center gap-1 text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
-          <Sparkles className="w-3 h-3 text-slate-400" />
           <span>REALTIME</span>
         </div>
       </div>

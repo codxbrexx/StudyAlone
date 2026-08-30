@@ -121,7 +121,6 @@ export function AiInsightsPanel() {
     return (
       <motion.div variants={item}>
         <div className="bg-white border border-slate-200/80 rounded-2xl p-6 text-center shadow-2xs space-y-3 font-sans text-slate-900">
-          <Sparkles className="h-8 w-8 text-slate-300 mx-auto" />
           <p className="text-xs text-slate-500 font-medium">AI insights unavailable right now.</p>
           <button
             onClick={fetchAiInsights}
@@ -160,9 +159,6 @@ export function AiInsightsPanel() {
       <div className="bg-white border border-slate-200/80 rounded-2xl shadow-2xs p-6 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-purple-50 text-[#6E36E4]">
-              <Sparkles className="h-5 w-5" />
-            </div>
             <div>
               <h3 className="text-base font-bold text-slate-900">AI Productivity Diagnostics</h3>
               {activeStreamName && (

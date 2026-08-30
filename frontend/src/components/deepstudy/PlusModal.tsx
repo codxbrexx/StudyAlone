@@ -152,7 +152,6 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
 
             {/* Premium Plan (Pink Theme) */}
             <div className="sticky top-12 p-8 rounded-2xl border border-pink-500/40 bg-[#1a1416] shadow-[0_-10px_30px_rgba(0,0,0,0.6),0_0_50px_rgba(236,72,153,0.15)] z-30 overflow-hidden">
-              <Sparkles className="absolute top-4 right-4 w-12 h-12 text-pink-500 opacity-30" />
               <h3 className="text-2xl font-bold text-pink-500 italic mb-2">Premium</h3>
               <div className="text-3xl font-bold text-white mb-6">
                 ${billingCycle === 'yearly' ? '19.99' : '3.99'} <span className="text-sm font-medium text-white/50">/{billingCycle === 'yearly' ? 'year' : 'month'}</span>

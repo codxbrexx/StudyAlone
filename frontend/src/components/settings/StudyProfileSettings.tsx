@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAiStore } from '@/store/useAiStore';
 import { toast } from 'sonner';
-import { GraduationCap, Plus, X, Save, Loader2, Check, Sparkles } from 'lucide-react';
+import { GraduationCap, Plus, X, Save, Loader2, Check } from 'lucide-react';
 import type { StudySubject } from '@/services/aiApi';
 
 interface StreamOption {
@@ -216,7 +216,6 @@ function StudyProfileForm({
               onClick={loadStreamRecommendedSubjects}
               className="text-xs text-purple-600 dark:text-purple-400 hover:text-purple-700 hover:bg-purple-50 dark:hover:bg-purple-950/30 gap-1.5"
             >
-              <Sparkles className="w-3.5 h-3.5" />
               Auto-fill Recommended
             </Button>
           )}

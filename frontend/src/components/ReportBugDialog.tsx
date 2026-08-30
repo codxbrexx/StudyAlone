@@ -111,7 +111,6 @@ export function ReportBugDialog() {
                   className="focus:bg-purple-500/20 focus:text-purple-400"
                 >
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-purple-400" />
                     <span>Feature Request</span>
                   </div>
                 </SelectItem>

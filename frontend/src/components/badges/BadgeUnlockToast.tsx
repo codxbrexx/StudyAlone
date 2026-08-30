@@ -33,7 +33,6 @@ export function BadgeUnlockToast() {
 
               <div>
                 <div className="flex items-center gap-1 text-[11px] font-bold text-amber-600 uppercase tracking-wider">
-                  <Sparkles className="w-3 h-3 text-amber-500" />
                   <span>Achievement Unlocked!</span>
                 </div>
                 <h3 className="text-sm font-bold text-slate-900 mt-0.5">
