@@ -53,6 +53,7 @@ const Login = lazy(() => import('./pages/Login').then((module) => ({ default: mo
 const Register = lazy(() =>
   import('./pages/Register').then((module) => ({ default: module.Register }))
 );
+const Plans = lazy(() => import('./pages/Plans').then((module) => ({ default: module.Plans })));
 const SpotifyCallback = lazy(() =>
   import('./pages/SpotifyCallback').then((module) => ({ default: module.SpotifyCallback }))
 );
@@ -130,6 +131,8 @@ const App = () => {
                       <Route path="/register" element={<Register />} />
                     </Route>
 
+                    <Route path="/plans" element={<Plans />} />
+                    <Route path="/plus" element={<Navigate to="/plans" replace />} />
                     <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                     <Route path="/terms-of-service" element={<TermsOfService />} />
                     <Route path="/cookie-settings" element={<CookieSettings />} />

@@ -3,10 +3,11 @@ import { useNavigate, Link } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
 import { useAuth } from '../context/AuthContext';
 import { Input } from '../components/ui/input';
-import { Loader2, Eye, EyeOff, X } from 'lucide-react';
+import { Loader2, Eye, EyeOff, X, Sparkles, ChevronDown } from 'lucide-react';
 import { toast } from 'sonner';
 import { LoadingPage } from '../components/ui/LoadingPage';
 import { AuthImageSlider } from '../components/auth/AuthImageSlider';
+import { AuthPricingSection } from '../components/auth/AuthPricingSection';
 
 export function Login() {
   const [email, setEmail] = useState('');
@@ -60,8 +61,10 @@ export function Login() {
   }
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden w-full bg-[#F4F4F0] text-[#191918] flex flex-col justify-between selection:bg-indigo-100 selection:text-indigo-900 font-sans relative">
-      {/* Top Navigation Bar */}
+    <div className="min-h-screen w-full bg-[#FAF9F5] text-[#191918] selection:bg-indigo-100 selection:text-indigo-900 font-sans relative">
+      {/* Hero Viewport Section */}
+      <div className="min-h-screen flex flex-col justify-between">
+        {/* Top Navigation Bar */}
       <header className="w-full px-6 sm:px-12 py-3 sm:py-4 flex items-center justify-between z-10 shrink-0">
         <Link to="/" className="flex items-center gap-3 group">
           <img
@@ -283,14 +286,21 @@ export function Login() {
           </div>
         </div>
 
-        {/* Right Column: Perfectly Aligned Auto-Rotating Image Showcase */}
+        {/* Right Column: Perfectly Aligned Video Showcase */}
         <div className="lg:col-span-6 hidden lg:flex justify-center items-center h-full">
           <AuthImageSlider />
         </div>
       </main>
 
+      </div>
+
+      {/* Section 2: Membership & Pricing Tiers */}
+      <div id="pricing-section">
+        <AuthPricingSection />
+      </div>
+
       {/* Footer */}
-      <footer className="w-full px-6 sm:px-12 py-4 text-center text-[11px] text-[#9C9A92]">
+      <footer className="w-full px-6 sm:px-12 py-6 text-center text-[11px] text-[#9C9A92] border-t border-[#E6E4DF] bg-white">
         By continuing, you agree to DeepStudy’s{' '}
         <Link to="/terms-of-service" className="underline hover:text-[#191918] transition-colors">
           Terms of Service
