@@ -1,6 +1,5 @@
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { InteractiveHoverButton } from '@/components/ui/interactive-hover-button';
 
 export const FinalCTASection = () => {
   const navigate = useNavigate();
@@ -41,13 +40,7 @@ export const FinalCTASection = () => {
       />
 
       <div className="mx-auto max-w-4xl text-center relative">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-
+        <div>
           <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 mb-6 leading-[0.95] tracking-tight">
             Ready to do your<br />
             <span
@@ -65,50 +58,26 @@ export const FinalCTASection = () => {
             Join thousands of people who have reclaimed their focus and
             transformed how they work — completely free, no credit card required.
           </p>
-        </motion.div>
+        </div>
 
         {/* CTA Buttons */}
-        <motion.div
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          viewport={{ once: true }}
-        >
-          <motion.button
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <InteractiveHoverButton
             onClick={() => navigate('/register')}
-            className="group relative px-8 py-4 text-white font-bold rounded-xl overflow-hidden transition-all shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40"
-            style={{
-              background: 'linear-gradient(135deg, #6D5EF9 0%, #8B7CF6 100%)',
-            }}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
-          >
-            <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-            <span className="relative flex items-center gap-2">
-              Get Started Free
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </span>
-          </motion.button>
+            text="Get Started Free"
+            className="bg-indigo-600 border-indigo-600 text-white font-bold text-sm py-4 px-8 shadow-xl shadow-indigo-600/25"
+          />
 
-          <motion.button
+          <button
             onClick={() => navigate('/login')}
-            className="px-8 py-4 border border-slate-200 hover:border-indigo-300 text-slate-600 hover:text-indigo-700 font-semibold rounded-xl transition-all hover:bg-indigo-50/60 bg-white/80 backdrop-blur-sm"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
+            className="px-8 py-4 border border-slate-200 hover:border-indigo-300 text-slate-600 hover:text-indigo-700 font-semibold rounded-full transition-all hover:bg-indigo-50/60 bg-white/80 backdrop-blur-sm cursor-pointer"
           >
             Sign In
-          </motion.button>
-        </motion.div>
+          </button>
+        </div>
 
         {/* Trust micro-copy */}
-        <motion.div
-          className="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm text-slate-400"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          viewport={{ once: true }}
-        >
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm text-slate-400">
           {['AI Study Digest', 'Pomodoro & Heatmap', 'Custom Study Streams'].map((item) => (
             <span key={item} className="flex items-center gap-1.5 font-medium text-slate-600">
               <svg className="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -117,7 +86,7 @@ export const FinalCTASection = () => {
               {item}
             </span>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

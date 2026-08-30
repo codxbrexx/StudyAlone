@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import {
   Timer,
   ListTodo,
@@ -127,13 +126,9 @@ export const DetailedFeaturesSection = () => {
             const isEven = index % 2 === 0;
 
             return (
-              <motion.div
+              <div
                 key={index}
                 className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} items-center gap-12 lg:gap-16`}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                viewport={{ once: true }}
               >
                 {/* Text Content */}
                 <div className="lg:w-1/2 space-y-6">
@@ -155,13 +150,9 @@ export const DetailedFeaturesSection = () => {
                   {/* Features List */}
                   <ul className="space-y-4">
                     {feature.features.map((feat, i) => (
-                      <motion.li
+                      <li
                         key={i}
                         className="flex items-start gap-4"
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.5, delay: i * 0.1 }}
-                        viewport={{ once: true }}
                       >
                         <div
                           className={`w-1.5 h-1.5 rounded-full shrink-0 mt-2.5 ${colors.dot}`}
@@ -169,19 +160,13 @@ export const DetailedFeaturesSection = () => {
                         <span className="text-slate-600 text-lg leading-relaxed">
                           {feat}
                         </span>
-                      </motion.li>
+                      </li>
                     ))}
                   </ul>
                 </div>
 
                 {/* Visual Demo */}
-                <motion.div
-                  className="lg:w-1/2 w-full"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6 }}
-                  viewport={{ once: true }}
-                >
+                <div className="lg:w-1/2 w-full">
                   <div className="w-full flex justify-center items-center overflow-visible">
                     {feature.subtitle === 'Focus Engine' && (
                       <img
@@ -240,8 +225,8 @@ export const DetailedFeaturesSection = () => {
                       />
                     )}
                   </div>
-                </motion.div>
-              </motion.div>
+                </div>
+              </div>
             );
           })}
         </div>

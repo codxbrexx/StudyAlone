@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext';
-import { Users, Brain, Loader2, ArrowRight, Clock } from 'lucide-react';
+import { Users, Brain, Loader2, Clock } from 'lucide-react';
 import { LoadingPage } from '../../ui/LoadingPage';
+import { InteractiveHoverButton } from '../../ui/interactive-hover-button';
 
 const sideCards = [
   {
@@ -133,17 +134,15 @@ export const ModernHero = () => {
                 transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.28 }}
                 className="mt-8 mb-8 flex flex-col sm:flex-row w-full sm:w-auto gap-3.5"
               >
-                <a
-                  href="/register"
-                  className="inline-flex items-center justify-center px-7 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm uppercase tracking-wider rounded-2xl transition-all shadow-md shadow-indigo-600/20 hover:scale-105 active:scale-95 gap-2 text-center"
-                >
-                  <span>Get Started Free</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
+                <InteractiveHoverButton
+                  onClick={() => navigate('/register')}
+                  text="Get Started Free"
+                  className="bg-indigo-600 border-indigo-600 text-white font-bold text-xs sm:text-sm uppercase tracking-wider py-3.5 px-8 shadow-lg shadow-indigo-600/25"
+                />
                 <button
                   onClick={handleGuestLogin}
                   disabled={isLoading}
-                  className="inline-flex items-center justify-center px-7 py-3.5 bg-white/90 hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm uppercase tracking-wider border border-slate-300/80 rounded-2xl transition-all shadow-sm hover:scale-105 active:scale-95 text-center disabled:opacity-50"
+                  className="inline-flex items-center justify-center px-7 py-3.5 bg-white/90 hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm uppercase tracking-wider border border-slate-300/80 rounded-full transition-all shadow-sm hover:scale-105 active:scale-95 text-center disabled:opacity-50"
                 >
                   {isLoading ? (
                     <>

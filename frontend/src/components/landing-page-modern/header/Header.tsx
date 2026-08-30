@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, X } from 'lucide-react';
+import { InteractiveHoverButton } from '@/components/ui/interactive-hover-button';
 
 const navLinks = [
   { href: '#features', label: 'Features' },
@@ -95,16 +96,11 @@ const Header = () => {
           >
             Log in
           </a>
-          <a
-            href="/register"
-            className="group relative flex items-center justify-center px-5 py-2.5 text-[13px] font-bold text-white transition-all overflow-hidden rounded-full shadow-lg hover:shadow-indigo-500/25"
-            style={{
-              background: 'linear-gradient(135deg, #6D5EF9 0%, #8B7CF6 100%)',
-            }}
-          >
-            <div className="absolute inset-0 w-full h-full bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity" />
-            <span className="relative z-10 tracking-wide">Sign Up</span>
-          </a>
+          <InteractiveHoverButton
+            onClick={() => window.location.href = '/register'}
+            text="Sign Up"
+            className="text-xs font-bold py-2 px-5 bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-600/20"
+          />
         </div>
 
         {/* ── Mobile Hamburger ── */}
