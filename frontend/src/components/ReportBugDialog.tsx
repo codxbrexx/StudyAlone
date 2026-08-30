@@ -19,7 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Bug, Loader2, Sparkles, AlertCircle, Laptop, Mail, MessageSquare } from 'lucide-react';
+import { Bug, Loader2, AlertCircle, Laptop, Mail, MessageSquare } from 'lucide-react';
 import api from '../services/api';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';

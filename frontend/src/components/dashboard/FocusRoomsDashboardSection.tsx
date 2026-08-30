@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Users, Plus, ArrowRight, Sparkles } from 'lucide-react';
+import { Users, Plus, ArrowRight } from 'lucide-react';
 import { useRoomStore } from '@/store/useRoomStore';
 import { RoomCard } from '@/components/rooms/RoomCard';
 import { CreateRoomModal } from '@/components/rooms/CreateRoomModal';

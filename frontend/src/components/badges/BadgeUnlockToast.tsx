@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, X, Trophy } from 'lucide-react';
+import { X, Trophy } from 'lucide-react';
 import { useBadgeStore } from '@/store/useBadgeStore';
 
 export function BadgeUnlockToast() {

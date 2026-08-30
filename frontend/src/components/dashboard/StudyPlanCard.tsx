@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { useAiStore } from '@/store/useAiStore';
-import { BookOpen, RefreshCw, Calendar, Loader2, Settings, AlertCircle, Sparkles } from 'lucide-react';
+import { BookOpen, RefreshCw, Calendar, Loader2, Settings, AlertCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const item: Variants = {

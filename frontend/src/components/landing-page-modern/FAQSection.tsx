@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { HelpCircle, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export const FAQSection = () => {
@@ -63,8 +63,8 @@ export const FAQSection = () => {
               key={idx}
               className={`rounded-2xl border overflow-hidden transition-colors duration-300 ${
                 isOpen
-                  ? 'bg-white border-indigo-200 shadow-[0_8px_30px_rgba(99,102,241,0.06)]'
-                  : 'bg-white/80 border-slate-200 hover:border-slate-300'
+                  ? 'bg-white rounded-2xl'
+                  : 'bg-white border-slate-200 hover:border-slate-300'
               }`}
             >
               <button

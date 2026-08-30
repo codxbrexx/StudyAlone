@@ -6,7 +6,6 @@ import {
   ChevronRight,
   Plus,
   Loader2,
-  Sparkles,
   Clock,
   BookOpen,
 } from 'lucide-react';

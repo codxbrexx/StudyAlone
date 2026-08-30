@@ -1,4 +1,4 @@
-import { Sparkles, Play, Volume2, ShieldCheck, Flame, Users, Zap } from 'lucide-react';
+import { ShieldCheck, Flame, Users } from 'lucide-react';
 
 export const LandingVideoShowcase = () => {
   return (

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Sparkles, Zap, ShieldCheck, ArrowRight, Star, Tag, Clock, Infinity as InfinityIcon } from 'lucide-react';
+import { Check, Zap, ShieldCheck, ArrowRight, Star, Infinity as InfinityIcon } from 'lucide-react';
 import { toast } from 'sonner';
 
 export function AuthPricingSection() {

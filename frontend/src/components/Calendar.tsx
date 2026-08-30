@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { CalendarIcon, Sparkles } from 'lucide-react';
+import { CalendarIcon } from 'lucide-react';
 import { CalendarView } from './calendar/CalendarView';
 
 export function Calendar() {

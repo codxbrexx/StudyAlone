@@ -1,4 +1,4 @@
-import { Rocket, Mic, Trophy, Smartphone, Brain, GraduationCap, Sparkles, MessageSquarePlus } from 'lucide-react';
+import { Mic, Trophy, Smartphone, Brain, GraduationCap, MessageSquarePlus } from 'lucide-react';
 
 export const RoadmapSection = () => {
   const upcomingFeatures = [

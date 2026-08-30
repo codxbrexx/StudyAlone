@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Github, Linkedin, Twitter, Sparkles, Send, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { Github, Linkedin, Twitter, Send, CheckCircle2, ShieldCheck } from 'lucide-react';
 
 export const FooterSection = () => {
   const [email, setEmail] = useState('');
@@ -20,9 +20,6 @@ export const FooterSection = () => {
         {/* Newsletter Signup Banner inside Footer */}
         <div className="bg-gradient-to-r from-indigo-900 via-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 mb-16 shadow-xl border border-indigo-500/30 flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-3 border border-indigo-400/30">
-              <span>DeepStudy Weekly Dispatch</span>
-            </div>
             <h3 className="font-serif text-2xl sm:text-3xl font-bold">
               Join 10,000+ Students & Deep Workers
             </h3>

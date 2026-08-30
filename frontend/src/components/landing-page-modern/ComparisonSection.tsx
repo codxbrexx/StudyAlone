@@ -1,4 +1,4 @@
-import { Check, X, Sparkles } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 
 export const ComparisonSection = () => {
   const comparisonData = [

@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { useAiStore } from '@/store/useAiStore';
 import {
-  Sparkles,
   TrendingUp,
   Lightbulb,
   RefreshCw,
