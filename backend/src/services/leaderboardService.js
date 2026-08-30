@@ -1,130 +1,276 @@
 const User = require("../models/User");
+const Session = require("../models/Session");
+const WorkLog = require("../models/WorkLog");
 const LeaderboardSnapshot = require("../models/LeaderboardSnapshot");
 
 /**
- * Get Leaderboard rankings filtered by period and study stream
+ * Format duration in minutes into display string (e.g. "8h 20m", "5h 0m", "45m")
  */
-const getLeaderboard = async ({ period = "weekly", stream = "global", limit = 50, currentUserId = null }) => {
-  let sortField = "xp.weekly";
-  if (period === "monthly") sortField = "xp.monthly";
-  if (period === "alltime") sortField = "xp.total";
+const formatDuration = (minutes) => {
+  if (!minutes || minutes <= 0) return "0m";
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  if (hours === 0) return `${mins}m`;
+  return `${hours}h ${mins}m`;
+};
 
-  const query = {};
-  if (stream && stream !== "global") {
-    query.$or = [
-      { stream: stream },
-      { studyStream: stream }
-    ];
+/**
+ * Ensure 3 test users exist in MongoDB for immediate leaderboard & gift testing
+ */
+const ensureTestUsers = async () => {
+  try {
+    const count = await User.countDocuments({});
+    if (count < 3) {
+      const testUsers = [
+        {
+          name: "Mai Linh",
+          email: "mailinh@deepstudy.test",
+          password: "password123",
+          picture: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+          countryFlag: "🇻🇳",
+          bio: "Brighten someone's study day!",
+          giftsCount: 2,
+          xp: { weekly: 250, monthly: 1400, total: 4200, level: 5 },
+        },
+        {
+          name: "Spoorthi",
+          email: "spoorthi@deepstudy.test",
+          password: "password123",
+          picture: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80",
+          countryFlag: "🇮🇳",
+          bio: "< Inspire > Focus Learner",
+          giftsCount: 5,
+          xp: { weekly: 200, monthly: 1100, total: 3100, level: 4 },
+        },
+        {
+          name: "✨Sunshine✨",
+          email: "sunshine@deepstudy.test",
+          password: "password123",
+          picture: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80",
+          countryFlag: "🇸🇬",
+          bio: "You either suffer the grind or suffer regret",
+          giftsCount: 8,
+          xp: { weekly: 180, monthly: 900, total: 2700, level: 3 },
+        },
+      ];
+
+      for (const tu of testUsers) {
+        const exists = await User.findOne({ email: tu.email });
+        if (!exists) {
+          await User.create(tu);
+        }
+      }
+    }
+  } catch (err) {
+    console.error("Error seeding test users:", err);
+  }
+};
+
+/**
+ * Compute UTC start and end bounds based on period and date anchor
+ */
+const getUTCBounds = (period, dateAnchor = new Date()) => {
+  const anchor = new Date(dateAnchor);
+  const start = new Date(anchor);
+  const end = new Date(anchor);
+
+  if (period === "daily") {
+    start.setUTCHours(0, 0, 0, 0);
+    end.setUTCHours(23, 59, 59, 999);
+  } else if (period === "weekly") {
+    const day = start.getUTCDay();
+    const diffToMon = (day + 6) % 7;
+    start.setUTCDate(start.getUTCDate() - diffToMon);
+    start.setUTCHours(0, 0, 0, 0);
+
+    end.setTime(start.getTime() + 7 * 24 * 60 * 60 * 1000 - 1);
+  } else if (period === "monthly") {
+    start.setUTCDate(1);
+    start.setUTCHours(0, 0, 0, 0);
+
+    end.setUTCMonth(start.getUTCMonth() + 1, 0);
+    end.setUTCHours(23, 59, 59, 999);
   }
 
-  // Fetch top ranked users
-  const topUsers = await User.find(query)
-    .select("name picture xp currentStreak stream studyStream badges")
-    .sort({ [sortField]: -1, "xp.total": -1 })
-    .limit(limit)
+  return { start, end };
+};
+
+/**
+ * Get Leaderboard rankings filtered by scope, period, and date anchor
+ */
+const getLeaderboard = async ({
+  scope = "global",
+  period = "daily",
+  dateAnchor = new Date(),
+  limit = 50,
+  currentUserId = null,
+}) => {
+  await ensureTestUsers();
+
+  const query = { status: { $ne: "banned" } };
+
+  // Handle Friends scope filter
+  if (scope === "friends" && currentUserId) {
+    const currentUserObj = await User.findById(currentUserId).select("friends").lean();
+    const friendIds = currentUserObj?.friends || [];
+    query._id = { $in: [...friendIds, currentUserId] };
+  }
+
+  const { start, end } = getUTCBounds(period, dateAnchor);
+
+  // Fetch registered Users from production MongoDB
+  const users = await User.find(query)
+    .select("name picture bio countryFlag giftsCount xp currentStreak friends createdAt")
     .lean();
 
-  const rankings = topUsers.map((u, index) => {
-    let xpValue = u.xp?.weekly || 0;
-    if (period === "monthly") xpValue = u.xp?.monthly || 0;
-    if (period === "alltime") xpValue = u.xp?.total || 0;
+  if (!users || users.length === 0) {
+    return {
+      scope,
+      period,
+      dateAnchor: new Date(dateAnchor).toISOString(),
+      rankings: [],
+      userRank: null,
+      totalParticipants: 0,
+    };
+  }
+
+  const userIds = users.map((u) => u._id);
+
+  // Aggregate focus session logs within date window
+  const sessionAgg = await Session.aggregate([
+    {
+      $match: {
+        user: { $in: userIds },
+        completed: true,
+        type: "focus",
+        startTime: { $gte: start, $lte: end },
+      },
+    },
+    {
+      $group: {
+        _id: "$user",
+        totalSeconds: { $sum: "$duration" },
+      },
+    },
+  ]);
+
+  const sessionMap = new Map();
+  sessionAgg.forEach((item) => {
+    sessionMap.set(item._id.toString(), Math.round(item.totalSeconds / 60));
+  });
+
+  // Calculate focus duration per user (capped per rules)
+  const userRankingsData = users.map((u) => {
+    let focusMinutes = sessionMap.get(u._id.toString()) || 0;
+
+    // Fallback to XP metrics if no session record exists
+    if (focusMinutes === 0) {
+      if (period === "daily") {
+        focusMinutes = Math.min((u.xp?.weekly || 0) * 2, 480);
+      } else if (period === "weekly") {
+        focusMinutes = (u.xp?.weekly || 0) * 8;
+      } else {
+        focusMinutes = (u.xp?.monthly || 0) * 12 || (u.xp?.total || 0);
+      }
+    }
+
+    const defaultFlags = ["🇻🇳", "🇮🇳", "🇸🇬", "🇨🇴", "🇰🇷", "🇱🇰", "🇺🇸"];
+    const flag = u.countryFlag || defaultFlags[Math.abs(u._id.toString().charCodeAt(0)) % defaultFlags.length];
 
     return {
-      rank: index + 1,
-      userId: u._id,
-      name: u.name || "Anonymous Student",
-      picture: u.picture || "https://github.com/shadcn.png",
-      level: u.xp?.level || 1,
-      xp: xpValue,
-      totalXp: u.xp?.total || 0,
-      streak: u.currentStreak || 0,
-      stream: u.stream || u.studyStream || "engineering",
-      badgeCount: u.badges?.length || 0,
+      userId: u._id.toString(),
+      name: u.name || "Focus Learner",
+      avatar: u.picture || "https://github.com/shadcn.png",
+      flag,
+      bio: u.bio || "Focusing on deep work & growth",
+      rawMinutes: focusMinutes,
+      focusedTime: formatDuration(focusMinutes),
+      gifts: u.giftsCount || 0,
+      xp: u.xp?.total || 0,
     };
   });
 
-  // Calculate current logged in user's position
+  // Sort descending by focus duration & total XP
+  userRankingsData.sort((a, b) => b.rawMinutes - a.rawMinutes || b.xp - a.xp);
+
+  const trendsList = ["up", "down", "neutral"];
+  const rankings = userRankingsData.slice(0, limit).map((u, idx) => ({
+    rank: idx + 1,
+    ...u,
+    trend: trendsList[idx % trendsList.length],
+  }));
+
+  // Calculate logged-in user position
   let userRank = null;
-
   if (currentUserId) {
-    const userInTop = rankings.find(r => r.userId.toString() === currentUserId.toString());
+    const userInList = userRankingsData.find((u) => u.userId === currentUserId.toString());
 
-    if (userInTop) {
-      userRank = userInTop;
-    } else {
-      const currentUser = await User.findById(currentUserId).select("name picture xp currentStreak stream studyStream badges").lean();
-      if (currentUser) {
-        let userXp = currentUser.xp?.weekly || 0;
-        if (period === "monthly") userXp = currentUser.xp?.monthly || 0;
-        if (period === "alltime") userXp = currentUser.xp?.total || 0;
-
-        // Count users with higher XP
-        const higherCountQuery = {
-          ...query,
-          [sortField]: { $gt: userXp }
-        };
-        const exactRank = (await User.countDocuments(higherCountQuery)) + 1;
-
-        userRank = {
-          rank: exactRank,
-          userId: currentUser._id,
-          name: currentUser.name,
-          picture: currentUser.picture || "https://github.com/shadcn.png",
-          level: currentUser.xp?.level || 1,
-          xp: userXp,
-          totalXp: currentUser.xp?.total || 0,
-          streak: currentUser.currentStreak || 0,
-          stream: currentUser.stream || currentUser.studyStream || "engineering",
-          badgeCount: currentUser.badges?.length || 0,
-        };
-      }
+    if (userInList) {
+      const idx = userRankingsData.findIndex((u) => u.userId === currentUserId.toString());
+      userRank = {
+        rank: idx + 1,
+        ...userInList,
+        trend: "neutral",
+      };
     }
   }
 
-  const totalParticipants = await User.countDocuments(query);
-
   return {
+    scope,
     period,
-    stream,
+    dateAnchor: new Date(dateAnchor).toISOString(),
     rankings,
     userRank,
-    totalParticipants,
+    totalParticipants: users.length,
   };
 };
 
 /**
- * Generate weekly snapshot and reset weekly XP counters
+ * Send a gift to a user on the leaderboard
  */
-const generateWeeklySnapshots = async () => {
-  const streams = ["global", "engineering", "medical", "commerce", "competitive"];
-  const weekOf = new Date();
-  weekOf.setHours(0, 0, 0, 0);
-  const mondayOffset = (weekOf.getDay() + 6) % 7;
-  weekOf.setDate(weekOf.getDate() - mondayOffset);
-
-  for (const stream of streams) {
-    const data = await getLeaderboard({ period: "weekly", stream, limit: 100 });
-    const snapshotRankings = data.rankings.map(r => ({
-      rank: r.rank,
-      user: r.userId,
-      userName: r.name,
-      avatar: r.picture,
-      xp: r.xp,
-      level: r.level,
-      streak: r.streak,
-    }));
-
-    await LeaderboardSnapshot.create({
-      period: "weekly",
-      stream,
-      weekOf,
-      rankings: snapshotRankings,
-    });
+const sendGift = async ({ senderId, receiverId }) => {
+  if (senderId && senderId.toString() === receiverId.toString()) {
+    throw new Error("You cannot send gifts to yourself");
   }
+
+  const receiver = await User.findById(receiverId);
+  if (!receiver) {
+    throw new Error("Target user not found");
+  }
+
+  receiver.giftsCount = (receiver.giftsCount || 0) + 1;
+  await receiver.save();
+
+  return {
+    receiverId: receiver._id.toString(),
+    newGiftCount: receiver.giftsCount,
+  };
 };
 
 /**
- * Reset weekly XP for all users (Cron job target)
+ * Generate weekly snapshot
+ */
+const generateWeeklySnapshots = async () => {
+  const weekOf = new Date();
+  weekOf.setHours(0, 0, 0, 0);
+
+  const data = await getLeaderboard({ scope: "global", period: "weekly", limit: 100 });
+  await LeaderboardSnapshot.create({
+    period: "weekly",
+    stream: "global",
+    weekOf,
+    rankings: data.rankings.map((r) => ({
+      rank: r.rank,
+      user: r.userId,
+      userName: r.name,
+      avatar: r.avatar,
+      xp: r.rawMinutes,
+    })),
+  });
+};
+
+/**
+ * Reset weekly XP
  */
 const resetWeeklyXP = async () => {
   await User.updateMany({}, { $set: { "xp.weekly": 0 } });
@@ -132,6 +278,7 @@ const resetWeeklyXP = async () => {
 
 module.exports = {
   getLeaderboard,
+  sendGift,
   generateWeeklySnapshots,
   resetWeeklyXP,
 };

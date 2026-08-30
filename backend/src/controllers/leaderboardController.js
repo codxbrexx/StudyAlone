@@ -2,16 +2,17 @@ const leaderboardService = require("../services/leaderboardService");
 
 /**
  * GET /api/leaderboard
- * Query params: period (weekly | monthly | alltime), stream (global | engineering | medical | commerce | competitive)
+ * Query params: scope (global | friends), period (daily | weekly | monthly), date (YYYY-MM-DD)
  */
 const getLeaderboard = async (req, res) => {
   try {
-    const { period = "weekly", stream = "global", limit = 50 } = req.query;
+    const { scope = "global", period = "daily", date, limit = 50 } = req.query;
     const currentUserId = req.user?._id;
 
     const data = await leaderboardService.getLeaderboard({
+      scope,
       period,
-      stream,
+      dateAnchor: date ? new Date(date) : new Date(),
       limit: parseInt(limit, 10) || 50,
       currentUserId,
     });
@@ -30,26 +31,59 @@ const getLeaderboard = async (req, res) => {
 };
 
 /**
+ * POST /api/leaderboard/gift
+ * Send a gift to a user
+ */
+const sendGift = async (req, res) => {
+  try {
+    const senderId = req.user._id;
+    const { receiverId } = req.body;
+
+    if (!receiverId) {
+      return res.status(400).json({
+        success: false,
+        message: "receiverId is required",
+      });
+    }
+
+    const result = await leaderboardService.sendGift({
+      senderId,
+      receiverId,
+    });
+
+    res.status(200).json({
+      success: true,
+      data: result,
+      message: "Gift sent successfully!",
+    });
+  } catch (error) {
+    console.error("Error sending gift:", error);
+    res.status(400).json({
+      success: false,
+      message: error.message || "Failed to send gift",
+    });
+  }
+};
+
+/**
  * GET /api/leaderboard/user
- * Fetch user's rank across periods and streams
  */
 const getUserRank = async (req, res) => {
   try {
     const currentUserId = req.user._id;
 
-    const [weeklyGlobal, monthlyGlobal, weeklyStream] = await Promise.all([
-      leaderboardService.getLeaderboard({ period: "weekly", stream: "global", currentUserId }),
-      leaderboardService.getLeaderboard({ period: "monthly", stream: "global", currentUserId }),
-      leaderboardService.getLeaderboard({ period: "weekly", stream: req.user.stream || req.user.studyStream || "engineering", currentUserId }),
+    const [dailyData, weeklyData, monthlyData] = await Promise.all([
+      leaderboardService.getLeaderboard({ scope: "global", period: "daily", currentUserId }),
+      leaderboardService.getLeaderboard({ scope: "global", period: "weekly", currentUserId }),
+      leaderboardService.getLeaderboard({ scope: "global", period: "monthly", currentUserId }),
     ]);
 
     res.status(200).json({
       success: true,
       data: {
-        weeklyGlobal: weeklyGlobal.userRank,
-        monthlyGlobal: monthlyGlobal.userRank,
-        weeklyStream: weeklyStream.userRank,
-        stream: req.user.stream || req.user.studyStream || "engineering",
+        daily: dailyData.userRank,
+        weekly: weeklyData.userRank,
+        monthly: monthlyData.userRank,
       },
     });
   } catch (error) {
@@ -63,5 +97,6 @@ const getUserRank = async (req, res) => {
 
 module.exports = {
   getLeaderboard,
+  sendGift,
   getUserRank,
 };

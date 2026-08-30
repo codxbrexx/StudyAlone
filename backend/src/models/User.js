@@ -55,6 +55,10 @@ const userSchema = mongoose.Schema(
     currentStreak: { type: Number, default: 0 },
     longestStreak: { type: Number, default: 0 },
     lastFocusDate: { type: Date, default: null },
+    bio: { type: String, default: "" },
+    countryFlag: { type: String, default: "🇮🇳" },
+    giftsCount: { type: Number, default: 0 },
+    friends: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
     streakShield: {
       active: { type: Boolean, default: false },
       expiresAt: { type: Date, default: null },

@@ -327,7 +327,7 @@ export function LeaderboardPage() {
 
                     {/* XP Earned */}
                     <td className="py-4 px-5 font-mono font-bold text-white text-xs">
-                      {row.xp.toLocaleString()} XP
+                      {(row.xp || 0).toLocaleString()} XP
                     </td>
 
                     {/* Focus Time */}

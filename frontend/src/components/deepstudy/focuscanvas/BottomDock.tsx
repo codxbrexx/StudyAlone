@@ -44,8 +44,6 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   isMinimalDisplayMode,
   isTaskModalOpen,
   setIsTaskModalOpen,
-  isRainSoundPlaying = false,
-  setIsRainSoundPlaying,
   isWhiteNoisesOpen = false,
   setIsWhiteNoisesOpen,
   isMediaPanelOpen = false,
