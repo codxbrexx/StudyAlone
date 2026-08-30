@@ -20,6 +20,9 @@ import {
   LogIn,
   Pause,
 } from 'lucide-react';
+import { useHistoryStore } from '@/store/useHistoryStore';
+import { useTaskStore } from '@/store/useTaskStore';
+import { computeStreak } from '@/utils/streakUtils';
 
 interface SessionItem {
   id: string;
@@ -42,26 +45,41 @@ interface ActivitiesSummaryModalProps {
 export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
   isOpen,
   onClose,
-  sessions = [
-    {
-      id: 's1',
-      time: '17:39',
-      duration: '0m 41s',
-      tag: 'Focus',
-      note: '',
-    },
-  ],
-  onUpdateSessionNote,
-  onDeleteSession,
   isClockedIn = false,
   onToggleClockIn,
 }) => {
+  const { sessions: historySessions, updateSession, deleteSession: removeSession, fetchHistory } = useHistoryStore();
+  const { tasks } = useTaskStore();
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchHistory();
+    }
+  }, [isOpen]);
+
   const [mainTab, setMainTab] = useState<'analytics' | 'review' | 'clockin'>('analytics');
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [editingSessionId, setEditingSessionId] = useState<string | null>(null);
-  const [noteInput, setNoteInput] = useState('');
+  const [noteInput, setNoteInput] = useState<string>('');
+
+  const handlePrevDay = () => {
+    setSelectedDate((prev) => {
+      const next = new Date(prev);
+      next.setDate(next.getDate() - 1);
+      return next;
+    });
+  };
+
+  const handleNextDay = () => {
+    setSelectedDate((prev) => {
+      const next = new Date(prev);
+      next.setDate(next.getDate() + 1);
+      return next;
+    });
+  };
 
   // Clock In timer
-  const [elapsedSeconds, setElapsedSeconds] = useState<number>(25);
+  const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
 
   useEffect(() => {
     let timer: any;
@@ -88,6 +106,17 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
   };
 
   const timeData = formatHoursMins(elapsedSeconds);
+
+  // Dynamic calculations from stores
+  const todayStr = new Date().toLocaleDateString('en-CA');
+  const todaySessions = historySessions.filter(
+    (s) => new Date(s.startTime).toLocaleDateString('en-CA') === todayStr
+  );
+  const todayFocusCount = todaySessions.length;
+  const todayMinutes = todaySessions.reduce((acc, s) => acc + (s.duration || 0), 0);
+  const todayHours = (todayMinutes / 60).toFixed(1);
+  const streakInfo = computeStreak(historySessions);
+  const completedTasksCount = tasks.filter((t) => t.isCompleted).length;
 
   return (
     <ModalShell
@@ -120,7 +149,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                     <Target className="w-4 h-4 text-indigo-400" />
                   </div>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-3xl font-black text-white">0</span>
+                    <span className="text-3xl font-black text-white">{todayFocusCount}</span>
                     <span className="text-xs font-semibold text-white/40">SESSIONS</span>
                   </div>
                   <div className="text-[10px] text-white/40 font-medium pt-1">Goal: 8</div>
@@ -134,7 +163,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                     <Clock className="w-4 h-4 text-emerald-400" />
                   </div>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-3xl font-black text-white">0.0</span>
+                    <span className="text-3xl font-black text-white">{todayHours}</span>
                     <span className="text-xs font-semibold text-white/40">HOURS</span>
                   </div>
                   <div className="text-[10px] text-white/40 font-medium pt-1">Total today</div>
@@ -148,7 +177,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                     <Flame className="w-4 h-4 text-amber-400" />
                   </div>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-3xl font-black text-white">1</span>
+                    <span className="text-3xl font-black text-white">{streakInfo.current}</span>
                     <span className="text-xs font-semibold text-white/40">DAYS</span>
                   </div>
                   <div className="text-[10px] text-amber-400/80 font-semibold pt-1">Keep it up!</div>
@@ -162,7 +191,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                     <CheckSquare className="w-4 h-4 text-sky-400" />
                   </div>
                   <div className="flex items-baseline gap-1">
-                    <span className="text-3xl font-black text-white">0</span>
+                    <span className="text-3xl font-black text-white">{completedTasksCount}</span>
                     <span className="text-xs font-semibold text-white/40">TASKS</span>
                   </div>
                   <div className="text-[10px] text-white/40 font-medium pt-1">Great work!</div>
@@ -301,74 +330,88 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
 
             {/* Timeline View */}
             <div className="space-y-4 relative pl-6 border-l border-white/10 ml-4 py-2">
-              {sessions.map((session) => (
-                <div key={session.id} className="relative flex items-start gap-4">
-                  <div className="absolute -left-[31px] top-4 w-2.5 h-2.5 rounded-full bg-white border-2 border-[#0b0b0d]" />
-                  <span className="text-xs text-white/50 pt-3 font-mono shrink-0">{session.time}</span>
+              {historySessions.length > 0 ? (
+                historySessions.map((session) => {
+                  const sId = session.id || (session as any)._id;
+                  const timeStr = session.startTime
+                    ? new Date(session.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                    : '12:00';
+                  const durationStr = `${session.duration || 0}m`;
 
-                  <Card className="flex-1 bg-[#141619] border-white/10 text-white rounded-2xl">
-                    <CardContent className="p-4 space-y-2">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <Clock className="w-4 h-4 text-white/70" />
-                          <span className="text-xs font-bold text-white">{session.duration}</span>
-                          <Badge className="bg-purple-500 hover:bg-purple-600 text-white text-[10px] font-bold px-2 py-0.5">
-                            {session.tag}
-                          </Badge>
-                        </div>
-                        <button
-                          onClick={() => onDeleteSession && onDeleteSession(session.id)}
-                          className="text-white/40 hover:text-red-400 p-1"
-                          title="Delete session"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
+                  return (
+                    <div key={sId} className="relative flex items-start gap-4">
+                      <div className="absolute -left-[31px] top-4 w-2.5 h-2.5 rounded-full bg-white border-2 border-[#0b0b0d]" />
+                      <span className="text-xs text-white/50 pt-3 font-mono shrink-0">{timeStr}</span>
 
-                      <div className="text-xs text-white/80 pt-1 flex items-start gap-2">
-                        <FileText className="w-3.5 h-3.5 text-white/40 mt-0.5 shrink-0" />
-                        {editingSessionId === session.id ? (
-                          <div className="flex-1 space-y-2">
-                            <textarea
-                              value={noteInput}
-                              onChange={(e) => setNoteInput(e.target.value)}
-                              className="w-full bg-black/40 border border-white/20 rounded-lg p-2 text-xs text-white focus:outline-none"
-                              rows={2}
-                            />
-                            <div className="flex justify-end gap-2">
-                              <button
-                                onClick={() => setEditingSessionId(null)}
-                                className="px-3 py-1 rounded bg-white/10 text-xs text-white/70 hover:text-white"
-                              >
-                                Cancel
-                              </button>
-                              <button
-                                onClick={() => {
-                                  if (onUpdateSessionNote) onUpdateSessionNote(session.id, noteInput);
-                                  setEditingSessionId(null);
-                                }}
-                                className="px-3 py-1 rounded bg-white text-black text-xs font-bold hover:bg-neutral-200"
-                              >
-                                Save
-                              </button>
+                      <Card className="flex-1 bg-[#141619] border-white/10 text-white rounded-2xl">
+                        <CardContent className="p-4 space-y-2">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <Clock className="w-4 h-4 text-white/70" />
+                              <span className="text-xs font-bold text-white">{durationStr}</span>
+                              <Badge className="bg-purple-500 hover:bg-purple-600 text-white text-[10px] font-bold px-2 py-0.5">
+                                {session.tag || 'Focus'}
+                              </Badge>
                             </div>
+                            <button
+                              onClick={() => removeSession(sId)}
+                              className="text-white/40 hover:text-red-400 p-1"
+                              title="Delete session"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
                           </div>
-                        ) : (
-                          <p
-                            onClick={() => {
-                              setEditingSessionId(session.id);
-                              setNoteInput(session.note || '');
-                            }}
-                            className="cursor-pointer hover:text-white italic text-white/40"
-                          >
-                            {session.note || 'Click to edit note'}
-                          </p>
-                        )}
-                      </div>
-                    </CardContent>
-                  </Card>
+
+                          <div className="text-xs text-white/80 pt-1 flex items-start gap-2">
+                            <FileText className="w-3.5 h-3.5 text-white/40 mt-0.5 shrink-0" />
+                            {editingSessionId === sId ? (
+                              <div className="flex-1 space-y-2">
+                                <textarea
+                                  value={noteInput}
+                                  onChange={(e) => setNoteInput(e.target.value)}
+                                  className="w-full bg-black/40 border border-white/20 rounded-lg p-2 text-xs text-white focus:outline-none"
+                                  rows={2}
+                                />
+                                <div className="flex justify-end gap-2">
+                                  <button
+                                    onClick={() => setEditingSessionId(null)}
+                                    className="px-3 py-1 rounded bg-white/10 text-xs text-white/70 hover:text-white"
+                                  >
+                                    Cancel
+                                  </button>
+                                  <button
+                                    onClick={() => {
+                                      updateSession(sId, { note: noteInput });
+                                      setEditingSessionId(null);
+                                    }}
+                                    className="px-3 py-1 rounded bg-white text-black text-xs font-bold hover:bg-neutral-200"
+                                  >
+                                    Save
+                                  </button>
+                                </div>
+                              </div>
+                            ) : (
+                              <p
+                                onClick={() => {
+                                  setEditingSessionId(sId);
+                                  setNoteInput(session.note || '');
+                                }}
+                                className="cursor-pointer hover:text-white italic text-white/40"
+                              >
+                                {session.note || 'Click to edit note'}
+                              </p>
+                            )}
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  );
+                })
+              ) : (
+                <div className="py-8 text-center text-xs text-white/40">
+                  No focus sessions logged yet today.
                 </div>
-              ))}
+              )}
             </div>
           </div>
         ) : (
@@ -376,19 +419,29 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
           <div className="space-y-6">
             {/* Top Date Bar */}
             <div className="bg-[#141619] border border-white/10 rounded-2xl p-3 flex items-center justify-between">
-              <button className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/70">
+              <button
+                onClick={handlePrevDay}
+                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/70 transition-colors cursor-pointer"
+                title="Previous Day"
+              >
                 <ChevronLeft className="w-4 h-4" />
               </button>
 
               <div className="flex items-center gap-2 text-xs font-semibold text-white">
                 <Calendar className="w-4 h-4 text-purple-400" />
-                <span>Sat Aug 29, 2026</span>
-                <Badge className="bg-purple-500/20 text-purple-300 border border-purple-500/30 text-[10px] px-2 py-0.5 rounded-full font-bold">
-                  Today
-                </Badge>
+                <span>{selectedDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</span>
+                {selectedDate.toDateString() === new Date().toDateString() && (
+                  <Badge className="bg-purple-500/20 text-purple-300 border border-purple-500/30 text-[10px] px-2 py-0.5 rounded-full font-bold">
+                    Today
+                  </Badge>
+                )}
               </div>
 
-              <button className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/70">
+              <button
+                onClick={handleNextDay}
+                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/70 transition-colors cursor-pointer"
+                title="Next Day"
+              >
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>

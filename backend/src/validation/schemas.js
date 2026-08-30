@@ -69,9 +69,11 @@ const sessionUpdateBodySchema = z
 
 const userSettingsSchema = z
   .object({
-    theme: z.enum(["light", "dark"]).optional(),
+    // Legacy fields
+    theme: z.enum(["light", "dark", "gray", "blue", "green", "purple"]).optional(),
     autoStartSession: z.boolean().optional(),
     autoStartBreak: z.boolean().optional(),
+    autoStartPomodoro: z.boolean().optional(),
     motivationalQuotes: z.boolean().optional(),
     focusDuration: z.coerce.number().int().min(1).max(240).optional(),
     shortBreakDuration: z.coerce.number().int().min(1).max(60).optional(),
@@ -79,8 +81,32 @@ const userSettingsSchema = z
     dailyGoal: z.coerce.number().int().min(1).max(24).optional(),
     soundEnabled: z.boolean().optional(),
     strictMode: z.boolean().optional(),
-  })
-  .strict();
+    // Timer settings
+    pomodoroDuration: z.coerce.number().int().min(1).max(240).optional(),
+    longBreakInterval: z.coerce.number().int().min(1).max(20).optional(),
+    autoMiniTimer: z.boolean().optional(),
+    use24HourClock: z.boolean().optional(),
+    enablePrepareTime: z.boolean().optional(),
+    // Audio settings
+    tickingSound: z.boolean().optional(),
+    tickingVolume: z.coerce.number().int().min(0).max(100).optional(),
+    tickingSpeed: z.enum(["Slow", "Normal", "Fast"]).optional(),
+    alarmEnabled: z.boolean().optional(),
+    alarmSound: z.string().max(50).optional(),
+    alarmVolume: z.coerce.number().int().min(0).max(100).optional(),
+    alarmRepeat: z.coerce.number().int().min(1).max(10).optional(),
+    // Theme / Display settings
+    font: z.string().max(100).optional(),
+    // Deep Focus settings
+    deepFocusMode: z.boolean().optional(),
+    deepFocusTab: z.enum(["allow", "block"]).optional(),
+    allowedSites: z.array(z.string().max(200)).max(50).optional(),
+    blockedSites: z.array(z.string().max(200)).max(50).optional(),
+    // Motivation
+    showWidget: z.boolean().optional(),
+    motivationQuotes: z.array(z.string().max(500)).max(50).optional(),
+  });
+// Note: no .strict() — allows graceful forward-compatibility with new settings fields
 
 const authSchemas = {
   register: z
@@ -111,9 +137,13 @@ const authSchemas = {
       name: safeString("Name", 100).optional(),
       email: email.optional(),
       password: password.optional(),
+      // Profile fields
+      bio: z.string().trim().max(160, "Bio must be at most 160 characters").optional(),
+      country: z.string().trim().max(100, "Country must be at most 100 characters").optional(),
+      // Picture stored as URL (after cloud upload) or Base64 for now
+      picture: z.string().max(2097152, "Picture data too large").optional(),
       settings: userSettingsSchema.optional(),
     })
-    .strict()
     .refine((value) => Object.keys(value).length > 0, {
       message: "At least one field must be provided",
     }),

@@ -71,6 +71,19 @@ const defaultSettings: PomodoroSettings = {
   theme: 'dark',
 };
 
+const loadGoogleFont = (fontName: string) => {
+  if (!fontName || fontName === 'sans-serif' || fontName === 'system-ui') return;
+  const id = `google-font-${fontName.replace(/\s+/g, '-').toLowerCase()}`;
+  if (document.getElementById(id)) return;
+  const link = document.createElement('link');
+  link.id = id;
+  link.rel = 'stylesheet';
+  link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(fontName)}:wght@300;400;500;600;700;800&display=swap`;
+  document.head.appendChild(link);
+};
+
+let syncDebounceTimer: ReturnType<typeof setTimeout> | null = null;
+
 export const useSettingsStore = create<SettingsState>((set, get) => ({
   settings: defaultSettings,
   isLoading: false,
@@ -79,27 +92,33 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     set({ isLoading: true });
     try {
       const isGuest = localStorage.getItem('isGuest') === 'true';
+      let loadedSettings = { ...defaultSettings };
       if (isGuest) {
         const local = localStorage.getItem('guest-settings');
         if (local) {
           try {
-            set({ settings: { ...defaultSettings, ...JSON.parse(local) } });
+            loadedSettings = { ...defaultSettings, ...JSON.parse(local) };
           } catch {}
         }
       } else {
         const { data } = await api.get('/auth/profile');
         const backendSettings = data.settings || {};
-        set({
-          settings: {
-            ...defaultSettings,
-            ...backendSettings,
-            pomodoroDuration: backendSettings.focusDuration ?? defaultSettings.pomodoroDuration,
-            shortBreakDuration: backendSettings.shortBreakDuration ?? defaultSettings.shortBreakDuration,
-            longBreakDuration: backendSettings.longBreakDuration ?? defaultSettings.longBreakDuration,
-            autoStartBreak: backendSettings.autoStartBreak ?? defaultSettings.autoStartBreak,
-            autoStartPomodoro: backendSettings.autoStartSession ?? defaultSettings.autoStartPomodoro,
-          },
-        });
+        loadedSettings = {
+          ...defaultSettings,
+          ...backendSettings,
+          pomodoroDuration: backendSettings.focusDuration ?? defaultSettings.pomodoroDuration,
+          shortBreakDuration: backendSettings.shortBreakDuration ?? defaultSettings.shortBreakDuration,
+          longBreakDuration: backendSettings.longBreakDuration ?? defaultSettings.longBreakDuration,
+          autoStartBreak: backendSettings.autoStartBreak ?? defaultSettings.autoStartBreak,
+          autoStartPomodoro: backendSettings.autoStartSession ?? defaultSettings.autoStartPomodoro,
+        };
+      }
+
+      set({ settings: loadedSettings });
+
+      if (loadedSettings.font) {
+        loadGoogleFont(loadedSettings.font);
+        document.body.style.fontFamily = `"${loadedSettings.font}", sans-serif`;
       }
     } catch (error) {
       console.error('Failed to fetch settings', error);
@@ -115,6 +134,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
 
     // Apply font dynamically if changed
     if (newSettings.font) {
+      loadGoogleFont(newSettings.font);
       document.body.style.fontFamily = `"${newSettings.font}", sans-serif`;
     }
 
@@ -125,24 +145,31 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       return;
     }
 
-    try {
-      const backendPayload = {
-        settings: {
-          ...updated,
-          focusDuration: updated.pomodoroDuration,
-          shortBreakDuration: updated.shortBreakDuration,
-          longBreakDuration: updated.longBreakDuration,
-          autoStartBreak: updated.autoStartBreak,
-          autoStartSession: updated.autoStartPomodoro,
-        },
-      };
-
-      await api.put('/auth/profile', backendPayload);
-      toast.success('Settings saved');
-    } catch (error) {
-      console.error('Failed to update settings', error);
-      toast.error('Failed to save settings');
-      set({ settings: previousSettings });
+    // Debounce API calls to prevent flooding on slider drag
+    if (syncDebounceTimer) {
+      clearTimeout(syncDebounceTimer);
     }
+
+    syncDebounceTimer = setTimeout(async () => {
+      try {
+        const backendPayload = {
+          settings: {
+            ...updated,
+            focusDuration: updated.pomodoroDuration,
+            shortBreakDuration: updated.shortBreakDuration,
+            longBreakDuration: updated.longBreakDuration,
+            autoStartBreak: updated.autoStartBreak,
+            autoStartSession: updated.autoStartPomodoro,
+          },
+        };
+
+        await api.put('/auth/profile', backendPayload);
+        toast.success('Settings saved');
+      } catch (error) {
+        console.error('Failed to update settings', error);
+        toast.error('Failed to save settings');
+        set({ settings: previousSettings });
+      }
+    }, 400);
   },
 }));

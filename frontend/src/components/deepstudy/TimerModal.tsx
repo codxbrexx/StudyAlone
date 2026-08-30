@@ -87,6 +87,10 @@ export const TimerModal: React.FC<TimerModalProps> = ({
     toast.success(`Preset "${preset.name}" selected (${preset.pomodoro}m)`);
   };
 
+  const [isAddingCustom, setIsAddingCustom] = useState(false);
+  const [customName, setCustomName] = useState('');
+  const [customMins, setCustomMins] = useState(30);
+
   const handleDeletePreset = async (e: React.MouseEvent, id: string) => {
     e.stopPropagation();
     try {
@@ -98,17 +102,19 @@ export const TimerModal: React.FC<TimerModalProps> = ({
     }
   };
 
-  const handleAddCustom = async () => {
-    const name = prompt('Enter preset name (e.g. Sprint):');
-    if (!name) return;
-    const mins = parseInt(prompt('Enter pomodoro minutes:', '30') || '30', 10);
+  const handleSaveCustomPreset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!customName.trim()) {
+      toast.error('Please enter a preset name');
+      return;
+    }
 
     try {
       const savedPreset = await timerPresetService.createPreset({
-        name,
-        pomodoro: mins,
-        shortBreak: 5,
-        longBreak: 15,
+        name: customName.trim(),
+        pomodoro: customMins,
+        shortBreak: Math.max(1, Math.round(customMins / 5)),
+        longBreak: Math.max(5, Math.round(customMins / 2)),
       });
 
       const newPreset: PresetItem = {
@@ -122,6 +128,9 @@ export const TimerModal: React.FC<TimerModalProps> = ({
 
       setPresets([...presets, newPreset]);
       handleSelectPreset(newPreset);
+      setIsAddingCustom(false);
+      setCustomName('');
+      toast.success('Custom preset created!');
     } catch (error) {
       toast.error('Failed to save preset');
     }
@@ -213,13 +222,54 @@ export const TimerModal: React.FC<TimerModalProps> = ({
                 ))}
 
                 <div className="border-t border-white/10 pt-1">
-                  <button
-                    onClick={handleAddCustom}
-                    className="w-full flex items-center gap-2 px-4 py-2.5 text-xs text-white/80 hover:text-white hover:bg-white/10 transition-colors font-semibold"
-                  >
-                    <Plus className="w-4 h-4" />
-                    <span>Add Custom Preset</span>
-                  </button>
+                  {isAddingCustom ? (
+                    <form onSubmit={handleSaveCustomPreset} className="p-3 space-y-2.5 bg-[#181a1e] rounded-b-xl">
+                      <div className="text-[10px] font-extrabold uppercase tracking-wider text-white/50">Create Preset</div>
+                      <input
+                        type="text"
+                        placeholder="Preset Name (e.g. Sprint)"
+                        value={customName}
+                        onChange={(e) => setCustomName(e.target.value)}
+                        className="w-full bg-black/40 border border-white/20 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder:text-white/30 focus:outline-none focus:border-purple-400"
+                        autoFocus
+                      />
+                      <div className="flex items-center gap-2">
+                        <span className="text-[11px] text-white/70">Minutes:</span>
+                        <input
+                          type="number"
+                          min="1"
+                          max="300"
+                          value={customMins}
+                          onChange={(e) => setCustomMins(Number(e.target.value))}
+                          className="w-20 bg-black/40 border border-white/20 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-purple-400"
+                        />
+                      </div>
+                      <div className="flex justify-end gap-1.5 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setIsAddingCustom(false)}
+                          className="px-2.5 py-1 rounded-md text-[11px] text-white/60 hover:text-white hover:bg-white/10"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="submit"
+                          className="px-3 py-1 rounded-md text-[11px] bg-purple-600 hover:bg-purple-500 font-bold text-white shadow-sm"
+                        >
+                          Save
+                        </button>
+                      </div>
+                    </form>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setIsAddingCustom(true)}
+                      className="w-full flex items-center gap-2 px-4 py-2.5 text-xs text-white/80 hover:text-white hover:bg-white/10 transition-colors font-semibold"
+                    >
+                      <Plus className="w-4 h-4" />
+                      <span>Add Custom Preset</span>
+                    </button>
+                  )}
                 </div>
               </div>
             )}

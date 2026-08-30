@@ -54,50 +54,117 @@ interface SoundState {
   stopAll: () => void;
 }
 
+// Load initial persisted state from localStorage if present
+const getInitialSoundState = () => {
+  try {
+    const saved = localStorage.getItem('white-noise-settings');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      return {
+        isMasterOn: parsed.isMasterOn ?? true,
+        masterVolume: parsed.masterVolume ?? 80,
+        activeSoundIds: parsed.activeSoundIds || [],
+        soundVolumes: parsed.soundVolumes || {},
+      };
+    }
+  } catch {}
+  return {
+    isMasterOn: true,
+    masterVolume: 80,
+    activeSoundIds: [],
+    soundVolumes: {},
+  };
+};
+
+const saveSoundState = (state: { isMasterOn: boolean; masterVolume: number; activeSoundIds: string[]; soundVolumes: Record<string, number> }) => {
+  try {
+    localStorage.setItem('white-noise-settings', JSON.stringify({
+      isMasterOn: state.isMasterOn,
+      masterVolume: state.masterVolume,
+      activeSoundIds: state.activeSoundIds,
+      soundVolumes: state.soundVolumes,
+    }));
+  } catch {}
+};
+
+const initial = getInitialSoundState();
+
 export const useSoundStore = create<SoundState>((set, get) => ({
-  isMasterOn: true,
-  masterVolume: 80,
-  activeSoundIds: [],
-  soundVolumes: {},
+  isMasterOn: initial.isMasterOn,
+  masterVolume: initial.masterVolume,
+  activeSoundIds: initial.activeSoundIds,
+  soundVolumes: initial.soundVolumes,
 
   toggleMaster: () => {
     const nextMute = !get().isMasterOn;
     set({ isMasterOn: nextMute });
     audioEngine.setMasterMute(!nextMute);
+    saveSoundState({
+      isMasterOn: nextMute,
+      masterVolume: get().masterVolume,
+      activeSoundIds: get().activeSoundIds,
+      soundVolumes: get().soundVolumes,
+    });
   },
 
   setMasterVolume: (vol: number) => {
     const clamped = Math.max(0, Math.min(100, vol));
     set({ masterVolume: clamped });
     audioEngine.setMasterVolume(clamped / 100);
+    saveSoundState({
+      isMasterOn: get().isMasterOn,
+      masterVolume: clamped,
+      activeSoundIds: get().activeSoundIds,
+      soundVolumes: get().soundVolumes,
+    });
   },
 
   toggleSound: (id: string) => {
     const current = get().activeSoundIds;
     const isPlaying = current.includes(id);
+    let nextActive: string[];
 
     if (isPlaying) {
       audioEngine.stopSound(id);
-      set({ activeSoundIds: current.filter((sId) => sId !== id) });
+      nextActive = current.filter((sId) => sId !== id);
     } else {
       const vol = get().soundVolumes[id] ?? 70;
       audioEngine.playSound(id, vol / 100);
-      set({ activeSoundIds: [...current, id] });
+      nextActive = [...current, id];
     }
+
+    set({ activeSoundIds: nextActive });
+    saveSoundState({
+      isMasterOn: get().isMasterOn,
+      masterVolume: get().masterVolume,
+      activeSoundIds: nextActive,
+      soundVolumes: get().soundVolumes,
+    });
   },
 
   setSoundVolume: (id: string, vol: number) => {
     const clamped = Math.max(0, Math.min(100, vol));
-    set((state) => ({
-      soundVolumes: { ...state.soundVolumes, [id]: clamped },
-    }));
+    const nextVolumes = { ...get().soundVolumes, [id]: clamped };
+    set({ soundVolumes: nextVolumes });
     if (get().activeSoundIds.includes(id)) {
       audioEngine.setVolume(id, clamped / 100);
     }
+    saveSoundState({
+      isMasterOn: get().isMasterOn,
+      masterVolume: get().masterVolume,
+      activeSoundIds: get().activeSoundIds,
+      soundVolumes: nextVolumes,
+    });
   },
 
   stopAll: () => {
     audioEngine.stopAll();
     set({ activeSoundIds: [] });
+    saveSoundState({
+      isMasterOn: get().isMasterOn,
+      masterVolume: get().masterVolume,
+      activeSoundIds: [],
+      soundVolumes: get().soundVolumes,
+    });
   },
 }));
