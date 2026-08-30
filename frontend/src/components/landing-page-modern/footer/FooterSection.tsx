@@ -10,13 +10,13 @@ export const FooterSection = () => {
           <div className="lg:col-span-2 flex flex-col gap-6">
             <div className="flex items-center gap-3">
               <img
-                src="/FM_logo.png"
+                src="/dark_icon.png"
                 alt="DeepStudy Logo"
-                className="h-9 w-auto"
+                className="h-9 w-auto object-contain"
               />
-              <span className="font-extrabold text-2xl tracking-tight text-slate-900">
-                DeepStudy
-              </span>
+              <span className="font-serif text-2xl font-bold tracking-tight text-[#191918]">
+            DeepStudy
+          </span>
             </div>
             <p className="text-slate-500 leading-relaxed max-w-sm">
               Elevate your productivity with our modern focus engine. Track time, manage tasks, and achieve deep work effortlessly without context switching.

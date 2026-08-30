@@ -6,6 +6,7 @@ import { Input } from '../components/ui/input';
 import { Loader2, Eye, EyeOff, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { LoadingPage } from '../components/ui/LoadingPage';
+import { AuthImageSlider } from '../components/auth/AuthImageSlider';
 
 export function Login() {
   const [email, setEmail] = useState('');
@@ -59,12 +60,12 @@ export function Login() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#FAF9F5] text-[#191918] flex flex-col justify-between selection:bg-indigo-100 selection:text-indigo-900 font-sans relative overflow-x-hidden">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden w-full bg-[#F4F4F0] text-[#191918] flex flex-col justify-between selection:bg-indigo-100 selection:text-indigo-900 font-sans relative">
       {/* Top Navigation Bar */}
-      <header className="w-full px-6 sm:px-12 py-6 flex items-center justify-between z-10">
+      <header className="w-full px-6 sm:px-12 py-3 sm:py-4 flex items-center justify-between z-10 shrink-0">
         <Link to="/" className="flex items-center gap-3 group">
           <img
-            src="/deep_study_logo.png"
+            src="/dark_icon.png"
             alt="DeepStudy Logo"
             className="h-8 w-8 object-contain transition-transform group-hover:scale-105 duration-300"
           />
@@ -83,21 +84,21 @@ export function Login() {
       </header>
 
       {/* Main Content Area */}
-      <main className="w-full max-w-7xl mx-auto px-6 sm:px-12 py-4 lg:py-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+      <main className="w-full max-w-7xl mx-auto px-6 sm:px-12 py-2 lg:py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center overflow-hidden">
         {/* Left Column: Headline & Auth Box */}
-        <div className="lg:col-span-7 flex flex-col justify-center items-center lg:items-start text-center lg:text-left">
+        <div className="lg:col-span-6 flex flex-col justify-center items-center lg:items-start text-center lg:text-left">
           {/* Headlines with Solid Colors */}
-          <div className="max-w-xl mb-8">
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.1] tracking-tight text-[#191918]">
+          <div className="max-w-xl mb-4 sm:mb-6">
+            <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-normal leading-[1.1] tracking-tight text-[#191918]">
               Master your focus
             </h1>
-            <p className="font-serif italic text-lg sm:text-xl text-[#666560] mt-3">
-              Your AI-powered partner for deep work, study plans & exam mastery
+            <p className="font-serif italic text-base sm:text-lg text-[#666560] mt-2">
+              Your AI-powered partner for deep work & study plans
             </p>
           </div>
 
           {/* Auth Card Box - Clean Light Theme */}
-          <div className="w-full max-w-[420px] bg-white border border-[#E6E4DF] rounded-3xl p-6 sm:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.06)] relative">
+          <div className="w-full max-w-[420px] bg-white border border-[#E6E4DF] rounded-3xl p-5 sm:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] relative">
             {/* Error Banner */}
             {error && (
               <div className="mb-5 p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs">
@@ -282,15 +283,9 @@ export function Login() {
           </div>
         </div>
 
-        {/* Right Column: Hero Image Frame */}
-        <div className="lg:col-span-5 hidden lg:flex justify-center items-center">
-          <div className="relative w-full max-w-[480px] aspect-[4/5] rounded-[32px] overflow-hidden border border-[#E6E4DF] shadow-[0_12px_40px_rgba(0,0,0,0.08)] bg-white">
-            <img
-              className="h-full w-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
-              src="/auth_image.png"
-              alt="Deep focus study workspace"
-            />
-          </div>
+        {/* Right Column: Perfectly Aligned Auto-Rotating Image Showcase */}
+        <div className="lg:col-span-6 hidden lg:flex justify-center items-center h-full">
+          <AuthImageSlider />
         </div>
       </main>
 

@@ -7,9 +7,10 @@ export const Footer = () => {
         {/* Brand & Copyright */}
         <div className="flex flex-col md:flex-row items-center gap-3 sm:gap-4 text-center md:text-left">
           <div className="flex items-center gap-0.5 opacity-90">
-            <img src="/FM_logo.png" alt="Logo" className="w-6 h-6 rounded-md shadow-sm" />
-            <span className="font-bold text-sm sm:text-base tracking-wide">DeepStudy</span>
-          </div>
+            <img src="/dark_icon.png" alt="Logo" className="w-6 h-6 rounded-md shadow-sm object-contain" />
+            <span className="font-serif text-2xl font-bold tracking-tight text-[#191918]">
+              DeepStudy
+            </span>          </div>
           <span className="hidden md:block text-muted-foreground/30">|</span>
           <p className="text-xs sm:text-sm text-muted-foreground">
               build by{' '}

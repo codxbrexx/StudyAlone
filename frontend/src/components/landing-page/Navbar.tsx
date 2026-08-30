@@ -43,7 +43,7 @@ export const Navbar = () => {
               <div className="relative">
                 <div className="absolute inset-0 bg-primary/40 blur-lg rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <img
-                  src="/deep_study_logo.png"
+                  src="/dark_icon.png"
                   alt="DeepStudy Logo"
                   className="w-12 h-12 sm:w-12 sm:h-12 rounded-xl shadow-lg relative z-10 object-contain"
                 />

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Lamp, Flame, Trophy, Activity, BarChart2, Video, ChevronDown, LogOut, Users, Clock } from 'lucide-react';
+import { Flame, Trophy, Activity, BarChart2, Video, ChevronDown, LogOut, Users, Clock } from 'lucide-react';
 import { IconButton } from '../IconButton';
 import { toast } from 'sonner';
 import { useRoomStore } from '@/store/useRoomStore';
@@ -55,14 +55,12 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   return (
     <header className="relative z-30 flex items-center justify-between px-8 py-6">
       {/* official logo Deep Study */}
-      <div className="flex items-center gap-2">
-        <div className="flex items-center gap-2 font-bold tracking-tight text-xl text-white drop-shadow-md">
-          <Lamp className="w-12 h-12 opacity-60" />
+      <div className="flex items-center gap-3 cursor-pointer select-none">
+        <div className="flex items-center font-bold tracking-tight text-xl text-white drop-shadow-md">
+          <img src="/icon.png" alt="Deep Study Icon" className="w-10 h-10 object-contain drop-shadow" />
         </div>
-        <div className="flex items-center gap-1 font-bold tracking-tight text-xl text-white drop-shadow-md select-none">
-          {/* <img src="/deep_study_logo.png" alt="DeepStudy Logo" className=" w-40 object-contain drop-shadow" /> */}
-          <span className='font-heading text-[1.2em] xs:text-[1.2em] sm:text-[1.5em] md:text-[2em] cursor-pointer font-bold tracking-tight transition-colors notranslate text-white opacity-40'>Deep Study</span>
-
+        <div className="flex items-center font-bold tracking-tight text-xl text-white drop-shadow-md">
+          <span className="font-heading text-[1.2em] xs:text-[1.2em] sm:text-[1.5em] md:text-[1.8em] font-bold tracking-tight transition-colors notranslate text-white opacity-80">Deep Study</span>
         </div>
       </div>
 

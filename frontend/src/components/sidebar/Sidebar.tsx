@@ -103,7 +103,7 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
         >
           <div className="relative shrink-0 flex items-center justify-center">
             <img
-              src="/deep_study_logo.png"
+              src="/icon.png"
               alt="DeepStudy Logo"
               className="w-8 h-8 transition-transform duration-300 shrink-0 object-contain group-hover:scale-105"
             />

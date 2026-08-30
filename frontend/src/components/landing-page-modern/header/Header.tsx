@@ -41,16 +41,16 @@ const Header = () => {
       style={
         isScrolled
           ? {
-              background: 'rgba(248, 249, 252, 0.88)',
-              backdropFilter: 'blur(24px)',
-              WebkitBackdropFilter: 'blur(24px)',
-              border: '1px solid rgba(15,23,42,0.1)',
-              boxShadow: '0 4px 24px rgba(15,23,42,0.08)',
-            }
+            background: 'rgba(248, 249, 252, 0.88)',
+            backdropFilter: 'blur(24px)',
+            WebkitBackdropFilter: 'blur(24px)',
+            border: '1px solid rgba(15,23,42,0.1)',
+            boxShadow: '0 4px 24px rgba(15,23,42,0.08)',
+          }
           : {
-              background: 'transparent',
-              border: '1px solid transparent',
-            }
+            background: 'transparent',
+            border: '1px solid transparent',
+          }
       }
     >
       <div className="flex items-center justify-between w-full h-full">
@@ -61,11 +61,11 @@ const Header = () => {
           style={{ textDecoration: 'none' }}
         >
           <img
-            src="/deep_study_logo.png"
+            src="/dark_icon.png"
             alt="DeepStudy"
-            className="w-auto h-10 md:h-11 object-contain"
+            className="w-auto h-8 md:h-9 object-contain"
           />
-          <span className="text-[15px] md:text-base font-bold text-slate-900 tracking-tight">
+          <span className="font-serif text-2xl font-bold tracking-tight text-[#191918]">
             DeepStudy
           </span>
         </a>
@@ -122,7 +122,7 @@ const Header = () => {
               <div className="flex flex-col h-full p-8">
                 {/* Mobile brand */}
                 <a href="/" className="flex items-center gap-3 mb-12">
-                  <img src="/deep_study_logo.png" alt="DeepStudy" className="h-10 w-auto object-contain" />
+                  <img src="/dark_icon.png" alt="DeepStudy" className="h-10 w-auto object-contain" />
                   <span className="text-[15px] font-bold text-slate-900 tracking-tight">DeepStudy</span>
                 </a>
 
