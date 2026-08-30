@@ -141,8 +141,8 @@ export function Register() {
       <header className="w-full px-6 sm:px-12 py-6 flex items-center justify-between z-10">
         <Link to="/" className="flex items-center gap-3 group">
           <img
-            src="/FM_logo.png"
-            alt="FocusMaster Logo"
+            src="/deep_study_logo.png"
+            alt="DeepStudy Logo"
             className="h-8 w-8 object-contain transition-transform group-hover:scale-105 duration-300"
           />
           <span className="font-serif text-2xl font-bold tracking-tight text-[#191918]">

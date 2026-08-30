@@ -58,6 +58,17 @@ const userSchema = mongoose.Schema(
     bio: { type: String, default: "" },
     countryFlag: { type: String, default: "🇮🇳" },
     giftsCount: { type: Number, default: 0 },
+    receivedGifts: [
+      {
+        giftId: { type: String },
+        giftName: { type: String },
+        emoji: { type: String },
+        cost: { type: Number, default: 1 },
+        senderName: { type: String },
+        bgColor: { type: String, default: "bg-[#ffe49e]" },
+        createdAt: { type: Date, default: Date.now },
+      },
+    ],
     friends: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
     streakShield: {
       active: { type: Boolean, default: false },

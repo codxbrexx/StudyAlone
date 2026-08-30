@@ -54,10 +54,15 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
 
   return (
     <header className="relative z-30 flex items-center justify-between px-8 py-6">
-      <div className="flex items-center gap-4">
-        <div className="flex items-center gap-2.5 font-bold tracking-tight text-xl text-white drop-shadow-md">
-          <Lamp className="w-6 h-6 text-white/90" />
-          <span>DeepStudy</span>
+      {/* official logo Deep Study */}
+      <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 font-bold tracking-tight text-xl text-white drop-shadow-md">
+          <Lamp className="w-12 h-12 opacity-60" />
+        </div>
+        <div className="flex items-center gap-1 font-bold tracking-tight text-xl text-white drop-shadow-md select-none">
+          {/* <img src="/deep_study_logo.png" alt="DeepStudy Logo" className=" w-40 object-contain drop-shadow" /> */}
+          <span className='font-heading text-[1.2em] xs:text-[1.2em] sm:text-[1.5em] md:text-[2em] cursor-pointer font-bold tracking-tight transition-colors notranslate text-white opacity-40'>Deep Study</span>
+
         </div>
       </div>
 
@@ -179,11 +184,10 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
               }
             }
           }}
-          className={`h-9 px-3 flex items-center gap-1.5 rounded-xl text-xs font-semibold backdrop-blur-md transition-all cursor-pointer shadow-sm ${
-            isClockedIn
+          className={`h-9 px-3 flex items-center gap-1.5 rounded-xl text-xs font-semibold backdrop-blur-md transition-all cursor-pointer shadow-sm ${isClockedIn
               ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30'
               : 'bg-black/25 hover:bg-black/35 text-white/80 hover:text-white border border-white/5'
-          }`}
+            }`}
           title={isClockedIn ? 'Click to Clock Out' : 'Click to Clock In'}
         >
           <Clock className="w-3.5 h-3.5" />

@@ -37,7 +37,7 @@ const getLeaderboard = async (req, res) => {
 const sendGift = async (req, res) => {
   try {
     const senderId = req.user._id;
-    const { receiverId } = req.body;
+    const { receiverId, giftId, giftName, emoji, cost, bgColor } = req.body;
 
     if (!receiverId) {
       return res.status(400).json({
@@ -49,6 +49,11 @@ const sendGift = async (req, res) => {
     const result = await leaderboardService.sendGift({
       senderId,
       receiverId,
+      giftId,
+      giftName,
+      emoji,
+      cost,
+      bgColor,
     });
 
     res.status(200).json({
@@ -95,8 +100,55 @@ const getUserRank = async (req, res) => {
   }
 };
 
+/**
+ * GET /api/leaderboard/profile/:userId
+ */
+const getProfile = async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const currentUserId = req.user?._id;
+
+    const profile = await leaderboardService.getUserProfile(userId, currentUserId);
+    res.status(200).json({
+      success: true,
+      data: profile,
+    });
+  } catch (error) {
+    console.error("Error fetching profile:", error);
+    res.status(500).json({
+      success: false,
+      message: error.message || "Failed to fetch user profile",
+    });
+  }
+};
+
+/**
+ * POST /api/leaderboard/friend/:userId
+ */
+const toggleFriend = async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const currentUserId = req.user?._id;
+
+    const result = await leaderboardService.toggleFriend({ currentUserId, targetUserId: userId });
+    res.status(200).json({
+      success: true,
+      data: result,
+      message: result.isFriend ? "Added to friends!" : "Removed from friends",
+    });
+  } catch (error) {
+    console.error("Error toggling friend:", error);
+    res.status(400).json({
+      success: false,
+      message: error.message || "Failed to toggle friend status",
+    });
+  }
+};
+
 module.exports = {
   getLeaderboard,
   sendGift,
   getUserRank,
+  getProfile,
+  toggleFriend,
 };

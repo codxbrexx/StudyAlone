@@ -71,7 +71,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   };
 
   return (
-    <footer className="relative z-30 flex items-center justify-between px-8 py-6 pointer-events-none">
+    <footer className="relative z-30 flex items-center justify-between px-8 py-2 pointer-events-none">
       {/* Bottom-Left Utility Dock */}
       <div className="w-1/3 flex justify-start pointer-events-auto">
         {!isMinimalDisplayMode && (

@@ -61,7 +61,7 @@ const Header = () => {
           style={{ textDecoration: 'none' }}
         >
           <img
-            src="/FM_logo.png"
+            src="/deep_study_logo.png"
             alt="DeepStudy"
             className="w-auto h-10 md:h-11 object-contain"
           />
@@ -122,7 +122,7 @@ const Header = () => {
               <div className="flex flex-col h-full p-8">
                 {/* Mobile brand */}
                 <a href="/" className="flex items-center gap-3 mb-12">
-                  <img src="/FM_logo.png" alt="DeepStudy" className="h-10 w-auto" />
+                  <img src="/deep_study_logo.png" alt="DeepStudy" className="h-10 w-auto object-contain" />
                   <span className="text-[15px] font-bold text-slate-900 tracking-tight">DeepStudy</span>
                 </a>
 

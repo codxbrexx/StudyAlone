@@ -42,7 +42,7 @@ export const ModalShell: React.FC<ModalShellProps> = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/60 backdrop-blur-md"
+            className="fixed inset-0 bg-black/25 backdrop-blur-[2px]"
           />
 
           {/* Modal Content */}

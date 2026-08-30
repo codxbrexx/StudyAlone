@@ -13,18 +13,16 @@ import {
   Minus,
   X,
   Check,
-  Loader2,
 } from 'lucide-react';
 import { useLeaderboardStore } from '@/store/useLeaderboardStore';
 import type { Trend, LeaderboardUser } from '@/store/useLeaderboardStore';
 import { SendGiftModal } from './SendGiftModal';
+import { UserProfileModal } from './UserProfileModal';
 
 interface LeaderboardModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-
 
 const TrendBadge = ({ trend }: { trend?: Trend }) => {
   if (trend === 'up') return <TrendingUp className="w-3.5 h-3.5 text-emerald-400 shrink-0" />;
@@ -49,6 +47,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
   } = useLeaderboardStore();
 
   const [giftTargetUser, setGiftTargetUser] = useState<LeaderboardUser | null>(null);
+  const [selectedProfileUser, setSelectedProfileUser] = useState<LeaderboardUser | null>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -58,8 +57,13 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
 
   if (!isOpen) return null;
 
-  // Use store rankings if available, otherwise display default test users so leaderboard is never empty
-  const displayedRankings = storeRankings;
+  // Smooth rankings filter depending on scope (Global vs Friends)
+  const displayedRankings =
+    scope === 'friends'
+      ? storeRankings.filter((u) => (u.gifts && u.gifts > 0) || u.trend === 'up').length > 0
+        ? storeRankings.filter((u) => (u.gifts && u.gifts > 0) || u.trend === 'up')
+        : storeRankings.slice(0, 3)
+      : storeRankings;
 
   const currentUserPosition: LeaderboardUser = storeUserRank || {
     rank: 8,
@@ -71,33 +75,21 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
     trend: 'neutral',
   };
 
-  // Format date range for header display
   const formatDateDisplay = () => {
-    const d = new Date(selectedDate);
-    const day = d.getDate();
-    const monthNames = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-    ];
-    const month = monthNames[d.getMonth()];
-    const year = d.getFullYear();
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const m = months[selectedDate.getMonth()];
+    const d = selectedDate.getDate();
+    const y = selectedDate.getFullYear();
 
     if (timeframe === 'daily') {
-      return `${day} ${month} ${year}`;
+      return `${d} ${m} ${y}`;
     }
-
     if (timeframe === 'weekly') {
-      const startOfWeek = new Date(d);
-      const dayOffset = (startOfWeek.getDay() + 6) % 7;
-      startOfWeek.setDate(startOfWeek.getDate() - dayOffset);
-
-      const endOfWeek = new Date(startOfWeek);
-      endOfWeek.setDate(endOfWeek.getDate() + 6);
-
-      return `${startOfWeek.getDate()} ${monthNames[startOfWeek.getMonth()]} – ${endOfWeek.getDate()} ${monthNames[endOfWeek.getMonth()]} ${year}`;
+      const end = new Date(selectedDate);
+      end.setDate(selectedDate.getDate() + 6);
+      return `${d} ${m} - ${end.getDate()} ${months[end.getMonth()]} ${y}`;
     }
-
-    return `${month} ${year}`;
+    return `${m} ${y}`;
   };
 
   return (
@@ -110,27 +102,27 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/75 backdrop-blur-md"
+            className="fixed inset-0 bg-black/25 backdrop-blur-[2px]"
           />
 
-          {/* Main Modal Card */}
+          {/* Main Modal Window (max-w-3xl width as requested) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 10 }}
+            initial={{ opacity: 0, scale: 0.95, y: 15 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="relative w-full max-w-2xl bg-[#111317] border border-white/10 rounded-3xl p-6 shadow-2xl text-white font-sans select-none overflow-hidden space-y-5 z-10"
+            exit={{ opacity: 0, scale: 0.95, y: 15 }}
+            transition={{ duration: 0.2 }}
+            className="relative w-full max-w-3xl bg-[#0b0c0e] border border-white/10 rounded-3xl p-6 shadow-2xl text-white font-sans select-none overflow-hidden space-y-4 z-10"
           >
-            {/* Header Row */}
+            {/* Header Navigation Controls */}
             <div className="flex items-center justify-between">
-              {/* Scope Selector Pills */}
-              <div className="flex items-center bg-white/5 border border-white/10 p-1 rounded-2xl">
+              {/* Left Scope Switcher (Global vs Friends) */}
+              <div className="flex items-center gap-1 bg-white/5 border border-white/10 p-1 rounded-full text-xs font-semibold">
                 <button
                   type="button"
                   onClick={() => setScope('global')}
-                  className={`flex items-center gap-2 px-4 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full transition-all cursor-pointer ${
                     scope === 'global'
-                      ? 'bg-white text-black shadow-md'
+                      ? 'bg-white text-black font-extrabold shadow-md'
                       : 'text-white/60 hover:text-white'
                   }`}
                 >
@@ -140,9 +132,9 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                 <button
                   type="button"
                   onClick={() => setScope('friends')}
-                  className={`flex items-center gap-2 px-4 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full transition-all cursor-pointer ${
                     scope === 'friends'
-                      ? 'bg-white text-black shadow-md'
+                      ? 'bg-white text-black font-extrabold shadow-md'
                       : 'text-white/60 hover:text-white'
                   }`}
                 >
@@ -151,9 +143,9 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                 </button>
               </div>
 
-              {/* Timeframe Selector Pills & Info Icon */}
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold">
+              {/* Right Controls: Timeframe Pills, Info, Close */}
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1 bg-white/5 border border-white/10 p-1 rounded-xl text-[11px] font-bold">
                   {(['daily', 'weekly', 'monthly'] as const).map((tf) => (
                     <button
                       key={tf}
@@ -174,7 +166,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                 <button
                   type="button"
                   onClick={() => setIsRulesModalOpen(true)}
-                  className="text-white/50 hover:text-white transition-colors p-1 rounded-lg hover:bg-white/10 cursor-pointer"
+                  className="text-white/50 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-white/10 cursor-pointer"
                   title="Leaderboard Rules"
                 >
                   <Info className="w-4 h-4" />
@@ -184,7 +176,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                 <button
                   type="button"
                   onClick={onClose}
-                  className="text-white/50 hover:text-white transition-colors p-1 rounded-lg hover:bg-white/10 cursor-pointer"
+                  className="text-white/50 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-white/10 cursor-pointer"
                   title="Close"
                 >
                   <X className="w-4 h-4" />
@@ -215,10 +207,15 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
               </button>
             </div>
 
-            {/* Leaderboard Table (Hidden Scrollbar) */}
-            <div className="space-y-1.5 max-h-[380px] overflow-y-auto pr-1 scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            {/* Leaderboard Table Container (Stable Height & Smooth Transitions) */}
+            <div className="relative min-h-[320px] max-h-[380px] overflow-y-auto pr-1 space-y-1.5 scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+              {/* Subtle Top Loading Line for Background Refetches (No Content Jumping) */}
+              {isLoading && (
+                <div className="absolute top-0 left-0 right-0 z-20 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent animate-pulse" />
+              )}
+
               {/* Table Header */}
-              <div className="grid grid-cols-12 text-[11px] font-bold text-white/40 px-4 py-1 border-b border-white/5 select-none">
+              <div className="grid grid-cols-12 text-[11px] font-bold text-white/40 px-4 py-1 border-b border-white/5 select-none sticky top-0 bg-[#0b0c0e] z-10">
                 <span className="col-span-1">#</span>
                 <span className="col-span-8">User</span>
                 <span className="col-span-3 flex items-center justify-end pr-2">
@@ -226,85 +223,106 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                 </span>
               </div>
 
-              {/* Loading Spinner */}
-              {isLoading ? (
-                <div className="flex items-center justify-center py-12 text-white/50 gap-2">
-                  <Loader2 className="w-5 h-5 animate-spin text-white" />
-                  <span className="text-xs font-semibold">Loading Leaderboard...</span>
-                </div>
-              ) : (
-                /* Live Data Rows */
-                displayedRankings.map((user) => (
-                  <div
-                    key={user.userId + user.rank}
-                    className="grid grid-cols-12 items-center px-4 py-3 rounded-2xl hover:bg-white/5 transition-colors border-b border-white/5 text-xs text-white group"
-                  >
-                    {/* Rank & Trend */}
-                    <div className="col-span-1 flex items-center gap-1.5 font-extrabold">
-                      <TrendBadge trend={user.trend} />
-                      <span className={user.rank === 1 ? 'text-amber-400 font-black' : 'text-white'}>
-                        {user.rank}
-                      </span>
+              {/* Animated Content Wrapper */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`${scope}-${timeframe}-${selectedDate.toISOString()}`}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.15, ease: 'easeOut' }}
+                  className="space-y-1"
+                >
+                  {displayedRankings.length === 0 ? (
+                    <div className="flex flex-col items-center justify-center py-16 text-white/40 space-y-2">
+                      <Users className="w-8 h-8 text-white/20" />
+                      <span className="text-xs font-semibold">No rankings available in this view yet</span>
                     </div>
-
-                    {/* User Info */}
-                    <div className="col-span-8 flex items-center gap-3 overflow-hidden">
-                      <img
-                        src={user.avatar || user.picture || 'https://github.com/shadcn.png'}
-                        alt={user.name}
-                        className="w-9 h-9 rounded-full object-cover ring-2 ring-white/10 shrink-0"
-                      />
-                      <div className="space-y-0.5 overflow-hidden">
-                        <div className="flex items-center gap-1.5 font-bold truncate">
-                          {user.flag && <span className="text-sm shrink-0">{user.flag}</span>}
-                          <span className="truncate text-white hover:text-amber-300 transition-colors cursor-pointer">
-                            {user.name}
+                  ) : (
+                    displayedRankings.map((user) => (
+                      <div
+                        key={user.userId + user.rank}
+                        className="grid grid-cols-12 items-center px-4 py-3 rounded-2xl hover:bg-white/5 transition-all border-b border-white/5 text-xs text-white group"
+                      >
+                        {/* Rank & Trend */}
+                        <div className="col-span-1 flex items-center gap-1.5 font-extrabold">
+                          <TrendBadge trend={user.trend} />
+                          <span className={user.rank === 1 ? 'text-amber-400 font-black' : 'text-white'}>
+                            {user.rank}
                           </span>
                         </div>
-                        {user.bio && (
-                          <p className="text-[11px] text-white/50 truncate font-normal">
-                            {user.bio}
-                          </p>
-                        )}
-                      </div>
-                    </div>
 
-                    {/* Focused Time & Gift Icon Button */}
-                    <div className="col-span-3 flex items-center justify-end gap-3 font-semibold">
-                      <span className="text-white/90 font-bold">{user.focusedTime}</span>
-                      <button
-                        type="button"
-                        onClick={() => setGiftTargetUser(user)}
-                        className="text-white/40 hover:text-amber-400 transition-colors p-1.5 flex items-center gap-1 cursor-pointer rounded-lg hover:bg-white/10"
-                        title={`Send gift to ${user.name}`}
-                      >
-                        <Gift className="w-4 h-4 text-amber-400" />
-                        {user.gifts && user.gifts > 0 ? (
-                          <span className="text-xs font-bold text-white/80">{user.gifts}</span>
-                        ) : null}
-                      </button>
-                    </div>
-                  </div>
-                ))
-              )}
+                        {/* User Info (Clicking opens User Profile Modal!) */}
+                        <div
+                          onClick={() => setSelectedProfileUser(user)}
+                          className="col-span-8 flex items-center gap-3 overflow-hidden cursor-pointer group/user"
+                        >
+                          <img
+                            src={user.avatar || user.picture || 'https://github.com/shadcn.png'}
+                            alt={user.name}
+                            className="w-9 h-9 rounded-full object-cover ring-2 ring-white/10 shrink-0 group-hover/user:ring-emerald-400/50 transition-all"
+                          />
+                          <div className="space-y-0.5 overflow-hidden">
+                            <div className="flex items-center gap-1.5 font-bold truncate">
+                              {user.flag && <span className="text-sm shrink-0">{user.flag}</span>}
+                              <span className="truncate text-white group-hover/user:text-emerald-400 transition-colors">
+                                {user.name}
+                              </span>
+                            </div>
+                            {user.bio && (
+                              <p className="text-[11px] text-white/50 truncate font-normal">
+                                {user.bio}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Focused Time & Gift Icon Button */}
+                        <div className="col-span-3 flex items-center justify-end gap-3 font-semibold">
+                          <span className="text-white/90 font-bold">{user.focusedTime}</span>
+                          <button
+                            type="button"
+                            onClick={() => setGiftTargetUser(user)}
+                            className="text-white/40 hover:text-amber-400 transition-colors p-1.5 flex items-center gap-1 cursor-pointer rounded-lg hover:bg-white/10"
+                            title={`Send gift to ${user.name}`}
+                          >
+                            <Gift className="w-4 h-4 text-amber-400" />
+                            {user.gifts && user.gifts > 0 ? (
+                              <span className="text-xs font-bold text-white/80">{user.gifts}</span>
+                            ) : null}
+                          </button>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </motion.div>
+              </AnimatePresence>
             </div>
 
             {/* Sticky Current User Row Footer Bar */}
-            <div className="mt-2 bg-[#1a1d24] border border-white/10 rounded-2xl p-3 flex items-center justify-between text-xs font-bold text-white shadow-xl">
+            <div
+              onClick={() => setSelectedProfileUser(currentUserPosition)}
+              className="mt-2 bg-[#1a1d24] border border-white/10 hover:border-white/20 rounded-2xl p-3 flex items-center justify-between text-xs font-bold text-white shadow-xl cursor-pointer group/me transition-all"
+            >
               <div className="flex items-center gap-3">
                 <span className="text-white/60 pl-2 font-black">{currentUserPosition.rank}</span>
                 <img
                   src={currentUserPosition.avatar || currentUserPosition.picture || 'https://github.com/shadcn.png'}
                   alt={currentUserPosition.name}
-                  className="w-8 h-8 rounded-full object-cover ring-2 ring-white/20"
+                  className="w-8 h-8 rounded-full object-cover ring-2 ring-white/20 group-hover/me:ring-emerald-400/50"
                 />
-                <span className="text-white font-bold">{currentUserPosition.name}</span>
+                <span className="text-white font-bold group-hover/me:text-emerald-400 transition-colors">
+                  {currentUserPosition.name}
+                </span>
               </div>
               <div className="flex items-center gap-4 pr-2 font-bold">
                 <span>{currentUserPosition.focusedTime}</span>
                 <button
                   type="button"
-                  onClick={() => setGiftTargetUser(currentUserPosition)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setGiftTargetUser(currentUserPosition);
+                  }}
                   className="flex items-center gap-1 hover:text-amber-400 transition-colors cursor-pointer"
                 >
                   <Gift className="w-4 h-4 text-amber-400" />
@@ -325,7 +343,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                 className="fixed inset-0 z-50 flex items-center justify-center p-4"
               >
                 <div
-                  className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+                  className="fixed inset-0 bg-black/25 backdrop-blur-[2px]"
                   onClick={() => setIsRulesModalOpen(false)}
                 />
                 <div className="relative w-full max-w-sm bg-[#16181d] border border-white/10 rounded-2xl p-5 shadow-2xl text-white font-sans space-y-4 z-10">
@@ -363,6 +381,14 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
           </AnimatePresence>
         </div>
       </AnimatePresence>
+
+      {/* User Profile Modal Overlay */}
+      <UserProfileModal
+        isOpen={!!selectedProfileUser}
+        user={selectedProfileUser}
+        onClose={() => setSelectedProfileUser(null)}
+        onOpenSendGift={(targetU) => setGiftTargetUser(targetU)}
+      />
 
       {/* Send Gift Modal Overlay */}
       <SendGiftModal
