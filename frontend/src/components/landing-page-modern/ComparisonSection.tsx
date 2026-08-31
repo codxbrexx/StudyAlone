@@ -1,4 +1,4 @@
-import { Check, X, Sparkles, Zap, ShieldCheck, Trophy, Layers } from 'lucide-react';
+import { Check, X, Sparkles, Zap, Trophy, Layers } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export const ComparisonSection = () => {
