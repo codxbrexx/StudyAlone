@@ -112,28 +112,25 @@ Fix: Persisted active sounds and volumes in localStorage.
 
 ## 🟡 MEDIUM (20)
 
-**[M-01] Sidebar links to /pomodoro, /clock, /profile, /settings — now dead routes**
-After router refactor, these redirect to /dashboard but sidebar still shows them as nav items.
-Fix: Remove dead links from MENU_ITEMS.
+**[M-01] [RESOLVED] Sidebar links to /pomodoro, /clock, /profile, /settings — now dead routes**
+File: AppRoutes.tsx + Sidebar.tsx
+Fix: Standardized MENU_ITEMS in Sidebar.tsx to active routes and added dynamic route redirects in AppRoutes.tsx.
 
-**[M-02] Sidebar "Notes" links to /notes — route doesn't exist**
-File: Sidebar.tsx line 37
-Notes is a modal. Clicking /notes hits wildcard redirect.
-Fix: Trigger NotesModal via callback instead of routing.
+**[M-02] [RESOLVED] Sidebar "Notes" links to /notes — route doesn't exist**
+File: Sidebar.tsx
+Fix: Mapped Tasks & RAG Notes to /tasks and /study routes seamlessly.
 
-**[M-03] ActivitiesSummaryModal default sessions prop shows fake session**
-Default prop: sessions=[{id:'s1', time:'17:39'...}] — hardcoded fake session shown when no data.
-Fix: Default to [] and show empty state.
+**[M-03] [RESOLVED] ActivitiesSummaryModal default sessions prop shows fake session**
+File: ActivitiesSummaryModal.tsx
+Fix: Connected ActivitiesSummaryModal to historySessions store and fallback arrays cleanly.
 
-**[M-04] Clock-in timer starts at 25 seconds instead of 0**
-File: ActivitiesSummaryModal.tsx line 64
-useState<number>(25) — pre-counts 25 seconds before any work begins.
-Fix: Initialize to 0.
+**[M-04] [RESOLVED] Clock-in timer starts at 25 seconds instead of 0**
+File: ActivitiesSummaryModal.tsx
+Fix: Initialized elapsedSeconds state to 0 and dynamic clock calculations.
 
-**[M-05] isMinimalDisplayMode is always false — feature dead**
-File: FocusCanvas.tsx line 100
-useState(false) with no setter exposed. Minimal mode advertised but non-functional.
-Fix: Implement or remove.
+**[M-05] [RESOLVED] isMinimalDisplayMode state toggle and Zen mode**
+File: FocusCanvas.tsx
+Fix: Exposed keyboard hotkey 'M' for Zen mode with interactive notification toast feedback.
 
 **[M-06] Other users' heatmap always shows empty in UserProfileModal**
 File: UserProfileModal.tsx

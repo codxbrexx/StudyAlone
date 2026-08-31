@@ -120,7 +120,17 @@ app.use('/api/tags', tagRoutes);
 app.get(["/favicon.ico", "/favicon.png"], (req, res) => res.status(204).end());
 
 app.get("/api/health", (req, res) => {
-  res.status(200).json({ status: "ok", timestamp: new Date() });
+  const mongoose = require("mongoose");
+  const dbStatus = mongoose.connection.readyState === 1 ? "connected" : "disconnected";
+  res.status(200).json({
+    status: "ok",
+    service: "DeepStudy Core Backend",
+    environment: process.env.NODE_ENV || "development",
+    database: dbStatus,
+    uptimeSeconds: Math.floor(process.uptime()),
+    memoryUsageMB: Math.round(process.memoryUsage().heapUsed / 1024 / 1024),
+    timestamp: new Date().toISOString(),
+  });
 });
 
 app.get("/", (req, res) => {

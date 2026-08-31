@@ -80,7 +80,8 @@ describe('Sidebar Integration', () => {
     renderSidebar();
     expect(screen.getByText('DeepStudy')).toBeInTheDocument();
     expect(screen.getByText('Dashboard')).toBeInTheDocument();
-    expect(screen.getByText('Pomodoro')).toBeInTheDocument();
+    expect(screen.getByText('Tasks')).toBeInTheDocument();
+    expect(screen.getByText('Focus Rooms')).toBeInTheDocument();
   });
 
   it('toggles sidebar on click', () => {

@@ -95,10 +95,10 @@ export const SessionManager = ({
         )}
 
         <div className="flex flex-wrap gap-2">
-          {userTags.length === 0 ? (
+          {(userTags || []).length === 0 ? (
             <p className="text-xs text-slate-400 italic">No custom tags added yet. Click "+ Add Tag" to create one.</p>
           ) : (
-            userTags.map((tag) => {
+            (userTags || []).map((tag) => {
               const isSelected = selectedTag === tag.name;
               return (
                 <div key={tag._id} className="relative group inline-flex items-center">

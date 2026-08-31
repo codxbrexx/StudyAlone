@@ -598,7 +598,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                     <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">
                       TODAY'S HOURS
                     </div>
-                    <div className="text-2xl font-black font-mono text-white">0h 0m</div>
+                    <div className="text-2xl font-black font-mono text-white">{todayHours}h</div>
                     <div className="text-[10px] text-white/40">Total work time recorded</div>
                   </div>
                   <div className="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
@@ -613,7 +613,9 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                     <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">
                       WEEKLY HOURS
                     </div>
-                    <div className="text-2xl font-black font-mono text-white">0h 0m</div>
+                    <div className="text-2xl font-black font-mono text-white">
+                      {(historySessions.reduce((acc, s) => acc + (s.duration || 0), 0) / 60).toFixed(1)}h
+                    </div>
                     <div className="text-[10px] text-white/40">Last 7 rolling days</div>
                   </div>
                   <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
@@ -628,7 +630,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                     <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">
                       TOTAL SESSIONS
                     </div>
-                    <div className="text-2xl font-black font-mono text-white">19</div>
+                    <div className="text-2xl font-black font-mono text-white">{historySessions.length}</div>
                     <div className="text-[10px] text-white/40">All time entries logged</div>
                   </div>
                   <div className="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center">
