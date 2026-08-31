@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Github, Linkedin, Twitter, Send, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { Send, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { CLOUDINARY_ASSETS } from '../../../constants/cloudinaryAssets';
 
 export const FooterSection = () => {
@@ -128,23 +128,3 @@ export const FooterSection = () => {
     </footer>
   );
 };
-
-const SocialLink = ({
-  href,
-  icon,
-  label,
-}: {
-  href: string;
-  icon: React.ReactNode;
-  label: string;
-}) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label={label}
-    className="p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 hover:text-indigo-600 hover:border-indigo-300 hover:bg-indigo-50 transition-all duration-300 hover:-translate-y-0.5 shadow-sm"
-  >
-    {icon}
-  </a>
-);
