@@ -34,7 +34,7 @@ const authUser = asyncHandler(async (req, res) => {
     throw new Error("Your account has been suspended. Please contact support.");
   }
 
-  generateToken(res, user._id, req);
+  const authToken = generateToken(res, user._id, req);
   res.json({
     _id: user._id,
     name: user.name,
@@ -42,6 +42,7 @@ const authUser = asyncHandler(async (req, res) => {
     picture: user.picture,
     role: user.role,
     isGuest: user.isGuest,
+    token: authToken,
   });
 });
 
@@ -76,13 +77,14 @@ const loginGuest = asyncHandler(async (req, res) => {
     });
   }
 
-  generateToken(res, user._id, req);
+  const authToken = generateToken(res, user._id, req);
 
   res.status(200).json({
     _id: user._id,
     name: user.name,
     email: user.email,
     isGuest: user.isGuest,
+    token: authToken,
   });
 });
 
@@ -133,7 +135,7 @@ const googleLogin = asyncHandler(async (req, res) => {
       });
     }
 
-    generateToken(res, user._id, req);
+    const authToken = generateToken(res, user._id, req);
 
     res.status(200).json({
       _id: user._id,
@@ -141,6 +143,7 @@ const googleLogin = asyncHandler(async (req, res) => {
       email: user.email,
       picture: user.picture,
       isGuest: user.isGuest,
+      token: authToken,
     });
   } catch (error) {
     // Re-throw errors we've already set status for (banned/suspended)
@@ -178,11 +181,12 @@ const registerUser = asyncHandler(async (req, res) => {
   });
 
   if (user) {
-    generateToken(res, user._id, req);
+    const authToken = generateToken(res, user._id, req);
     res.status(201).json({
       _id: user._id,
       name: user.name,
       email: user.email,
+      token: authToken,
     });
   } else {
     res.status(400);

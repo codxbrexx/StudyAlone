@@ -1,22 +1,14 @@
 const cron = require('node-cron');
-const Session = require('../models/Session');
 const ErrorLog = require('../models/ErrorLog');
 const AuditLog = require('../models/AuditLog');
 
 const startCleanupJob = () => {
-  // Run daily at 2 AM
+  // Run daily at 2 AM (system logs & audit archives only - user focus/session data is NEVER deleted)
   cron.schedule('0 2 * * *', async () => {
-    console.log('[Cleanup] Starting automated data cleanup...');
+    console.log('[Cleanup] Starting automated system log cleanup...');
     
     try {
-      const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
       const ninetyDaysAgo = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
-      
-      // Delete old activity logs
-      const deletedSessions = await Session.deleteMany({
-        createdAt: { $lt: thirtyDaysAgo }
-      });
-      console.log(`  Deleted ${deletedSessions.deletedCount} old sessions`);
       
       // Delete old error logs
       const deletedErrors = await ErrorLog.deleteMany({
@@ -35,7 +27,7 @@ const startCleanupJob = () => {
     }
   });
 
-  console.log('[Cleanup] Automated cleanup scheduled for daily at 2 AM');
+  console.log('[Cleanup] Daily system error log maintenance scheduled for 2 AM');
 };
 
 module.exports = startCleanupJob;

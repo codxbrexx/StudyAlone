@@ -1,6 +1,5 @@
 const express = require("express");
 const router = express.Router();
-const Session = require("../models/Session");
 const ErrorLog = require("../models/ErrorLog");
 const AuditLog = require("../models/AuditLog");
 
@@ -13,13 +12,8 @@ const AuditLog = require("../models/AuditLog");
  * Vercel calls this route automatically at the schedule defined in
  * vercel.json ("crons" field) — daily at 02:00 UTC.
  *
- * The route is protected by a shared secret (CRON_SECRET env var).
- * Vercel also sends the Authorization header automatically; we validate
- * it to prevent external actors from triggering cleanup manually.
- *
- * To trigger locally for testing:
- *   curl -X POST http://localhost:5000/api/cron/cleanup \
- *        -H "Authorization: Bearer <your CRON_SECRET>"
+ * System error logs older than 90 days are pruned, and audit logs older than 90 days are archived.
+ * User sessions, focus time, and user-generated data are NEVER deleted.
  */
 router.post("/cleanup", async (req, res) => {
   // Auth guard
@@ -44,25 +38,12 @@ router.post("/cleanup", async (req, res) => {
       .json({ message: "CRON_SECRET is not configured. Set it in Vercel." });
   }
 
-  // Cleanup logic (same logic that was in cleanupOldData.js)
-  console.log("[Cron] Starting automated data cleanup…");
+  // Cleanup logic (prunes system error logs and archives audit logs ONLY)
+  console.log("[Cron] Starting automated system log cleanup…");
 
-  const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
   const ninetyDaysAgo = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
 
   const results = {};
-
-  try {
-    // Delete sessions older than 30 days
-    const deletedSessions = await Session.deleteMany({
-      createdAt: { $lt: thirtyDaysAgo },
-    });
-    results.deletedSessions = deletedSessions.deletedCount;
-    console.log(`  ✓ Deleted ${deletedSessions.deletedCount} old sessions`);
-  } catch (err) {
-    console.error("  ✗ Session cleanup failed:", err.message);
-    results.sessionError = err.message;
-  }
 
   try {
     // Delete error logs older than 90 days
@@ -93,7 +74,7 @@ router.post("/cleanup", async (req, res) => {
 
   console.log("[Cron] Cleanup complete:", results);
 
-  const hasErrors = results.sessionError || results.errorLogError || results.auditLogError;
+  const hasErrors = results.errorLogError || results.auditLogError;
   return res.status(hasErrors ? 207 : 200).json({
     success: !hasErrors,
     timestamp: new Date().toISOString(),

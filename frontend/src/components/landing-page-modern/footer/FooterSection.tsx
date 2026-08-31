@@ -22,7 +22,7 @@ export const FooterSection = () => {
         <div className="bg-gradient-to-r from-indigo-900 via-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 mb-16 shadow-xl border border-indigo-500/30 flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="max-w-xl">
             <h3 className="font-serif text-2xl sm:text-3xl font-bold">
-              Join 10,000+ Students & Deep Workers
+              Join 1000+ students & Deep Workers
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
               Get the latest AI study hacks, productivity insights, product updates, and exclusive Founder Pass discounts directly to your inbox.

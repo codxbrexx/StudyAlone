@@ -124,6 +124,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = async (email: string, password: string) => {
     try {
       const { data } = await api.post('/auth/login', { email, password });
+      if (data.token) localStorage.setItem('auth_token', data.token);
       localStorage.removeItem('isGuest');
       localStorage.setItem('isAuthenticated', 'true');
       localStorage.setItem('local_user_data', JSON.stringify(data));
@@ -168,6 +169,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const googleLogin = async (token: string) => {
     try {
       const { data } = await api.post('/auth/google', { token });
+      if (data.token) localStorage.setItem('auth_token', data.token);
       localStorage.removeItem('isGuest');
       localStorage.setItem('isAuthenticated', 'true');
       localStorage.setItem('local_user_data', JSON.stringify(data));
@@ -204,6 +206,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const register = async (name: string, email: string, password: string) => {
     try {
       const { data } = await api.post('/auth/register', { name, email, password });
+      if (data.token) localStorage.setItem('auth_token', data.token);
       localStorage.removeItem('isGuest');
       localStorage.setItem('isAuthenticated', 'true');
       localStorage.setItem('local_user_data', JSON.stringify(data));
@@ -244,6 +247,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (error) {
       console.error('Logout error', error);
     }
+    localStorage.removeItem('auth_token');
     localStorage.removeItem('isGuest');
     localStorage.removeItem('guest_id');
     localStorage.removeItem('isAuthenticated');
@@ -258,6 +262,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const savedId = localStorage.getItem('guest_id');
       const { data } = await api.post('/auth/guest', { guestId: savedId || undefined });
 
+      if (data.token) localStorage.setItem('auth_token', data.token);
       localStorage.setItem('guest_id', data._id);
       localStorage.setItem('isGuest', 'true');
       localStorage.setItem('isAuthenticated', 'true');
