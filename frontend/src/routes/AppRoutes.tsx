@@ -5,11 +5,10 @@ import { PublicOnlyRoute } from '@/components/PublicOnlyRoute';
 import { Layout } from '@/components/Layout';
 import { LoadingPage } from '@/components/ui/LoadingPage';
 
+import { LandingPageModern } from '@/pages/LandingPageModern';
+
 // Lazy Loaded Pages
 // Public & Authentication
-const LandingPageModern = lazy(() =>
-  import('@/pages/LandingPageModern').then((m) => ({ default: m.LandingPageModern }))
-);
 const Login = lazy(() => import('@/pages/Login').then((m) => ({ default: m.Login })));
 const Register = lazy(() => import('@/pages/Register').then((m) => ({ default: m.Register })));
 const Plans = lazy(() => import('@/pages/Plans').then((m) => ({ default: m.Plans })));
