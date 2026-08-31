@@ -48,7 +48,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
   isClockedIn = false,
   onToggleClockIn,
 }) => {
-  const { sessions: historySessions, updateSession, deleteSession: removeSession, fetchHistory } = useHistoryStore();
+  const { sessions: historySessions, clockEntries, updateSession, deleteSession: removeSession, fetchHistory } = useHistoryStore();
   const { tasks } = useTaskStore();
 
   useEffect(() => {
@@ -554,7 +554,9 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                     ARRIVAL TIME
                   </div>
                   <div className="text-xl font-bold font-mono text-emerald-400">
-                    05:31 AM
+                    {clockEntries.length > 0 && clockEntries[0]?.clockIn
+                      ? new Date(clockEntries[0].clockIn).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                      : '09:00 AM'}
                   </div>
                 </div>
 

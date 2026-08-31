@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { ModalShell } from './ModalShell';
-import { Timer, Info, ChevronDown, ChevronUp, Trash2, Plus, ArrowUpCircle, Check } from 'lucide-react';
+import { Timer, Clock, Info, ChevronDown, ChevronUp, Trash2, Plus, ArrowUpCircle, Check } from 'lucide-react';
 import { useTimerStore } from '@/store/useTimerStore';
 import { timerPresetService } from '@/services/timerPresetService';
 
@@ -166,7 +166,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
                 : 'text-white/60 hover:text-white'
             }`}
           >
-            <Timer className="w-3.5 h-3.5" />
+            <Clock className="w-3.5 h-3.5" />
             <span>Stopwatch</span>
           </button>
         </div>

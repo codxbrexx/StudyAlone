@@ -47,7 +47,7 @@ export const ProfilePanel: React.FC<ProfilePanelProps> = ({
 }) => {
   const [name, setName] = useState(user.name);
   const [about, setAbout] = useState(user.about || '');
-  const [roomHandle, setRoomHandle] = useState(user.roomHandle || 'study-nest-8750-ve7');
+  const [roomHandle, setRoomHandle] = useState(() => user.roomHandle || `study-nest-${Math.floor(1000 + Math.random() * 9000)}`);
 
   const [enableChat, setEnableChat] = useState(false);
   const [lockRoom, setLockRoom] = useState(false);

@@ -20,6 +20,7 @@ import { EditProfileModal } from './EditProfileModal';
 import { SettingsModal } from './SettingsModal';
 import { PlusModal } from './PlusModal';
 import { WhiteNoisesModal } from './WhiteNoisesModal';
+import { toast } from 'sonner';
 import { useAuth } from '@/context/AuthContext';
 
 import { BackgroundRenderer } from './focuscanvas/BackgroundRenderer';
@@ -65,13 +66,42 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
     }
   }, [tasks, activeTaskTitle]);
 
-  // Local state for active overlays
-  const [currentScene, setCurrentScene] = useState<FocusScene>(DEFAULT_FOCUS_SCENES[0]);
+  // Local state for active overlays with localStorage persistence
+  const [currentScene, setCurrentScene] = useState<FocusScene>(() => {
+    try {
+      const saved = localStorage.getItem('deepstudy_saved_scene_id');
+      if (saved) {
+        const found = DEFAULT_FOCUS_SCENES.find((s) => s.id === saved);
+        if (found) return found;
+      }
+    } catch {}
+    return DEFAULT_FOCUS_SCENES[0];
+  });
 
   // Override background scene if in a focus room
   const activeScene = activeRoom ? resolveRoomScene(activeRoom.ambientPreset) : currentScene;
 
-  const [sceneBrightness, setSceneBrightness] = useState<number>(75);
+  const [sceneBrightness, setSceneBrightness] = useState<number>(() => {
+    try {
+      const saved = localStorage.getItem('deepstudy_saved_brightness');
+      if (saved) return Number(saved);
+    } catch {}
+    return 75;
+  });
+
+  useEffect(() => {
+    try {
+      if (currentScene?.id) {
+        localStorage.setItem('deepstudy_saved_scene_id', currentScene.id);
+      }
+    } catch {}
+  }, [currentScene]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('deepstudy_saved_brightness', String(sceneBrightness));
+    } catch {}
+  }, [sceneBrightness]);
   const [isTimerModalOpen, setIsTimerModalOpen] = useState<boolean>(false);
   const [isDeepFocus, setIsDeepFocus] = useState<boolean>(true);
 
@@ -97,9 +127,24 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const [isEditProfileModalOpen, setIsEditProfileModalOpen] = useState<boolean>(false);
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState<boolean>(false);
   const [sceneBlur, setSceneBlur] = useState<number>(0);
-  const [isMinimalDisplayMode] = useState<boolean>(false);
+  const [isMinimalDisplayMode, setIsMinimalDisplayMode] = useState<boolean>(false);
   const [isRealTimeMode, setIsRealTimeMode] = useState<boolean>(false);
   const [currentTime, setCurrentTime] = useState<Date>(new Date());
+
+  // Keyboard shortcut 'm' for Zen Minimal Mode
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'm' || e.key === 'M') {
+        const activeTag = document.activeElement?.tagName.toLowerCase();
+        if (activeTag !== 'input' && activeTag !== 'textarea') {
+          setIsMinimalDisplayMode((prev) => !prev);
+          toast.info(!isMinimalDisplayMode ? 'Zen Mode Enabled (Press M to exit)' : 'Zen Mode Disabled');
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMinimalDisplayMode]);
 
   // Real-Time Clock Interval
   useEffect(() => {

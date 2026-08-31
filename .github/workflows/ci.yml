@@ -28,6 +28,10 @@ jobs:
           npm ci
 
       - name: Run Backend Tests
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI || 'mongodb://127.0.0.1:27017/deepstudy_test' }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET || 'deepstudy_ci_jwt_secret_key_12345' }}
+          NODE_ENV: test
         run: |
           cd backend
           npm test
