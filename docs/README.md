@@ -1,6 +1,6 @@
-# FocusMaster Documentation
+# DeepStudy Documentation
 
-Welcome to the FocusMaster documentation. This folder contains comprehensive guides and references for developers working on the project.
+Welcome to the DeepStudy documentation. This folder contains comprehensive guides and references for developers working on the platform.
 
 ## Documentation Structure
 
@@ -22,7 +22,7 @@ Welcome to the FocusMaster documentation. This folder contains comprehensive gui
 - [Getting Started](./guides/getting-started.md) - Setup and installation
 - [Development Workflow](./guides/development-workflow.md) - Git workflow and best practices
 - [Testing Guide](./guides/testing.md) - Unit and integration testing
-- [Deployment](./guides/deployment.md) - Production deployment guide
+- [Deployment](./guides/deployment.md) - Production deployment guide (Free options included)
 - [Troubleshooting](./guides/troubleshooting.md) - Common issues and solutions
 
 ## Quick Links
@@ -38,13 +38,6 @@ Welcome to the FocusMaster documentation. This folder contains comprehensive gui
 3. **Need to understand the system?** See [System Overview](./architecture/system-overview.md)
 4. **Having issues?** Visit [Troubleshooting](./guides/troubleshooting.md)
 
-## Contributing to Documentation
-
-If you find any gaps or errors in the documentation, please:
-1. Create an issue describing the problem
-2. Submit a PR with improvements
-3. Follow the documentation style guide
-
 ---
 
-**Last Updated:** February 2026
+**Last Updated:** August 2026

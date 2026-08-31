@@ -1,6 +1,6 @@
 # Database Schema
 
-FocusMaster uses MongoDB with Mongoose ODM. Below is the complete schema documentation.
+DeepStudy uses MongoDB with Mongoose ODM for persistence. Below is the complete collection schema documentation.
 
 ## Collections Overview
 
@@ -9,314 +9,136 @@ erDiagram
     User ||--o{ Session : creates
     User ||--o{ Task : owns
     User ||--o{ WorkLog : records
-    User ||--o{ Feedback : submits
-    User ||--o{ SpotifyToken : has
-    Task ||--o{ Session : "tracked in"
-    User ||--o{ AuditLog : "generates"
+    User ||--o{ Note : writes
+    User ||--o{ Document : uploads
+    User ||--o{ FocusRoom : joins
+    User ||--o{ StudyPlan : generates
     
     User {
         ObjectId _id
         String name
         String email
         String picture
-        String password
+        String bio
+        String country
         Object settings
         Number points
         Array badges
-        Boolean isGuest
         String role
         String status
         Date createdAt
-        Date updatedAt
     }
     
-    Session {
+    FocusRoom {
         ObjectId _id
-        ObjectId user
-        ObjectId task
-        String type
-        Date startTime
-        Date endTime
-        Number duration
-        String mood
-        Boolean completed
-        Date createdAt
-        Date updatedAt
+        String name
+        String code
+        ObjectId host
+        Array participants
+        Boolean isPrivate
+        Number maxParticipants
     }
     
-    Task {
+    Note {
         ObjectId _id
         ObjectId user
         String title
-        String description
-        String status
-        String priority
+        String content
         Array tags
-        Number completedPomodoros
-        Number estimatedPomodoros
-        Date createdAt
-        Date updatedAt
+        String folder
     }
-    
-    WorkLog {
+
+    Document {
         ObjectId _id
         ObjectId user
-        Date startTime
-        Date endTime
-        Number breakTime
-        String notes
-        Date createdAt
-        Date updatedAt
+        String filename
+        String fileUrl
+        Number chunkCount
     }
 ```
 
 ---
 
-## User Schema
+## Collections Reference
 
-**Collection:** `users`
-
-### Fields
-
+### 1. User Schema (`users`)
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | `_id` | ObjectId | Auto | - | Unique identifier |
-| `name` | String | ✅ | - | User's full name |
-| `email` | String | ✅ | - | Unique email address |
-| `picture` | String | ❌ | Default avatar | Profile picture URL |
-| `password` | String | ✅ | - | Hashed password (bcrypt) |
-| `settings` | Object | ❌ | See below | User preferences |
-| `points` | Number | ❌ | 0 | Gamification points |
-| `badges` | Array | ❌ | [] | Earned badges |
-| `isGuest` | Boolean | ❌ | false | Guest account flag |
-| `role` | String | ✅ | "user" | Role: user, admin |
-| `status` | String | ❌ | "active" | Status: active, banned, suspended |
-| `banReason` | String | ❌ | - | Reason for ban (hidden) |
-| `emailOTP` | String | ❌ | - | Email verification OTP (hidden) |
-| `emailOTPExpires` | Date | ❌ | - | OTP expiration (hidden) |
-| `newEmail` | String | ❌ | - | Pending email change (hidden) |
-| `createdAt` | Date | Auto | Now | Account creation timestamp |
-| `updatedAt` | Date | Auto | Now | Last update timestamp |
+| `name` | String | Yes | - | Full user name |
+| `email` | String | Yes | - | Unique email address |
+| `picture` | String | No | Avatar URL | Profile image |
+| `bio` | String | No | "" | User bio (max 160 chars) |
+| `country` | String | No | "" | User country |
+| `password` | String | Yes | - | Hashed password |
+| `role` | String | Yes | "user" | Role (`user`, `admin`) |
+| `points` | Number | No | 0 | Gamification experience points |
 
-### Settings Object
-
-```javascript
-{
-  theme: { type: String, default: "light" },
-  autoStartSession: { type: Boolean, default: false },
-  autoStartBreak: { type: Boolean, default: false },
-  motivationalQuotes: { type: Boolean, default: true },
-  focusDuration: { type: Number, default: 25 },
-  shortBreakDuration: { type: Number, default: 5 },
-  longBreakDuration: { type: Number, default: 15 },
-  dailyGoal: { type: Number, default: 8 },
-  soundEnabled: { type: Boolean, default: true },
-  strictMode: { type: Boolean, default: false }
-}
-```
-
-### Methods
-
-- `matchPassword(enteredPassword)` - Compare password with bcrypt
-- Pre-save hook for password hashing
-
-### Indexes
-
-- `email` - Unique index
-- `status` - Regular index for filtering
-
----
-
-## Session Schema
-
-**Collection:** `sessions`
-
-### Fields
-
+### 2. FocusRoom Schema (`focusrooms`)
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
-| `_id` | ObjectId | Auto | - | Unique identifier |
-| `user` | ObjectId | ✅ | - | Reference to User |
-| `task` | ObjectId | ❌ | - | Reference to Task |
-| `type` | String | ✅ | - | focus, shortBreak, longBreak |
-| `startTime` | Date | ✅ | - | Session start time |
-| `endTime` | Date | ❌ | - | Session end time |
-| `duration` | Number | ✅ | - | Duration in seconds |
-| `mood` | String | ❌ | - | happy, neutral, sad, focused, distracted |
-| `completed` | Boolean | ❌ | true | Session completion status |
-| `createdAt` | Date | Auto | Now | Record creation timestamp |
-| `updatedAt` | Date | Auto | Now | Last update timestamp |
+| `_id` | ObjectId | Auto | - | Unique room ID |
+| `name` | String | Yes | - | Display name of the room |
+| `code` | String | Yes | Auto | Unique join code (`study-nest-*`) |
+| `host` | ObjectId | Yes | - | Room creator ID |
+| `participants` | Array | No | `[]` | List of active participant user IDs |
+| `isPrivate` | Boolean | No | `false` | Privacy flag |
+| `maxParticipants` | Number | No | `10` | Maximum room capacity |
 
-### Relationships
-
-- `user` → User (many-to-one)
-- `task` → Task (many-to-one, optional)
-
----
-
-## Task Schema
-
-**Collection:** `tasks`
-
-### Fields
-
+### 3. Note Schema (`notes`)
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
-| `_id` | ObjectId | Auto | - | Unique identifier |
-| `user` | ObjectId | ✅ | - | Reference to User |
-| `title` | String | ✅ | - | Task title |
-| `description` | String | ❌ | - | Task description |
-| `status` | String | ❌ | "todo" | todo, in-progress, done |
-| `priority` | String | ❌ | "medium" | low, medium, high |
-| `tags` | Array | ❌ | [] | Task tags/categories |
-| `completedPomodoros` | Number | ❌ | 0 | Completed pomodoro count |
-| `estimatedPomodoros` | Number | ❌ | - | Estimated pomodoros needed |
-| `dueDate` | Date | ❌ | - | Task deadline |
-| `createdAt` | Date | Auto | Now | Task creation timestamp |
-| `updatedAt` | Date | Auto | Now | Last update timestamp |
+| `_id` | ObjectId | Auto | - | Unique note ID |
+| `user` | ObjectId | Yes | - | Author user ID |
+| `title` | String | Yes | - | Note title |
+| `content` | String | Yes | - | Note body content |
+| `tags` | Array | No | `[]` | Note categories |
+| `folder` | String | No | "General" | Workspace folder name |
 
----
+### 4. Document & DocumentChunk Schemas (`documents`, `documentchunks`)
+Used for RAG note search and retrieval:
+- `Document`: Stores original uploaded study PDF metadata (`filename`, `fileUrl`, `user`).
+- `DocumentChunk`: Stores chunked text embeddings and vector content for AI context matching.
 
-## WorkLog Schema
-
-**Collection:** `worklogs`
-
-### Fields
-
+### 5. Task Schema (`tasks`)
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
-| `_id` | ObjectId | Auto | - | Unique identifier |
-| `user` | ObjectId | ✅ | - | Reference to User |
-| `startTime` | Date | ✅ | - | Clock in time |
-| `endTime` | Date | ❌ | - | Clock out time |
-| `breakTime` | Number | ❌ | 0 | Break duration in seconds |
-| `notes` | String | ❌ | - | Work log notes |
-| `createdAt` | Date | Auto | Now | Record creation timestamp |
-| `updatedAt` | Date | Auto | Now | Last update timestamp |
+| `_id` | ObjectId | Auto | - | Unique task ID |
+| `user` | ObjectId | Yes | - | Owner user ID |
+| `title` | String | Yes | - | Task title |
+| `description` | String | No | "" | Task description |
+| `status` | String | No | "todo" | Status (`todo`, `in-progress`, `done`) |
+| `priority` | String | No | "medium" | Priority level (`low`, `medium`, `high`) |
+| `tags` | Array | No | `[]` | Category tags |
 
----
-
-## SpotifyToken Schema
-
-**Collection:** `spotifytokens`
-
-### Fields
-
+### 6. Session Schema (`sessions`)
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
-| `_id` | ObjectId | Auto | - | Unique identifier |
-| `user` | ObjectId | ✅ | - | Reference to User |
-| `accessToken` | String | ✅ | - | Spotify access token |
-| `refreshToken` | String | ✅ | - | Spotify refresh token |
-| `expiresAt` | Date | ✅ | - | Token expiration time |
-| `createdAt` | Date | Auto | Now | Record creation timestamp |
-| `updatedAt` | Date | Auto | Now | Last update timestamp |
+| `_id` | ObjectId | Auto | - | Unique session ID |
+| `user` | ObjectId | Yes | - | User ID |
+| `type` | String | Yes | - | Session type (`focus`, `short-break`, `long-break`, `stopwatch`) |
+| `duration` | Number | Yes | - | Session duration in seconds |
+| `startTime` | Date | Yes | - | Start timestamp |
+| `endTime` | Date | No | - | End timestamp |
 
----
-
-## Feedback Schema
-
-**Collection:** `feedbacks`
-
-### Fields
-
+### 7. WorkLog Schema (`worklogs`)
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
-| `_id` | ObjectId | Auto | - | Unique identifier |
-| `user` | ObjectId | ✅ | - | Reference to User |
-| `type` | String | ✅ | - | bug, feature, general |
-| `category` | String | ❌ | - | Feedback category |
-| `message` | String | ✅ | - | Feedback message |
-| `status` | String | ❌ | "pending" | pending, reviewed, resolved |
-| `createdAt` | Date | Auto | Now | Submission timestamp |
-| `updatedAt` | Date | Auto | Now | Last update timestamp |
+| `_id` | ObjectId | Auto | - | Unique log ID |
+| `user` | ObjectId | Yes | - | User ID |
+| `startTime` | Date | Yes | - | Clock in timestamp |
+| `endTime` | Date | No | - | Clock out timestamp |
+| `breakTime` | Number | No | `0` | Recorded break time in seconds |
 
----
-
-## AuditLog Schema
-
-**Collection:** `auditlogs`
-
-### Fields
-
+### 8. StudyPlan Schema (`studyplans`)
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
-| `_id` | ObjectId | Auto | - | Unique identifier |
-| `admin` | ObjectId | ✅ | - | Reference to Admin User |
-| `action` | String | ✅ | - | Action performed |
-| `targetUser` | ObjectId | ❌ | - | Target user (if applicable) |
-| `details` | Object | ❌ | - | Additional details |
-| `ipAddress` | String | ❌ | - | IP address |
-| `userAgent` | String | ❌ | - | User agent string |
-| `createdAt` | Date | Auto | Now | Action timestamp |
+| `_id` | ObjectId | Auto | - | Unique plan ID |
+| `user` | ObjectId | Yes | - | User ID |
+| `targetExam` | String | Yes | - | Name of upcoming exam |
+| `examDate` | Date | Yes | - | Scheduled exam date |
+| `weeklySchedule` | Array | Yes | - | AI-generated daily study schedule |
 
 ---
 
-## ErrorLog Schema
-
-**Collection:** `errorlogs`
-
-### Fields
-
-| Field | Type | Required | Default | Description |
-|-------|------|----------|---------|-------------|
-| `_id` | ObjectId | Auto | - | Unique identifier |
-| `user` | ObjectId | ❌ | - | Reference to User |
-| `message` | String | ✅ | - | Error message |
-| `stack` | String | ❌ | - | Error stack trace |
-| `endpoint` | String | ❌ | - | API endpoint |
-| `method` | String | ❌ | - | HTTP method |
-| `severity` | String | ❌ | "error" | info, warning, error, critical |
-| `createdAt` | Date | Auto | Now | Error timestamp |
-
----
-
-## Data Relationships
-
-### User → Sessions
-- One user can have many sessions
-- Sessions reference user via `user` field
-
-### User → Tasks
-- One user can have many tasks
-- Tasks reference user via `user` field
-
-### Task → Sessions
-- One task can be tracked in many sessions
-- Sessions optionally reference task via `task` field
-
-### User → WorkLogs
-- One user can have many work log entries
-- Work logs reference user via `user` field
-
----
-
-## Indexing Strategy
-
-### Performance Indexes
-```javascript
-// Users
-users.createIndex({ email: 1 }, { unique: true })
-users.createIndex({ status: 1 })
-
-// Sessions
-sessions.createIndex({ user: 1, startTime: -1 })
-sessions.createIndex({ type: 1 })
-
-// Tasks
-tasks.createIndex({ user: 1, status: 1 })
-tasks.createIndex({ user: 1, createdAt: -1 })
-
-// WorkLogs
-worklogs.createIndex({ user: 1, startTime: -1 })
-```
-
----
-
-## Data Retention
-
-- **Sessions**: Retained indefinitely
-- **WorkLogs**: Retained indefinitely
-- **AuditLogs**: Retained for 90 days
-- **ErrorLogs**: Retained for 30 days
-- **Guest Accounts**: Deleted after 30 days of inactivity
+**Last Updated:** August 2026

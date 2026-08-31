@@ -2,16 +2,14 @@
 
 Guide for deploying FocusMaster to production.
 
-##  Deployment Options
+## Deployment Options
 
-FocusMaster can be deployed to:
-- **Vercel** (Recommended) - Zero-config deployment
-- **Heroku** - Traditional platform
-- **AWS** - Full control
-- **DigitalOcean** - VPS hosting
-- **Railway** - Modern platform
-
-This guide focuses on **Vercel** as it's the recommended platform.
+DeepStudy can be deployed to zero-cost cloud platforms:
+- **Vercel** (Recommended for Frontend) - Fast global CDN, zero-config Vite deployments
+- **Render** (Recommended for Backend + UptimeRobot) - 100% free Node.js hosting with WebSocket support
+- **Koyeb** (Alternative Backend) - Always-on free tier with zero cold-starts
+- **Fly.io** (Alternative Backend) - High-performance WebSockets with container support
+- **MongoDB Atlas** (Database) - Free M0 cloud database cluster
 
 ---
 
@@ -157,6 +155,31 @@ vercel --prod
 cd ../frontend
 vercel --prod
 ```
+
+---
+
+### Step 3.5: Deploying Backend for WebSockets (Render / Koyeb - Free)
+
+> **Note on Socket.IO**: Because DeepStudy uses real-time Socket.IO multiplayer focus rooms, deploying the backend to a continuous Node.js host (like Render or Koyeb) is recommended over serverless platforms.
+
+#### Option C: Render Free Web Service (100% Free with UptimeRobot)
+1. **Create Render Service**:
+   - Connect your GitHub repo to [Render](https://render.com).
+   - Create a **Web Service**, set Root Directory to `backend`.
+   - Build Command: `npm install`
+   - Start Command: `npm start`
+2. **Environment Variables**:
+   ```env
+   PORT=5000
+   NODE_ENV=production
+   MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/deepstudy
+   JWT_SECRET=your_super_secret_key
+   FRONTEND_URL=https://your-frontend.vercel.app
+   ```
+3. **Prevent Cold Starts with UptimeRobot**:
+   - Create a free account at [UptimeRobot](https://uptimerobot.com).
+   - Add a new monitor targeting `https://your-backend.onrender.com/api/health` every 5 minutes.
+   - This keeps your Render Web Service active 24/7 at **$0 cost**.
 
 ---
 
