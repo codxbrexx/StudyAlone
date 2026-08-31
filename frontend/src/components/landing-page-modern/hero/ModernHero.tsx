@@ -54,9 +54,14 @@ export const ModernHero = () => {
 
         <div className="absolute inset-0 z-0">
           <img
-            src="/hero_light.png"
-            alt=""
+            src="https://res.cloudinary.com/deeqntusc/image/upload/v1788181692/hero_deepstudy.png"
+            alt="DeepStudy Hero Illustration"
             aria-hidden="true"
+            crossOrigin="anonymous"
+            referrerPolicy="no-referrer"
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = '/hero_light.png';
+            }}
             className="w-full h-full object-cover"
             style={{ objectPosition: 'center center' }}
           />

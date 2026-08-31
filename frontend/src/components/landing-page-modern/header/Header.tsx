@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, X } from 'lucide-react';
 import { InteractiveHoverButton } from '@/components/ui/interactive-hover-button';
+import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 
 const navLinks = [
   { href: '#features', label: 'Features' },
@@ -65,8 +66,11 @@ const Header = () => {
           style={{ textDecoration: 'none' }}
         >
           <img
-            src="/dark_icon.png"
+            src={CLOUDINARY_ASSETS.iconDark}
             alt="DeepStudy"
+            crossOrigin="anonymous"
+            referrerPolicy="no-referrer"
+            onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/dark_icon.png'; }}
             className="w-auto h-8 md:h-9 object-contain"
           />
           <span className="font-serif text-2xl font-bold tracking-tight text-[#191918]">
@@ -121,7 +125,14 @@ const Header = () => {
               <div className="flex flex-col h-full p-8">
                 {/* Mobile brand */}
                 <a href="/" className="flex items-center gap-3 mb-12">
-                  <img src="/dark_icon.png" alt="DeepStudy" className="h-10 w-auto object-contain" />
+                  <img
+                    src={CLOUDINARY_ASSETS.iconDark}
+                    alt="DeepStudy"
+                    crossOrigin="anonymous"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/dark_icon.png'; }}
+                    className="h-10 w-auto object-contain"
+                  />
                   <span className="text-[15px] font-bold text-slate-900 tracking-tight">DeepStudy</span>
                 </a>
 

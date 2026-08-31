@@ -8,6 +8,7 @@ import {
   Users,
   Trophy,
 } from 'lucide-react';
+import { CLOUDINARY_ASSETS } from '../../../constants/cloudinaryAssets';
 
 const detailedFeatures = [
   {
@@ -170,57 +171,81 @@ export const DetailedFeaturesSection = () => {
                   <div className="w-full flex justify-center items-center overflow-visible">
                     {feature.subtitle === 'Focus Engine' && (
                       <img
-                        src="/deep_work_elements.png"
+                        src={CLOUDINARY_ASSETS.deepWorkElements}
                         alt="Deep Work Focus Session"
+                        crossOrigin="anonymous"
+                        referrerPolicy="no-referrer"
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/deep_work_elements.png'; }}
                         className="w-full h-auto object-contain drop-shadow-2xl"
                       />
                     )}
                     {feature.subtitle === 'Multiplayer Focus Rooms' && (
                       <img
-                        src="/room-ui.png"
+                        src={CLOUDINARY_ASSETS.roomUi}
                         alt="Multiplayer Focus Rooms"
+                        crossOrigin="anonymous"
+                        referrerPolicy="no-referrer"
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/room-ui.png'; }}
                         className="w-full h-auto object-contain drop-shadow-2xl"
                       />
                     )}
                     {feature.subtitle === 'Gamification & Tiers' && (
                       <img
-                        src="/leaderboard-ui.png"
+                        src={CLOUDINARY_ASSETS.leaderboardUi}
                         alt="Gamification & Leaderboards"
+                        crossOrigin="anonymous"
+                        referrerPolicy="no-referrer"
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/leaderboard-ui.png'; }}
                         className="w-full h-auto object-contain drop-shadow-2xl"
                       />
                     )}
                     {feature.subtitle === 'Task Manager' && (
                       <img
-                        src="/plan_focus.png"
+                        src={CLOUDINARY_ASSETS.planFocus}
                         alt="Plan & Focus Task Manager"
+                        crossOrigin="anonymous"
+                        referrerPolicy="no-referrer"
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/plan_focus.png'; }}
                         className="w-full h-auto object-contain drop-shadow-2xl"
                       />
                     )}
                     {feature.subtitle === 'Productivity Analytics' && (
                       <img
-                        src="/productivity_element.png"
+                        src={CLOUDINARY_ASSETS.productivityElement}
                         alt="Productivity Analytics"
+                        crossOrigin="anonymous"
+                        referrerPolicy="no-referrer"
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/productivity_element.png'; }}
                         className="w-full h-auto object-contain drop-shadow-2xl"
                       />
                     )}
                     {feature.subtitle === 'DeepStudy AI' && (
                       <img
-                        src="/ai_elements.png"
+                        src={CLOUDINARY_ASSETS.aiElements}
                         alt="DeepStudy AI"
+                        crossOrigin="anonymous"
+                        referrerPolicy="no-referrer"
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/ai_elements.png'; }}
                         className="w-full h-auto object-contain drop-shadow-2xl"
                       />
                     )}
                     {feature.subtitle === 'Spotify Control' && (
                       <img
-                        src="/sportify_elements.png"
+                        src={CLOUDINARY_ASSETS.spotifyElements}
                         alt="Spotify Control"
+                        crossOrigin="anonymous"
+                        referrerPolicy="no-referrer"
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/sportify_elements.png'; }}
                         className="w-full h-auto object-contain drop-shadow-2xl"
                       />
                     )}
                     {feature.subtitle === 'Time Tracking' && (
                       <img
-                        src="/time_tracker_elements.png"
+                        src={CLOUDINARY_ASSETS.timeTrackerElements}
                         alt="Time Tracking"
+                        crossOrigin="anonymous"
+                        referrerPolicy="no-referrer"
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/time_tracker_elements.png'; }}
                         className="w-full h-auto object-contain drop-shadow-2xl"
                       />
                     )}

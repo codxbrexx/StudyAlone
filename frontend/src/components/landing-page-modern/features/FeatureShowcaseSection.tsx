@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Brain, CalendarCheck, BarChart3, ArrowRight } from 'lucide-react';
+import { CLOUDINARY_ASSETS } from '../../../constants/cloudinaryAssets';
 
 const cards = [
   {
@@ -11,7 +12,8 @@ const cards = [
     title: 'Enter a state of unbreakable focus',
     description:
       'Block distractions and immerse yourself in deep work sessions that actually move the needle. Proven Pomodoro intervals keep you locked in.',
-    image: '/deep_work_elements.png',
+    image: CLOUDINARY_ASSETS.deepWorkElements,
+    fallbackImage: '/deep_work_elements.png',
     icon: Brain,
     accent: '#6D5EF9',
     imagePosition: 'center top',
@@ -25,7 +27,8 @@ const cards = [
     title: 'Plan your sessions, own your day',
     description:
       'Structure your week with intelligent focus plans. Set intentions before each session and review progress as you go.',
-    image: '/plan_focus.png',
+    image: CLOUDINARY_ASSETS.planFocus,
+    fallbackImage: '/plan_focus.png',
     icon: CalendarCheck,
     accent: '#10b981',
     imagePosition: 'center center',
@@ -39,7 +42,8 @@ const cards = [
     title: "Track what you've actually done",
     description:
       'Visual analytics show your productive hours, streaks, and patterns — so you can improve what matters most.',
-    image: '/productivity_element.png',
+    image: CLOUDINARY_ASSETS.productivityElement,
+    fallbackImage: '/productivity_element.png',
     icon: BarChart3,
     accent: '#f59e0b',
     imagePosition: 'center center',
@@ -77,6 +81,13 @@ const FeatureCard = ({
         <img
           src={card.image}
           alt={card.title}
+          crossOrigin="anonymous"
+          referrerPolicy="no-referrer"
+          onError={(e) => {
+            if (card.fallbackImage) {
+              (e.currentTarget as HTMLImageElement).src = card.fallbackImage;
+            }
+          }}
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           style={{ objectPosition: card.imagePosition }}
         />
