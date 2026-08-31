@@ -62,6 +62,10 @@ self.addEventListener('fetch', (event) => {
           // const responseClone = networkResponse.clone();
           // caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
           return networkResponse;
+        }).catch((error) => {
+          console.warn('[SW] Fetch failed for:', event.request.url, error);
+          // Return a safe error response to prevent Uncaught Promise Rejection
+          return new Response('Network error occurred', { status: 408, headers: { 'Content-Type': 'text/plain' } });
         })
       );
     })
