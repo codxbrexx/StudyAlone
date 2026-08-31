@@ -23,7 +23,7 @@ const LoadingFallback = () => (
 export function LandingPageModern() {
   return (
     <div
-      className="light min-h-screen overflow-x-hidden selection:bg-indigo-500 selection:text-white relative bg-[#f8f9fc]"
+      className="light min-h-screen overflow-x-hidden selection:bg-indigo-600 selection:text-white relative bg-[#FAF9F5]"
     >
       <Suspense fallback={<LoadingFallback />}>
         <div className="relative z-10 flex-grow flex flex-col pointer-events-auto w-full">
@@ -50,7 +50,7 @@ export function LandingPageModern() {
             <ComparisonSection />
 
             {/* Embedded Pricing Section */}
-            <div id="pricing" className="py-12 bg-white/50 border-y border-slate-200/60">
+            <div id="pricing" className="w-full bg-[#FAF9F5] border-y border-[#E6E4DF]">
               <AuthPricingSection />
             </div>
 

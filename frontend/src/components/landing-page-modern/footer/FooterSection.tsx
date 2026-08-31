@@ -72,25 +72,6 @@ export const FooterSection = () => {
             <p className="text-slate-500 text-xs sm:text-sm leading-relaxed max-w-sm">
               Elevate your productivity with our modern focus engine. Synchronized multiplayer rooms, AI schedule optimization, task management, and ambient soundscapes without context switching.
             </p>
-
-
-            <div className="flex items-center gap-2.5 mt-1">
-              <SocialLink
-                href="https://twitter.com"
-                icon={<Twitter className="w-4 h-4" />}
-                label="Twitter"
-              />
-              <SocialLink
-                href="https://github.com/codxbrexx"
-                icon={<Github className="w-4 h-4" />}
-                label="GitHub"
-              />
-              <SocialLink
-                href="https://linkedin.com"
-                icon={<Linkedin className="w-4 h-4" />}
-                label="LinkedIn"
-              />
-            </div>
           </div>
 
           {/* Links - Product */}

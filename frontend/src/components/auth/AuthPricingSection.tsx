@@ -12,7 +12,7 @@ export function AuthPricingSection() {
   };
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-6 sm:px-12 py-16 sm:py-24 border-t border-[#E6E4DF] bg-[#FAF9F5] select-none">
+    <section className="w-full max-w-7xl mx-auto px-6 sm:px-12 py-12 sm:py-24 select-none">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
         <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#191918]">
@@ -228,7 +228,7 @@ export function AuthPricingSection() {
               <span>Limited Time Founder Deal</span>
             </div>
             <h4 className="font-serif text-xl sm:text-2xl font-bold">
-              Lifetime Access for just <span className="text-blue-400">$19.99</span>
+              Lifetime Access for just <span className="text-blue-400">$29.99</span>
             </h4>
             <p className="text-xs text-blue-200/70 mt-1">
               Pay once, access all current & future DeepStudy Plus & Premium features forever.

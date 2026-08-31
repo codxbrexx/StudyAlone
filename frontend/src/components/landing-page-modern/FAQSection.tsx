@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Plus, Minus } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export const FAQSection = () => {
@@ -34,7 +34,7 @@ export const FAQSection = () => {
     {
       question: 'What is the Lifetime Founder Deal?',
       answer:
-        'The Lifetime Founder Pass is a limited-edition $19.99 one-time payment that grants you permanent access to all current and future Premium AI features, exclusive Founder profile badges, and direct input into our product roadmap.',
+        'The Lifetime Founder Pass is a limited-edition $29.99 one-time payment that grants you permanent access to all current and future Premium AI features, exclusive Founder profile badges, and direct input into our product roadmap.',
     },
   ];
 
@@ -43,13 +43,13 @@ export const FAQSection = () => {
   };
 
   return (
-    <section className="relative w-full py-16 md:py-24 px-4 sm:px-8 lg:px-16 max-w-5xl mx-auto" id="faq">
+    <section className="relative w-full py-16 md:py-24 px-4 sm:px-8 lg:px-16 max-w-5xl mx-auto select-none" id="faq">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-16">
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900">
+        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#191918]">
           Everything You Need to Know
         </h2>
-        <p className="text-sm sm:text-base text-slate-600 mt-3 max-w-xl mx-auto">
+        <p className="text-sm sm:text-base text-[#666560] mt-3 max-w-xl mx-auto font-normal">
           Have questions about DeepStudy features, pricing, or multiplayer rooms? We've got answers.
         </p>
       </div>
@@ -59,29 +59,44 @@ export const FAQSection = () => {
         {faqs.map((faq, idx) => {
           const isOpen = openIndex === idx;
           return (
-            <div
+            <motion.div
               key={idx}
-              className={`rounded-2xl border overflow-hidden transition-colors duration-300 ${
-                isOpen
-                  ? 'bg-white rounded-2xl'
-                  : 'bg-white border-slate-200 hover:border-slate-300'
-              }`}
+              initial={false}
+              animate={{
+                borderColor: isOpen ? '#cacac2ff' : '#E6E4DF',
+                backgroundColor: isOpen ? '#FFFFFF' : '#FFFFFF',
+              }}
+              className="rounded-2xl border overflow-hidden transition-all duration-200 shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
             >
               <button
                 onClick={() => toggleFAQ(idx)}
-                className="w-full py-5 px-6 sm:px-8 flex items-center justify-between text-left gap-4 focus:outline-none"
+                className="w-full py-5 px-6 sm:px-8 flex items-center justify-between text-left gap-4 focus:outline-none cursor-pointer group"
               >
-                <span className="font-bold text-base sm:text-lg text-slate-900">
+                <span className="font-bold text-base sm:text-lg text-slate-600 group-hover:text-slate-800 transition-colors">
                   {faq.question}
                 </span>
+
+                {/* Cool Animated Plus / Minus Icon Container */}
                 <motion.div
-                  animate={{ rotate: isOpen ? 180 : 0 }}
-                  transition={{ duration: 0.3, ease: 'easeInOut' }}
-                  className={`p-2 rounded-full shrink-0 ${
-                    isOpen ? 'bg-indigo-50 text-indigo-600' : 'bg-slate-100 text-slate-500'
-                  }`}
+                  animate={{
+                    backgroundColor: isOpen ? '#b9b9b9ff' : '#F4F4F0',
+                    color: isOpen ? '#FFFFFF' : '#999990ff',
+                    scale: isOpen ? 1.05 : 1,
+                  }}
+                  transition={{ duration: 0.25, ease: 'easeOut' }}
+                  className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
                 >
-                  <ChevronDown className="w-4 h-4" />
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={isOpen ? 'minus' : 'plus'}
+                      initial={{ rotate: -90, opacity: 0, scale: 0.6 }}
+                      animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                      exit={{ rotate: 90, opacity: 0, scale: 0.6 }}
+                      transition={{ duration: 0.2, ease: 'easeOut' }}
+                    >
+                      {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                    </motion.div>
+                  </AnimatePresence>
                 </motion.div>
               </button>
 
@@ -92,16 +107,16 @@ export const FAQSection = () => {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: [0.04, 0.62, 0.23, 0.98] }}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="px-6 sm:px-8 pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                    <div className="px-6 sm:px-8 pb-6 text-sm text-[#666560] leading-relaxed border-t border-[#E6E4DF]/60 pt-4 font-normal">
                       {faq.answer}
                     </div>
                   </motion.div>
                 )}
               </AnimatePresence>
-            </div>
+            </motion.div>
           );
         })}
       </div>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext';
-import { Users, Brain, Loader2, Clock } from 'lucide-react';
+import { Users, Brain, Loader2, Clock, BarChart3, Target } from 'lucide-react';
 import { LoadingPage } from '../../ui/LoadingPage';
 import { InteractiveHoverButton } from '../../ui/interactive-hover-button';
 import { CLOUDINARY_ASSETS } from '../../../constants/cloudinaryAssets';
@@ -25,6 +25,18 @@ const sideCards = [
     title: 'Live Study Sessions',
     description: 'Synchronized Pomodoro timers & spatial lofi audio streams',
     bgColor: 'bg-emerald-50 border-emerald-100 text-emerald-600',
+  },
+  {
+    icon: BarChart3,
+    title: 'Analytics & Heatmaps',
+    description: 'Track daily focus streaks, session metrics & leaderboard ranks',
+    bgColor: 'bg-amber-50 border-amber-100 text-amber-600',
+  },
+  {
+    icon: Target,
+    title: 'Smart Task Planner',
+    description: 'Prioritize assignments, auto-estimate study time & hit deadlines',
+    bgColor: 'bg-rose-50 border-rose-100 text-rose-600',
   },
 ];
 
@@ -53,6 +65,7 @@ export const ModernHero = () => {
         style={{ minHeight: '100vh', backgroundColor: '#f8f9fc' }}
       >
 
+        {/* Hero Background Illustration — Clear, un-washed background */}
         <div className="absolute inset-0 z-0">
           <img
             src={CLOUDINARY_ASSETS.heroLight}
@@ -63,24 +76,8 @@ export const ModernHero = () => {
             onError={(e) => {
               (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.heroLight;
             }}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover opacity-95"
             style={{ objectPosition: 'center center' }}
-          />
-
-          {/* Top fade — blends into navbar */}
-          <div
-            className="absolute top-0 left-0 right-0 z-10"
-            style={{
-              height: '180px',
-              background: 'linear-gradient(to bottom, #f8f9fc 0%, rgba(248,249,252,0.6) 40%, transparent 100%)',
-            }}
-          />
-          <div
-            className="absolute bottom-0 left-0 right-0"
-            style={{
-              height: '380px',
-              background: 'linear-gradient(to top, #f8f9fc 0%, #f8f9fc 12%, rgba(248,249,252,0.92) 30%, rgba(248,249,252,0.7) 50%, rgba(248,249,252,0.3) 70%, transparent 100%)',
-            }}
           />
         </div>
 
@@ -96,16 +93,7 @@ export const ModernHero = () => {
             <div
               className="flex flex-col justify-center w-full lg:w-[46%] pb-12 lg:pb-20"
             >
-              {/* Top Pill Badge */}
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="mb-4"
-              >
-              </motion.div>
-
-              {/* Headline */}
+              {/* Headline — Solid Indigo (No Gradient) */}
               <motion.div
                 initial={{ opacity: 0, y: 32 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -117,7 +105,7 @@ export const ModernHero = () => {
                 >
                   Transform<br />
                   Your<br />
-                  <span className="bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-600 bg-clip-text text-transparent">
+                  <span style={{ color: '#4338CA' }}>
                     Productivity
                   </span>
                 </h2>

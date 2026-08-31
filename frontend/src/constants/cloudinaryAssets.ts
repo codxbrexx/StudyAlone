@@ -3,7 +3,7 @@
  * Centralized high-availability media assets CDN configuration.
  */
 export const CLOUDINARY_ASSETS = {
-  heroLight: 'https://res.cloudinary.com/deeqntusc/image/upload/v1788181692/hero_deepstudy.png',
+  heroLight: 'https://res.cloudinary.com/deeqntusc/image/upload/v1788192031/deepstudy_hero.png',
   iconLight: 'https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png',
   iconDark: 'https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png',
   spotifyElements: 'https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png',
