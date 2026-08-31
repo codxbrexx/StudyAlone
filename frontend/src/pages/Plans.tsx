@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Check, Sparkles, Zap, ShieldCheck, ArrowRight, X, ArrowLeft, Star, Infinity as InfinityIcon } from 'lucide-react';
 import { toast } from 'sonner';
+import { CLOUDINARY_ASSETS } from '../constants/cloudinaryAssets';
 
 export function Plans() {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('yearly');
@@ -20,7 +21,7 @@ export function Plans() {
       <header className="w-full px-6 sm:px-12 py-4 flex items-center justify-between z-10 shrink-0 border-b border-[#E6E4DF] bg-white/80 backdrop-blur-md sticky top-0">
         <Link to="/" className="flex items-center gap-3 group">
           <img
-            src="/dark_icon.png"
+            src={CLOUDINARY_ASSETS.iconDark}
             alt="DeepStudy Logo"
             className="h-8 w-8 object-contain transition-transform group-hover:scale-105 duration-300"
           />

@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { getLevelInfo } from '@/utils/levelUtils';
+import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 
 interface ProfileMenuProps {
   isOpen: boolean;
@@ -71,7 +72,7 @@ export const ProfileMenu = ({ isOpen }: ProfileMenuProps) => {
       >
         <div className="relative shrink-0">
           <img
-            src={user?.picture || '/profilelogo.png'}
+            src={user?.picture || CLOUDINARY_ASSETS.profileLogo}
             alt="Profile"
             className="w-10 h-10 rounded-full shrink-0 border border-black/5 dark:border-white/10 object-cover shadow-sm bg-background group-hover:scale-105 transition-transform"
           />
@@ -137,7 +138,7 @@ export const ProfileMenu = ({ isOpen }: ProfileMenuProps) => {
               {!isOpen && (
                 <div className="flex items-center gap-3 p-3 mb-2 bg-muted/50 rounded-lg">
                   <img
-                    src={user?.picture || '/profilelogo.png'}
+                    src={user?.picture || CLOUDINARY_ASSETS.profileLogo}
                     alt="Profile"
                     className="w-10 h-10 rounded-full border border-border/50 object-cover"
                   />

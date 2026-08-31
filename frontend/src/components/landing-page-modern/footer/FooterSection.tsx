@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Github, Linkedin, Twitter, Send, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { CLOUDINARY_ASSETS } from '../../../constants/cloudinaryAssets';
 
 export const FooterSection = () => {
   const [email, setEmail] = useState('');
@@ -60,7 +61,7 @@ export const FooterSection = () => {
           <div className="lg:col-span-2 flex flex-col gap-5">
             <div className="flex items-center gap-3">
               <img
-                src="/dark_icon.png"
+                src={CLOUDINARY_ASSETS.iconDark}
                 alt="DeepStudy Logo"
                 className="h-9 w-auto object-contain"
               />

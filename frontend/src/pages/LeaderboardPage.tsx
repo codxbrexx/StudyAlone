@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Trophy, Flame, Crown, Award, Globe, Laptop, Stethoscope, TrendingUp, Star, Clock, Lock, ArrowUpRight, ArrowDownRight, Minus, Target } from 'lucide-react';
 import { useLeaderboardStore } from '@/store/useLeaderboardStore';
+import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 
 const STREAMS = [
   { id: 'global', label: 'Global', icon: Globe },
@@ -149,7 +150,7 @@ export function LeaderboardPage() {
           {/* Center Pedestal Graphic Element */}
           <div className="flex justify-center items-center py-2 lg:py-0">
             <img
-              src="/leaderboard-ui.png"
+              src={CLOUDINARY_ASSETS.leaderboardUi}
               alt="Stream Leaderboard Pedestal 1-2-3"
               className="w-52 sm:w-64 h-auto max-h-36 object-contain drop-shadow-lg"
             />

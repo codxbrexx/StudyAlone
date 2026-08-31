@@ -15,6 +15,8 @@ export const CLOUDINARY_ASSETS = {
   deepWorkElements: 'https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png',
   leaderboardUi: 'https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png',
   aiElements: 'https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png',
+  profileLogo: 'https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png',
 } as const;
 
 export type CloudinaryAssetName = keyof typeof CLOUDINARY_ASSETS;
+

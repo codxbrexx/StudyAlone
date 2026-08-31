@@ -4,6 +4,7 @@ import { ArrowRight, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
+import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 
 export const Navbar = () => {
   const { user } = useAuth();
@@ -43,7 +44,7 @@ export const Navbar = () => {
               <div className="relative">
                 <div className="absolute inset-0 bg-primary/40 blur-lg rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <img
-                  src="/dark_icon.png"
+                  src={CLOUDINARY_ASSETS.iconDark}
                   alt="DeepStudy Logo"
                   className="w-12 h-12 sm:w-12 sm:h-12 rounded-xl shadow-lg relative z-10 object-contain"
                 />

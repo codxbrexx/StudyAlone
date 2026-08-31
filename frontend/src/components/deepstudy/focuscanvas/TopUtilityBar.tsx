@@ -9,6 +9,7 @@ import { useBadgeStore } from '@/store/useBadgeStore';
 import { computeStreak } from '@/utils/streakUtils';
 import { ProfileDropdown } from '../ProfileDropdown';
 import { RoomSettingsPopover } from '../../rooms/focusroom/RoomSettingsPopover';
+import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 
 interface TopUtilityBarProps {
   isMinimalDisplayMode: boolean;
@@ -75,7 +76,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
       {/* official logo Deep Study */}
       <div className="flex items-center gap-3 cursor-pointer select-none">
         <div className="flex items-center font-bold tracking-tight text-xl text-white drop-shadow-md">
-          <img src="/icon.png" alt="Deep Study Icon" className="w-10 h-10 object-contain drop-shadow" />
+          <img src={CLOUDINARY_ASSETS.iconLight} alt="Deep Study Icon" className="w-10 h-10 object-contain drop-shadow" />
         </div>
         <div className="flex items-center font-bold tracking-tight text-xl text-white drop-shadow-md">
           <span className="font-heading text-[1.2em] xs:text-[1.2em] sm:text-[1.5em] md:text-[1.8em] font-bold tracking-tight transition-colors notranslate text-white opacity-80">Deep Study</span>

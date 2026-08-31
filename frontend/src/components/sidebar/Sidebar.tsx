@@ -20,6 +20,7 @@ import { useNavigate } from 'react-router-dom';
 import { useDevice } from '@/context/DeviceContext';
 import { useAuth } from '@/context/AuthContext';
 import { SidebarItem } from './SidebarItem';
+import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 
 interface SidebarProps {
   open: boolean;
@@ -99,7 +100,7 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
         >
           <div className="relative shrink-0 flex items-center justify-center">
             <img
-              src="/icon.png"
+              src={CLOUDINARY_ASSETS.iconLight}
               alt="DeepStudy Logo"
               className="w-8 h-8 transition-transform duration-300 shrink-0 object-contain group-hover:scale-105"
             />

@@ -20,6 +20,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { getLevelInfo, getProgressPercent } from '@/utils/levelUtils';
+import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 
 interface TopBarProps {
   onMenuClick?: () => void;
@@ -125,7 +126,7 @@ export function TopBar({ onMenuClick }: TopBarProps) {
           {/* Avatar + online dot */}
           <div className="relative shrink-0">
             <img
-              src={user?.picture || '/profilelogo.png'}
+              src={user?.picture || CLOUDINARY_ASSETS.profileLogo}
               alt="Profile"
               className="w-8 h-8 rounded-lg object-cover border border-border/50"
             />
@@ -166,7 +167,7 @@ export function TopBar({ onMenuClick }: TopBarProps) {
                 <div className="flex items-center gap-3">
                   <div className="relative shrink-0">
                     <img
-                      src={user?.picture || '/profilelogo.png'}
+                      src={user?.picture || CLOUDINARY_ASSETS.profileLogo}
                       alt="Profile"
                       className="w-11 h-11 rounded-xl object-cover border border-border/50"
                     />

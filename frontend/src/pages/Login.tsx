@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import { LoadingPage } from '../components/ui/LoadingPage';
 import { AuthImageSlider } from '../components/auth/AuthImageSlider';
 import { AuthPricingSection } from '../components/auth/AuthPricingSection';
+import { CLOUDINARY_ASSETS } from '../constants/cloudinaryAssets';
 
 export function Login() {
   const [email, setEmail] = useState('');
@@ -68,7 +69,7 @@ export function Login() {
       <header className="w-full px-6 sm:px-12 py-3 sm:py-4 flex items-center justify-between z-10 shrink-0">
         <Link to="/" className="flex items-center gap-3 group">
           <img
-            src="/dark_icon.png"
+            src={CLOUDINARY_ASSETS.iconDark}
             alt="DeepStudy Logo"
             className="h-8 w-8 object-contain transition-transform group-hover:scale-105 duration-300"
           />

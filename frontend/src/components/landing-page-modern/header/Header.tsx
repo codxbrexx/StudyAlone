@@ -70,7 +70,7 @@ const Header = () => {
             alt="DeepStudy"
             crossOrigin="anonymous"
             referrerPolicy="no-referrer"
-            onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/dark_icon.png'; }}
+            onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.iconDark; }}
             className="w-auto h-8 md:h-9 object-contain"
           />
           <span className="font-serif text-2xl font-bold tracking-tight text-[#191918]">
@@ -130,7 +130,7 @@ const Header = () => {
                     alt="DeepStudy"
                     crossOrigin="anonymous"
                     referrerPolicy="no-referrer"
-                    onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/dark_icon.png'; }}
+                    onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.iconDark; }}
                     className="h-10 w-auto object-contain"
                   />
                   <span className="text-[15px] font-bold text-slate-900 tracking-tight">DeepStudy</span>

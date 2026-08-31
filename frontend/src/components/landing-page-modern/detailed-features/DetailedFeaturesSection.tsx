@@ -175,7 +175,7 @@ export const DetailedFeaturesSection = () => {
                         alt="Deep Work Focus Session"
                         crossOrigin="anonymous"
                         referrerPolicy="no-referrer"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/deep_work_elements.png'; }}
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.deepWorkElements; }}
                         className="w-full h-auto object-contain drop-shadow-2xl"
                       />
                     )}
@@ -185,7 +185,7 @@ export const DetailedFeaturesSection = () => {
                         alt="Multiplayer Focus Rooms"
                         crossOrigin="anonymous"
                         referrerPolicy="no-referrer"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/room-ui.png'; }}
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.roomUi; }}
                         className="w-full h-auto object-contain drop-shadow-2xl"
                       />
                     )}
@@ -195,7 +195,7 @@ export const DetailedFeaturesSection = () => {
                         alt="Gamification & Leaderboards"
                         crossOrigin="anonymous"
                         referrerPolicy="no-referrer"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/leaderboard-ui.png'; }}
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.leaderboardUi; }}
                         className="w-full h-auto object-contain drop-shadow-2xl"
                       />
                     )}
@@ -205,7 +205,7 @@ export const DetailedFeaturesSection = () => {
                         alt="Plan & Focus Task Manager"
                         crossOrigin="anonymous"
                         referrerPolicy="no-referrer"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/plan_focus.png'; }}
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.planFocus; }}
                         className="w-full h-auto object-contain drop-shadow-2xl"
                       />
                     )}
@@ -215,7 +215,7 @@ export const DetailedFeaturesSection = () => {
                         alt="Productivity Analytics"
                         crossOrigin="anonymous"
                         referrerPolicy="no-referrer"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/productivity_element.png'; }}
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.productivityElement; }}
                         className="w-full h-auto object-contain drop-shadow-2xl"
                       />
                     )}
@@ -225,7 +225,7 @@ export const DetailedFeaturesSection = () => {
                         alt="DeepStudy AI"
                         crossOrigin="anonymous"
                         referrerPolicy="no-referrer"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/ai_elements.png'; }}
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.aiElements; }}
                         className="w-full h-auto object-contain drop-shadow-2xl"
                       />
                     )}
@@ -235,7 +235,7 @@ export const DetailedFeaturesSection = () => {
                         alt="Spotify Control"
                         crossOrigin="anonymous"
                         referrerPolicy="no-referrer"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/sportify_elements.png'; }}
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.spotifyElements; }}
                         className="w-full h-auto object-contain drop-shadow-2xl"
                       />
                     )}
@@ -245,7 +245,7 @@ export const DetailedFeaturesSection = () => {
                         alt="Time Tracking"
                         crossOrigin="anonymous"
                         referrerPolicy="no-referrer"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = '/time_tracker_elements.png'; }}
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.timeTrackerElements; }}
                         className="w-full h-auto object-contain drop-shadow-2xl"
                       />
                     )}

@@ -5,6 +5,7 @@ import { useAuth } from '../../../context/AuthContext';
 import { Users, Brain, Loader2, Clock } from 'lucide-react';
 import { LoadingPage } from '../../ui/LoadingPage';
 import { InteractiveHoverButton } from '../../ui/interactive-hover-button';
+import { CLOUDINARY_ASSETS } from '../../../constants/cloudinaryAssets';
 
 const sideCards = [
   {
@@ -54,13 +55,13 @@ export const ModernHero = () => {
 
         <div className="absolute inset-0 z-0">
           <img
-            src="https://res.cloudinary.com/deeqntusc/image/upload/v1788181692/hero_deepstudy.png"
+            src={CLOUDINARY_ASSETS.heroLight}
             alt="DeepStudy Hero Illustration"
             aria-hidden="true"
             crossOrigin="anonymous"
             referrerPolicy="no-referrer"
             onError={(e) => {
-              (e.currentTarget as HTMLImageElement).src = '/hero_light.png';
+              (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.heroLight;
             }}
             className="w-full h-full object-cover"
             style={{ objectPosition: 'center center' }}

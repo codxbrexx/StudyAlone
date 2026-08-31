@@ -13,9 +13,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
+import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 
 const PRESET_AVATARS = [
-  '/profilelogo.png',
+  CLOUDINARY_ASSETS.profileLogo,
   'https://github.com/shadcn.png',
   'https://api.dicebear.com/7.x/bottts/svg?seed=scholar',
   'https://api.dicebear.com/7.x/avataaars/svg?seed=deepstudy',
@@ -63,7 +64,7 @@ export const ProfileSettings = () => {
   const { user, refreshUser, updateUser } = useAuth();
 
   const [selectedPicture, setSelectedPicture] = useState<string>(
-    user?.picture || '/profilelogo.png'
+    user?.picture || CLOUDINARY_ASSETS.profileLogo
   );
   const [isOtpSent, setIsOtpSent] = useState(false);
   const [otp, setOtp] = useState('');
@@ -91,7 +92,7 @@ export const ProfileSettings = () => {
 
   const watchedEmail = watch('email');
   const isEmailChanged = watchedEmail !== user?.email;
-  const isPictureChanged = selectedPicture !== (user?.picture || '/profilelogo.png');
+  const isPictureChanged = selectedPicture !== (user?.picture || CLOUDINARY_ASSETS.profileLogo);
   const hasChanges = isDirty || isPictureChanged;
 
   // Sync form if user data loads late
@@ -493,7 +494,7 @@ export const ProfileSettings = () => {
                   size="sm"
                   onClick={() => {
                     reset();
-                    setSelectedPicture(user?.picture || '/profilelogo.png');
+                    setSelectedPicture(user?.picture || CLOUDINARY_ASSETS.profileLogo);
                   }}
                   disabled={isSubmitting}
                   className="text-muted-foreground hover:text-foreground"

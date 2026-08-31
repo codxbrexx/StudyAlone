@@ -13,7 +13,7 @@ const cards = [
     description:
       'Block distractions and immerse yourself in deep work sessions that actually move the needle. Proven Pomodoro intervals keep you locked in.',
     image: CLOUDINARY_ASSETS.deepWorkElements,
-    fallbackImage: '/deep_work_elements.png',
+    fallbackImage: CLOUDINARY_ASSETS.deepWorkElements,
     icon: Brain,
     accent: '#6D5EF9',
     imagePosition: 'center top',
@@ -28,7 +28,7 @@ const cards = [
     description:
       'Structure your week with intelligent focus plans. Set intentions before each session and review progress as you go.',
     image: CLOUDINARY_ASSETS.planFocus,
-    fallbackImage: '/plan_focus.png',
+    fallbackImage: CLOUDINARY_ASSETS.planFocus,
     icon: CalendarCheck,
     accent: '#10b981',
     imagePosition: 'center center',
@@ -43,7 +43,7 @@ const cards = [
     description:
       'Visual analytics show your productive hours, streaks, and patterns — so you can improve what matters most.',
     image: CLOUDINARY_ASSETS.productivityElement,
-    fallbackImage: '/productivity_element.png',
+    fallbackImage: CLOUDINARY_ASSETS.productivityElement,
     icon: BarChart3,
     accent: '#f59e0b',
     imagePosition: 'center center',
