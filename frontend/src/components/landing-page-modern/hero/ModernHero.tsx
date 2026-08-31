@@ -65,7 +65,7 @@ export const ModernHero = () => {
         style={{ minHeight: '100vh', backgroundColor: '#f8f9fc' }}
       >
 
-        {/* Hero Background Illustration — Clear, un-washed background */}
+        {/* Hero Background Illustration with subtle, refined light blur overlay */}
         <div className="absolute inset-0 z-0">
           <img
             src={CLOUDINARY_ASSETS.heroLight}
@@ -79,6 +79,11 @@ export const ModernHero = () => {
             className="w-full h-full object-cover opacity-95"
             style={{ objectPosition: 'center center' }}
           />
+          {/* Top edge blur & white fade (for navbar readability) */}
+          <div className="absolute inset-x-0 top-0 h-26 bg-gradient-to-b from-white/80 via-white/30 to-transparent backdrop-blur-[2px] pointer-events-none z-1" />
+
+          {/* Bottom edge blur & fade (for smooth section transition) */}
+          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#f8f9fc] via-[#f8f9fc]/70 to-transparent backdrop-blur-[2px] pointer-events-none z-1" />
         </div>
 
         <div
