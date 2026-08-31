@@ -12,11 +12,16 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
+      // Only clear storage, let React Router handle redirects via AuthContext state
       localStorage.removeItem('isAuthenticated');
       localStorage.removeItem('local_user_data');
       localStorage.removeItem('isGuest');
       localStorage.removeItem('guest_id');
-      window.location.href = '/';
+      
+      // Prevent infinite reload if already on public pages
+      if (window.location.pathname !== '/' && window.location.pathname !== '/login' && window.location.pathname !== '/register' && window.location.pathname !== '/plans') {
+        window.location.href = '/login';
+      }
     }
     return Promise.reject(error);
   }

@@ -35,7 +35,9 @@ const priorityStyles: Record<string, string> = {
 };
 
 export function RecommendationsCard() {
-  const { recommendations, recsLoading, fetchRecommendations } = useAiStore();
+  const recommendations = useAiStore((s) => s.recommendations);
+  const recsLoading = useAiStore((s) => s.recsLoading);
+  const fetchRecommendations = useAiStore((s) => s.fetchRecommendations);
 
   useEffect(() => {
     fetchRecommendations();

@@ -94,7 +94,11 @@ function ScoreBreakdownBar({
 }
 
 export function AiInsightsPanel() {
-  const { insights, isLoading, error, fetchAiInsights, studyProfile } = useAiStore();
+  const insights = useAiStore((s) => s.insights);
+  const isLoading = useAiStore((s) => s.isLoading);
+  const error = useAiStore((s) => s.error);
+  const fetchAiInsights = useAiStore((s) => s.fetchAiInsights);
+  const studyProfile = useAiStore((s) => s.studyProfile);
 
   useEffect(() => {
     fetchAiInsights();

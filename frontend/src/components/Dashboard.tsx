@@ -27,7 +27,7 @@ export function Dashboard() {
   const { tasks } = useTaskStore();
   const { settings } = useSettingsStore();
   const { sessions } = useHistoryStore();
-  const { fetchStudyProfile: loadProfile } = useAiStore();
+  const loadProfile = useAiStore((s) => s.fetchStudyProfile);
 
   useEffect(() => {
     loadProfile();

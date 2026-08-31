@@ -7,7 +7,10 @@ import { CreateRoomModal } from '@/components/rooms/CreateRoomModal';
 
 export function FocusRoomsDashboardSection() {
   const navigate = useNavigate();
-  const { rooms, activeRoom, fetchRooms, joinRoom } = useRoomStore();
+  const rooms = useRoomStore((s) => s.rooms);
+  const activeRoom = useRoomStore((s) => s.activeRoom);
+  const fetchRooms = useRoomStore((s) => s.fetchRooms);
+  const joinRoom = useRoomStore((s) => s.joinRoom);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
   useEffect(() => {

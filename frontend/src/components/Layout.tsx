@@ -32,7 +32,7 @@ export const Layout = () => {
     fetchTasks();
     fetchHistory();
     fetchSettings();
-  }, [fetchTasks, fetchHistory, fetchSettings]);
+  }, []);
 
   // Is Main DeepStudy Focus Canvas View?
   // Only /dashboard and /pomodoro show the immersive FocusCanvas workspace.

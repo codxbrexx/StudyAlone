@@ -337,7 +337,10 @@ function StudyProfileForm({
 }
 
 export function StudyProfileSettings() {
-  const { studyProfile, profileLoading, fetchStudyProfile, updateStudyProfile } = useAiStore();
+  const studyProfile = useAiStore((s) => s.studyProfile);
+  const profileLoading = useAiStore((s) => s.profileLoading);
+  const fetchStudyProfile = useAiStore((s) => s.fetchStudyProfile);
+  const updateStudyProfile = useAiStore((s) => s.updateStudyProfile);
 
   useEffect(() => {
     fetchStudyProfile();

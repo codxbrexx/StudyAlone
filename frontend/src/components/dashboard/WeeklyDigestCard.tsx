@@ -25,7 +25,9 @@ const burnoutStyles: Record<string, { label: string; style: string }> = {
 };
 
 export function WeeklyDigestCard() {
-  const { weeklyDigest, digestLoading, fetchWeeklyDigest } = useAiStore();
+  const weeklyDigest = useAiStore((s) => s.weeklyDigest);
+  const digestLoading = useAiStore((s) => s.digestLoading);
+  const fetchWeeklyDigest = useAiStore((s) => s.fetchWeeklyDigest);
 
   useEffect(() => {
     fetchWeeklyDigest();

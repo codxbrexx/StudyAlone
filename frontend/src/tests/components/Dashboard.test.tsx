@@ -79,9 +79,10 @@ describe('Dashboard', () => {
       sessions: [],
     });
     
-    (useAiStore as any).mockReturnValue({
-      fetchStudyProfile: vi.fn(),
-    });
+    const mockAiState = { fetchStudyProfile: vi.fn() };
+    (useAiStore as any).mockImplementation((selector?: any) =>
+      selector ? selector(mockAiState) : mockAiState
+    );
   });
 
   it('renders dashboard components', () => {

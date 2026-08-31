@@ -17,8 +17,12 @@ const activityColors: Record<string, string> = {
 };
 
 export function StudyPlanCard() {
-  const { studyPlan, planLoading, planError, fetchStudyPlan, regenerateStudyPlan, studyProfile } =
-    useAiStore();
+  const studyPlan = useAiStore((s) => s.studyPlan);
+  const planLoading = useAiStore((s) => s.planLoading);
+  const planError = useAiStore((s) => s.planError);
+  const fetchStudyPlan = useAiStore((s) => s.fetchStudyPlan);
+  const regenerateStudyPlan = useAiStore((s) => s.regenerateStudyPlan);
+  const studyProfile = useAiStore((s) => s.studyProfile);
   const navigate = useNavigate();
 
   useEffect(() => {
