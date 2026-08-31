@@ -1,17 +1,17 @@
-import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App.tsx';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 
+// NOTE: React StrictMode intentionally double-mounts components in development.
+// This causes google.accounts.id.initialize() to fire twice, producing a GSI
+// warning. GoogleOAuthProvider is placed outside StrictMode to prevent this.
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <GoogleOAuthProvider
-      clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID || 'PLACEHOLDER_CLIENT_ID'}
-    >
-      <App />
-    </GoogleOAuthProvider>
-  </StrictMode>
+  <GoogleOAuthProvider
+    clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID || 'PLACEHOLDER_CLIENT_ID'}
+  >
+    <App />
+  </GoogleOAuthProvider>
 );
 
 // Register Service Worker in production, unregister in development

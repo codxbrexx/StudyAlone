@@ -33,17 +33,20 @@ export function Dashboard() {
     loadProfile();
   }, [loadProfile]);
 
+  const safeTasks = Array.isArray(tasks) ? tasks : [];
+  const safeSessions = Array.isArray(sessions) ? sessions : [];
+
   const points = useMemo(() => {
-    const sessionPoints = sessions.filter((s) => s.type === 'pomodoro').length * 25;
-    const taskPoints = tasks.filter((t) => t.isCompleted).length * 10;
+    const sessionPoints = safeSessions.filter((s) => s.type === 'pomodoro').length * 25;
+    const taskPoints = safeTasks.filter((t) => t.isCompleted).length * 10;
     return sessionPoints + taskPoints;
-  }, [sessions, tasks]);
+  }, [safeSessions, safeTasks]);
 
   const today = new Date().toDateString();
 
   const todaySessions = useMemo(
-    () => sessions.filter((s) => new Date(s.startTime).toDateString() === today),
-    [sessions, today]
+    () => safeSessions.filter((s) => new Date(s.startTime).toDateString() === today),
+    [safeSessions, today]
   );
 
   const todayPomodoros = useMemo(
@@ -60,12 +63,12 @@ export function Dashboard() {
     [todaySessions]
   );
 
-  const todayTasks = useMemo(() => tasks.filter((t) => !t.isCompleted), [tasks]);
+  const todayTasks = useMemo(() => safeTasks.filter((t) => !t.isCompleted), [safeTasks]);
 
   const completedToday = useMemo(
     () =>
-      tasks.filter((t) => t.isCompleted && new Date(t.createdAt).toDateString() === today).length,
-    [tasks, today]
+      safeTasks.filter((t) => t.isCompleted && new Date(t.createdAt).toDateString() === today).length,
+    [safeTasks, today]
   );
 
   const progressPercentage = useMemo(

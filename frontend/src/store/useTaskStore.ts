@@ -38,13 +38,24 @@ export const useTaskStore = create<TaskState>((set, get) => ({
       const isGuest = localStorage.getItem('isGuest') === 'true';
       if (isGuest) {
         const local = localStorage.getItem('guest-tasks');
-        set({ tasks: local ? JSON.parse(local) : [] });
+        let parsed = [];
+        try {
+          parsed = local ? JSON.parse(local) : [];
+        } catch {
+          parsed = [];
+        }
+        set({ tasks: Array.isArray(parsed) ? parsed : [] });
       } else {
-        const { data } = await api.get('/tasks');
-        set({ tasks: data });
+        const response = await api.get('/tasks');
+        const data = response?.data;
+        const safeTasks = Array.isArray(data)
+          ? data
+          : (data && Array.isArray(data.tasks) ? data.tasks : []);
+        set({ tasks: safeTasks });
       }
     } catch (error) {
       console.error('Failed to fetch tasks', error);
+      set({ tasks: [] });
     } finally {
       set({ isLoading: false });
     }
@@ -52,6 +63,7 @@ export const useTaskStore = create<TaskState>((set, get) => ({
 
   addTask: async (taskData) => {
     const isGuest = localStorage.getItem('isGuest') === 'true';
+    const currentTasks = Array.isArray(get().tasks) ? get().tasks : [];
     if (isGuest) {
       const newTask: Task = {
         ...taskData,
@@ -60,11 +72,9 @@ export const useTaskStore = create<TaskState>((set, get) => ({
         completedPomodoros: 0,
         createdAt: new Date().toISOString(),
       };
-      set((state) => {
-        const updated = [newTask, ...state.tasks];
-        localStorage.setItem('guest-tasks', JSON.stringify(updated));
-        return { tasks: updated };
-      });
+      const updated = [newTask, ...currentTasks];
+      localStorage.setItem('guest-tasks', JSON.stringify(updated));
+      set({ tasks: updated });
       toast.success('Task added (Guest)');
       return;
     }
@@ -72,9 +82,11 @@ export const useTaskStore = create<TaskState>((set, get) => ({
     set({ isLoading: true });
     try {
       const { data } = await api.post('/tasks', taskData);
-      set((state) => ({
-        tasks: [data, ...state.tasks],
-      }));
+      if (data && data._id) {
+        set({ tasks: [data, ...currentTasks] });
+      } else {
+        await get().fetchTasks();
+      }
       toast.success('Task created');
     } catch (error: any) {
       toast.error(error.response?.data?.message || 'Failed to create task');
@@ -86,20 +98,20 @@ export const useTaskStore = create<TaskState>((set, get) => ({
 
   updateTask: async (id, updates) => {
     const isGuest = localStorage.getItem('isGuest') === 'true';
+    const currentTasks = Array.isArray(get().tasks) ? get().tasks : [];
+
     if (isGuest) {
-      set((state) => {
-        const updated = state.tasks.map((t) => (t._id === id ? { ...t, ...updates } : t));
-        localStorage.setItem('guest-tasks', JSON.stringify(updated));
-        return { tasks: updated };
-      });
+      const updated = currentTasks.map((t) => (t._id === id ? { ...t, ...updates } : t));
+      localStorage.setItem('guest-tasks', JSON.stringify(updated));
+      set({ tasks: updated });
       toast.success('Task updated (Guest)');
       return;
     }
 
-    const previousTasks = get().tasks;
-    set((state) => ({
-      tasks: state.tasks.map((t) => (t._id === id ? { ...t, ...updates } : t)),
-    }));
+    const previousTasks = currentTasks;
+    set({
+      tasks: currentTasks.map((t) => (t._id === id ? { ...t, ...updates } : t)),
+    });
 
     try {
       await api.put(`/tasks/${id}`, updates);
@@ -113,20 +125,20 @@ export const useTaskStore = create<TaskState>((set, get) => ({
 
   deleteTask: async (id) => {
     const isGuest = localStorage.getItem('isGuest') === 'true';
+    const currentTasks = Array.isArray(get().tasks) ? get().tasks : [];
+
     if (isGuest) {
-      set((state) => {
-        const updated = state.tasks.filter((t) => t._id !== id);
-        localStorage.setItem('guest-tasks', JSON.stringify(updated));
-        return { tasks: updated };
-      });
+      const updated = currentTasks.filter((t) => t._id !== id);
+      localStorage.setItem('guest-tasks', JSON.stringify(updated));
+      set({ tasks: updated });
       toast.success('Task deleted (Guest)');
       return;
     }
 
-    const previousTasks = get().tasks;
-    set((state) => ({
-      tasks: state.tasks.filter((t) => t._id !== id),
-    }));
+    const previousTasks = currentTasks;
+    set({
+      tasks: currentTasks.filter((t) => t._id !== id),
+    });
 
     try {
       await api.delete(`/tasks/${id}`);

@@ -30,8 +30,9 @@ export function TaskManager() {
     category: 'Work',
   });
 
-  const completedTasks = tasks.filter((t) => t.isCompleted);
-  const activeTasks = tasks.filter((t) => !t.isCompleted);
+  const safeTasks = Array.isArray(tasks) ? tasks : [];
+  const completedTasks = safeTasks.filter((t) => t.isCompleted);
+  const activeTasks = safeTasks.filter((t) => !t.isCompleted);
 
   const filteredActiveTasks = activeTasks.filter((t) => {
     const matchesPriority = filter === 'all' || t.priority === filter;
@@ -45,8 +46,8 @@ export function TaskManager() {
   );
 
   // Stats Logic
-  const totalPomodoros = tasks.reduce((acc, t) => acc + t.estimatedPomodoros, 0);
-  const finishedPomodoros = tasks.reduce((acc, t) => acc + t.completedPomodoros, 0);
+  const totalPomodoros = safeTasks.reduce((acc, t) => acc + t.estimatedPomodoros, 0);
+  const finishedPomodoros = safeTasks.reduce((acc, t) => acc + t.completedPomodoros, 0);
   const progress = totalPomodoros > 0 ? (finishedPomodoros / totalPomodoros) * 100 : 0;
 
   const resetForm = () => {

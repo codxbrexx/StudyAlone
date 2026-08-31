@@ -22,19 +22,31 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
-      // Only clear storage, let React Router handle redirects via AuthContext state
+    const requestUrl: string = error.config?.url || '';
+    const status: number = error.response?.status;
+
+    // Skip the global 401 handler for the initial auth check.
+    // AuthContext calls /auth/profile to determine if the user is logged in —
+    // getting a 401 there is an expected "not authenticated" signal, NOT an
+    // indication that a previously-valid session was revoked.
+    const isAuthProbe = requestUrl.includes('/auth/profile');
+
+    if (status === 401 && !isAuthProbe) {
+      // A protected resource returned 401 — the session has expired.
+      // Clear all auth storage and redirect to login.
       localStorage.removeItem('auth_token');
       localStorage.removeItem('isAuthenticated');
       localStorage.removeItem('local_user_data');
       localStorage.removeItem('isGuest');
       localStorage.removeItem('guest_id');
-      
-      // Prevent infinite reload if already on public pages
-      if (window.location.pathname !== '/' && window.location.pathname !== '/login' && window.location.pathname !== '/register' && window.location.pathname !== '/plans') {
+
+      // Avoid infinite redirect loop if already on public pages
+      const publicPaths = ['/', '/login', '/register', '/plans'];
+      if (!publicPaths.includes(window.location.pathname)) {
         window.location.href = '/login';
       }
     }
+
     return Promise.reject(error);
   }
 );

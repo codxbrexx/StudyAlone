@@ -169,7 +169,8 @@ export function PomodoroTimer() {
   };
 
   const progress = ((totalDuration - timeLeft) / totalDuration) * 100;
-  const activeTasks = tasks.filter((t) => !t.isCompleted);
+  const safeTasks = Array.isArray(tasks) ? tasks : [];
+  const activeTasks = safeTasks.filter((t) => !t.isCompleted);
 
   // Focus mode overlay
   if (focusMode) {

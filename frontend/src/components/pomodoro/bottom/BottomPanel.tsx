@@ -14,11 +14,14 @@ export const BottomPanel = ({ sessionCount, selectedTaskId }: BottomPanelProps) 
   const { settings } = useSettingsStore();
   const goal = settings.dailyGoal || 8;
 
-  const selectedTask = tasks.find((t) => t._id === selectedTaskId);
+  const safeTasks = Array.isArray(tasks) ? tasks : [];
+  const safeSessions = Array.isArray(sessions) ? sessions : [];
+
+  const selectedTask = safeTasks.find((t) => t._id === selectedTaskId);
 
   const stats = useMemo(() => {
     const today = new Date();
-    const todaySessions = sessions.filter((s) => {
+    const todaySessions = safeSessions.filter((s) => {
       const d = new Date(s.startTime);
       return (
         d.getDate() === today.getDate() &&
@@ -29,10 +32,10 @@ export const BottomPanel = ({ sessionCount, selectedTaskId }: BottomPanelProps) 
     const focusMin = todaySessions
       .filter((s) => s.type === 'pomodoro')
       .reduce((acc, s) => acc + s.duration, 0);
-    const completedTasks = tasks.filter((t) => t.isCompleted).length;
+    const completedTasks = safeTasks.filter((t) => t.isCompleted).length;
     const productivity = goal > 0 ? Math.min(Math.round((sessionCount / goal) * 100), 100) : 0;
     return { focusMin, completedTasks, productivity };
-  }, [sessions, tasks, sessionCount, goal]);
+  }, [safeSessions, safeTasks, sessionCount, goal]);
 
   const fmtMin = (m: number) => (m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`);
   const progress = Math.min((sessionCount / goal) * 100, 100);

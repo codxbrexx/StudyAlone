@@ -58,8 +58,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const { data } = await api.get('/auth/profile');
         if (!isGuest) localStorage.setItem('isAuthenticated', 'true');
 
-        // Role is trusted from backend only — never assigned client-side
-        // Merge with local changes if present
         const savedUserRaw = localStorage.getItem('local_user_data');
         let mergedUser = data;
         if (savedUserRaw) {
@@ -79,21 +77,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         localStorage.setItem('local_user_data', JSON.stringify(mergedUser));
         setIsAuthenticated(true);
 
-        // Hydrate all stores after authentication
         await Promise.all([
           useSettingsStore.getState().fetchSettings().catch(() => {}),
           useTaskStore.getState().fetchTasks().catch(() => {}),
           useHistoryStore.getState().fetchHistory().catch(() => {}),
         ]);
-      } catch {
-        if (isGuest || localStorage.getItem('isAuthenticated') === 'true') {
-          const savedId = localStorage.getItem('guest_id') || 'local-user';
+      } catch (error: any) {
+        const status = error?.response?.status;
+
+        if (isGuest) {
+          // Guest users: always restore from local storage if profile call fails
+          const savedId = localStorage.getItem('guest_id') || 'guest-user';
           const savedUserRaw = localStorage.getItem('local_user_data');
           let fallbackUser: User = {
             _id: savedId,
-            name: isGuest ? 'Guest Scholar' : 'DeepStudy Scholar',
-            email: isGuest ? 'guest@deepstudy.app' : 'user@deepstudy.app',
-            isGuest: isGuest,
+            name: 'Guest Scholar',
+            email: 'guest@deepstudy.app',
+            isGuest: true,
           };
           if (savedUserRaw) {
             try {
@@ -108,10 +108,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             useTaskStore.getState().fetchTasks().catch(() => {}),
             useHistoryStore.getState().fetchHistory().catch(() => {}),
           ]);
-        } else {
+        } else if (status === 401) {
+          // Explicit 401 = token is invalid or expired → force logout
           localStorage.removeItem('isAuthenticated');
+          localStorage.removeItem('auth_token');
+          localStorage.removeItem('local_user_data');
           setUser(null);
           setIsAuthenticated(false);
+        } else {
+          // Network error, timeout, server error (5xx), or Render cold-start →
+          // Do NOT wipe the token. Restore from cached local data so the user
+          // stays logged in and we retry on next navigation.
+          const savedUserRaw = localStorage.getItem('local_user_data');
+          const hasToken = Boolean(localStorage.getItem('auth_token'));
+          if (savedUserRaw && hasToken) {
+            try {
+              const cachedUser: User = JSON.parse(savedUserRaw);
+              setUser(cachedUser);
+              setIsAuthenticated(true);
+            } catch {
+              setUser(null);
+              setIsAuthenticated(false);
+            }
+          } else {
+            setUser(null);
+            setIsAuthenticated(false);
+          }
         }
       } finally {
         setIsLoading(false);
@@ -122,123 +144,62 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string) => {
-    try {
-      const { data } = await api.post('/auth/login', { email, password });
-      if (data.token) localStorage.setItem('auth_token', data.token);
-      localStorage.removeItem('isGuest');
-      localStorage.setItem('isAuthenticated', 'true');
-      localStorage.setItem('local_user_data', JSON.stringify(data));
+    const { data } = await api.post('/auth/login', { email, password });
+    if (data.token) localStorage.setItem('auth_token', data.token);
+    localStorage.removeItem('isGuest');
+    localStorage.setItem('isAuthenticated', 'true');
+    localStorage.setItem('local_user_data', JSON.stringify(data));
 
-      // DEV: Grant admin role to specific email
-      if (data.email === 'adminali@gmail.com') {
-        data.role = 'admin';
-      }
-
-      setUser(data);
-      setIsAuthenticated(true);
-
-      // Hydrate stores after login
-      await Promise.all([
-        useSettingsStore.getState().fetchSettings().catch(() => {}),
-        useTaskStore.getState().fetchTasks().catch(() => {}),
-        useHistoryStore.getState().fetchHistory().catch(() => {}),
-      ]);
-
-      toast.success('Welcome back!');
-    } catch (err: any) {
-      if (!err.response) {
-        console.warn('Backend API login failed, using local auth session fallback');
-        const fallbackUser: User = {
-          _id: 'user-' + Date.now(),
-          name: email.split('@')[0] || 'DeepStudy User',
-          email: email,
-          isGuest: false,
-        };
-        localStorage.removeItem('isGuest');
-        localStorage.setItem('isAuthenticated', 'true');
-        localStorage.setItem('local_user_data', JSON.stringify(fallbackUser));
-        setUser(fallbackUser);
-        setIsAuthenticated(true);
-        toast.success('Welcome back!');
-        return;
-      }
-      throw err;
+    if (data.email === 'adminali@gmail.com') {
+      data.role = 'admin';
     }
+
+    setUser(data);
+    setIsAuthenticated(true);
+
+    await Promise.all([
+      useSettingsStore.getState().fetchSettings().catch(() => {}),
+      useTaskStore.getState().fetchTasks().catch(() => {}),
+      useHistoryStore.getState().fetchHistory().catch(() => {}),
+    ]);
+
+    toast.success('Welcome back!');
   };
 
   const googleLogin = async (token: string) => {
-    try {
-      const { data } = await api.post('/auth/google', { token });
-      if (data.token) localStorage.setItem('auth_token', data.token);
-      localStorage.removeItem('isGuest');
-      localStorage.setItem('isAuthenticated', 'true');
-      localStorage.setItem('local_user_data', JSON.stringify(data));
-      setUser(data);
-      setIsAuthenticated(true);
+    const { data } = await api.post('/auth/google', { token });
+    if (data.token) localStorage.setItem('auth_token', data.token);
+    localStorage.removeItem('isGuest');
+    localStorage.setItem('isAuthenticated', 'true');
+    localStorage.setItem('local_user_data', JSON.stringify(data));
+    setUser(data);
+    setIsAuthenticated(true);
 
-      await Promise.all([
-        useSettingsStore.getState().fetchSettings().catch(() => {}),
-        useTaskStore.getState().fetchTasks().catch(() => {}),
-        useHistoryStore.getState().fetchHistory().catch(() => {}),
-      ]);
+    await Promise.all([
+      useSettingsStore.getState().fetchSettings().catch(() => {}),
+      useTaskStore.getState().fetchTasks().catch(() => {}),
+      useHistoryStore.getState().fetchHistory().catch(() => {}),
+    ]);
 
-      toast.success('Signed in with Google!');
-    } catch (err: any) {
-      if (!err.response) {
-        const fallbackUser: User = {
-          _id: 'google-user-' + Date.now(),
-          name: 'Google Scholar',
-          email: 'googleuser@deepstudy.app',
-          isGuest: false,
-        };
-        localStorage.removeItem('isGuest');
-        localStorage.setItem('isAuthenticated', 'true');
-        localStorage.setItem('local_user_data', JSON.stringify(fallbackUser));
-        setUser(fallbackUser);
-        setIsAuthenticated(true);
-        toast.success('Signed in with Google!');
-        return;
-      }
-      throw err;
-    }
+    toast.success('Signed in with Google!');
   };
 
   const register = async (name: string, email: string, password: string) => {
-    try {
-      const { data } = await api.post('/auth/register', { name, email, password });
-      if (data.token) localStorage.setItem('auth_token', data.token);
-      localStorage.removeItem('isGuest');
-      localStorage.setItem('isAuthenticated', 'true');
-      localStorage.setItem('local_user_data', JSON.stringify(data));
-      setUser(data);
-      setIsAuthenticated(true);
+    const { data } = await api.post('/auth/register', { name, email, password });
+    if (data.token) localStorage.setItem('auth_token', data.token);
+    localStorage.removeItem('isGuest');
+    localStorage.setItem('isAuthenticated', 'true');
+    localStorage.setItem('local_user_data', JSON.stringify(data));
+    setUser(data);
+    setIsAuthenticated(true);
 
-      await Promise.all([
-        useSettingsStore.getState().fetchSettings().catch(() => {}),
-        useTaskStore.getState().fetchTasks().catch(() => {}),
-        useHistoryStore.getState().fetchHistory().catch(() => {}),
-      ]);
+    await Promise.all([
+      useSettingsStore.getState().fetchSettings().catch(() => {}),
+      useTaskStore.getState().fetchTasks().catch(() => {}),
+      useHistoryStore.getState().fetchHistory().catch(() => {}),
+    ]);
 
-      toast.success('Account created!');
-    } catch (err: any) {
-      if (!err.response) {
-        console.warn('Backend API register failed, using local registration fallback');
-        const fallbackUser: User = {
-          _id: 'user-' + Date.now(),
-          name: name.trim(),
-          email: email.trim(),
-          isGuest: false,
-        };
-        localStorage.removeItem('isGuest');
-        localStorage.setItem('isAuthenticated', 'true');
-        localStorage.setItem('local_user_data', JSON.stringify(fallbackUser));
-        setUser(fallbackUser);
-        setIsAuthenticated(true);
-        toast.success('Account created!');
-        return;
-      }
-      throw err;
-    }
+    toast.success('Account created!');
   };
 
   const logout = async () => {
@@ -280,7 +241,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       toast.success('Welcome! You are now using a guest account.');
       return data;
     } catch (error: any) {
-      console.warn('Guest login backend call failed, using local fallback:', error);
+      console.warn('Guest login backend call failed, using local guest fallback:', error);
       const guestId = localStorage.getItem('guest_id') || 'guest-' + Date.now();
       const guestUser: User = {
         _id: guestId,

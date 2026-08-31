@@ -28,14 +28,16 @@ export const MyTasksPanel: React.FC = () => {
   const [currentTaskId, setCurrentTaskId] = useState<string | null>(null);
   const [isShared, setIsShared] = useState(false);
 
-  useEffect(() => {
-    if (tasks.length === 0) fetchTasks();
-  }, [fetchTasks, tasks.length]);
+  const safeTasks = Array.isArray(tasks) ? tasks : [];
 
-  const doneCount = useMemo(() => tasks.filter((t) => t.isCompleted).length, [tasks]);
+  useEffect(() => {
+    if (safeTasks.length === 0) fetchTasks();
+  }, [fetchTasks, safeTasks.length]);
+
+  const doneCount = useMemo(() => safeTasks.filter((t) => t.isCompleted).length, [safeTasks]);
   const currentTask = useMemo(
-    () => tasks.find((t) => t._id === currentTaskId) ?? null,
-    [tasks, currentTaskId]
+    () => safeTasks.find((t) => t._id === currentTaskId) ?? null,
+    [safeTasks, currentTaskId]
   );
 
   /** Keeps the room's view of the shared task in step with local edits. */
@@ -77,7 +79,7 @@ export const MyTasksPanel: React.FC = () => {
     <GlassPanel
       title="My tasks"
       icon={ListTodo}
-      meta={tasks.length > 0 ? `${doneCount}/${tasks.length}` : undefined}
+      meta={safeTasks.length > 0 ? `${doneCount}/${safeTasks.length}` : undefined}
       action={<PanelHeaderButton icon={MoreHorizontal} label="Task options" />}
       // Capped so a long list cannot squeeze chat out of the stack.
       className="shrink-0 max-h-[34vh]"
@@ -85,13 +87,13 @@ export const MyTasksPanel: React.FC = () => {
       bodyClassName="overflow-hidden flex flex-col"
     >
       <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-2">
-        {tasks.length === 0 ? (
+        {safeTasks.length === 0 ? (
           <p className="text-[12px] text-(--fr-text-muted) text-center py-6 px-2">
             No tasks in this session.
           </p>
         ) : (
           <ul className="space-y-0.5">
-            {tasks.map((task) => {
+            {safeTasks.map((task) => {
               const isCurrent = task._id === currentTaskId;
               return (
                 <li key={task._id} className="group flex items-center gap-1">
