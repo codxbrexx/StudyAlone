@@ -1,89 +1,65 @@
-import { useState, useEffect } from 'react';
-import { useDevice } from '../../context/DeviceContext';
-import loaderSvg from '@/assets/loader.svg';
-
-const LOADING_STATES = [
-  'Initializing secure environment...',
-  'Syncing preferences...',
-  'Loading workspace...',
-  'Preparing your dashboard...',
-];
+import React from 'react';
+import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 
 interface LoadingPageProps {
   customMessage?: string;
 }
 
-export const LoadingPage = ({ customMessage }: LoadingPageProps) => {
-  const { deviceType, capabilities } = useDevice();
-  const [statusIndex, setStatusIndex] = useState(0);
-
-  // Adjust messages based on device
-  const displayMessage =
-    customMessage ||
-    (deviceType === 'mobile'
-      ? 'Initializing mobile optimizations...'
-      : 'Preparing desktop workspace...');
-
-  useEffect(() => {
-    // Cycle states
-    const statusInterval = setInterval(() => {
-      setStatusIndex((prev) => (prev < LOADING_STATES.length - 1 ? prev + 1 : prev));
-    }, 800);
-
-    return () => {
-      clearInterval(statusInterval);
-    };
-  }, []);
-
+export const LoadingPage: React.FC<LoadingPageProps> = ({ customMessage }) => {
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background/95 backdrop-blur-xl transition-all duration-500">
-      {/* Subtle Grid Background */}
-      <div className="absolute inset-0 bg-matrix opacity-20 pointer-events-none" />
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FAF9F5] text-[#191918] transition-opacity duration-300 select-none">
+      {/* Background Soft Glow */}
+      <div className="absolute w-72 h-72 rounded-full bg-indigo-500/5 blur-3xl pointer-events-none" />
 
-      <div className="relative flex flex-col items-center max-w-sm w-full p-6 text-center z-10">
-        {/* Loader SVG */}
-        <div className="relative w-20 h-20 mb-8">
-          <img src={loaderSvg} alt="Loading" className="w-full h-full" />
-        </div>
-
-        {/* Status Text - Monospace */}
-        <div className="h-8 flex items-center justify-center w-full overflow-hidden mb-2">
-          <span className="font-mono text-sm text-foreground/80 tracking-wide animate-fade-in key={statusIndex}">
-            {customMessage
-              ? customMessage
-              : statusIndex === 0
-                ? displayMessage
-                : LOADING_STATES[statusIndex]}
-          </span>
-          {capabilities.connection === 'slow' && (
-            <div className="absolute top-full mt-2 text-xs text-yellow-500 font-medium">
-              Slow connection detected. Loading optimized assets...
-            </div>
-          )}
-        </div>
-
-        {/* Progress Bar Line */}
-        <div className="w-48 h-0.5 bg-muted/30 rounded-full overflow-hidden mb-8">
-          <div
-            className="h-full bg-gradient-to-r from-primary to-accent animate-[width_3s_ease-in-out_forwards] w-0"
-            style={{ animationName: 'growWidth' }}
+      {/* Main Content Box */}
+      <div className="relative flex flex-col items-center max-w-sm w-full p-8 text-center z-10 animate-fade-in">
+        {/* Brand Icon with Gentle Breathing Pulse */}
+        <div className="relative mb-5 group">
+          <div className="absolute -inset-2 rounded-2xl bg-indigo-500/10 blur-md animate-pulse" />
+          <img
+            src={CLOUDINARY_ASSETS.iconDark}
+            alt="DeepStudy"
+            className="relative h-12 w-12 object-contain drop-shadow-sm transition-transform duration-500"
           />
+        </div>
+
+        {/* Brand Name */}
+        <h1 className="font-serif text-2xl font-bold tracking-tight text-[#191918] mb-1">
+          DeepStudy
+        </h1>
+
+        {/* Optional Custom Message or Clean Status Indicator */}
+        <p className="text-xs text-[#75736C] font-medium tracking-wide min-h-[20px] mb-6">
+          {customMessage || 'Loading...'}
+        </p>
+
+        {/* Sleek Minimal Indeterminate Progress Bar */}
+        <div className="w-36 h-1 bg-[#EFECE6] rounded-full overflow-hidden relative">
+          <div className="absolute inset-y-0 bg-[#191918] rounded-full animate-indeterminate-loader" />
         </div>
       </div>
 
-      {/* Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
-
+      {/* CSS Keyframes for Indeterminate Bar */}
       <style>{`
-                @keyframes growWidth {
-                    from { width: 0%; }
-                    to { width: 100%; }
-                }
-                @keyframes fadeUp {
-                    from { opacity: 0; transform: translateY(10px); }
-                    to { opacity: 1; transform: translateY(0); }
-                }
-            `}</style>
+        @keyframes indeterminateLoader {
+          0% {
+            left: -40%;
+            width: 40%;
+          }
+          50% {
+            left: 20%;
+            width: 60%;
+          }
+          100% {
+            left: 100%;
+            width: 40%;
+          }
+        }
+        .animate-indeterminate-loader {
+          animation: indeterminateLoader 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+      `}</style>
     </div>
   );
 };
+
