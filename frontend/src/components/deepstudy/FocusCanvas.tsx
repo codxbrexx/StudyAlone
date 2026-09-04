@@ -173,7 +173,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const formattedTime = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-black font-sans text-white select-none">
+    <div className="relative w-full h-[100dvh] overflow-hidden bg-black font-sans text-white select-none">
       <BackgroundRenderer
         currentScene={activeScene}
         sceneBrightness={sceneBrightness}
@@ -199,7 +199,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
       />
 
       {/* Main Timer Display */}
-      <main className="relative z-20 flex flex-col items-center justify-center h-[calc(100vh-160px)] -mt-2">
+      <main className="relative z-20 flex flex-col items-center justify-center h-[calc(100dvh-160px)] -mt-2">
         {isRealTimeMode ? (
           <div className="flex flex-col items-center justify-center animate-fade-in select-none">
             {/* Real-time Clock */}

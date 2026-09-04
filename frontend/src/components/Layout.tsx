@@ -14,6 +14,7 @@ import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { FocusCanvas } from './deepstudy/FocusCanvas';
 import { ActiveRoomWidget } from '@/components/rooms/ActiveRoomWidget';
 import { NotesModal } from './deepstudy/NotesModal';
+import { BottomMobileNav } from './BottomMobileNav';
 
 export const Layout = () => {
   const location = useLocation();
@@ -109,6 +110,9 @@ export const Layout = () => {
           </main>
         </div>
       </div>
+
+      {/* Bottom mobile navigation — visible on all non-FocusCanvas authenticated routes */}
+      <BottomMobileNav />
 
       <ActiveRoomWidget
         onOpenRoom={() => activeRoom && navigate(`/rooms/${activeRoom._id}`)}
