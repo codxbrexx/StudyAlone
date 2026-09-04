@@ -449,10 +449,13 @@ export const NotesModal: React.FC = () => {
         .popup-card-quill .ql-toolbar {
           border: none !important; border-bottom: 1px solid rgba(255,255,255,0.08) !important;
           background: transparent; padding: 4px 0 10px 0; margin-bottom: 8px;
-          display: flex; gap: 4px; align-items: center;
+          display: flex; gap: 4px; align-items: center; overflow-x: auto; flex-wrap: nowrap;
+          scrollbar-width: none; -webkit-overflow-scrolling: touch;
         }
+        .popup-card-quill .ql-toolbar::-webkit-scrollbar { display: none; }
+        .popup-card-quill .ql-formats { display: flex; align-items: center; gap: 2px; margin-right: 6px !important; shrink: 0; }
         .popup-card-quill .ql-toolbar button, .popup-card-quill .ql-toolbar .ql-picker-label {
-          color: #7D8590 !important; border-radius: 6px; transition: all 0.2s;
+          color: #7D8590 !important; border-radius: 6px; transition: all 0.2s; shrink: 0;
         }
         .popup-card-quill .ql-toolbar button:hover, .popup-card-quill .ql-toolbar button.ql-active {
           color: #F5F7FA !important; background: rgba(255,255,255,0.08);
