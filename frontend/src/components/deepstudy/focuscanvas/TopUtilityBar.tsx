@@ -24,6 +24,7 @@ interface TopUtilityBarProps {
   userName: string;
   setIsProfilePanelOpen: (val: boolean) => void;
   isClockedIn?: boolean;
+  onToggleClockIn?: () => void;
   setIsClockedIn?: (val: boolean) => void;
   onOpenOwnProfile?: () => void;
   onOpenSettings?: () => void;
@@ -41,6 +42,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   setIsFocusRoomsModalOpen,
   userName,
   isClockedIn = false,
+  onToggleClockIn,
   setIsClockedIn,
   onOpenOwnProfile,
   onOpenSettings,
@@ -145,7 +147,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.96 }}
               transition={{ duration: 0.15 }}
-              className="fixed top-16 right-52 z-50 w-64 bg-[#2b3136]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-5 text-white shadow-2xl select-none font-sans space-y-3"
+              className="fixed top-16 left-4 right-4 sm:left-auto sm:right-48 z-50 w-auto sm:w-64 max-w-xs mx-auto sm:mx-0 bg-[#2b3136]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-4 sm:p-5 text-white shadow-2xl select-none font-sans space-y-3"
             >
               <p className="text-xs font-semibold text-white/70">You are on a</p>
               <div className="flex items-center justify-between">
@@ -196,7 +198,9 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
         {/* Clock In / Clock Out Navigation Pill */}
         <button
           onClick={() => {
-            if (setIsClockedIn) {
+            if (onToggleClockIn) {
+              onToggleClockIn();
+            } else if (setIsClockedIn) {
               const nextState = !isClockedIn;
               setIsClockedIn(nextState);
               if (nextState) {
@@ -224,9 +228,9 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
               setIsRoomSettingsModalOpen(!isRoomSettingsModalOpen);
               setIsProfileDropdownOpen(false);
             }}
-            className="hidden sm:flex h-9 px-3.5 items-center justify-center bg-black/25 hover:bg-black/35 border border-white/5 text-white font-semibold rounded-xl backdrop-blur-md transition-all cursor-pointer shadow-sm"
+            className="flex h-9 px-2 sm:px-3.5 items-center justify-center bg-black/25 hover:bg-black/35 border border-white/5 text-white font-semibold rounded-xl backdrop-blur-md transition-all cursor-pointer shadow-sm"
           >
-            <span className="truncate max-w-[140px] tracking-tight text-sm font-medium">{userName}</span>
+            <span className="truncate max-w-[75px] sm:max-w-[140px] tracking-tight text-xs sm:text-sm font-medium">{userName}</span>
           </button>
 
           {/* Avatar Circle -> Opens Profile Dropdown Menu */}
@@ -235,7 +239,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
               setIsProfileDropdownOpen(!isProfileDropdownOpen);
               setIsRoomSettingsModalOpen(false);
             }}
-            className="w-9 h-9 sm:w-10 sm:h-10 ml-1 sm:ml-2 rounded-full bg-[#1b232a] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center ring-2 ring-[#408fff] hover:ring-[#5b9eff] shadow-md transition-all cursor-pointer overflow-hidden shrink-0"
+            className="w-9 h-9 sm:w-9 sm:h-9 ml-1 sm:ml-2 rounded-full bg-black/35 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center ring-2 ring-white/30 hover:ring-white/50 shadow-md transition-all cursor-pointer overflow-hidden shrink-0"
             title={userName}
           >
             <span>{initials}</span>

@@ -213,7 +213,8 @@ export const NotesModal: React.FC = () => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 12 }}
           transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-          className="relative w-[920px] h-[600px] max-w-[96vw] sm:max-w-[94vw] max-h-[92vh] sm:max-h-[88vh] bg-[#0C0E14]/90 backdrop-blur-xl rounded-2xl sm:rounded-[24px] border border-white/10 shadow-2xl overflow-hidden flex font-sans"
+          className="relative w-full max-w-3xl h-[600px] max-h-[92vh] sm:max-h-[88vh] bg-[#0C0E14]/90 backdrop-blur-xl rounded-2xl sm:rounded-[24px] border border-white/10 shadow-2xl overflow-hidden flex font-sans"
+          style={{ maxWidth: '48rem' }}
         >
           {/* ── LEFT PANEL (NOTES LIST) ────────────────────────────────────── */}
           <aside className={`w-full sm:w-[260px] shrink-0 border-r border-white/10 bg-[#05060A]/70 flex flex-col p-4 ${mobileView === 'editor' ? 'hidden sm:flex' : 'flex'}`}>

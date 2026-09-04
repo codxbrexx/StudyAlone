@@ -34,7 +34,7 @@ export const ModalShell: React.FC<ModalShellProps> = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -52,14 +52,15 @@ export const ModalShell: React.FC<ModalShellProps> = ({
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
             className={`relative w-full ${maxWidth} bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl z-10 text-white font-sans ${className}`}
+            style={{ maxWidth: maxWidth === 'max-w-3xl' ? '48rem' : undefined }}
           >
             {/* Header */}
             {(title || headerRight) && (
-              <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
-                <div className="text-lg font-bold tracking-tight text-white flex items-center gap-3">
+              <div className="flex items-center justify-between px-3.5 sm:px-6 py-3 sm:py-4 border-b border-white/10">
+                <div className="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2 sm:gap-3 truncate">
                   {title}
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 sm:gap-3 shrink-0">
                   {headerRight}
                   <button
                     onClick={onClose}
@@ -84,7 +85,7 @@ export const ModalShell: React.FC<ModalShellProps> = ({
             )}
 
             {/* Body */}
-            <div className="p-6">{children}</div>
+            <div className="p-3.5 sm:p-6">{children}</div>
           </motion.div>
         </div>
       )}

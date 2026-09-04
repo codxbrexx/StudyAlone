@@ -122,7 +122,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
     <ModalShell
       isOpen={isOpen}
       onClose={onClose}
-      maxWidth="max-w-5xl"
+      maxWidth="max-w-3xl"
       title="Activities & Analytics Overview"
     >
       <div className="space-y-6 pt-1 font-sans text-white select-none">
@@ -227,7 +227,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
               </CardHeader>
 
               <CardContent className="p-5 pt-2">
-                <div className="overflow-x-auto pt-2 pb-1 [scrollbar-width:none]">
+                <div className="overflow-x-auto pt-2 pb-1 scrollbar-hide no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                   <div className="min-w-[650px] space-y-1.5">
                     {/* Month headers */}
                     <div className="flex text-[10px] text-white/40 pl-8 gap-7 font-semibold">

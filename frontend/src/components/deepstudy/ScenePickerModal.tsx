@@ -149,7 +149,7 @@ export const ScenePickerModal: React.FC<ScenePickerModalProps> = ({
                 <span className="text-xs text-white/40">Images up to 10MB • Videos (MP4) up to 30MB</span>
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-4 max-h-[380px] overflow-y-auto pr-1 scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[380px] overflow-y-auto pr-1 scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {filteredScenes.map((scene) => {
                   const isSelected = scene.id === currentSceneId;
                   return (
@@ -181,7 +181,7 @@ export const ScenePickerModal: React.FC<ScenePickerModalProps> = ({
           </>
         ) : (
           /* Weather Selection Grid Matching Reference Screenshot (Scrollbar hidden) */
-          <div className="grid grid-cols-2 gap-4 py-2 max-h-[380px] overflow-y-auto pr-1 scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-2 max-h-[380px] overflow-y-auto pr-1 scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {WEATHER_OPTIONS.map((item) => {
               const IconComp = item.icon;
               const isSelected = selectedWeather === item.id;

@@ -258,10 +258,10 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 <img
                   src={displayAvatar}
                   alt={displayName}
-                  className="w-20 h-20 rounded-full object-cover ring-2 ring-white/20 bg-black shadow-lg"
+                  className="w-20 h-20 rounded-full object-cover bg-black shadow-lg"
                 />
               ) : (
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-neutral-800 to-black ring-2 ring-white/20 flex items-center justify-center text-white font-extrabold text-2xl tracking-wider shadow-lg">
+                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-neutral-800 to-black flex items-center justify-center text-white font-extrabold text-2xl tracking-wider shadow-lg">
                   {initials}
                 </div>
               )}

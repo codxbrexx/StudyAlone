@@ -107,47 +107,72 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={{ duration: 0.2 }}
-            className="relative w-full max-w-3xl bg-[#0b0c0e] border border-white/10 rounded-3xl p-6 shadow-2xl text-white font-sans select-none overflow-hidden space-y-4 z-10"
+            className="relative w-full max-w-3xl bg-[#0b0c0e] border border-white/10 rounded-3xl p-3.5 sm:p-6 shadow-2xl text-white font-sans select-none overflow-hidden space-y-3 sm:space-y-4 z-10"
+            style={{ maxWidth: '48rem' }}
           >
             {/* Header Navigation Controls */}
-            <div className="flex items-center justify-between">
-              {/* Left Scope Switcher (Global vs Friends) */}
-              <div className="flex items-center gap-1 bg-white/5 border border-white/10 p-1 rounded-full text-xs font-semibold">
-                <button
-                  type="button"
-                  onClick={() => setScope('global')}
-                  className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full transition-all cursor-pointer ${
-                    scope === 'global'
-                      ? 'bg-white text-black font-extrabold shadow-md'
-                      : 'text-white/60 hover:text-white'
-                  }`}
-                >
-                  <Globe className="w-3.5 h-3.5" />
-                  <span>Global</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setScope('friends')}
-                  className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full transition-all cursor-pointer ${
-                    scope === 'friends'
-                      ? 'bg-white text-black font-extrabold shadow-md'
-                      : 'text-white/60 hover:text-white'
-                  }`}
-                >
-                  <Users className="w-3.5 h-3.5" />
-                  <span>Friends</span>
-                </button>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-3">
+              {/* Top Row on Mobile: Scope Switcher + Close/Info buttons */}
+              <div className="flex items-center justify-between gap-2">
+                {/* Left Scope Switcher (Global vs Friends) */}
+                <div className="flex items-center gap-1 bg-white/5 border border-white/10 p-1 rounded-full text-xs font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setScope('global')}
+                    className={`flex items-center gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full transition-all cursor-pointer ${
+                      scope === 'global'
+                        ? 'bg-white text-black font-extrabold shadow-md'
+                        : 'text-white/60 hover:text-white'
+                    }`}
+                  >
+                    <Globe className="w-3.5 h-3.5" />
+                    <span>Global</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setScope('friends')}
+                    className={`flex items-center gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full transition-all cursor-pointer ${
+                      scope === 'friends'
+                        ? 'bg-white text-black font-extrabold shadow-md'
+                        : 'text-white/60 hover:text-white'
+                    }`}
+                  >
+                    <Users className="w-3.5 h-3.5" />
+                    <span>Friends</span>
+                  </button>
+                </div>
+
+                {/* Mobile action icons */}
+                <div className="flex items-center gap-1 sm:hidden">
+                  <button
+                    type="button"
+                    onClick={() => setIsRulesModalOpen(true)}
+                    className="text-white/50 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-white/10 cursor-pointer"
+                    title="Leaderboard Rules"
+                  >
+                    <Info className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="text-white/50 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-white/10 cursor-pointer"
+                    title="Close"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
 
-              {/* Right Controls: Timeframe Pills, Info, Close */}
-              <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1 bg-white/5 border border-white/10 p-1 rounded-xl text-[11px] font-bold">
+              {/* Right Controls: Timeframe Pills, Info, Close (Desktop) */}
+              <div className="flex items-center justify-between sm:justify-end gap-2">
+                <div className="flex items-center gap-1 bg-white/5 border border-white/10 p-1 rounded-xl text-[10px] sm:text-[11px] font-bold w-full sm:w-auto justify-center">
                   {(['daily', 'weekly', 'monthly'] as const).map((tf) => (
                     <button
                       key={tf}
                       type="button"
                       onClick={() => setTimeframe(tf)}
-                      className={`px-3 py-1 rounded-lg uppercase tracking-wider transition-all cursor-pointer ${
+                      className={`flex-1 sm:flex-none px-2.5 sm:px-3 py-1 rounded-lg uppercase tracking-wider transition-all cursor-pointer ${
                         timeframe === tf
                           ? 'bg-white text-black font-extrabold shadow-sm'
                           : 'text-white/50 hover:text-white'
@@ -158,25 +183,26 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                   ))}
                 </div>
 
-                {/* Info Icon opening Rules Modal */}
-                <button
-                  type="button"
-                  onClick={() => setIsRulesModalOpen(true)}
-                  className="text-white/50 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-white/10 cursor-pointer"
-                  title="Leaderboard Rules"
-                >
-                  <Info className="w-4 h-4" />
-                </button>
+                {/* Desktop action icons */}
+                <div className="hidden sm:flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsRulesModalOpen(true)}
+                    className="text-white/50 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-white/10 cursor-pointer"
+                    title="Leaderboard Rules"
+                  >
+                    <Info className="w-4 h-4" />
+                  </button>
 
-                {/* Close Button */}
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="text-white/50 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-white/10 cursor-pointer"
-                  title="Close"
-                >
-                  <X className="w-4 h-4" />
-                </button>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="text-white/50 hover:text-white transition-colors p-1.5 rounded-lg hover:bg-white/10 cursor-pointer"
+                    title="Close"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -256,7 +282,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                           <img
                             src={user.avatar || user.picture || 'https://github.com/shadcn.png'}
                             alt={user.name}
-                            className="w-9 h-9 rounded-full object-cover ring-2 ring-white/10 shrink-0 group-hover/user:ring-emerald-400/50 transition-all"
+                            className="w-9 h-9 rounded-full object-cover shrink-0 transition-all"
                           />
                           <div className="space-y-0.5 overflow-hidden">
                             <div className="flex items-center gap-1.5 font-bold truncate">
@@ -306,7 +332,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                   <img
                     src={currentUserPosition.avatar || currentUserPosition.picture || 'https://github.com/shadcn.png'}
                     alt={currentUserPosition.name}
-                    className="w-8 h-8 rounded-full object-cover ring-2 ring-white/20 group-hover/me:ring-emerald-400/50"
+                    className="w-8 h-8 rounded-full object-cover"
                   />
                   <span className="text-white font-bold group-hover/me:text-emerald-400 transition-colors">
                     {currentUserPosition.name}

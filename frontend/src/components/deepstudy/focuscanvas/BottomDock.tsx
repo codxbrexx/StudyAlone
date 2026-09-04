@@ -75,7 +75,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
       {/* Dock items container for mobile (unified pill) / desktop (left + right split) */}
       <div className="w-full md:w-1/3 flex items-center justify-center md:justify-start pointer-events-auto">
         {!isMinimalDisplayMode && (
-          <div className="flex items-center gap-1.5 sm:gap-2 bg-black/50 md:bg-transparent backdrop-blur-xl md:backdrop-blur-none border border-white/10 md:border-none px-2.5 py-1.5 md:p-0 rounded-full shadow-2xl md:shadow-none overflow-x-auto max-w-[95vw] scrollbar-none">
+          <div className="flex items-center gap-1.5 sm:gap-2 bg-black/50 md:bg-transparent backdrop-blur-xl md:backdrop-blur-none border border-white/10 md:border-none px-2.5 py-1.5 md:p-0 rounded-full shadow-2xl md:shadow-none overflow-x-auto max-w-[95vw] scrollbar-hide no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             <IconButton
               icon={<CloudRain className="w-4 h-4 sm:w-5 sm:h-5" />}
               label="White Noises"
