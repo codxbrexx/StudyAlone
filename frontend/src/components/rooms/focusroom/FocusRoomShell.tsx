@@ -42,7 +42,7 @@ export const FocusRoomShell: React.FC<FocusRoomShellProps> = ({
   }, [profileUserId, participants]);
 
   return (
-    <div className="focusroom-scope relative w-screen h-screen overflow-hidden flex flex-col bg-(--fr-bg)">
+    <div className="focusroom-scope relative w-full h-[100dvh] overflow-hidden flex flex-col bg-(--fr-bg)">
       {/* Layer 0 — the study scene */}
       <SceneBackground scene={activeScene} />
 

@@ -275,7 +275,7 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
             setIsTimerModalOpen(true);
           }
         }}
-        className={`font-sans font-extrabold tracking-tight text-white drop-shadow-2xl leading-none select-none text-[140px] sm:text-[180px] cursor-pointer hover:scale-[1.02] transition-transform`}
+        className={`font-sans font-extrabold tracking-tight text-white drop-shadow-2xl leading-none select-none text-[64px] xs:text-[84px] sm:text-[130px] md:text-[170px] cursor-pointer hover:scale-[1.02] transition-transform`}
         title={isMinimalDisplayMode ? 'Click to Start/Pause' : 'Click to Configure Timer Settings'}
       >
         {formattedTime}
@@ -283,35 +283,35 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
 
       {/* Minute Adjustment Pills (-5, -1, +1, +5, +10) */}
       {!isMinimalDisplayMode && mode !== 'stopwatch' && (
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-white/80">
+        <div className="flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-[11px] font-semibold text-white/80">
           <button
             onClick={() => subtractTime(300)}
-            className="bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
+            className="bg-white/10 hover:bg-white/20 border border-white/10 px-2 sm:px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
           >
             -5
           </button>
           <button
             onClick={() => subtractTime(60)}
-            className="bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
+            className="bg-white/10 hover:bg-white/20 border border-white/10 px-2 sm:px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
           >
             -1
           </button>
-          <div className="w-px h-3 bg-white/20 mx-1" />
+          <div className="w-px h-3 bg-white/20 mx-0.5 sm:mx-1" />
           <button
             onClick={() => addTime(60)}
-            className="bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
+            className="bg-white/10 hover:bg-white/20 border border-white/10 px-2 sm:px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
           >
             +1
           </button>
           <button
             onClick={() => addTime(300)}
-            className="bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
+            className="bg-white/10 hover:bg-white/20 border border-white/10 px-2 sm:px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
           >
             +5
           </button>
           <button
             onClick={() => addTime(600)}
-            className="bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
+            className="bg-white/10 hover:bg-white/20 border border-white/10 px-2 sm:px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
           >
             +10
           </button>
@@ -322,7 +322,7 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
       {!isMinimalDisplayMode && (
         <div
           onClick={() => setIsTaskModalOpen(true)}
-          className="flex items-center gap-2 text-md font-semibold text-white/90 hover:text-white hover:bg-white/15 px-4 py-1.5 rounded-md transition-colors cursor-pointer mt-4"
+          className="flex items-center gap-2 text-xs sm:text-md font-semibold text-white/90 hover:text-white hover:bg-white/15 px-3 sm:px-4 py-1 sm:py-1.5 rounded-md transition-colors cursor-pointer mt-2 sm:mt-4"
         >
           <Flag className="w-3.5 h-3.5 text-white/70" />
           <span>{activeTaskTitle}</span>
@@ -331,26 +331,28 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
 
       {/* Controls Row */}
       {!isMinimalDisplayMode && (
-        <div className="flex items-center gap-4 pt-4">
+        <div className="flex items-center gap-2 sm:gap-4 pt-2 sm:pt-4">
           {/* Left: Focus & Timer Settings Card */}
           <IconButton
-            icon={<Sliders className="w-5 h-5" />}
+            icon={<Sliders className="w-4 h-4 sm:w-5 sm:h-5" />}
             size="lg"
             label="Focus & Timer Settings"
+            className="w-10 h-10 sm:w-12 sm:h-12"
             onClick={() => setIsTimerModalOpen(true)}
           />
 
           {/* Center: Large White Start/Pause Button */}
-          <PrimaryButton size="lg" onClick={toggleTimer} className="min-w-[160px]">
+          <PrimaryButton size="lg" onClick={toggleTimer} className="min-w-[120px] sm:min-w-[160px]">
             {isActive ? 'Pause' : 'Start'}
           </PrimaryButton>
 
           {/* Right: Pop-out external window / PiP action */}
           <IconButton
-            icon={<PictureInPicture2 className="w-5 h-5" />}
+            icon={<PictureInPicture2 className="w-4 h-4 sm:w-5 sm:h-5" />}
             size="lg"
             label={pipWindow ? "Close Mini Player" : "Mini Player (PiP)"}
             isActive={!!pipWindow}
+            className="w-10 h-10 sm:w-12 sm:h-12"
             activeClassName="bg-white text-slate-900 font-bold shadow-lg"
             onClick={togglePip}
           />

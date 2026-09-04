@@ -175,7 +175,7 @@ export function LeaderboardPage() {
       {/* Filter Controls Row */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         {/* Left Timeframe Selector */}
-        <div className="inline-flex p-1 bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl gap-1">
+        <div className="inline-flex p-1 bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl gap-1 overflow-x-auto max-w-full scrollbar-none shrink-0">
           {[
             { id: 'weekly', label: 'Weekly XP' },
             { id: 'monthly', label: 'Monthly XP' },
@@ -184,7 +184,7 @@ export function LeaderboardPage() {
             <button
               key={tab.id}
               onClick={() => setPeriod(tab.id as any)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 period === tab.id
                   ? 'bg-white text-black font-bold shadow-md'
                   : 'text-white/60 hover:text-white hover:bg-white/5'
@@ -221,7 +221,7 @@ export function LeaderboardPage() {
       {/* Leaderboard Table Card */}
       <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
         {/* Table Header Row */}
-        <div className="p-5 border-b border-white/10 flex items-center justify-between">
+        <div className="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Award className="w-4 h-4 text-white/80" />
             <h2 className="text-base font-bold text-white">Leaderboard Rankings</h2>
@@ -246,13 +246,13 @@ export function LeaderboardPage() {
           <table className="w-full text-left text-xs border-collapse">
             <thead>
               <tr className="border-b border-white/10 text-white/40 font-bold uppercase tracking-wider text-[10px] bg-white/[0.02]">
-                <th className="py-3 px-5 w-16">Rank</th>
-                <th className="py-3 px-5">Student</th>
-                <th className="py-3 px-5">Stream</th>
-                <th className="py-3 px-5">XP Earned</th>
-                <th className="py-3 px-5">Focus Time</th>
-                <th className="py-3 px-5">Sessions</th>
-                <th className="py-3 px-5 text-center">Trend</th>
+                <th className="py-3 px-2 sm:px-5 w-12 sm:w-16">Rank</th>
+                <th className="py-3 px-2 sm:px-5">Student</th>
+                <th className="hidden md:table-cell py-3 px-2 sm:px-5">Stream</th>
+                <th className="py-3 px-2 sm:px-5">XP Earned</th>
+                <th className="py-3 px-2 sm:px-5">Focus Time</th>
+                <th className="hidden sm:table-cell py-3 px-2 sm:px-5">Sessions</th>
+                <th className="py-3 px-2 sm:px-5 text-center">Trend</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10 text-white">
@@ -269,49 +269,49 @@ export function LeaderboardPage() {
                     }`}
                   >
                     {/* Rank */}
-                    <td className="py-4 px-5">
+                    <td className="py-3 px-2 sm:px-5">
                       {row.rank === 1 ? (
-                        <span className="w-7 h-7 rounded-full bg-amber-400/20 text-amber-300 font-bold flex items-center justify-center text-xs border border-amber-400/30">
+                        <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-amber-400/20 text-amber-300 font-bold flex items-center justify-center text-xs border border-amber-400/30">
                           🥇
                         </span>
                       ) : row.rank === 2 ? (
-                        <span className="w-7 h-7 rounded-full bg-white/10 text-white font-bold flex items-center justify-center text-xs border border-white/20">
+                        <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/10 text-white font-bold flex items-center justify-center text-xs border border-white/20">
                           🥈
                         </span>
                       ) : row.rank === 3 ? (
-                        <span className="w-7 h-7 rounded-full bg-amber-700/20 text-amber-400 font-bold flex items-center justify-center text-xs border border-amber-700/30">
+                        <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-amber-700/20 text-amber-400 font-bold flex items-center justify-center text-xs border border-amber-700/30">
                           🥉
                         </span>
                       ) : (
-                        <span className="font-bold text-white/70 text-xs pl-2">
+                        <span className="font-bold text-white/70 text-xs sm:pl-2">
                           {row.rank}
                         </span>
                       )}
                     </td>
 
                     {/* Student Avatar + Name + Badges */}
-                    <td className="py-4 px-5">
-                      <div className="flex items-center gap-3">
+                    <td className="py-3 px-2 sm:px-5">
+                      <div className="flex items-center gap-2 sm:gap-3">
                         <img
                           src={row.picture}
                           alt={row.name}
-                          className="w-8 h-8 rounded-full object-cover border border-white/10"
+                          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-white/10"
                         />
-                        <div className="flex items-center gap-2 flex-wrap">
+                        <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                           <span className="font-bold text-white text-xs">
                             {row.name}
                           </span>
 
                           {row.isYou && (
-                            <span className="bg-white/10 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/10">
+                            <span className="bg-white/10 text-white text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full border border-white/10">
                               You
                             </span>
                           )}
 
                           {row.isHost && (
-                            <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-                              <Crown className="w-3 h-3 text-amber-300 fill-amber-300" />
-                              Room Host
+                            <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full flex items-center gap-1">
+                              <Crown className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-300 fill-amber-300" />
+                              Host
                             </span>
                           )}
                         </div>
@@ -319,7 +319,7 @@ export function LeaderboardPage() {
                     </td>
 
                     {/* Stream Pill */}
-                    <td className="py-4 px-5">
+                    <td className="hidden md:table-cell py-3 px-2 sm:px-5">
                       <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${streamStyle.bg} ${streamStyle.text} ${streamStyle.border}`}>
                         <StreamIcon className="w-3 h-3" />
                         <span>{row.stream}</span>
@@ -327,22 +327,22 @@ export function LeaderboardPage() {
                     </td>
 
                     {/* XP Earned */}
-                    <td className="py-4 px-5 font-mono font-bold text-white text-xs">
+                    <td className="py-3 px-2 sm:px-5 font-mono font-bold text-white text-xs whitespace-nowrap">
                       {(row.xp || 0).toLocaleString()} XP
                     </td>
 
                     {/* Focus Time */}
-                    <td className="py-4 px-5 text-xs text-white/70 font-medium">
+                    <td className="py-3 px-2 sm:px-5 text-xs text-white/70 font-medium whitespace-nowrap">
                       {row.focusTime}
                     </td>
 
                     {/* Sessions */}
-                    <td className="py-4 px-5 text-xs text-white/70 font-medium pl-6">
+                    <td className="hidden sm:table-cell py-3 px-2 sm:px-5 text-xs text-white/70 font-medium pl-6">
                       {row.sessions}
                     </td>
 
                     {/* Trend */}
-                    <td className="py-4 px-5 text-center">
+                    <td className="py-3 px-2 sm:px-5 text-center">
                       {row.trendDir === 'up' ? (
                         <span className="inline-flex items-center gap-0.5 text-emerald-400 font-bold text-xs">
                           <ArrowUpRight className="w-3.5 h-3.5" />

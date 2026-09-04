@@ -73,35 +73,35 @@ export function StatsOverview({
         hidden: { y: 20, opacity: 0 },
         show: { y: 0, opacity: 1, transition: { type: 'spring', stiffness: 300, damping: 24 } },
       }}
-      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+      className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"
     >
       {stats.map((stat, idx) => (
         <motion.div key={idx} transition={{ type: 'spring', stiffness: 300, damping: 24 }}>
           <Card className="bg-card border border-border/50 transition-all duration-300 h-full overflow-hidden relative shadow-sm">
-            <CardHeader className="flex flex-row items-center justify-between pb-4 space-y-0 relative z-10 px-4 sm:px-6 pt-4 sm:pt-6">
-              <CardTitle className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
+            <CardHeader className="flex flex-row items-center justify-between pb-2 sm:pb-4 space-y-0 relative z-10 px-3.5 sm:px-6 pt-3.5 sm:pt-6">
+              <CardTitle className="text-xs sm:text-sm font-semibold text-muted-foreground uppercase tracking-wider truncate mr-1">
                 {stat.title}
               </CardTitle>
-              <div className={`p-2.5 rounded-xl bg-secondary`}>
-                <stat.icon className={`h-5 w-5 ${stat.color}`} />
+              <div className={`p-1.5 sm:p-2.5 rounded-xl bg-secondary shrink-0`}>
+                <stat.icon className={`h-4 w-4 sm:h-5 sm:w-5 ${stat.color}`} />
               </div>
             </CardHeader>
-            <CardContent className="relative z-10 px-4 sm:px-6 pb-4 sm:pb-6">
-              <div className="flex items-baseline gap-2 mb-4">
-                <span className="text-4xl md:text-5xl font-black tracking-tighter text-foreground">
+            <CardContent className="relative z-10 px-3.5 sm:px-6 pb-3.5 sm:pb-6">
+              <div className="flex items-baseline gap-1.5 sm:gap-2 mb-2 sm:mb-4">
+                <span className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tighter text-foreground">
                   {stat.value}
                 </span>
-                <span className="text-sm text-muted-foreground font-medium uppercase">
+                <span className="text-xs sm:text-sm text-muted-foreground font-medium uppercase truncate">
                   {stat.label}
                 </span>
               </div>
-              <div className="space-y-2.5">
+              <div className="space-y-1.5 sm:space-y-2.5">
                 <Progress
                   value={stat.progress || 0}
-                  className="h-2 bg-muted/50 rounded-full"
+                  className="h-1.5 sm:h-2 bg-muted/50 rounded-full"
                   indicatorClassName={`${stat.color.replace('text-', 'bg-')} shadow-[0_0_10px_currentColor]`}
                 />
-                <p className="text-xs text-muted-foreground text-right font-medium opacity-80">
+                <p className="text-[10px] sm:text-xs text-muted-foreground text-right font-medium opacity-80 truncate">
                   {stat.sub}
                 </p>
               </div>

@@ -20,8 +20,8 @@ export function TaskFilters({
   categories,
 }: TaskFiltersProps) {
   return (
-    <div className="flex items-center justify-between gap-3 font-sans text-white pt-1">
-      <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center justify-between gap-3 font-sans text-white pt-1">
+      <div className="flex items-center gap-2 flex-wrap">
         {/* Category Dropdown Select */}
         <div className="relative">
           <select
