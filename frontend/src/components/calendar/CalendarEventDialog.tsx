@@ -95,7 +95,7 @@ export function CalendarEventDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[500px] bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl p-6 font-sans text-white">
+      <DialogContent className="w-[95vw] sm:max-w-[500px] max-h-[90dvh] overflow-y-auto bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl p-6 font-sans text-white">
         <DialogHeader className="border-b border-white/10 pb-3">
           <DialogTitle className="text-lg font-bold flex items-center justify-between">
             <span className="flex items-center gap-2 text-white">

@@ -43,6 +43,7 @@ export const RoomControlBar: React.FC<RoomControlBarProps> = ({
 
   const [isAudioPlaying, setIsAudioPlaying] = useState(true);
   const [isVolumeMuted, setIsVolumeMuted] = useState(false);
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
 
   const handleLeave = () => {
     leaveRoom();
@@ -51,8 +52,55 @@ export const RoomControlBar: React.FC<RoomControlBarProps> = ({
   };
 
   return (
-    <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-40 max-w-[92vw] flex items-center gap-3">
-      <div className="focusroom-glass px-3.5 py-2 rounded-full flex items-center gap-2.5 shadow-2xl backdrop-blur-xl border border-white/10 text-white">
+    <div className="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[96vw] flex flex-col items-center gap-2">
+      {/* Mobile Overflow Popover Menu */}
+      {isMoreOpen && (
+        <div className="sm:hidden bg-[#141417]/95 border border-white/15 backdrop-blur-2xl rounded-2xl p-3 shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2 text-white">
+          <button
+            type="button"
+            onClick={() => {
+              if (onOpenScenePicker) onOpenScenePicker();
+              setIsMoreOpen(false);
+            }}
+            className="flex flex-col items-center gap-1 text-[10px] text-white/80 hover:text-white p-1"
+          >
+            <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+              <ImageIcon className="w-4 h-4" />
+            </div>
+            <span>Scene</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (onOpenAudioSettings) onOpenAudioSettings();
+              setIsMoreOpen(false);
+            }}
+            className="flex flex-col items-center gap-1 text-[10px] text-white/80 hover:text-white p-1"
+          >
+            <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+              <Disc className="w-4 h-4" />
+            </div>
+            <span>Sounds</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              toggleScreenShare();
+              setIsMoreOpen(false);
+            }}
+            className="flex flex-col items-center gap-1 text-[10px] text-white/80 hover:text-white p-1"
+          >
+            <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+              <Monitor className="w-4 h-4" />
+            </div>
+            <span>Share</span>
+          </button>
+        </div>
+      )}
+
+      <div className="focusroom-glass px-2.5 sm:px-3.5 py-2 rounded-full flex items-center gap-1.5 sm:gap-2.5 shadow-2xl backdrop-blur-xl border border-white/10 text-white">
         {/* Track / Music pill */}
         <div className="hidden sm:flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-white/5 border border-white/10 text-[12px] text-white/80 max-w-[200px] truncate">
           <button
@@ -93,22 +141,22 @@ export const RoomControlBar: React.FC<RoomControlBarProps> = ({
           )}
         </button>
 
-        {/* Scene / Wallpaper picker */}
+        {/* Scene / Wallpaper picker (desktop/tablet) */}
         <button
           type="button"
           onClick={onOpenScenePicker}
           title="Change background scene"
-          className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-white/80 hover:text-white transition-all cursor-pointer"
+          className="hidden sm:flex w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 items-center justify-center text-white/80 hover:text-white transition-all cursor-pointer"
         >
           <ImageIcon className="w-4 h-4" />
         </button>
 
-        {/* Ambient sound toggle */}
+        {/* Ambient sound toggle (desktop/tablet) */}
         <button
           type="button"
           onClick={onOpenAudioSettings}
           title="Ambient sound preset"
-          className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-white/80 hover:text-white transition-all cursor-pointer"
+          className="hidden sm:flex w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 items-center justify-center text-white/80 hover:text-white transition-all cursor-pointer"
         >
           <Disc className="w-4 h-4" />
         </button>
@@ -148,7 +196,7 @@ export const RoomControlBar: React.FC<RoomControlBarProps> = ({
           type="button"
           onClick={toggleScreenShare}
           title={isScreenSharing ? 'Stop sharing screen' : 'Share screen'}
-          className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+          className={`hidden sm:flex w-9 h-9 rounded-full items-center justify-center transition-all cursor-pointer ${
             isScreenSharing
               ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
               : 'bg-white/5 text-white/80 hover:bg-white/15'
@@ -162,8 +210,11 @@ export const RoomControlBar: React.FC<RoomControlBarProps> = ({
         {/* More Options */}
         <button
           type="button"
+          onClick={() => setIsMoreOpen(!isMoreOpen)}
           title="More options"
-          className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-white/80 hover:text-white transition-all cursor-pointer"
+          className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+            isMoreOpen ? 'bg-white/20 text-white' : 'bg-white/5 text-white/80 hover:bg-white/15'
+          }`}
         >
           <MoreHorizontal className="w-4 h-4" />
         </button>
@@ -173,7 +224,7 @@ export const RoomControlBar: React.FC<RoomControlBarProps> = ({
           type="button"
           onClick={handleLeave}
           title="Leave focus room"
-          className="w-9 h-9 rounded-full bg-red-500/20 text-red-400 border border-red-500/30 hover:bg-red-500 hover:text-white transition-all cursor-pointer flex items-center justify-center ml-1"
+          className="w-9 h-9 rounded-full bg-red-500/20 text-red-400 border border-red-500/30 hover:bg-red-500 hover:text-white transition-all cursor-pointer flex items-center justify-center ml-0.5"
         >
           <LogOut className="w-4 h-4" />
         </button>

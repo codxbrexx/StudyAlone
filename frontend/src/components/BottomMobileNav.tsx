@@ -12,12 +12,12 @@ export const BottomMobileNav = () => {
     { path: '/pomodoro', label: 'Focus', icon: Timer },
     { path: '/analytics', label: 'Analysis', icon: BarChart2 },
     { path: '/calendar', label: 'Calendar', icon: Calendar },
-    { path: '/settings', label: 'Setting', icon: Settings },
+    { path: '/settings', label: 'Settings', icon: Settings },
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-2xl border-t border-border lg:hidden safe-area-bottom pb-safe shadow-[0_-8px_16px_rgba(0,0,0,0.4)]">
-      <div className="grid grid-cols-6 h-[58px] w-full">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[#0a0a0c]/90 backdrop-blur-2xl border-t border-white/10 lg:hidden pb-safe shadow-[0_-8px_24px_rgba(0,0,0,0.6)]">
+      <div className="grid grid-cols-6 h-[60px] w-full px-1">
         {NAV_ITEMS.map((item) => {
           const isActive = location.pathname === item.path;
           return (
@@ -25,19 +25,19 @@ export const BottomMobileNav = () => {
               key={item.path}
               to={item.path}
               aria-current={isActive ? 'page' : undefined}
-              className="relative flex flex-col items-center justify-center flex-1 h-full min-w-0"
+              className="relative flex flex-col items-center justify-center flex-1 h-full min-w-0 active:scale-95 transition-transform"
             >
               {/* Active Indicator Backdrop */}
               {isActive && (
                 <motion.div
                   layoutId="bottomNavIndicator"
-                  className="absolute inset-x-1.5 top-1.5 bottom-1.5 bg-primary rounded-xl shadow-[0_2px_8px_rgba(124,58,237,0.3)]"
+                  className="absolute inset-x-1 top-1.5 bottom-1.5 bg-gradient-to-tr from-[#6E36E4] to-[#9E65FF] rounded-xl shadow-[0_4px_14px_rgba(110,54,228,0.4)] border border-purple-400/20"
                   initial={{ opacity: 0, scale: 0.85 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{
                     type: 'spring',
-                    stiffness: 380,
-                    damping: 28,
+                    stiffness: 400,
+                    damping: 30,
                   }}
                 />
               )}
@@ -45,17 +45,17 @@ export const BottomMobileNav = () => {
               <div
                 className={cn(
                   'relative z-10 flex flex-col items-center gap-0.5 transition-colors duration-200',
-                  isActive ? 'text-primary-foreground font-semibold' : 'text-muted-foreground'
+                  isActive ? 'text-white font-bold' : 'text-white/40 hover:text-white/70'
                 )}
               >
                 <item.icon
                   className={cn(
-                    'w-[18px] h-[18px] transition-all duration-300',
-                    isActive && 'scale-105'
+                    'w-4 h-4 transition-transform duration-300',
+                    isActive && 'scale-110 -translate-y-0.5'
                   )}
                   strokeWidth={isActive ? 2.5 : 2}
                 />
-                <span className="text-[9px] font-bold tracking-wide">
+                <span className="text-[9px] font-bold tracking-tight">
                   {item.label}
                 </span>
               </div>

@@ -85,9 +85,9 @@ export const FocusTogetherTable: React.FC<FocusTogetherTableProps> = ({
           <thead>
             <tr className="text-xs font-semibold text-neutral-400 border-b border-white/10">
               <th className="pb-2 px-4 w-[28%] font-semibold">Name</th>
-              <th className="pb-2 px-4 w-[34%] font-semibold">About</th>
+              <th className="pb-2 px-4 w-[34%] font-semibold hidden sm:table-cell">About</th>
               <th className="pb-2 px-4 w-[16%] font-semibold">Members</th>
-              <th className="pb-2 px-4 w-[14%] font-semibold">Host</th>
+              <th className="pb-2 px-4 w-[14%] font-semibold hidden sm:table-cell">Host</th>
               <th className="pb-2 px-4 w-[8%] text-right font-semibold"></th>
             </tr>
           </thead>
@@ -125,7 +125,7 @@ export const FocusTogetherTable: React.FC<FocusTogetherTableProps> = ({
                     </td>
 
                     {/* About */}
-                    <td className="py-3.5 px-4 text-xs text-neutral-300 font-medium max-w-[220px] truncate">
+                    <td className="py-3.5 px-4 text-xs text-neutral-300 font-medium max-w-[220px] truncate hidden sm:table-cell">
                       {room.description || '—'}
                     </td>
 
@@ -156,7 +156,7 @@ export const FocusTogetherTable: React.FC<FocusTogetherTableProps> = ({
                     </td>
 
                     {/* Host */}
-                    <td className="py-3.5 px-4 text-xs font-medium text-neutral-200 truncate max-w-[120px]">
+                    <td className="py-3.5 px-4 text-xs font-medium text-neutral-200 truncate max-w-[120px] hidden sm:table-cell">
                       {hostName}
                     </td>
 

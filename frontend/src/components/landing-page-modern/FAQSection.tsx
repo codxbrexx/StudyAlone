@@ -110,7 +110,7 @@ export const FAQSection = () => {
                     transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="px-6 sm:px-8 pb-6 text-sm text-[#666560] leading-relaxed border-t border-[#E6E4DF]/60 pt-4 font-normal">
+                    <div className="px-6 sm:px-8 pb-6 text-sm text-[#666560] leading-relaxed border-t border-[#E6E4DF]/60 pt-4 font-normal break-words">
                       {faq.answer}
                     </div>
                   </motion.div>

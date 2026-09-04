@@ -175,7 +175,7 @@ export function LeaderboardPage() {
       {/* Filter Controls Row */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         {/* Left Timeframe Selector */}
-        <div className="inline-flex p-1 bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl gap-1">
+        <div className="inline-flex p-1 bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl gap-1 overflow-x-auto max-w-full scrollbar-none shrink-0">
           {[
             { id: 'weekly', label: 'Weekly XP' },
             { id: 'monthly', label: 'Monthly XP' },
@@ -184,7 +184,7 @@ export function LeaderboardPage() {
             <button
               key={tab.id}
               onClick={() => setPeriod(tab.id as any)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 period === tab.id
                   ? 'bg-white text-black font-bold shadow-md'
                   : 'text-white/60 hover:text-white hover:bg-white/5'
@@ -221,7 +221,7 @@ export function LeaderboardPage() {
       {/* Leaderboard Table Card */}
       <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
         {/* Table Header Row */}
-        <div className="p-5 border-b border-white/10 flex items-center justify-between">
+        <div className="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Award className="w-4 h-4 text-white/80" />
             <h2 className="text-base font-bold text-white">Leaderboard Rankings</h2>
@@ -246,13 +246,13 @@ export function LeaderboardPage() {
           <table className="w-full text-left text-xs border-collapse">
             <thead>
               <tr className="border-b border-white/10 text-white/40 font-bold uppercase tracking-wider text-[10px] bg-white/[0.02]">
-                <th className="py-3 px-5 w-16">Rank</th>
-                <th className="py-3 px-5">Student</th>
-                <th className="py-3 px-5">Stream</th>
-                <th className="py-3 px-5">XP Earned</th>
-                <th className="py-3 px-5">Focus Time</th>
-                <th className="py-3 px-5">Sessions</th>
-                <th className="py-3 px-5 text-center">Trend</th>
+                <th className="py-3 px-3 sm:px-5 w-16">Rank</th>
+                <th className="py-3 px-3 sm:px-5">Student</th>
+                <th className="py-3 px-3 sm:px-5">Stream</th>
+                <th className="py-3 px-3 sm:px-5">XP Earned</th>
+                <th className="py-3 px-3 sm:px-5">Focus Time</th>
+                <th className="py-3 px-3 sm:px-5">Sessions</th>
+                <th className="py-3 px-3 sm:px-5 text-center">Trend</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10 text-white">

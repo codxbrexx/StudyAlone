@@ -72,19 +72,19 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
     .toUpperCase();
 
   return (
-    <header className="relative z-30 flex items-center justify-between px-8 py-6">
+    <header className="relative z-30 flex items-center justify-between px-3 sm:px-8 py-3 sm:py-6">
       {/* official logo Deep Study */}
-      <div className="flex items-center gap-3 cursor-pointer select-none">
+      <div className="flex items-center gap-2 sm:gap-3 cursor-pointer select-none shrink-0">
         <div className="flex items-center font-bold tracking-tight text-xl text-white drop-shadow-md">
-          <img src={CLOUDINARY_ASSETS.iconLight} alt="Deep Study Icon" className="w-10 h-10 object-contain drop-shadow" />
+          <img src={CLOUDINARY_ASSETS.iconLight} alt="Deep Study Icon" className="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow" />
         </div>
-        <div className="flex items-center font-bold tracking-tight text-xl text-white drop-shadow-md">
+        <div className="hidden sm:flex items-center font-bold tracking-tight text-xl text-white drop-shadow-md">
           <span className="font-heading text-[1.2em] xs:text-[1.2em] sm:text-[1.5em] md:text-[1.8em] font-bold tracking-tight transition-colors notranslate text-white opacity-80">Deep Study</span>
         </div>
       </div>
 
       {/* Top-Right Utility Cluster */}
-      <div className="flex items-center gap-2 relative">
+      <div className="flex items-center gap-1 sm:gap-2 relative max-w-full overflow-x-auto scrollbar-none">
         {/* Active Room Status Pill in Top-Right */}
         {activeRoom && (
           <div className="relative">
@@ -170,24 +170,27 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
         </AnimatePresence>
 
         <IconButton
-          icon={<Activity className="w-4 h-4" />}
+          icon={<Activity className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
           label="Activities"
           isActive={isActivitiesModalOpen}
           onClick={() => setIsActivitiesModalOpen(true)}
+          className="w-9 h-9 sm:w-10 sm:h-10"
         />
 
         <IconButton
-          icon={<BarChart2 className="w-4 h-4" />}
+          icon={<BarChart2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
           label="Leaderboard"
           isActive={isLeaderboardOpen}
           onClick={() => setIsLeaderboardOpen(true)}
+          className="w-9 h-9 sm:w-10 sm:h-10"
         />
 
         <IconButton
-          icon={<Video className="w-4 h-4" />}
+          icon={<Video className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
           label="Focus Rooms"
           isActive={isFocusRoomsModalOpen}
           onClick={() => setIsFocusRoomsModalOpen(true)}
+          className="w-9 h-9 sm:w-10 sm:h-10"
         />
 
         {/* Clock In / Clock Out Navigation Pill */}
@@ -203,36 +206,36 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
               }
             }
           }}
-          className={`h-9 px-3 flex items-center gap-1.5 rounded-xl text-xs font-semibold backdrop-blur-md transition-all cursor-pointer shadow-sm ${isClockedIn
+          className={`h-9 px-2.5 sm:px-3 flex items-center gap-1.5 rounded-xl text-xs font-semibold backdrop-blur-md transition-all cursor-pointer shadow-sm ${isClockedIn
               ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30'
               : 'bg-black/25 hover:bg-black/35 text-white/80 hover:text-white border border-white/5'
             }`}
           title={isClockedIn ? 'Click to Clock Out' : 'Click to Clock In'}
         >
-          <Clock className="w-3.5 h-3.5" />
-          <span>{isClockedIn ? 'Clocked In' : 'Clock In'}</span>
+          <Clock className="w-3.5 h-3.5 text-emerald-400" />
+          <span className="hidden sm:inline">{isClockedIn ? 'Clocked In' : 'Clock In'}</span>
         </button>
 
-        {/* Profile & Room Utility cluster matching reference screenshot */}
-        <div className="relative flex items-center gap-1.5 ml-1">
-          {/* Name Pill -> Opens Room Settings Popover Card in Top Right */}
+        {/* Profile & Room Utility cluster */}
+        <div className="relative flex items-center gap-1.5 ml-0.5 sm:ml-1">
+          {/* Name Pill -> Opens Room Settings Popover (Desktop / Tablet) */}
           <button
             onClick={() => {
               setIsRoomSettingsModalOpen(!isRoomSettingsModalOpen);
               setIsProfileDropdownOpen(false);
             }}
-            className="h-9 px-3.5 flex items-center justify-center bg-black/25 hover:bg-black/35 border border-white/5 text-white font-semibold rounded-xl backdrop-blur-md transition-all cursor-pointer shadow-sm"
+            className="hidden sm:flex h-9 px-3.5 items-center justify-center bg-black/25 hover:bg-black/35 border border-white/5 text-white font-semibold rounded-xl backdrop-blur-md transition-all cursor-pointer shadow-sm"
           >
             <span className="truncate max-w-[140px] tracking-tight text-sm font-medium">{userName}</span>
           </button>
 
-          {/* Avatar Circle -> Opens Profile Dropdown Menu in Top Right */}
+          {/* Avatar Circle -> Opens Profile Dropdown Menu */}
           <button
             onClick={() => {
               setIsProfileDropdownOpen(!isProfileDropdownOpen);
               setIsRoomSettingsModalOpen(false);
             }}
-            className="w-10 h-10 ml-2 rounded-full bg-[#1b232a] text-white font-extrabold text-sm flex items-center justify-center ring-2 ring-[#408fff] hover:ring-[#5b9eff] shadow-md transition-all cursor-pointer overflow-hidden"
+            className="w-9 h-9 sm:w-10 sm:h-10 ml-1 sm:ml-2 rounded-full bg-[#1b232a] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center ring-2 ring-[#408fff] hover:ring-[#5b9eff] shadow-md transition-all cursor-pointer overflow-hidden shrink-0"
             title={userName}
           >
             <span>{initials}</span>
