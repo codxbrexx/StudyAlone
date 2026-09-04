@@ -5,7 +5,7 @@ import { useNoteStore } from '@/store/useNoteStore';
 import type { Note } from '@/store/useNoteStore';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Plus, Search, Trash2, X, StickyNote, Loader2, Tag, PlusCircle
+  Plus, Search, Trash2, X, StickyNote, Loader2, Tag, PlusCircle, ArrowLeft
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -70,6 +70,7 @@ export const NotesModal: React.FC = () => {
   const [editorContent, setEditorContent] = useState('');
   const [newTagInput, setNewTagInput] = useState('');
   const [isAddingTag, setIsAddingTag] = useState(false);
+  const [mobileView, setMobileView] = useState<'list' | 'editor'>('list');
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const tagInputRef = useRef<HTMLInputElement>(null);
@@ -78,6 +79,7 @@ export const NotesModal: React.FC = () => {
   useEffect(() => {
     if (isNotesModalOpen) {
       fetchNotes();
+      setMobileView('list');
     }
   }, [isNotesModalOpen, fetchNotes]);
 
@@ -134,13 +136,20 @@ export const NotesModal: React.FC = () => {
     });
     if (note) {
       setEditorContent('');
+      setMobileView('editor');
       toast.success('New note created');
     }
+  };
+
+  const handleSelectNote = (id: string) => {
+    loadNote(id);
+    setMobileView('editor');
   };
 
   const handleDelete = async () => {
     if (!activeNote) return;
     await deleteNote(activeNote._id);
+    setMobileView('list');
     toast.success('Note deleted');
   };
 
@@ -204,10 +213,10 @@ export const NotesModal: React.FC = () => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 12 }}
           transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-          className="relative w-[920px] h-[600px] max-w-[94vw] max-h-[88vh] bg-[#0C0E14]/75 backdrop-blur-xl rounded-[24px] border border-white/10 shadow-2xl overflow-hidden flex font-sans"
+          className="relative w-[920px] h-[600px] max-w-[96vw] sm:max-w-[94vw] max-h-[92vh] sm:max-h-[88vh] bg-[#0C0E14]/90 backdrop-blur-xl rounded-2xl sm:rounded-[24px] border border-white/10 shadow-2xl overflow-hidden flex font-sans"
         >
           {/* ── LEFT PANEL (NOTES LIST) ────────────────────────────────────── */}
-          <aside className="w-[260px] shrink-0 border-r border-white/10 bg-[#05060A]/70 flex flex-col p-4">
+          <aside className={`w-full sm:w-[260px] shrink-0 border-r border-white/10 bg-[#05060A]/70 flex flex-col p-4 ${mobileView === 'editor' ? 'hidden sm:flex' : 'flex'}`}>
             {/* Header Title & Actions */}
             <div className="flex flex-col gap-3 mb-4 px-2">
               <div className="flex items-baseline justify-between">
@@ -215,13 +224,22 @@ export const NotesModal: React.FC = () => {
                   <h2 className="text-xl font-bold tracking-tight text-white">Notes</h2>
                   <span className="text-sm font-medium text-[#7D8590]">({filteredNotes.length})</span>
                 </div>
-                <button
-                  onClick={handleCreate}
-                  className="p-1 hover:bg-white/10 rounded-md transition-colors"
-                  title="Create Note (Ctrl+N)"
-                >
-                  <Plus className="w-5 h-5 text-white" />
-                </button>
+                <div className="flex items-center gap-1">
+                  <button
+                    onClick={handleCreate}
+                    className="p-1 hover:bg-white/10 rounded-md transition-colors"
+                    title="Create Note (Ctrl+N)"
+                  >
+                    <Plus className="w-5 h-5 text-white" />
+                  </button>
+                  <button
+                    onClick={() => setIsNotesModalOpen(false)}
+                    className="p-1 sm:hidden hover:bg-white/10 rounded-md transition-colors text-[#7D8590]"
+                    title="Close Notes"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
               </div>
               <select
                 value={selectedFolder}
@@ -254,7 +272,7 @@ export const NotesModal: React.FC = () => {
                 return (
                   <button
                     key={note._id || `note-${index}`}
-                    onClick={() => loadNote(note._id)}
+                    onClick={() => handleSelectNote(note._id)}
                     className={`w-full text-left p-3.5 rounded-xl transition-all ${
                       isActive
                         ? 'bg-[#D9D9D9] text-[#0A0C10] shadow-sm font-medium'
@@ -274,29 +292,38 @@ export const NotesModal: React.FC = () => {
           </aside>
 
           {/* ── RIGHT PANEL (EDITOR) ───────────────────────────────────────── */}
-          <main className="flex-1 flex flex-col min-w-0 bg-transparent">
+          <main className={`flex-1 flex flex-col min-w-0 bg-transparent ${mobileView === 'list' ? 'hidden sm:flex' : 'flex'}`}>
             {/* Top Utility Bar (Plus, Search, Trash & Close) */}
-            <div className="h-14 px-6 flex items-center justify-between border-b border-white/5">
-              {/* Plus Button */}
-              <button
-                onClick={handleCreate}
-                className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white flex items-center justify-center transition-all cursor-pointer shadow-xs"
-                title="Create Note (Ctrl+N)"
-              >
-                <Plus className="w-4 h-4" />
-              </button>
+            <div className="h-14 px-3 sm:px-6 flex items-center justify-between border-b border-white/5 gap-2">
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setMobileView('list')}
+                  className="sm:hidden flex items-center gap-1 text-xs font-semibold text-white/80 hover:text-white bg-white/10 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Notes</span>
+                </button>
+                {/* Plus Button */}
+                <button
+                  onClick={handleCreate}
+                  className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 text-white flex items-center justify-center transition-all cursor-pointer shadow-xs shrink-0"
+                  title="Create Note (Ctrl+N)"
+                >
+                  <Plus className="w-4 h-4" />
+                </button>
+              </div>
 
               {/* Right tools: Search, Trash & Close */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5 sm:gap-3">
                 {/* Search */}
                 <div className="relative flex items-center">
-                  <Search className="absolute left-3 w-3.5 h-3.5 text-[#626B76]" />
+                  <Search className="absolute left-2.5 w-3.5 h-3.5 text-[#626B76]" />
                   <input
                     ref={searchInputRef}
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search..."
-                    className="w-48 h-8 bg-[#161820] border border-white/10 rounded-lg pl-8 pr-3 text-xs text-white placeholder-[#626B76] focus:outline-none focus:border-white/20 transition-all"
+                    className="w-28 sm:w-48 h-8 bg-[#161820] border border-white/10 rounded-lg pl-7 sm:pl-8 pr-2 sm:pr-3 text-xs text-white placeholder-[#626B76] focus:outline-none focus:border-white/20 transition-all"
                   />
                 </div>
 
