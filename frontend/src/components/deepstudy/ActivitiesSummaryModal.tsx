@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ModalShell } from './ModalShell';
 import { SegmentedTabs } from './SegmentedTabs';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -138,8 +139,16 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
           onChange={(id) => setMainTab(id as 'analytics' | 'review' | 'clockin')}
         />
 
-        {mainTab === 'analytics' ? (
-          <div className="space-y-6">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={mainTab}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+          >
+            {mainTab === 'analytics' && (
+              <div className="space-y-6">
             {/* Overview Metric UI Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <Card className="bg-[#141619] border-white/10 text-white rounded-2xl">
@@ -306,10 +315,11 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                 </div>
               </CardContent>
             </Card>
-          </div>
-        ) : mainTab === 'review' ? (
-          /* Review Sessions Tab */
-          <div className="space-y-6">
+              </div>
+            )}
+
+            {mainTab === 'review' && (
+              <div className="space-y-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs text-white">
                 <button className="p-1 rounded hover:bg-white/10 text-white/70">
@@ -414,9 +424,10 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
               )}
             </div>
           </div>
-        ) : (
-          /* Clock In / Work Pulse Tab */
-          <div className="space-y-6">
+        )}
+
+            {mainTab === 'clockin' && (
+              <div className="space-y-6">
             {/* Top Date Bar */}
             <div className="bg-[#141619] border border-white/10 rounded-2xl p-3 flex items-center justify-between">
               <button
@@ -641,6 +652,8 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
             </div>
           </div>
         )}
+      </motion.div>
+    </AnimatePresence>
       </div>
     </ModalShell>
   );

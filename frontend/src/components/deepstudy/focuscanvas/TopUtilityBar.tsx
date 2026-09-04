@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Flame, Trophy, Activity, BarChart2, Video, ChevronDown, LogOut, Users, Clock } from 'lucide-react';
+import { Flame, Trophy, Activity, BarChart2, Video, ChevronDown, LogOut, Users, Clock, Edit3 } from 'lucide-react';
 import { IconButton } from '../IconButton';
 import { toast } from 'sonner';
 import { useRoomStore } from '@/store/useRoomStore';
@@ -86,7 +86,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
       </div>
 
       {/* Top-Right Utility Cluster */}
-      <div className="flex items-center gap-1 sm:gap-2 relative max-w-full overflow-x-auto scrollbar-none">
+      <div className="flex items-center gap-1 sm:gap-2 relative max-w-full">
         {/* Active Room Status Pill in Top-Right */}
         {activeRoom && (
           <div className="relative">
@@ -222,15 +222,16 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
 
         {/* Profile & Room Utility cluster */}
         <div className="relative flex items-center gap-1.5 ml-0.5 sm:ml-1">
-          {/* Name Pill -> Opens Room Settings Popover (Desktop / Tablet) */}
           <button
             onClick={() => {
               setIsRoomSettingsModalOpen(!isRoomSettingsModalOpen);
               setIsProfileDropdownOpen(false);
             }}
-            className="flex h-9 px-2 sm:px-3.5 items-center justify-center bg-black/25 hover:bg-black/35 border border-white/5 text-white font-semibold rounded-xl backdrop-blur-md transition-all cursor-pointer shadow-sm"
+            className="group flex h-9 px-2 sm:px-3.5 items-center justify-center gap-1.5 bg-black/25 hover:bg-black/35 border border-white/5 text-white font-semibold rounded-xl backdrop-blur-md transition-all cursor-pointer shadow-sm"
+            title="Edit Profile Name & Room Settings"
           >
             <span className="truncate max-w-[75px] sm:max-w-[140px] tracking-tight text-xs sm:text-sm font-medium">{userName}</span>
+            <Edit3 className="w-3 h-3 text-white/50 group-hover:text-white transition-colors shrink-0" />
           </button>
 
           {/* Avatar Circle -> Opens Profile Dropdown Menu */}
