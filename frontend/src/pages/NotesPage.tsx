@@ -127,8 +127,10 @@ export const NotesPage: React.FC = () => {
 
   return (
     <div className="w-full h-[calc(100dvh-5rem)] bg-[#0b0b0d] text-white flex font-sans overflow-hidden border border-white/10 rounded-2xl shadow-2xl">
+    <div className="w-full h-[calc(100dvh-5rem)] bg-[#0c0e14]/35 backdrop-blur-2xl text-white flex font-sans overflow-hidden border border-white/20 rounded-2xl shadow-2xl">
       {/* Left Pane — Folder & Notes Browser */}
       <div className="w-80 border-r border-white/10 bg-[#0e1013] flex flex-col shrink-0">
+      <div className="w-80 border-r border-white/10 bg-black/20 flex flex-col shrink-0">
         {/* Header */}
         <div className="p-4 border-b border-white/10 space-y-3">
           <div className="flex items-center justify-between">

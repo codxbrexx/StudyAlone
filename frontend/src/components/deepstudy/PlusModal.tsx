@@ -67,12 +67,14 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 py-8 sm:py-12 overflow-y-auto">
       {/* Backdrop */}
+      {/* Backdrop (clean transparent, no dark shade or dimming) */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
         className="fixed inset-0 bg-black/65 backdrop-blur-md"
+        className="fixed inset-0 bg-transparent"
       />
 
       {/* Modal */}
@@ -81,6 +83,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
         className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-[#0c0e14]/90 backdrop-blur-2xl border border-white/10 rounded-2xl sm:rounded-3xl shadow-2xl font-sans my-auto"
+        className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl sm:rounded-3xl shadow-2xl font-sans my-auto"
       >
         <button
           onClick={onClose}
@@ -116,6 +119,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
           <div className="flex flex-col gap-6 w-full max-w-2xl mb-12 relative pb-8">
             {/* Free Plan */}
             <div className="sticky top-0 p-8 rounded-2xl border border-white/10 bg-[#121417] shadow-xl z-10">
+            <div className="sticky top-0 p-8 rounded-2xl border border-white/15 bg-white/[0.04] backdrop-blur-md shadow-xl z-10">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-2xl font-bold text-white">Free</h3>
                 <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-white/70">Current plan</span>
@@ -141,6 +145,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
 
             {/* Plus Plan (Yellow Theme) */}
             <div className="sticky top-6 p-8 rounded-2xl border border-[#FFB800]/40 bg-[#1c1a16] shadow-[0_-10px_30px_rgba(0,0,0,0.6),0_0_50px_rgba(255,184,0,0.15)] z-20 overflow-hidden">
+            <div className="sticky top-6 p-8 rounded-2xl border border-[#FFB800]/40 bg-[#FFB800]/5 backdrop-blur-md shadow-[0_-10px_30px_rgba(0,0,0,0.4),0_0_50px_rgba(255,184,0,0.1)] z-20 overflow-hidden">
               <h3 className="text-2xl font-bold text-[#FFB800] italic mb-2">Plus</h3>
               <div className="text-3xl font-bold text-white mb-6">
                 ${billingCycle === 'yearly' ? '9.99' : '1.99'} <span className="text-sm font-medium text-white/50">/{billingCycle === 'yearly' ? 'year' : 'month'}</span>
@@ -168,6 +173,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
                 onClick={() => handleSubscribe('plus')}
                 disabled={isSubscribing === 'plus'}
                 className="mt-6 w-full py-3 rounded-xl bg-[#FFB800] hover:bg-[#e6a600] text-black font-extrabold text-sm transition-all shadow-[0_0_20px_rgba(255,184,0,0.3)] hover:scale-[1.02] disabled:opacity-60 disabled:cursor-not-allowed"
+                className="mt-6 w-full py-3 rounded-xl bg-[#FFB800] hover:bg-[#e6a600] text-black font-extrabold text-sm transition-all shadow-[0_0_20px_rgba(255,184,0,0.3)] hover:scale-[1.02] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isSubscribing === 'plus' ? 'Processing…' : `Get Plus — ${billingCycle === 'yearly' ? '$9.99/yr' : '$1.99/mo'}`}
               </button>
@@ -175,6 +181,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
 
             {/* Premium Plan (Pink Theme) */}
             <div className="sticky top-12 p-8 rounded-2xl border border-pink-500/40 bg-[#1a1416] shadow-[0_-10px_30px_rgba(0,0,0,0.6),0_0_50px_rgba(236,72,153,0.15)] z-30 overflow-hidden">
+            <div className="sticky top-12 p-8 rounded-2xl border border-pink-500/40 bg-pink-500/5 backdrop-blur-md shadow-[0_-10px_30px_rgba(0,0,0,0.4),0_0_50px_rgba(236,72,153,0.1)] z-30 overflow-hidden">
               <h3 className="text-2xl font-bold text-pink-500 italic mb-2">Premium</h3>
               <div className="text-3xl font-bold text-white mb-6">
                 ${billingCycle === 'yearly' ? '19.99' : '3.99'} <span className="text-sm font-medium text-white/50">/{billingCycle === 'yearly' ? 'year' : 'month'}</span>
@@ -199,6 +206,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
                 onClick={() => handleSubscribe('premium')}
                 disabled={isSubscribing === 'premium'}
                 className="mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white font-extrabold text-sm transition-all shadow-[0_0_20px_rgba(236,72,153,0.3)] hover:scale-[1.02] disabled:opacity-60 disabled:cursor-not-allowed"
+                className="mt-6 w-full py-3 rounded-xl bg-pink-500 hover:bg-pink-400 text-white font-extrabold text-sm transition-all shadow-[0_0_20px_rgba(236,72,153,0.3)] hover:scale-[1.02] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isSubscribing === 'premium' ? 'Processing…' : `Get Premium — ${billingCycle === 'yearly' ? '$19.99/yr' : '$3.99/mo'}`}
               </button>
@@ -208,6 +216,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
           {/* Banner */}
           <div className="w-full max-w-2xl bg-gradient-to-r from-white/10 to-white/5 rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 border border-white/10 mb-6 shadow-lg backdrop-blur-md relative overflow-hidden group">
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+          <div className="w-full max-w-2xl bg-white/[0.04] rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 border border-white/10 mb-6 shadow-lg backdrop-blur-md relative overflow-hidden group">
             <div className="flex items-center gap-3 text-sm font-medium text-white/90 z-10">
               <span className="text-xl">👉</span> 
               <span>Lifetime access just <span className="font-bold text-white px-1 bg-white/10 rounded-sm">$19.99</span>. Offer ends on <span className="font-bold text-[#FFB800]">Aug 31</span>.</span>
@@ -216,6 +225,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
               onClick={() => handleSubscribe('plus')}
               disabled={!!isSubscribing}
               className="bg-white text-black font-bold px-6 py-2 rounded-lg text-sm hover:bg-white/90 hover:scale-105 transition-all shadow-[0_0_20px_rgba(255,255,255,0.3)] whitespace-nowrap z-10 disabled:opacity-60 disabled:cursor-not-allowed"
+              className="bg-white text-black font-bold px-6 py-2 rounded-lg text-sm hover:bg-white/90 hover:scale-105 transition-all shadow-[0_0_20px_rgba(255,255,255,0.3)] whitespace-nowrap z-10 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
             >
               {isSubscribing ? 'Processing…' : 'Get now'}
             </button>

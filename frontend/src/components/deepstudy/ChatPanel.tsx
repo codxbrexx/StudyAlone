@@ -53,6 +53,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ isOpen, onClose }) => {
   return (
     /* Right-edge full-height panel — matches reference screenshot 6 */
     <div className="absolute top-0 right-0 z-40 w-80 h-full bg-[#0d0d0f]/95 border-l border-white/10 backdrop-blur-xl text-white font-sans flex flex-col">
+    <div className="absolute top-0 right-0 z-40 w-80 h-full bg-[#0c0e14]/35 border-l border-white/20 backdrop-blur-2xl text-white font-sans flex flex-col">
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 shrink-0">
         <h4 className="text-sm font-bold text-white tracking-wide">Chat</h4>

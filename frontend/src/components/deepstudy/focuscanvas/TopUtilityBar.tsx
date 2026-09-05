@@ -108,6 +108,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                   exit={{ opacity: 0, y: 10, scale: 0.95 }}
                   transition={{ duration: 0.15 }}
                   className="absolute right-0 top-11 w-48 bg-[#0c0e14]/90 backdrop-blur-2xl border border-white/10 rounded-xl shadow-2xl py-1 z-50 text-white font-sans overflow-hidden"
+                  className="absolute right-0 top-11 w-48 bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-xl shadow-2xl py-1 z-50 text-white font-sans overflow-hidden"
                 >
                   <div className="px-3 py-2 border-b border-white/5 flex items-center gap-2 text-xs text-white/70">
                     <Users className="w-3.5 h-3.5" />

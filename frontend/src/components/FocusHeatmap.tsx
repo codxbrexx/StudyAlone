@@ -103,7 +103,7 @@ export function FocusHeatmap({ variant = 'dark' }: FocusHeatmapProps) {
   }
 
   return (
-    <Card className={isLight ? 'bg-white border border-slate-200/80 shadow-2xs order-last lg:col-span-3 font-sans text-slate-900' : 'bg-[#0c0e14]/90 backdrop-blur-2xl border border-white/10 shadow-2xl order-last lg:col-span-3 font-sans text-white'}>
+    <Card className={isLight ? 'bg-white border border-slate-200/80 shadow-2xs order-last lg:col-span-3 font-sans text-slate-900' : 'bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 shadow-2xl order-last lg:col-span-3 font-sans text-white'}>
       <CardHeader className={`p-4 sm:p-6 pb-4 border-b ${isLight ? 'border-slate-100' : 'border-white/10'}`}>
         <div className="flex items-center justify-between">
           <div>

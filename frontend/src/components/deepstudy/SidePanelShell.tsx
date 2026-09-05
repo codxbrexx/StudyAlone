@@ -35,6 +35,7 @@ export const SidePanelShell: React.FC<SidePanelShellProps> = ({
       {isOpen && (
         <div className="fixed inset-0 z-50 overflow-hidden flex justify-end">
           {/* Backdrop */}
+          {/* Backdrop (clean transparent, no dark shade or dimming) */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -42,6 +43,7 @@ export const SidePanelShell: React.FC<SidePanelShellProps> = ({
             transition={{ duration: 0.2 }}
             onClick={onClose}
             className="fixed inset-0 bg-black/65 backdrop-blur-md"
+            className="fixed inset-0 bg-transparent"
           />
 
           {/* Drawer Panel */}
@@ -51,6 +53,7 @@ export const SidePanelShell: React.FC<SidePanelShellProps> = ({
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 220 }}
             className={`relative h-full ${width} max-w-full bg-[#0c0e14]/90 backdrop-blur-2xl border-l border-white/10 shadow-2xl z-10 text-white font-sans flex flex-col ${className}`}
+            className={`relative h-full ${width} max-w-full bg-[#0c0e14]/35 backdrop-blur-2xl border-l border-white/20 shadow-2xl z-10 text-white font-sans flex flex-col ${className}`}
           >
             {/* Header */}
             {title && (

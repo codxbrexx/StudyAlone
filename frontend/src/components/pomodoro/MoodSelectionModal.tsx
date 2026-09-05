@@ -49,7 +49,7 @@ export function MoodSelectionModal({ show, onSelect }: MoodSelectionModalProps) 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-[100] bg-transparent flex items-center justify-center p-4"
         >
           <motion.div
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
@@ -58,7 +58,7 @@ export function MoodSelectionModal({ show, onSelect }: MoodSelectionModalProps) 
             transition={{ type: 'spring', stiffness: 300, damping: 25 }}
             className="w-full max-w-lg"
           >
-            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-card/90 to-card/40 backdrop-blur-2xl shadow-2xl">
+            <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-[#0c0e14]/35 backdrop-blur-2xl shadow-2xl">
               {/* Ambient background glow */}
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-32 bg-primary/20 blur-[80px] rounded-full pointer-events-none" />
 
