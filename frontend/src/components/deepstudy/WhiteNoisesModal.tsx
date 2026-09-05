@@ -54,7 +54,7 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
   return (
     <div className="fixed bottom-24 left-8 z-50 animate-fade-in pointer-events-auto">
       {/* Modal Card - Floating in bottom-left corner above dock */}
-      <div className="relative w-[380px] sm:w-[420px] max-w-[calc(100vw-2rem)] bg-[#181a1e]/95 border border-white/10 rounded-3xl p-6 shadow-2xl text-white select-none backdrop-blur-2xl transition-all">
+      <div className="relative w-[380px] sm:w-[420px] max-w-[calc(100vw-2rem)] bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-6 shadow-2xl text-white select-none transition-all">
         {/* Header */}
         <div className="flex items-center justify-between mb-5 px-1">
           <h2 className="text-xl font-bold tracking-tight text-white">White Noises</h2>

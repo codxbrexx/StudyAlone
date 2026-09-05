@@ -81,10 +81,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-        {/* Backdrop click */}
+        {/* Backdrop click (clean transparent, no dark shade) */}
         <div
           onClick={onClose}
-          className="fixed inset-0 bg-black/25 backdrop-blur-[2px]"
+          className="fixed inset-0 bg-transparent"
         />
 
         <motion.div
@@ -92,7 +92,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
           transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="relative w-full max-w-3xl bg-[#0c0e12] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl text-white font-sans select-none space-y-5 max-h-[90vh] overflow-y-auto scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden z-10"
+          className="relative w-full max-w-3xl bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-6 sm:p-8 shadow-2xl text-white font-sans select-none space-y-5 max-h-[90vh] overflow-y-auto scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden z-10"
         >
           {/* Top Bar: Title & Close Button */}
           <div className="flex items-center justify-between pb-1">

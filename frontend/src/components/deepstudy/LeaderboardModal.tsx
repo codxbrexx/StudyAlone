@@ -92,13 +92,13 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
     <>
       <AnimatePresence>
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          {/* Backdrop */}
+          {/* Backdrop (clean transparent, no dark shade or dimming) */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/25 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-transparent"
           />
 
           {/* Main Modal Window (max-w-3xl width as requested) */}
@@ -107,7 +107,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={{ duration: 0.2 }}
-            className="relative w-full max-w-3xl bg-[#0b0c0e] border border-white/10 rounded-3xl p-3.5 sm:p-6 shadow-2xl text-white font-sans select-none overflow-hidden space-y-3 sm:space-y-4 z-10"
+            className="relative w-full max-w-3xl bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-3.5 sm:p-6 shadow-2xl text-white font-sans select-none overflow-hidden space-y-3 sm:space-y-4 z-10"
             style={{ maxWidth: '48rem' }}
           >
             {/* Header Navigation Controls */}

@@ -131,42 +131,77 @@ export function TaskManager() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6 pt-4 sm:pt-6 p-4 md:p-6 pb-24 font-sans text-white">
-      {/* Hero Banner Header Card */}
-      <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-6 sm:p-7 shadow-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-semibold">
-            <ListTodo className="w-3.5 h-3.5" />
-            <span>Task & Study Queue</span>
+    <div className="min-h-[85vh] flex flex-col justify-start max-w-3xl mx-auto p-4 sm:p-6 pt-6 sm:pt-10 pb-24 font-sans text-white">
+      {/* Unified Main Card Container */}
+      <div className="w-full bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl p-6 sm:p-8 space-y-6">
+        {/* Header Row */}
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/10 pb-5">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-semibold">
+              <ListTodo className="w-3.5 h-3.5" />
+              <span>Task & Study Queue</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              Task Management
+            </h1>
+            <p className="text-xs sm:text-sm text-neutral-300 font-medium max-w-xl">
+              Organize assignments, prioritize high-impact study sessions, and track estimated Pomodoros.
+            </p>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-            Task Management
-          </h1>
-          <p className="text-xs sm:text-sm text-neutral-300 font-medium max-w-xl">
-            Organize assignments, prioritize high-impact study sessions, and track estimated Pomodoros.
-          </p>
+
+          <button
+            onClick={toggleAdd}
+            className="px-4 py-2.5 rounded-xl bg-white text-black hover:bg-neutral-100 font-bold text-xs flex items-center gap-2 transition-all shadow-md cursor-pointer shrink-0"
+          >
+            {isAdding ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+            <span>{isAdding ? 'Close Form' : 'New Task'}</span>
+          </button>
         </div>
 
-        <button
-          onClick={toggleAdd}
-          className="px-4 py-2.5 rounded-xl bg-white text-black hover:bg-white/90 font-bold text-xs flex items-center gap-2 transition-all shadow-md cursor-pointer shrink-0"
-        >
-          {isAdding ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-          <span>{isAdding ? 'Close Form' : 'New Task'}</span>
-        </button>
-      </div>
+        {/* Main Capsule Tab Switcher matching the reference scene image */}
+        <div className="flex justify-center">
+          <div className="flex items-center bg-white/5 p-1 rounded-xl border border-white/10 shadow-inner">
+            <button
+              type="button"
+              onClick={() => {
+                setShowCompleted(true);
+                setFilter('all');
+              }}
+              className="flex items-center gap-2 px-6 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer bg-white text-black shadow-md"
+            >
+              <ListTodo className="w-4 h-4" />
+              <span>All Tasks ({safeTasks.length})</span>
+            </button>
+          </div>
+        </div>
 
-      {/* Top Stats Cards */}
-      <TaskStats
-        activeCount={activeTasks.length}
-        completedCount={completedTasks.length}
-        progress={progress}
-        finishedPomodoros={finishedPomodoros}
-        totalPomodoros={totalPomodoros}
-      />
+        {/* Sub Tabs with underline indicator matching the image */}
+        <div className="flex justify-center border-b border-white/10 pb-3 gap-6 sm:gap-12 text-xs font-semibold overflow-x-auto scrollbar-none">
+          {(['all', 'high', 'medium', 'low'] as const).map((p) => (
+            <button
+              key={p}
+              type="button"
+              onClick={() => setFilter(p)}
+              className={`capitalize transition-colors pb-1 border-b-2 -mb-[13px] whitespace-nowrap cursor-pointer ${
+                filter === p
+                  ? 'border-white text-white font-bold'
+                  : 'border-transparent text-white/50 hover:text-white'
+              }`}
+            >
+              {p === 'all' ? 'All Priorities' : `${p} Priority`}
+            </button>
+          ))}
+        </div>
 
-      {/* Main Task Management Card */}
-      <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-5 sm:p-6 shadow-2xl space-y-5">
+        {/* Stats Section */}
+        <TaskStats
+          activeCount={activeTasks.length}
+          completedCount={completedTasks.length}
+          progress={progress}
+          finishedPomodoros={finishedPomodoros}
+          totalPomodoros={totalPomodoros}
+        />
+
         {/* Filters & Actions Bar */}
         <TaskFilters
           categoryFilter={categoryFilter}
