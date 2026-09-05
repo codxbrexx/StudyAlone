@@ -132,6 +132,11 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
                   'Limited analytics',
                   'Limited notes',
                   'Ambient sounds'
+                  'Limited tasks (10)',
+                  'Limited notes (5)',
+                  'Basic ambient sounds (3)',
+                  'Default study scenes',
+                  'Basic history (7 days)',
                 ].map((feature, i) => (
                   <li key={i} className="flex items-center gap-3 text-white/60 text-sm font-medium">
                     <div className="p-1 rounded-full bg-white/10 text-white/60">

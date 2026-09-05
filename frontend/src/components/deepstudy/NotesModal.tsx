@@ -282,12 +282,16 @@ export const NotesModal: React.FC = () => {
                       isActive
                         ? 'bg-[#D9D9D9] text-[#0A0C10] shadow-sm font-medium'
                         : 'bg-transparent text-white hover:bg-white/5'
+                        ? 'bg-white/15 text-white border border-white/20 shadow-sm font-medium'
+                        : 'bg-transparent text-white/70 hover:text-white hover:bg-white/5'
                     }`}
                   >
                     <h4 className={`text-[15px] font-bold truncate leading-tight mb-1 ${isActive ? 'text-[#0A0C10]' : 'text-white'}`}>
+                    <h4 className="text-[15px] font-bold truncate leading-tight mb-1 text-white">
                       {note.title || extractSnippet(note.content) || 'Untitled'}
                     </h4>
                     <p className={`text-xs ${isActive ? 'text-neutral-600 font-semibold' : 'text-[#7D8590]'}`}>
+                    <p className={`text-xs ${isActive ? 'text-white/80 font-medium' : 'text-white/50'}`}>
                       {formatNoteDate(note.updatedAt)}
                     </p>
                   </button>
@@ -329,6 +333,7 @@ export const NotesModal: React.FC = () => {
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search..."
                     className="w-28 sm:w-48 h-8 bg-[#161820] border border-white/10 rounded-lg pl-7 sm:pl-8 pr-2 sm:pr-3 text-xs text-white placeholder-[#626B76] focus:outline-none focus:border-white/20 transition-all"
+                    className="w-28 sm:w-48 h-8 bg-white/5 border border-white/10 rounded-lg pl-7 sm:pl-8 pr-2 sm:pr-3 text-xs text-white placeholder-white/40 focus:outline-none focus:border-white/20 transition-all"
                   />
                 </div>
 
@@ -384,6 +389,7 @@ export const NotesModal: React.FC = () => {
                       }}
                       placeholder="tag name..."
                       className="w-24 h-6 bg-[#161820] border border-white/20 rounded-md px-2 text-[11px] text-white focus:outline-none"
+                      className="w-24 h-6 bg-white/5 border border-white/20 rounded-md px-2 text-[11px] text-white focus:outline-none"
                       autoFocus
                     />
                     <button
