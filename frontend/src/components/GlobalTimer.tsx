@@ -12,6 +12,8 @@ export function GlobalTimer() {
     setIsActive,
     totalDuration,
     setTotalDuration,
+    countdownDeadline,
+    setCountdownDeadline,
     setMode,
     selectedTag,
     selectedTaskId,
@@ -19,6 +21,7 @@ export function GlobalTimer() {
 
   const { settings } = useSettingsStore();
   const { addSession } = useHistoryStore();
+  const previousConfig = useRef({ mode, duration: 0 });
 
   // Audio ref for background sound
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -39,14 +42,18 @@ export function GlobalTimer() {
       stopwatch: 0,
     };
 
-    // If not active, update the logical duration for the current mode
-    // We don't want to reset timeLeft if it's running.
-    if (!isActive && timeLeft === totalDuration) {
-      const newDuration = durationMap[mode];
-      if (totalDuration !== newDuration) {
+    const newDuration = durationMap[mode];
+    const modeChanged = previousConfig.current.mode !== mode;
+    const settingsChanged = previousConfig.current.duration !== newDuration;
+
+    // Apply preferences on mode/settings changes, but preserve manual adjustments.
+    if (!isActive && (modeChanged || settingsChanged)) {
+      const wasUnmodified = timeLeft === previousConfig.current.duration && totalDuration === previousConfig.current.duration;
+      if (modeChanged || wasUnmodified) {
         setTotalDuration(newDuration);
       }
     }
+    previousConfig.current = { mode, duration: newDuration };
   }, [mode, settings, isActive, timeLeft, totalDuration, setTotalDuration]);
 
   // The Tick Mechanism
@@ -63,7 +70,8 @@ export function GlobalTimer() {
         }, 1000);
       } else {
         // Count DOWN: track remaining seconds to endTime
-        const endTime = Date.now() + useTimerStore.getState().timeLeft * 1000;
+        const endTime = countdownDeadline ?? Date.now() + useTimerStore.getState().timeLeft * 1000;
+        if (countdownDeadline === null) setCountdownDeadline(endTime);
         interval = setInterval(() => {
           const now = Date.now();
           const secondsRemaining = Math.ceil((endTime - now) / 1000);
@@ -78,7 +86,7 @@ export function GlobalTimer() {
     }
 
     return () => clearInterval(interval);
-  }, [isActive, mode]);
+  }, [isActive, mode, countdownDeadline, setCountdownDeadline]);
 
   // specific effect for completion
   useEffect(() => {

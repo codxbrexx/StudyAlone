@@ -129,4 +129,26 @@ describe('GlobalTimer', () => {
     // Stopwatch should not trigger completion at any time
     expect(mockAddSession).not.toHaveBeenCalled();
   });
+
+  it('preserves an idle manual duration instead of restoring the settings duration', () => {
+    const firstState = {
+      ...useTimerStore(),
+      isActive: false,
+      mode: 'pomodoro',
+      timeLeft: 1500,
+      totalDuration: 1500,
+    };
+    (useTimerStore as any).mockReturnValue(firstState);
+    const { rerender } = render(<GlobalTimer />);
+
+    vi.clearAllMocks();
+    (useTimerStore as any).mockReturnValue({
+      ...firstState,
+      timeLeft: 1800,
+      totalDuration: 1800,
+    });
+    rerender(<GlobalTimer />);
+
+    expect(mockSetTotalDuration).not.toHaveBeenCalled();
+  });
 });
