@@ -106,4 +106,27 @@ describe('GlobalTimer', () => {
     expect(mockAddSession).toHaveBeenCalled(); // Saves to history
     expect(toast.success).toHaveBeenCalledWith('Focus Session Complete!', expect.any(Object));
   });
+
+  it('ticks count-up when active in stopwatch mode', () => {
+    (useTimerStore as any).mockReturnValue({
+      ...useTimerStore(),
+      isActive: true,
+      mode: 'stopwatch',
+      timeLeft: 10,
+    });
+    (useTimerStore.getState as any).mockReturnValue({
+      timeLeft: 10,
+      setTimeLeft: mockSetTimeLeft,
+    });
+
+    render(<GlobalTimer />);
+
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+
+    expect(mockSetTimeLeft).toHaveBeenCalled();
+    // Stopwatch should not trigger completion at any time
+    expect(mockAddSession).not.toHaveBeenCalled();
+  });
 });

@@ -66,9 +66,9 @@ export function PomodoroTimer() {
 
   const status = isActive
     ? "running"
-    : timeLeft < totalDuration && timeLeft > 0
-      ? "paused"
-      : "idle";
+    : mode === "stopwatch"
+      ? (timeLeft > 0 ? "paused" : "idle")
+      : (timeLeft < totalDuration && timeLeft > 0 ? "paused" : "idle");
 
   const sessionStartTime = useRef<Date | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -76,6 +76,7 @@ export function PomodoroTimer() {
   // Sync duration from settings or override
   useEffect(() => {
     if (!isActive) {
+      if (mode === "stopwatch") return;
       if (overrideDuration !== null && mode === "pomodoro") {
         if (totalDuration !== overrideDuration) {
           useTimerStore.getState().setTotalDuration(overrideDuration);
@@ -93,11 +94,11 @@ export function PomodoroTimer() {
 
   const handleStart = useCallback(() => {
     if (!isActive) {
-      if (timeLeft === 0) resetTimer();
+      if (timeLeft === 0 && mode !== "stopwatch") resetTimer();
       setIsActive(true);
       if (!sessionStartTime.current) sessionStartTime.current = new Date();
     }
-  }, [isActive, timeLeft, resetTimer, setIsActive]);
+  }, [isActive, timeLeft, resetTimer, setIsActive, mode]);
 
   const handlePause = useCallback(() => {
     setIsActive(false);
@@ -168,7 +169,12 @@ export function PomodoroTimer() {
     return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
   };
 
-  const progress = ((totalDuration - timeLeft) / totalDuration) * 100;
+  const progress =
+    mode === "stopwatch"
+      ? ((timeLeft % 60) / 60) * 100
+      : totalDuration > 0
+        ? ((totalDuration - timeLeft) / totalDuration) * 100
+        : 0;
   const safeTasks = Array.isArray(tasks) ? tasks : [];
   const activeTasks = safeTasks.filter((t) => !t.isCompleted);
 

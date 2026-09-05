@@ -166,6 +166,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
       if (interval) clearInterval(interval);
     };
   }, [isActive, tick]);
+  // Note: Timer tick mechanism is centrally managed by GlobalTimer (mounted at root in App.tsx)
+
 
   // Format Time Numerals
   const minutes = Math.floor(timeLeft / 60);
