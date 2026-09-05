@@ -205,6 +205,7 @@ export const useTimerStore = create<TimerState>((set, get) => ({
   resetTimer: () =>
     set((state) => ({
       isActive: false,
+      countdownDeadline: null,
       timeLeft: state.mode === 'stopwatch' ? 0 : state.totalDuration,
     })),
 

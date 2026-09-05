@@ -65,14 +65,14 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 py-8 sm:py-12 overflow-y-auto">
       {/* Backdrop */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="fixed inset-0 bg-black/65 backdrop-blur-md"
       />
 
       {/* Modal */}
@@ -80,7 +80,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
-        className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-[#0c0d0e] border border-white/10 rounded-3xl shadow-2xl font-sans"
+        className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-[#0c0e14]/90 backdrop-blur-2xl border border-white/10 rounded-2xl sm:rounded-3xl shadow-2xl font-sans my-auto"
       >
         <button
           onClick={onClose}

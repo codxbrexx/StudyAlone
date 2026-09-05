@@ -91,7 +91,7 @@ export function FocusHeatmap({ variant = 'dark' }: FocusHeatmapProps) {
 
   if (isLoading) {
     return (
-      <Card className={isLight ? 'bg-white border border-slate-200/80 shadow-2xs order-last lg:col-span-3' : 'bg-[#0b0b0d] border border-white/10 shadow-2xl order-last lg:col-span-3'}>
+      <Card className={isLight ? 'bg-white border border-slate-200/80 shadow-2xs order-last lg:col-span-3' : 'bg-[#0c0e14]/90 backdrop-blur-2xl border border-white/10 shadow-2xl order-last lg:col-span-3'}>
         <CardContent className="h-48 flex items-center justify-center">
           <div className="flex flex-col gap-2 w-full max-w-md animate-pulse">
             <div className={`h-4 w-32 rounded mb-4 ${isLight ? 'bg-slate-200' : 'bg-white/10'}`} />
@@ -103,7 +103,7 @@ export function FocusHeatmap({ variant = 'dark' }: FocusHeatmapProps) {
   }
 
   return (
-    <Card className={isLight ? 'bg-white border border-slate-200/80 shadow-2xs order-last lg:col-span-3 font-sans text-slate-900' : 'bg-[#0b0b0d] border border-white/10 shadow-2xl order-last lg:col-span-3 font-sans text-white'}>
+    <Card className={isLight ? 'bg-white border border-slate-200/80 shadow-2xs order-last lg:col-span-3 font-sans text-slate-900' : 'bg-[#0c0e14]/90 backdrop-blur-2xl border border-white/10 shadow-2xl order-last lg:col-span-3 font-sans text-white'}>
       <CardHeader className={`p-4 sm:p-6 pb-4 border-b ${isLight ? 'border-slate-100' : 'border-white/10'}`}>
         <div className="flex items-center justify-between">
           <div>

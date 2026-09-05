@@ -91,6 +91,7 @@ export function PomodoroTimer() {
       }
     }
   }, [settings, mode, isActive, totalDuration, overrideDuration]);
+  // Audio element reference for timer alerts
 
   const handleStart = useCallback(() => {
     if (!isActive) {
@@ -245,7 +246,7 @@ export function PomodoroTimer() {
           {mode === "pomodoro" && (
             <div className="w-full">
               <AdaptiveTimerSuggestion
-                onApply={(focus) => setOverrideDuration(focus * 60)}
+                onApply={(focus) => useTimerStore.getState().setTotalDuration(focus * 60)}
               />
             </div>
           )}

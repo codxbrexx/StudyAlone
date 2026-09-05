@@ -73,8 +73,9 @@ export function GlobalTimer() {
         const endTime = countdownDeadline ?? Date.now() + useTimerStore.getState().timeLeft * 1000;
         if (countdownDeadline === null) setCountdownDeadline(endTime);
         interval = setInterval(() => {
+          const targetDeadline = useTimerStore.getState().countdownDeadline ?? endTime;
           const now = Date.now();
-          const secondsRemaining = Math.ceil((endTime - now) / 1000);
+          const secondsRemaining = Math.ceil((targetDeadline - now) / 1000);
           const { setTimeLeft } = useTimerStore.getState();
           if (secondsRemaining <= 0) {
             setTimeLeft(0);

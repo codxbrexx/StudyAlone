@@ -20,6 +20,7 @@ import {
   LogOut,
   LogIn,
   Pause,
+  Globe,
 } from 'lucide-react';
 import { useHistoryStore } from '@/store/useHistoryStore';
 import { useTaskStore } from '@/store/useTaskStore';
@@ -151,7 +152,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
               <div className="space-y-6">
             {/* Overview Metric UI Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <Card className="bg-[#141619] border-white/10 text-white rounded-2xl">
+              <Card className="bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl">
                 <CardContent className="p-4 space-y-2">
                   <div className="flex items-center justify-between text-white/50">
                     <span className="text-[11px] font-bold uppercase tracking-wider">Today's Focus</span>
@@ -165,7 +166,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                 </CardContent>
               </Card>
 
-              <Card className="bg-[#141619] border-white/10 text-white rounded-2xl">
+              <Card className="bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl">
                 <CardContent className="p-4 space-y-2">
                   <div className="flex items-center justify-between text-white/50">
                     <span className="text-[11px] font-bold uppercase tracking-wider">Time Focused</span>
@@ -179,7 +180,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                 </CardContent>
               </Card>
 
-              <Card className="bg-[#141619] border-white/10 text-white rounded-2xl">
+              <Card className="bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl">
                 <CardContent className="p-4 space-y-2">
                   <div className="flex items-center justify-between text-white/50">
                     <span className="text-[11px] font-bold uppercase tracking-wider">Current Streak</span>
@@ -193,7 +194,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                 </CardContent>
               </Card>
 
-              <Card className="bg-[#141619] border-white/10 text-white rounded-2xl">
+              <Card className="bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl">
                 <CardContent className="p-4 space-y-2">
                   <div className="flex items-center justify-between text-white/50">
                     <span className="text-[11px] font-bold uppercase tracking-wider">Tasks Completed</span>
@@ -209,7 +210,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
             </div>
 
             {/* Consistency Heatmap UI Card */}
-            <Card className="bg-[#141619] border-white/10 text-white rounded-2xl">
+            <Card className="bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl">
               <CardHeader className="p-5 pb-2">
                 <div className="flex items-center justify-between">
                   <div>
@@ -275,46 +276,121 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
               </CardContent>
             </Card>
 
-            {/* Daily Bar Chart UI Card */}
-            <Card className="bg-[#141619] border-white/10 text-white rounded-2xl">
-              <CardContent className="p-5 space-y-3">
-                <div className="flex items-center justify-between text-xs text-white">
-                  <div className="flex items-center gap-2">
-                    <button className="p-1 rounded hover:bg-white/10 text-white/70">
-                      <ChevronLeft className="w-4 h-4" />
-                    </button>
-                    <span className="font-semibold">Aug 28</span>
-                    <button className="p-1 rounded hover:bg-white/10 text-white/70">
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                  <div>
-                    <span className="text-white/60">Total Time: </span>
-                    <span className="font-bold">0h 1m</span>
-                  </div>
-                </div>
+            {(() => {
+              const selectedDateStr = selectedDate.toLocaleDateString('en-CA');
+              const selectedDaySessions = historySessions.filter(
+                (s) => new Date(s.startTime).toLocaleDateString('en-CA') === selectedDateStr
+              );
+              const selectedDayTotalMins = selectedDaySessions.reduce((acc, s) => acc + (s.duration || 0), 0);
+              const dayHours = Math.floor(selectedDayTotalMins / 60);
+              const dayMins = selectedDayTotalMins % 60;
+              const hourlyMinutes = Array.from({ length: 24 }, (_, hour) => {
+                return selectedDaySessions.reduce((acc, s) => {
+                  const sHour = new Date(s.startTime).getHours();
+                  return sHour === hour ? acc + (s.duration || 0) : acc;
+                }, 0);
+              });
+              const maxHourMins = Math.max(...hourlyMinutes, 75);
 
-                <div className="flex gap-3">
-                  <div className="flex flex-col justify-between text-[10px] text-white/40 text-right py-1 shrink-0 w-6 font-mono">
-                    <span>1m</span>
-                    <span>75m</span>
-                  </div>
-                  <div className="flex-1 space-y-1">
-                    <div className="h-28 flex items-end justify-end gap-2 pt-6 border-b border-white/10 px-4">
-                      <div className="w-5 bg-purple-500 rounded-t h-[60%]" title="1m focus" />
-                    </div>
-                    <div className="flex justify-between text-[10px] text-white/40 px-1 font-mono">
-                      <span>12AM</span>
-                      <span>4AM</span>
-                      <span>8AM</span>
-                      <span>12PM</span>
-                      <span>4PM</span>
-                      <span>8PM</span>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+              return (
+                <>
+                  <Card className="bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl">
+                    <CardContent className="p-5 space-y-4">
+                      <div className="flex items-center justify-between text-xs text-white">
+                        <div className="flex items-center gap-2">
+                          <button
+                            onClick={handlePrevDay}
+                            className="p-1 rounded hover:bg-white/10 text-white/70 transition-colors cursor-pointer"
+                          >
+                            <ChevronLeft className="w-4 h-4" />
+                          </button>
+                          <span className="font-semibold">
+                            {selectedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                          </span>
+                          <button
+                            onClick={handleNextDay}
+                            className="p-1 rounded hover:bg-white/10 text-white/70 transition-colors cursor-pointer"
+                          >
+                            <ChevronRight className="w-4 h-4" />
+                          </button>
+                        </div>
+                        <div>
+                          <span className="text-white/60">Total Time: </span>
+                          <span className="font-bold">{dayHours}h {dayMins}m</span>
+                        </div>
+                      </div>
+
+                      <div className="flex gap-3 items-end">
+                        <div className="flex flex-col justify-between text-[10px] text-white/40 text-right py-1 shrink-0 w-8 font-mono h-28">
+                          <span>{maxHourMins}m</span>
+                          <span>{Math.round(maxHourMins / 2)}m</span>
+                          <span>0m</span>
+                        </div>
+                        <div className="flex-1 space-y-1.5">
+                          <div className="h-28 flex items-end justify-between gap-1 pt-4 border-b border-white/10 px-1">
+                            {hourlyMinutes.map((mins, h) => {
+                              const heightPct = mins > 0 ? Math.max((mins / maxHourMins) * 100, 10) : 0;
+                              return (
+                                <div
+                                  key={h}
+                                  className="flex-1 flex flex-col justify-end items-center group relative h-full"
+                                >
+                                  <div
+                                    style={{ height: `${heightPct}%` }}
+                                    className={`w-full max-w-[12px] rounded-t transition-all ${
+                                      mins > 0
+                                        ? 'bg-emerald-500 group-hover:bg-emerald-400'
+                                        : 'bg-white/5 hover:bg-white/10 h-1'
+                                    }`}
+                                  />
+                                  {/* Tooltip */}
+                                  <div className="absolute -top-7 left-1/2 -translate-x-1/2 hidden group-hover:block bg-black/90 text-white text-[9px] px-1.5 py-0.5 rounded border border-white/20 whitespace-nowrap z-20 font-mono">
+                                    {h}:00 - {mins}m
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                          <div className="flex justify-between text-[10px] text-white/40 px-1 font-mono">
+                            <span>12AM</span>
+                            <span>4AM</span>
+                            <span>8AM</span>
+                            <span>12PM</span>
+                            <span>4PM</span>
+                            <span>8PM</span>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Track Your Digital Habits Extension Promo Card */}
+                  <Card className="bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl p-5">
+                    <CardContent className="p-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="flex items-start sm:items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0">
+                          <Globe className="w-5 h-5 text-purple-400" />
+                        </div>
+                        <div className="space-y-0.5">
+                          <h4 className="text-sm font-bold text-white">Track Your Digital Habits</h4>
+                          <p className="text-xs text-white/50">
+                            Automatically track browser tab & focus habits with the Deep Focus Chrome extension.
+                          </p>
+                        </div>
+                      </div>
+                      <a
+                        href="https://chromewebstore.google.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="bg-white hover:bg-neutral-200 text-black text-xs font-bold px-4 py-2 rounded-xl transition-all shadow-md shrink-0 text-center cursor-pointer"
+                      >
+                        Install Extension
+                      </a>
+                    </CardContent>
+                  </Card>
+                </>
+              );
+            })()}
               </div>
             )}
 
@@ -353,7 +429,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                       <div className="absolute -left-[31px] top-4 w-2.5 h-2.5 rounded-full bg-white border-2 border-[#0b0b0d]" />
                       <span className="text-xs text-white/50 pt-3 font-mono shrink-0">{timeStr}</span>
 
-                      <Card className="flex-1 bg-[#141619] border-white/10 text-white rounded-2xl">
+                      <Card className="flex-1 bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl">
                         <CardContent className="p-4 space-y-2">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
@@ -429,7 +505,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
             {mainTab === 'clockin' && (
               <div className="space-y-6">
             {/* Top Date Bar */}
-            <div className="bg-[#141619] border border-white/10 rounded-2xl p-3 flex items-center justify-between">
+            <div className="bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-2xl p-3 flex items-center justify-between">
               <button
                 onClick={handlePrevDay}
                 className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/70 transition-colors cursor-pointer"
@@ -460,7 +536,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
             {/* Main Grid Top Row */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
               {/* Left Box: Stopwatch & Controls (2 Cols) */}
-              <Card className="lg:col-span-2 bg-[#141619] border-white/10 text-white rounded-2xl p-6 flex flex-col justify-between space-y-6">
+              <Card className="lg:col-span-2 bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl p-6 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
                   <div className="flex items-center gap-2">
                     <span className={`w-2.5 h-2.5 rounded-full ${isClockedIn ? 'bg-emerald-400 animate-pulse' : 'bg-rose-500'}`} />
@@ -520,7 +596,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
               </Card>
 
               {/* Right Box: Daily Work Pulse (1 Col) */}
-              <Card className="bg-[#141619] border-white/10 text-white rounded-2xl p-6 flex flex-col justify-between space-y-6">
+              <Card className="bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl p-6 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 text-white/70">
                     <Clock className="w-4 h-4 text-purple-400" />
@@ -559,7 +635,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
             {/* Middle Grid Row */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Arrival / Departure / Productive Time */}
-              <Card className="bg-[#141619] border-white/10 text-white rounded-2xl p-6 space-y-5">
+              <Card className="bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl p-6 space-y-5">
                 <div className="space-y-1">
                   <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">
                     ARRIVAL TIME
@@ -591,7 +667,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
               </Card>
 
               {/* Working Hours Timeline */}
-              <Card className="bg-[#141619] border-white/10 text-white rounded-2xl p-6 space-y-4">
+              <Card className="bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl p-6 space-y-4">
                 <CardTitle className="text-xs font-bold text-white">
                   Working Hours Timeline
                 </CardTitle>
@@ -603,7 +679,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
 
             {/* Bottom 3 Metric Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Card className="bg-[#141619] border-white/10 text-white rounded-2xl p-5">
+              <Card className="bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl p-5">
                 <CardContent className="p-0 flex items-center justify-between">
                   <div className="space-y-1">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">
@@ -618,7 +694,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                 </CardContent>
               </Card>
 
-              <Card className="bg-[#141619] border-white/10 text-white rounded-2xl p-5">
+              <Card className="bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl p-5">
                 <CardContent className="p-0 flex items-center justify-between">
                   <div className="space-y-1">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">
@@ -635,7 +711,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                 </CardContent>
               </Card>
 
-              <Card className="bg-[#141619] border-white/10 text-white rounded-2xl p-5">
+              <Card className="bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl p-5">
                 <CardContent className="p-0 flex items-center justify-between">
                   <div className="space-y-1">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">

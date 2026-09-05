@@ -1,8 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { NavLink } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { X, type LucideIcon } from 'lucide-react';
-import { useNoteStore } from '@/store/useNoteStore';
+import { type LucideIcon } from 'lucide-react';
 
 interface SidebarItemProps {
   item: {
@@ -15,21 +14,13 @@ interface SidebarItemProps {
 }
 
 export const SidebarItem = ({ item, isOpen, onClick }: SidebarItemProps) => {
-  const isNotesItem = item.path === '/notes';
-  const isNotesModalOpen = useNoteStore((s) => s.isNotesModalOpen);
-  const setIsNotesModalOpen = useNoteStore((s) => s.setIsNotesModalOpen);
-
-  const Icon = (isNotesItem && isNotesModalOpen) ? X : item.icon;
+  const Icon = item.icon;
 
   return (
     <NavLink
       to={item.path}
       end={item.path === '/'}
       onClick={(e) => {
-        if (isNotesItem) {
-          e.preventDefault();
-          setIsNotesModalOpen(!isNotesModalOpen);
-        }
         e.stopPropagation();
         onClick?.();
       }}

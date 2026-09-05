@@ -165,7 +165,7 @@ export const ScenePickerModal: React.FC<ScenePickerModalProps> = ({
                         alt={scene.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end justify-between p-3">
+                      <div className="absolute inset-0 bg-black/50 flex items-end justify-between p-3">
                         <span className="text-xs font-semibold text-white">{scene.title}</span>
                         {scene.type === 'motion' && (
                           <div className="p-1 rounded-full bg-black/40 text-white/90 backdrop-blur-xs">

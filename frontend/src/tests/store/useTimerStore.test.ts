@@ -25,4 +25,21 @@ describe('useTimerStore manual countdown adjustments', () => {
 
     expect(useTimerStore.getState().timeLeft).toBe(0);
   });
+
+  it('allows unbounded increases past 25 minutes when paused/idle', () => {
+    useTimerStore.setState({
+      mode: 'pomodoro',
+      timeLeft: 1500, // 25m
+      totalDuration: 1500,
+      isActive: false,
+      countdownDeadline: null,
+    } as any);
+
+    // Increase by 10 minutes (+600s) twice
+    useTimerStore.getState().addTime(600);
+    useTimerStore.getState().addTime(600);
+
+    expect(useTimerStore.getState().timeLeft).toBe(2700); // 45m
+    expect(useTimerStore.getState().totalDuration).toBe(2700);
+  });
 });

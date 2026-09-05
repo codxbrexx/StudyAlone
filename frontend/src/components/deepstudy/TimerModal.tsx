@@ -144,17 +144,17 @@ export const TimerModal: React.FC<TimerModalProps> = ({
   return (
     <ModalShell isOpen={isOpen} onClose={onClose} maxWidth="max-w-[420px]" title="">
       <div className="space-y-5 pt-1 font-sans text-white select-none">
-        <div className="bg-[#181a1d] p-1 rounded-xl flex items-center justify-between border border-white/10">
+        <div className="bg-white/[0.05] p-1 rounded-xl flex items-center justify-between border border-white/10">
           <button
             onClick={() => setTimerMode('timer')}
-            className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${!isStopwatchMode ? 'bg-[#2f3238] text-white font-bold shadow-md' : 'text-white/60 hover:text-white'}`}
+            className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${!isStopwatchMode ? 'bg-white/15 text-white font-bold shadow-md' : 'text-white/60 hover:text-white'}`}
           >
             <Timer className="w-3.5 h-3.5" />
             <span>Focus Timer</span>
           </button>
           <button
             onClick={() => setTimerMode('stopwatch')}
-            className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${isStopwatchMode ? 'bg-[#2f3238] text-white font-bold shadow-md' : 'text-white/60 hover:text-white'}`}
+            className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${isStopwatchMode ? 'bg-white/15 text-white font-bold shadow-md' : 'text-white/60 hover:text-white'}`}
           >
             <Clock className="w-3.5 h-3.5" />
             <span>Stopwatch</span>
@@ -163,7 +163,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
 
         {isStopwatchMode ? (
           <div className="flex flex-col items-center justify-center py-6 text-center space-y-3 animate-fade-in">
-            <div className="w-14 h-14 rounded-full bg-[#23262b] border border-white/10 flex items-center justify-center text-white/90 shadow-inner">
+            <div className="w-14 h-14 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-white/90 shadow-inner">
               <Clock className="w-7 h-7 text-white" />
             </div>
             <div className="space-y-1">
@@ -177,7 +177,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
             <div className="relative">
               <button
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="flex items-center gap-2 bg-[#1a1c20] hover:bg-[#22252b] border border-white/20 px-3.5 py-2 rounded-xl text-xs font-medium text-white transition-all cursor-pointer min-w-[250px] justify-between shadow-md"
+                className="flex items-center gap-2 bg-white/[0.06] hover:bg-white/10 border border-white/15 px-3.5 py-2 rounded-xl text-xs font-medium text-white transition-all cursor-pointer min-w-[250px] justify-between shadow-md"
               >
                 <span className="truncate">
                   {selectedPreset.name}{' '}
@@ -188,7 +188,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
                 {isDropdownOpen ? <ChevronUp className="w-3.5 h-3.5 text-white/70" /> : <ChevronDown className="w-3.5 h-3.5 text-white/70" />}
               </button>
               {isDropdownOpen && (
-                <div className="absolute top-11 right-0 w-[270px] bg-[#121417] border border-white/20 rounded-2xl py-2 shadow-2xl z-50 text-xs space-y-1 overflow-hidden">
+                <div className="absolute top-11 right-0 w-[270px] bg-[#0c0e14]/95 backdrop-blur-2xl border border-white/20 rounded-2xl py-2 shadow-2xl z-50 text-xs space-y-1 overflow-hidden">
                   {presets.map((preset) => (
                     <div
                       key={preset.id}
