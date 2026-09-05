@@ -32,8 +32,6 @@ export const JoinRoomInvitation: React.FC<JoinRoomInvitationProps> = ({
   const roomTitle = room?.name || 'Deep Focus Session';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-md select-none font-sans animate-in fade-in duration-200">
-      <div className="w-full max-w-[520px] bg-[#0c0e14]/90 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-8 text-white relative space-y-6">
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-transparent select-none font-sans animate-in fade-in duration-200">
       <div className="w-full max-w-[520px] bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-8 text-white relative space-y-6">
         {/* Header */}

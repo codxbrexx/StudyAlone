@@ -41,7 +41,6 @@ export const FocusTogetherTable: React.FC<FocusTogetherTableProps> = ({
   });
 
   return (
-    <div className="w-full max-w-5xl mx-auto bg-[#0d0f12]/80 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden font-sans text-white p-6 sm:p-8 space-y-6">
     <div className="w-full max-w-5xl mx-auto bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl overflow-hidden font-sans text-white p-6 sm:p-8 space-y-6">
       {/* Header */}
       <div className="flex items-start justify-between gap-4">

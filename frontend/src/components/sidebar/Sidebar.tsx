@@ -11,7 +11,6 @@ import {
   Trophy,
   User,
   Settings as SettingsIcon,
-  StickyNote,
   ListTodo,
   FileText,
 } from 'lucide-react';
@@ -31,7 +30,6 @@ interface SidebarProps {
 
 const MENU_ITEMS = [
   { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { path: '/tasks', label: 'Tasks', icon: StickyNote },
   { path: '/tasks', label: 'Tasks', icon: ListTodo },
   { path: '/rooms', label: 'Focus Rooms', icon: Users },
   { path: '/leaderboard', label: 'Leaderboards', icon: Trophy },

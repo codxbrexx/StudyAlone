@@ -198,14 +198,12 @@ export const NotesModal: React.FC = () => {
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-        {/* Backdrop */}
         {/* Backdrop (clean transparent, no dark shade) */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={() => setIsNotesModalOpen(false)}
-          className="absolute inset-0 bg-black/65 backdrop-blur-md"
           className="absolute inset-0 bg-transparent"
         />
 
@@ -215,12 +213,10 @@ export const NotesModal: React.FC = () => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 12 }}
           transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-          className="relative w-full max-w-3xl h-[600px] max-h-[92vh] sm:max-h-[88vh] bg-[#0c0e14]/90 backdrop-blur-2xl rounded-2xl sm:rounded-[24px] border border-white/10 shadow-2xl overflow-hidden flex font-sans my-auto"
           className="relative w-full max-w-3xl h-[600px] max-h-[92vh] sm:max-h-[88vh] bg-[#0c0e14]/35 backdrop-blur-2xl rounded-2xl sm:rounded-[24px] border border-white/20 shadow-2xl overflow-hidden flex font-sans my-auto"
           style={{ maxWidth: '48rem' }}
         >
           {/* ── LEFT PANEL (NOTES LIST) ────────────────────────────────────── */}
-          <aside className={`w-full sm:w-[260px] shrink-0 border-r border-white/10 bg-[#05060A]/70 flex flex-col p-4 ${mobileView === 'editor' ? 'hidden sm:flex' : 'flex'}`}>
           <aside className={`w-full sm:w-[260px] shrink-0 border-r border-white/10 bg-black/20 flex flex-col p-4 ${mobileView === 'editor' ? 'hidden sm:flex' : 'flex'}`}>
             {/* Header Title & Actions */}
             <div className="flex flex-col gap-3 mb-4 px-2">
@@ -280,17 +276,13 @@ export const NotesModal: React.FC = () => {
                     onClick={() => handleSelectNote(note._id)}
                     className={`w-full text-left p-3.5 rounded-xl transition-all ${
                       isActive
-                        ? 'bg-[#D9D9D9] text-[#0A0C10] shadow-sm font-medium'
-                        : 'bg-transparent text-white hover:bg-white/5'
                         ? 'bg-white/15 text-white border border-white/20 shadow-sm font-medium'
                         : 'bg-transparent text-white/70 hover:text-white hover:bg-white/5'
                     }`}
                   >
-                    <h4 className={`text-[15px] font-bold truncate leading-tight mb-1 ${isActive ? 'text-[#0A0C10]' : 'text-white'}`}>
                     <h4 className="text-[15px] font-bold truncate leading-tight mb-1 text-white">
                       {note.title || extractSnippet(note.content) || 'Untitled'}
                     </h4>
-                    <p className={`text-xs ${isActive ? 'text-neutral-600 font-semibold' : 'text-[#7D8590]'}`}>
                     <p className={`text-xs ${isActive ? 'text-white/80 font-medium' : 'text-white/50'}`}>
                       {formatNoteDate(note.updatedAt)}
                     </p>
@@ -332,7 +324,6 @@ export const NotesModal: React.FC = () => {
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search..."
-                    className="w-28 sm:w-48 h-8 bg-[#161820] border border-white/10 rounded-lg pl-7 sm:pl-8 pr-2 sm:pr-3 text-xs text-white placeholder-[#626B76] focus:outline-none focus:border-white/20 transition-all"
                     className="w-28 sm:w-48 h-8 bg-white/5 border border-white/10 rounded-lg pl-7 sm:pl-8 pr-2 sm:pr-3 text-xs text-white placeholder-white/40 focus:outline-none focus:border-white/20 transition-all"
                   />
                 </div>
@@ -388,7 +379,6 @@ export const NotesModal: React.FC = () => {
                         if (e.key === 'Escape') setIsAddingTag(false);
                       }}
                       placeholder="tag name..."
-                      className="w-24 h-6 bg-[#161820] border border-white/20 rounded-md px-2 text-[11px] text-white focus:outline-none"
                       className="w-24 h-6 bg-white/5 border border-white/20 rounded-md px-2 text-[11px] text-white focus:outline-none"
                       autoFocus
                     />

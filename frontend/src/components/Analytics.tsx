@@ -102,7 +102,6 @@ export function Analytics() {
   const longestStreak = getLongestStreak();
 
   const fallback = (
-    <div className="h-[300px] flex items-center justify-center bg-[#0c0e14]/90 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl">
     <div className="h-[300px] flex items-center justify-center bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl">
       <LoadingSpinner />
     </div>
@@ -116,7 +115,6 @@ export function Analytics() {
       className="max-w-7xl mx-auto space-y-6 pt-4 sm:pt-6 p-4 md:p-6 pb-24 font-sans text-white"
     >
       {/* Hero Banner */}
-      <div className="bg-[#0c0e14]/90 backdrop-blur-2xl border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
       <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-semibold">
