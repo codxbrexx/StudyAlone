@@ -2,6 +2,9 @@ import { useEffect, useRef } from 'react';
 import { Trophy, Flame, Crown, Award, Globe, Laptop, Stethoscope, TrendingUp, Star, Clock, Lock, ArrowUpRight, ArrowDownRight, Minus, Target } from 'lucide-react';
 import { useLeaderboardStore } from '@/store/useLeaderboardStore';
 import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
+import { LevelBadge } from '@/components/gamification/LevelBadge';
+import { ProfileFrame } from '@/components/gamification/ProfileFrame';
+import { getLevelFromXP, getLevelDef } from '@/utils/levelUtils';
 
 const STREAMS = [
   { id: 'global', label: 'Global', icon: Globe },
@@ -291,31 +294,56 @@ export function LeaderboardPage() {
 
                     {/* Student Avatar + Name + Badges */}
                     <td className="py-3 px-2 sm:px-5">
-                      <div className="flex items-center gap-2 sm:gap-3">
-                        <img
-                          src={row.picture}
-                          alt={row.name}
-                          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-white/10"
-                        />
-                        <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                          <span className="font-bold text-white text-xs">
-                            {row.name}
-                          </span>
+                      {(() => {
+                        const userLevel = (row as any).level || getLevelFromXP(row.xp || 0).level;
+                        const levelDef = getLevelDef(userLevel);
+                        const frameId =
+                          row.rank === 1
+                            ? 'vanguard_crown'
+                            : row.rank === 2
+                            ? 'elite_aura'
+                            : row.rank === 3
+                            ? 'streak_halo'
+                            : userLevel >= 5
+                            ? 'starter'
+                            : 'default';
 
-                          {row.isYou && (
-                            <span className="bg-white/10 text-white text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full border border-white/10">
-                              You
-                            </span>
-                          )}
+                        return (
+                          <div className="flex items-center gap-2 sm:gap-3">
+                            <ProfileFrame frameId={frameId} className="w-7 h-7 sm:w-8 sm:h-8 shrink-0">
+                              <img
+                                src={row.picture}
+                                alt={row.name}
+                                className="w-full h-full object-cover"
+                              />
+                            </ProfileFrame>
+                            <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                              <span
+                                className="font-bold text-xs transition-colors"
+                                style={{ color: levelDef.accentHex }}
+                                title={`Level ${levelDef.level} ${levelDef.title}`}
+                              >
+                                {row.name}
+                              </span>
 
-                          {row.isHost && (
-                            <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full flex items-center gap-1">
-                              <Crown className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-300 fill-amber-300" />
-                              Host
-                            </span>
-                          )}
-                        </div>
-                      </div>
+                              <LevelBadge level={userLevel} size="xs" />
+
+                              {row.isYou && (
+                                <span className="bg-white/10 text-white text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full border border-white/10">
+                                  You
+                                </span>
+                              )}
+
+                              {row.isHost && (
+                                <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full flex items-center gap-1">
+                                  <Crown className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-300 fill-amber-300" />
+                                  Host
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })()}
                     </td>
 
                     {/* Stream Pill */}

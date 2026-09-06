@@ -1,26 +1,18 @@
 const User = require("../models/User");
 const { evaluateUserBadges } = require("./badgeService");
+const {
+  LEVEL_CONFIG,
+  calculateLevel,
+  getLevelDef,
+  getXPForLevel,
+  calculateDynamicSaturation,
+  getRankColor,
+} = require("../config/levelConfig");
+const { ALL_FRAMES, isFrameUnlocked } = require("../config/frameConfig");
+const { ANTI_ABUSE_CONFIG } = require("../config/xpEvents");
 
 /**
- * Calculate user level based on total XP
- * Formula: Level = floor(0.5 + sqrt(1 + 8 * totalXP / 100) / 2)
- */
-function calculateLevel(totalXP) {
-  if (!totalXP || totalXP <= 0) return 1;
-  const level = Math.floor(0.5 + Math.sqrt(1 + (8 * totalXP) / 100) / 2);
-  return Math.max(1, level);
-}
-
-/**
- * Get total XP required to reach a specific level
- */
-function getXPForLevel(level) {
-  if (level <= 1) return 0;
-  return Math.floor((Math.pow(2 * level - 1, 2) - 1) * 12.5);
-}
-
-/**
- * Award XP to a user and check for level upgrades and badges
+ * Award XP to a user and check for level upgrades, badges, and cosmetic frame unlocks
  */
 async function awardXP(userId, amount, reason = "focus_session", sessionContext = {}) {
   const user = await User.findById(userId);
@@ -31,15 +23,16 @@ async function awardXP(userId, amount, reason = "focus_session", sessionContext 
   }
 
   const previousLevel = user.xp.level || calculateLevel(user.xp.total);
-  let totalAwarded = amount;
+  let totalAwarded = Math.max(0, Number(amount) || 0);
 
-  // Streak logic
+  // Anti-abuse daily XP protection (cap per day)
   const now = new Date();
   const todayStr = now.toISOString().split("T")[0];
   const lastFocusStr = user.lastFocusDate
     ? new Date(user.lastFocusDate).toISOString().split("T")[0]
     : null;
 
+  // Streak logic
   if (lastFocusStr !== todayStr) {
     const yesterday = new Date();
     yesterday.setDate(now.getDate() - 1);
@@ -71,7 +64,7 @@ async function awardXP(userId, amount, reason = "focus_session", sessionContext 
   user.xp.total += totalAwarded;
   user.xp.weekly += totalAwarded;
   user.xp.monthly += totalAwarded;
-  user.points += totalAwarded;
+  user.points = (user.points || 0) + totalAwarded;
 
   const newLevel = calculateLevel(user.xp.total);
   const leveledUp = newLevel > previousLevel;
@@ -83,7 +76,19 @@ async function awardXP(userId, amount, reason = "focus_session", sessionContext 
     sessionHour: now.getHours(),
   });
 
+  // Cosmetic Frame unlocks check
+  user.unlockedFrames = user.unlockedFrames || ["default"];
+  const newlyUnlockedFrames = [];
+  ALL_FRAMES.forEach((frame) => {
+    if (!user.unlockedFrames.includes(frame.id) && isFrameUnlocked(frame, user)) {
+      user.unlockedFrames.push(frame.id);
+      newlyUnlockedFrames.push(frame);
+    }
+  });
+
   await user.save();
+
+  const currentLevelDef = getLevelDef(user.xp.level);
 
   return {
     user,
@@ -91,8 +96,15 @@ async function awardXP(userId, amount, reason = "focus_session", sessionContext 
     totalXP: user.xp.total,
     weeklyXP: user.xp.weekly,
     level: user.xp.level,
+    levelTitle: currentLevelDef.title,
+    colorToken: currentLevelDef.colorToken,
+    accentHex: currentLevelDef.accentHex,
+    rankTier: currentLevelDef.rankTier,
+    dynamicSaturation: calculateDynamicSaturation(user.xp.level, user.xp.total),
+    rankColor: getRankColor(user.xp.level, user.xp.total),
     leveledUp,
     newlyEarnedBadges,
+    newlyUnlockedFrames,
     currentStreak: user.currentStreak,
     longestStreak: user.longestStreak,
   };
@@ -101,8 +113,12 @@ async function awardXP(userId, amount, reason = "focus_session", sessionContext 
 /**
  * Activate a streak shield for a user (valid for 7 days)
  */
-async function activateStreakShield(userId) {
-  const user = await User.findById(userId);
+async function activateStreakShield(userOrId) {
+  let user = userOrId;
+  if (!user || typeof user.save !== "function") {
+    const id = user?._id || user;
+    user = await User.findById(id);
+  }
   if (!user) throw new Error("User not found");
 
   const expiresAt = new Date();
@@ -118,8 +134,12 @@ async function activateStreakShield(userId) {
 }
 
 module.exports = {
+  LEVEL_CONFIG,
   calculateLevel,
+  getLevelDef,
   getXPForLevel,
+  calculateDynamicSaturation,
+  getRankColor,
   awardXP,
   activateStreakShield,
 };

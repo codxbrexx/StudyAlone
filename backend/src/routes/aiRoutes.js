@@ -2,6 +2,7 @@ const express = require("express");
 const multer = require("multer");
 const { protect } = require("../middleware/authMiddleware");
 const { apiLimiter } = require("../middleware/rateLimitMiddleware");
+const { requireEntitlement } = require("../middleware/entitlementMiddleware");
 const {
   getAnalyticsSummary,
   getInsights,
@@ -29,6 +30,7 @@ router.get("/insights", protect, apiLimiter, getInsights);
 router.get("/weekly-digest", protect, apiLimiter, getWeeklyDigest);
 router.get("/study-plan", protect, apiLimiter, getStudyPlan);
 router.post("/study-plan", protect, apiLimiter, regenerateStudyPlan);
+router.post("/study-plan", protect, apiLimiter, requireEntitlement("ai.schedule"), regenerateStudyPlan);
 router.get("/recommendations", protect, apiLimiter, getRecommendationsHandler);
 router.get("/adaptive-timer", protect, apiLimiter, getAdaptiveTimer);
 
@@ -38,6 +40,7 @@ router.get("/documents", protect, apiLimiter, getDocuments);
 router.post("/rag/query", protect, apiLimiter, queryRag);
 router.post("/rag/quiz", protect, apiLimiter, getQuiz);
 router.post("/chat", protect, apiLimiter, studyChat);
+router.post("/chat", protect, apiLimiter, requireEntitlement("ai.task_breakdown"), studyChat);
 
 module.exports = router;
 

@@ -58,6 +58,9 @@ const SpotifyCallback = lazy(() =>
 const NotesPage = lazy(() =>
   import('@/pages/NotesPage').then((m) => ({ default: m.NotesPage }))
 );
+const ProgressionPage = lazy(() =>
+  import('@/pages/ProgressionPage').then((m) => ({ default: m.ProgressionPage }))
+);
 
 // Admin Control Panel
 const AdminShell = lazy(() =>
@@ -124,6 +127,8 @@ export const AppRoutes: React.FC = () => {
             <Route path="/calendar" element={<Calendar />} />
             <Route path="/study" element={<StudyPage />} />
             <Route path="/notes" element={<NotesPage />} />
+            <Route path="/progression" element={<ProgressionPage />} />
+            <Route path="/achievements" element={<ProgressionPage />} />
             <Route path="/callback" element={<SpotifyCallback />} />
 
             {/* DEEPSTUDY CANVAS INTEGRATED MODAL REDIRECTS (Unified Dashboard Experience) */}

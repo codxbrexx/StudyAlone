@@ -80,6 +80,29 @@ const userSchema = mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    subscription: {
+      plan: {
+        type: String,
+        enum: ["free", "plus", "pro", "lifetime"],
+        default: "free",
+      },
+      status: {
+        type: String,
+        enum: ["active", "trialing", "past_due", "canceled", "expired"],
+        default: "active",
+      },
+      provider: { type: String, default: null },
+      providerCustomerId: { type: String, default: null },
+      providerSubId: { type: String, default: null },
+      currentPeriodStart: { type: Date, default: null },
+      currentPeriodEnd: { type: Date, default: null },
+      cancelAtPeriodEnd: { type: Boolean, default: false },
+    },
+    equippedFrame: {
+      type: String,
+      default: "default",
+    },
+    unlockedFrames: [{ type: String }],
     role: {
       type: String,
       enum: ["user", "admin"],

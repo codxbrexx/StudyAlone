@@ -3,16 +3,43 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Check, Sparkles, Zap, ShieldCheck, ArrowRight, X, ArrowLeft, Star, Infinity as InfinityIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { CLOUDINARY_ASSETS } from '../constants/cloudinaryAssets';
+import { useAuth } from '@/context/AuthContext';
+import api from '@/services/api';
 
 export function Plans() {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('yearly');
+  const [isUpgrading, setIsUpgrading] = useState(false);
   const navigate = useNavigate();
+  const { user, isAuthenticated, refreshUser } = useAuth();
 
-  const handleSelectPlan = (planName: string) => {
-    toast.success(`Selected ${planName} Plan!`, {
-      description: 'Please sign in or create an account to activate your subscription.',
-    });
-    navigate('/register');
+  const currentPlan = user?.subscription?.plan || 'free';
+
+  const handleSelectPlan = async (planKey: 'free' | 'plus' | 'pro' | 'lifetime', planName: string) => {
+    if (!isAuthenticated) {
+      toast.success(`Selected ${planName} Plan!`, {
+        description: 'Please sign in or create an account to activate your subscription.',
+      });
+      navigate('/register');
+      return;
+    }
+
+    if (currentPlan === planKey) {
+      toast.info(`You are currently on the ${planName} plan.`);
+      return;
+    }
+
+    try {
+      setIsUpgrading(true);
+      const res = await api.post('/subscription/upgrade', { plan: planKey });
+      await refreshUser();
+      toast.success(res.data.message || `Subscribed to ${planName}!`, {
+        description: 'Your account entitlements and limits have been updated immediately.',
+      });
+    } catch (err: any) {
+      toast.error(err.response?.data?.message || 'Failed to update subscription');
+    } finally {
+      setIsUpgrading(false);
+    }
   };
 
   return (
@@ -36,18 +63,29 @@ export function Plans() {
         </Link>
 
         <div className="flex items-center gap-3 sm:gap-4">
-          <Link
-            to="/login"
-            className="text-xs font-medium text-[#666560] hover:text-[#191918] transition-colors px-3 py-1.5 rounded-lg hover:bg-[#F4F4F0]"
-          >
-            Sign In
-          </Link>
-          <Link
-            to="/register"
-            className="text-xs font-medium bg-[#191918] text-white hover:bg-[#333330] transition-colors px-4 py-2 rounded-xl shadow-sm"
-          >
-            Register
-          </Link>
+          {isAuthenticated ? (
+            <Link
+              to="/dashboard"
+              className="text-xs font-semibold bg-[#191918] text-white hover:bg-[#333330] transition-colors px-4 py-2 rounded-xl shadow-sm"
+            >
+              Dashboard
+            </Link>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="text-xs font-medium text-[#666560] hover:text-[#191918] transition-colors px-3 py-1.5 rounded-lg hover:bg-[#F4F4F0]"
+              >
+                Sign In
+              </Link>
+              <Link
+                to="/register"
+                className="text-xs font-medium bg-[#191918] text-white hover:bg-[#333330] transition-colors px-4 py-2 rounded-xl shadow-sm"
+              >
+                Register
+              </Link>
+            </>
+          )}
           <Link
             to="/"
             className="text-[#75736C] hover:text-[#191918] p-2 rounded-full hover:bg-[#EFECE6] transition-colors"
@@ -88,7 +126,7 @@ export function Plans() {
           <div className="mt-8 inline-flex items-center gap-3 p-1.5 rounded-full bg-white border border-[#E6E4DF] shadow-sm">
             <button
               onClick={() => setBillingCycle('monthly')}
-              className={`px-5 py-2 rounded-full text-xs font-medium transition-all ${
+              className={`px-5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
                 billingCycle === 'monthly'
                   ? 'bg-[#191918] text-white shadow-sm'
                   : 'text-[#666560] hover:text-[#191918]'
@@ -98,7 +136,7 @@ export function Plans() {
             </button>
             <button
               onClick={() => setBillingCycle('yearly')}
-              className={`px-5 py-2 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 ${
+              className={`px-5 py-2 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
                 billingCycle === 'yearly'
                   ? 'bg-[#191918] text-white shadow-sm'
                   : 'text-[#666560] hover:text-[#191918]'
@@ -115,10 +153,17 @@ export function Plans() {
         {/* Pricing Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch max-w-6xl mx-auto mb-12">
           {/* Card 1: Free */}
-          <div className="bg-white border border-[#E6E4DF] rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_36px_rgba(0,0,0,0.07)] transition-all duration-300 hover:-translate-y-1">
+          <div className={`bg-white border rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_36px_rgba(0,0,0,0.07)] transition-all duration-300 hover:-translate-y-1 ${currentPlan === 'free' ? 'border-neutral-800 ring-2 ring-neutral-800' : 'border-[#E6E4DF]'}`}>
             <div>
-              <div className="text-[#666560] text-xs font-semibold uppercase tracking-wider mb-2">
-                Free Plan
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[#666560] text-xs font-semibold uppercase tracking-wider">
+                  Free Plan
+                </span>
+                {currentPlan === 'free' && (
+                  <span className="bg-neutral-200 text-neutral-800 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    Your Current Plan
+                  </span>
+                )}
               </div>
               <h2 className="font-serif text-2xl font-bold text-[#191918]">DeepStudy Free</h2>
               <p className="text-xs text-[#666560] mt-1 min-h-[36px]">
@@ -131,48 +176,85 @@ export function Plans() {
               </div>
 
               <ul className="space-y-3.5 border-t border-[#F0EEE9] pt-6 text-xs text-[#33322E]">
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Limited tags & tasks</span>
+                <li className="flex items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Active tasks (up to 20)</span>
+                  </div>
+                  <Link to="/tasks" className="text-[10px] text-neutral-500 hover:text-neutral-900 underline">
+                    Tasks →
+                  </Link>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Limited notes & basic analytics</span>
+                <li className="flex items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Notes (up to 10) & 30d history</span>
+                  </div>
+                  <Link to="/notes" className="text-[10px] text-neutral-500 hover:text-neutral-900 underline">
+                    Notes →
+                  </Link>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Standard Pomodoro & Stopwatch</span>
+                <li className="flex items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Standard Pomodoro & Stopwatch</span>
+                  </div>
+                  <Link to="/dashboard" className="text-[10px] text-neutral-500 hover:text-neutral-900 underline">
+                    Timer →
+                  </Link>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Basic Ambient Soundscapes</span>
+                <li className="flex items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Public Focus Rooms</span>
+                  </div>
+                  <Link to="/rooms" className="text-[10px] text-neutral-500 hover:text-neutral-900 underline">
+                    Rooms →
+                  </Link>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Public Focus Rooms Access</span>
+                <li className="flex items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Gamification & Badges</span>
+                  </div>
+                  <Link to="/progression" className="text-[10px] text-neutral-500 hover:text-neutral-900 underline">
+                    Roadmap →
+                  </Link>
                 </li>
               </ul>
             </div>
 
             <button
-              onClick={() => handleSelectPlan('DeepStudy Free')}
-              className="w-full mt-8 py-3 px-4 rounded-xl border border-[#E6E4DF] text-[#191918] font-medium text-xs hover:bg-[#F4F4F0] transition-colors"
+              onClick={() => handleSelectPlan('free', 'DeepStudy Free')}
+              disabled={currentPlan === 'free' || isUpgrading}
+              className={`w-full mt-8 py-3 px-4 rounded-xl border text-xs font-medium transition-colors ${
+                currentPlan === 'free'
+                  ? 'bg-neutral-100 text-neutral-400 border-neutral-200 cursor-default'
+                  : 'border-[#E6E4DF] text-[#191918] hover:bg-[#F4F4F0] cursor-pointer'
+              }`}
             >
-              Continue with Free
+              {currentPlan === 'free' ? 'Current Plan' : 'Downgrade to Free'}
             </button>
           </div>
 
           {/* Card 2: DeepStudy Plus (Light Yellow Theme) */}
-          <div className="bg-[#FFFDF5] border-2 border-amber-300 rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_8px_28px_rgba(251,191,36,0.15)] hover:shadow-[0_16px_40px_rgba(251,191,36,0.25)] transition-all duration-300 hover:-translate-y-1 relative">
+          <div className={`bg-[#FFFDF5] border-2 rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_8px_28px_rgba(251,191,36,0.15)] hover:shadow-[0_16px_40px_rgba(251,191,36,0.25)] transition-all duration-300 hover:-translate-y-1 relative ${currentPlan === 'plus' ? 'border-amber-500 ring-2 ring-amber-500' : 'border-amber-300'}`}>
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-amber-400 text-amber-950 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">
               <Sparkles className="w-3 h-3 fill-current" />
               <span>Best Value</span>
             </div>
 
             <div>
-              <div className="text-amber-800 text-xs font-semibold uppercase tracking-wider mb-2 flex items-center gap-1">
-                <span>DeepStudy Plus</span>
-                <span className="bg-amber-200/80 text-amber-900 text-[10px] px-1.5 py-0.5 rounded-full font-bold">PLUS</span>
+              <div className="flex items-center justify-between mb-2">
+                <div className="text-amber-800 text-xs font-semibold uppercase tracking-wider flex items-center gap-1">
+                  <span>DeepStudy Plus</span>
+                  <span className="bg-amber-200/80 text-amber-900 text-[10px] px-1.5 py-0.5 rounded-full font-bold">PLUS</span>
+                </div>
+                {currentPlan === 'plus' && (
+                  <span className="bg-amber-300 text-amber-950 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    Your Current Plan
+                  </span>
+                )}
               </div>
               <h2 className="font-serif text-2xl font-bold text-amber-950">Plus Scholar</h2>
               <p className="text-xs text-amber-900/70 mt-1 min-h-[36px]">
@@ -189,9 +271,14 @@ export function Plans() {
               </div>
 
               <ul className="space-y-3.5 border-t border-amber-200/60 pt-6 text-xs text-amber-950">
-                <li className="flex items-center gap-2.5 font-semibold text-amber-900">
-                  <Check className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>Unlimited tags, tasks & notes</span>
+                <li className="flex items-center justify-between gap-2.5 font-semibold text-amber-900">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span>Unlimited tags, tasks & notes</span>
+                  </div>
+                  <Link to="/tasks" className="text-[10px] text-amber-800 hover:text-amber-950 underline font-normal">
+                    Tasks →
+                  </Link>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Check className="w-4 h-4 text-amber-600 shrink-0" />
@@ -213,25 +300,37 @@ export function Plans() {
             </div>
 
             <button
-              onClick={() => handleSelectPlan('DeepStudy Plus')}
-              className="w-full mt-8 py-3.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-bold text-xs transition-colors flex items-center justify-center gap-2 shadow-sm"
+              onClick={() => handleSelectPlan('plus', 'DeepStudy Plus')}
+              disabled={currentPlan === 'plus' || isUpgrading}
+              className={`w-full mt-8 py-3.5 px-4 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-sm ${
+                currentPlan === 'plus'
+                  ? 'bg-amber-200 text-amber-800 cursor-default'
+                  : 'bg-amber-400 hover:bg-amber-300 text-amber-950 cursor-pointer'
+              }`}
             >
-              <span>Get DeepStudy Plus</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>{currentPlan === 'plus' ? 'Current Plan' : 'Get DeepStudy Plus'}</span>
+              {currentPlan !== 'plus' && <ArrowRight className="w-4 h-4" />}
             </button>
           </div>
 
           {/* Card 3: DeepStudy Premium AI (Orange Theme) */}
-          <div className="bg-[#191918] text-white rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_16px_40px_rgba(249,115,22,0.15)] relative hover:-translate-y-1.5 transition-all duration-300 border border-orange-500/30">
+          <div className={`bg-[#191918] text-white rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_16px_40px_rgba(249,115,22,0.15)] relative hover:-translate-y-1.5 transition-all duration-300 border ${currentPlan === 'pro' ? 'border-orange-400 ring-2 ring-orange-400' : 'border-orange-500/30'}`}>
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-orange-500 text-white text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">
               <Zap className="w-3 h-3 fill-current" />
               <span>AI Supercharged</span>
             </div>
 
             <div>
-              <div className="text-orange-400 text-xs font-semibold uppercase tracking-wider mb-2 flex items-center gap-1">
-                <span>DeepStudy Premium</span>
-                <Star className="w-3.5 h-3.5 text-orange-400 fill-orange-400" />
+              <div className="flex items-center justify-between mb-2">
+                <div className="text-orange-400 text-xs font-semibold uppercase tracking-wider flex items-center gap-1">
+                  <span>DeepStudy Premium</span>
+                  <Star className="w-3.5 h-3.5 text-orange-400 fill-orange-400" />
+                </div>
+                {currentPlan === 'pro' && (
+                  <span className="bg-orange-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    Your Current Plan
+                  </span>
+                )}
               </div>
               <h2 className="font-serif text-2xl font-bold text-white">Premium AI</h2>
               <p className="text-xs text-[#A1A09A] mt-1 min-h-[36px]">
@@ -264,25 +363,35 @@ export function Plans() {
                   <Check className="w-4 h-4 text-orange-400 shrink-0" />
                   <span>AI Task Breakdown & Exam Insights</span>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-orange-400 shrink-0" />
-                  <span>Unlimited Private Focus Rooms & Priority Support</span>
+                <li className="flex items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-orange-400 shrink-0" />
+                    <span>Unlimited Private Focus Rooms</span>
+                  </div>
+                  <Link to="/rooms" className="text-[10px] text-orange-300 hover:text-orange-200 underline font-normal">
+                    Rooms →
+                  </Link>
                 </li>
               </ul>
             </div>
 
             <button
-              onClick={() => handleSelectPlan('DeepStudy Premium')}
-              className="w-full mt-8 py-3.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-semibold text-xs transition-colors flex items-center justify-center gap-2 shadow-sm"
+              onClick={() => handleSelectPlan('pro', 'DeepStudy Premium')}
+              disabled={currentPlan === 'pro' || isUpgrading}
+              className={`w-full mt-8 py-3.5 px-4 rounded-xl font-semibold text-xs transition-all flex items-center justify-center gap-2 shadow-sm ${
+                currentPlan === 'pro'
+                  ? 'bg-neutral-800 text-neutral-400 cursor-default'
+                  : 'bg-orange-500 hover:bg-orange-400 text-white cursor-pointer'
+              }`}
             >
-              <span>Get Premium AI</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>{currentPlan === 'pro' ? 'Current Plan' : 'Get Premium AI'}</span>
+              {currentPlan !== 'pro' && <ArrowRight className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
         {/* Lifetime Banner (Royal Blue Theme) */}
-        <div className="w-full max-w-4xl mx-auto bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] rounded-[24px] p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 border border-blue-500/30 shadow-xl relative overflow-hidden mb-12">
+        <div className={`w-full max-w-4xl mx-auto bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] rounded-[24px] p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 border shadow-xl relative overflow-hidden mb-12 ${currentPlan === 'lifetime' ? 'border-blue-400 ring-2 ring-blue-400' : 'border-blue-500/30'}`}>
           <div className="flex items-center gap-4 z-10">
             <div className="w-12 h-12 rounded-2xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-400 shrink-0">
               <InfinityIcon className="w-6 h-6" />
@@ -301,11 +410,16 @@ export function Plans() {
           </div>
 
           <button
-            onClick={() => handleSelectPlan('Lifetime Special Pass')}
-            className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-3 rounded-xl text-xs transition-all shadow-md shadow-blue-950/60 shrink-0 flex items-center gap-2 z-10"
+            onClick={() => handleSelectPlan('lifetime', 'Founder Lifetime Special Pass')}
+            disabled={currentPlan === 'lifetime' || isUpgrading}
+            className={`font-bold px-6 py-3 rounded-xl text-xs transition-all shadow-md shrink-0 flex items-center gap-2 z-10 ${
+              currentPlan === 'lifetime'
+                ? 'bg-blue-900/50 text-blue-300 border border-blue-400/40 cursor-default'
+                : 'bg-blue-600 hover:bg-blue-500 text-white shadow-blue-950/60 cursor-pointer'
+            }`}
           >
-            <span>Claim Lifetime Pass</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>{currentPlan === 'lifetime' ? 'Lifetime Pass Active' : 'Claim Lifetime Pass'}</span>
+            {currentPlan !== 'lifetime' && <ArrowRight className="w-4 h-4" />}
           </button>
         </div>
 

@@ -10,6 +10,9 @@ import { computeStreak } from '@/utils/streakUtils';
 import { ProfileDropdown } from '../ProfileDropdown';
 import { RoomSettingsPopover } from '../../rooms/focusroom/RoomSettingsPopover';
 import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
+import { LevelBadge } from '@/components/gamification/LevelBadge';
+import { ProfileFrame } from '@/components/gamification/ProfileFrame';
+import { getLevelDef } from '@/utils/levelUtils';
 
 interface TopUtilityBarProps {
   isMinimalDisplayMode: boolean;
@@ -50,7 +53,9 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   const activeRoom = useRoomStore((s) => s.activeRoom);
   const leaveRoom = useRoomStore((s) => s.leaveRoom);
   const { sessions } = useHistoryStore();
-  const { xpSummary } = useBadgeStore();
+  const { xpSummary, equippedFrame } = useBadgeStore();
+  const userLevel = xpSummary?.level || 1;
+  const userLevelDef = getLevelDef(userLevel);
 
   const streakData = computeStreak(
     sessions,
@@ -231,21 +236,29 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
             className="group flex h-9 px-2 sm:px-3.5 items-center justify-center gap-1.5 bg-black/25 hover:bg-black/35 border border-white/5 text-white font-semibold rounded-xl backdrop-blur-md transition-all cursor-pointer shadow-sm"
             title="Edit Profile Name & Room Settings"
           >
-            <span className="truncate max-w-[75px] sm:max-w-[140px] tracking-tight text-xs sm:text-sm font-medium">{userName}</span>
+            <span
+              className="truncate max-w-[75px] sm:max-w-[140px] tracking-tight text-xs sm:text-sm font-medium"
+              style={{ color: userLevelDef.accentHex }}
+            >
+              {userName}
+            </span>
+            <LevelBadge level={userLevel} size="xs" />
             <Edit3 className="w-3 h-3 text-white/50 group-hover:text-white transition-colors shrink-0" />
           </button>
 
-          {/* Avatar Circle -> Opens Profile Dropdown Menu */}
-          <button
-            onClick={() => {
-              setIsProfileDropdownOpen(!isProfileDropdownOpen);
-              setIsRoomSettingsModalOpen(false);
-            }}
-            className="w-9 h-9 sm:w-9 sm:h-9 ml-1 sm:ml-2 rounded-full bg-black/35 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center ring-2 ring-white/30 hover:ring-white/50 shadow-md transition-all cursor-pointer overflow-hidden shrink-0"
-            title={userName}
-          >
-            <span>{initials}</span>
-          </button>
+          {/* Avatar Circle wrapped in ProfileFrame -> Opens Profile Dropdown Menu */}
+          <ProfileFrame frameId={equippedFrame || 'default'} className="ml-1 sm:ml-2 shrink-0">
+            <button
+              onClick={() => {
+                setIsProfileDropdownOpen(!isProfileDropdownOpen);
+                setIsRoomSettingsModalOpen(false);
+              }}
+              className="w-8 h-8 rounded-full bg-black/35 text-white font-extrabold text-xs flex items-center justify-center shadow-md transition-all cursor-pointer overflow-hidden"
+              title={userName}
+            >
+              <span>{initials}</span>
+            </button>
+          </ProfileFrame>
 
           {/* Top-Right Floating Popover for Room Handle & Room Settings (Name Pill) */}
           <RoomSettingsPopover
@@ -300,11 +313,18 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                 {/* 1. User Profile Section */}
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-full bg-white/10 text-white font-extrabold text-xs flex items-center justify-center border border-white/20 shrink-0">
-                      {initials}
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold text-white truncate">{userName}</p>
+                    <ProfileFrame frameId={equippedFrame || 'default'} className="w-8 h-8 shrink-0">
+                      <div className="w-full h-full rounded-full bg-white/10 text-white font-extrabold text-xs flex items-center justify-center">
+                        {initials}
+                      </div>
+                    </ProfileFrame>
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="flex items-center gap-1.5">
+                        <p className="text-xs font-bold truncate" style={{ color: userLevelDef.accentHex }}>
+                          {userName}
+                        </p>
+                        <LevelBadge level={userLevel} size="xs" />
+                      </div>
                       <button
                         type="button"
                         onClick={() => {
