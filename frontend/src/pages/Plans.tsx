@@ -4,20 +4,28 @@ import { Check, Sparkles, Zap, ShieldCheck, ArrowRight, X, ArrowLeft, Star } fro
 import { toast } from 'sonner';
 import { CLOUDINARY_ASSETS } from '../constants/cloudinaryAssets';
 import { useAuth } from '@/context/AuthContext';
+import { EmailVerificationModal } from '@/components/auth/EmailVerificationModal';
+import { RazorpayCheckout } from '@/components/billing/RazorpayCheckout';
 import api from '@/services/api';
 
 export function Plans() {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('yearly');
   const [isUpgrading, setIsUpgrading] = useState(false);
+  const [showVerifyModal, setShowVerifyModal] = useState(false);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [paymentPlan, setPaymentPlan] = useState<'plus' | 'pro' | 'lifetime'>('pro');
+  const [pendingAction, setPendingAction] = useState<'claim_plus' | 'pay_pro' | 'pay_lifetime' | null>(null);
+
   const navigate = useNavigate();
   const { user, isAuthenticated, refreshUser } = useAuth();
 
   const currentPlan = user?.subscription?.plan || 'free';
+  const isEmailVerified = Boolean(user?.emailVerified);
 
   const handleSelectPlan = async (planKey: 'free' | 'plus' | 'pro' | 'lifetime', planName: string) => {
     if (!isAuthenticated) {
-      toast.success(`Selected ${planName} Plan!`, {
-        description: 'Please sign in or create an account to activate your subscription.',
+      toast.success(`Selected ${planName}!`, {
+        description: 'Please sign in or create an account to proceed.',
       });
       navigate('/register');
       return;
@@ -28,17 +36,83 @@ export function Plans() {
       return;
     }
 
-    try {
-      setIsUpgrading(true);
-      const res = await api.post('/subscription/upgrade', { plan: planKey });
-      await refreshUser();
-      toast.success(res.data.message || `Subscribed to ${planName}!`, {
-        description: 'Your account entitlements and limits have been updated immediately.',
-      });
-    } catch (err: any) {
-      toast.error(err.response?.data?.message || 'Failed to update subscription');
-    } finally {
-      setIsUpgrading(false);
+    // Downgrade to Free
+    if (planKey === 'free') {
+      try {
+        setIsUpgrading(true);
+        const res = await api.post('/subscription/upgrade', { plan: 'free' });
+        await refreshUser();
+        toast.success(res.data.message || 'Switched to Free plan.');
+      } catch (err: any) {
+        toast.error(err.response?.data?.message || 'Failed to update plan');
+      } finally {
+        setIsUpgrading(false);
+      }
+      return;
+    }
+
+    // Claim 1-Year Free Plus Early Bird
+    if (planKey === 'plus') {
+      if (!isEmailVerified) {
+        setPendingAction('claim_plus');
+        setShowVerifyModal(true);
+        return;
+      }
+
+      try {
+        setIsUpgrading(true);
+        const res = await api.post('/subscription/upgrade', { plan: 'plus' });
+        await refreshUser();
+        toast.success(res.data.message || '🎉 1 Year of Plus activated for free!');
+      } catch (err: any) {
+        const msg = err.response?.data?.message || 'Failed to claim Plus';
+        if (msg.toLowerCase().includes('verify your email')) {
+          setPendingAction('claim_plus');
+          setShowVerifyModal(true);
+        } else {
+          toast.error(msg);
+        }
+      } finally {
+        setIsUpgrading(false);
+      }
+      return;
+    }
+
+    // Paid Plans (Pro or Lifetime) -> Require verified email first, then open Razorpay
+    if (planKey === 'pro' || planKey === 'lifetime') {
+      if (!isEmailVerified) {
+        setPendingAction(planKey === 'pro' ? 'pay_pro' : 'pay_lifetime');
+        setShowVerifyModal(true);
+        return;
+      }
+
+      // Email is verified -> open Razorpay payment checkout
+      setPaymentPlan(planKey);
+      setShowPaymentModal(true);
+    }
+  };
+
+  const handleVerificationSuccess = async () => {
+    if (pendingAction === 'claim_plus') {
+      try {
+        setIsUpgrading(true);
+        const res = await api.post('/subscription/upgrade', { plan: 'plus' });
+        await refreshUser();
+        toast.success(res.data.message || '🎉 Email verified & 1 Year of Plus activated!');
+      } catch {
+        toast.info('Email verified! Click Claim to activate your Plus membership.');
+      } finally {
+        setIsUpgrading(false);
+        setPendingAction(null);
+      }
+    } else if (pendingAction === 'pay_pro') {
+      setPendingAction(null);
+      setPaymentPlan('pro');
+      setShowPaymentModal(true);
+    } else if (pendingAction === 'pay_lifetime') {
+      setPendingAction(null);
+      setPaymentPlan('lifetime');
+      setShowPaymentModal(true);
     }
   };
 
@@ -464,6 +538,37 @@ export function Plans() {
         </Link>
         .
       </footer>
+
+      {/* Email Verification Modal */}
+      <EmailVerificationModal
+        isOpen={showVerifyModal}
+        onClose={() => {
+          setShowVerifyModal(false);
+          setPendingAction(null);
+        }}
+        onVerified={handleVerificationSuccess}
+        customTitle={
+          pendingAction === 'claim_plus'
+            ? 'Verify to Claim 1-Year Plus'
+            : 'Verify Email to Proceed'
+        }
+        customSubtitle={
+          pendingAction === 'claim_plus'
+            ? undefined
+            : 'Please verify your email address before continuing with payment.'
+        }
+      />
+
+      {/* Razorpay Payment Checkout Modal */}
+      <RazorpayCheckout
+        isOpen={showPaymentModal}
+        onClose={() => setShowPaymentModal(false)}
+        defaultPlan={paymentPlan}
+        onSuccess={() => {
+          setShowPaymentModal(false);
+          refreshUser();
+        }}
+      />
     </div>
   );
 }

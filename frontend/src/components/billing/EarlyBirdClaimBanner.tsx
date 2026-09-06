@@ -1,16 +1,17 @@
 /**
  * EarlyBirdClaimBanner
- * Sticky top banner displayed on the dashboard (and in the FocusCanvas) for:
- *   - Free-tier users → Show "Claim 1 Year Plus Free" CTA
- *   - Unverified email users → Show "Verify your email" CTA
+ * Clean, minimal, translucent gray horizontal top banner:
+ * "Offer ends Dec 25: 1 Year Plus Plan for ~~$79~~ Free · [Claim]"
  *
- * Automatically hides once user has an active paid subscription.
- * Dismissible per-session (not persisted).
+ * Click behavior:
+ * - If email is unverified -> opens the OTP Verification Card.
+ * - When verified -> automatically activates 1 Year Plus Free.
+ * - If email is already verified -> immediately activates 1 Year Plus Free.
  */
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Gift, ShieldCheck, X, Sparkles, ArrowRight, Mail } from 'lucide-react';
+import { X, Sparkles, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 import { EmailVerificationModal } from '@/components/auth/EmailVerificationModal';
@@ -21,57 +22,79 @@ const PROMO_END = new Date('2026-12-25T23:59:59Z');
 const isPromoActive = () => new Date() <= PROMO_END;
 
 interface EarlyBirdClaimBannerProps {
-  /** Compact variant for FocusCanvas / sidebar contexts */
-  compact?: boolean;
+  className?: string;
+  forceShow?: boolean;
 }
 
-export function EarlyBirdClaimBanner({ compact = false }: EarlyBirdClaimBannerProps) {
+export function EarlyBirdClaimBanner({ className, forceShow = false }: EarlyBirdClaimBannerProps) {
   const { user, refreshUser } = useAuth();
-  const [dismissed, setDismissed] = useState(false);
+  const [dismissed, setDismissed] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem('studyalone_dismiss_promo_banner') === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [showVerifyModal, setShowVerifyModal] = useState(false);
   const [isClaiming, setIsClaiming] = useState(false);
 
   const plan = user?.subscription?.plan ?? 'free';
   const status = user?.subscription?.status ?? 'active';
-  const isEmailVerified = user?.emailVerified ?? false;
-  const isGuest = user?.isGuest ?? false;
+  const isEmailVerified = Boolean(user?.emailVerified);
+  const isGuest = Boolean(user?.isGuest);
 
-  // Don't show for:
-  //   - Guest users
-  //   - Already on paid plan that is active
-  //   - Dismissed in this session
-  //   - Promo expired
   const isActivePaidPlan = plan !== 'free' && status === 'active';
-  if (isGuest || isActivePaidPlan || dismissed || !isPromoActive()) return null;
 
-  const handleClaim = async () => {
+  // Do not show if:
+  // - Dismissed in this tab/session (unless forceShow is true)
+  // - Already claimed / active paid plan (unless forceShow is true)
+  // - User is guest (guests must register first)
+  // - Promo is over
+  if ((!forceShow && (dismissed || isActivePaidPlan || isGuest)) || !isPromoActive()) {
+    return null;
+  }
+
+  const handleDismiss = () => {
+    setDismissed(true);
+    try {
+      sessionStorage.setItem('studyalone_dismiss_promo_banner', 'true');
+    } catch {}
+  };
+
+  const handleClaimClick = async () => {
+    // If not verified, open the OTP verification card
     if (!isEmailVerified) {
       setShowVerifyModal(true);
       return;
     }
+
     setIsClaiming(true);
     try {
-      await api.post('/subscription/upgrade', { plan: 'plus' });
+      const res = await api.post('/subscription/upgrade', { plan: 'plus' });
       await refreshUser();
-      toast.success('🎉 1 Year of Plus activated! Welcome to the family!');
-      setDismissed(true);
+      toast.success(res.data?.message || '🎉 1 Year of Plus activated! Enjoy StudyAlone Plus.');
+      handleDismiss();
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || 'Failed to claim. Please try again.');
+      const msg = err?.response?.data?.message || 'Failed to claim. Please try again.';
+      if (msg.toLowerCase().includes('verify your email')) {
+        setShowVerifyModal(true);
+      } else {
+        toast.error(msg);
+      }
     } finally {
       setIsClaiming(false);
     }
   };
 
-  const handleVerified = async () => {
-    // After email verification, auto-claim the offer
+  const handleVerifiedAndClaim = async () => {
     setIsClaiming(true);
     try {
       await api.post('/subscription/upgrade', { plan: 'plus' });
       await refreshUser();
       toast.success('🎉 Email verified & 1 Year of Plus activated!');
-      setDismissed(true);
+      handleDismiss();
     } catch {
-      toast.info('Email verified! You can now claim your free Plus year.');
+      toast.info('Email verified! Click Claim to activate your free year of Plus.');
     } finally {
       setIsClaiming(false);
     }
@@ -80,110 +103,76 @@ export function EarlyBirdClaimBanner({ compact = false }: EarlyBirdClaimBannerPr
   return (
     <>
       <AnimatePresence>
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -12, height: 0 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-          className={cn(
-            'relative overflow-hidden',
-            compact
-              ? 'rounded-xl mx-3 mb-2'
-              : 'w-full'
-          )}
-        >
-          {/* Background */}
-          <div
+        {!dismissed && (
+          <motion.aside
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            aria-label="Promotional Offer"
             className={cn(
-              'relative flex items-center gap-3 px-4 py-3',
-              compact ? 'rounded-xl' : '',
-              'bg-gradient-to-r from-[#1a1030] via-[#1e1245] to-[#1a1030]',
-              'border border-violet-500/20'
+              'relative z-40 w-full overflow-hidden shrink-0 select-none font-sans',
+              // Clean, translucent gray matching minimal modern design
+              'bg-[#121316]/70 backdrop-blur-md border-b border-white/[0.08] text-neutral-300',
+              className
             )}
           >
-            {/* Shimmer overlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.02] to-transparent pointer-events-none" />
-
-            {/* Left icon */}
-            <div className="shrink-0 w-8 h-8 rounded-lg bg-violet-500/20 border border-violet-500/30 flex items-center justify-center">
-              {!isEmailVerified ? (
-                <Mail className="w-4 h-4 text-violet-400" />
-              ) : (
-                <Gift className="w-4 h-4 text-amber-400" />
-              )}
-            </div>
-
-            {/* Text content */}
-            <div className="flex-1 min-w-0">
-              {!isEmailVerified ? (
-                <>
-                  <p className="text-[13px] font-semibold text-white/90 leading-tight truncate">
-                    Verify your email to claim 1 Year of Plus Free
-                  </p>
-                  <p className="text-[11px] text-white/40 mt-0.5">
-                    Early Bird Offer · Valid till Dec 25, 2026
-                  </p>
-                </>
-              ) : (
-                <>
-                  <p className="text-[13px] font-semibold text-white/90 leading-tight truncate">
-                    <span className="text-amber-400">🎁 Early Bird:</span> Claim 1 Year of Plus{' '}
-                    <span className="text-emerald-400 font-bold">completely free!</span>
-                  </p>
-                  <p className="text-[11px] text-white/40 mt-0.5">
-                    Valid till Dec 25, 2026 · No credit card needed
-                  </p>
-                </>
-              )}
-            </div>
-
-            {/* CTA Button */}
-            <button
-              onClick={handleClaim}
-              disabled={isClaiming}
-              className={cn(
-                'shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-200',
-                !isEmailVerified
-                  ? 'bg-violet-600 hover:bg-violet-500 text-white shadow-lg shadow-violet-500/20'
-                  : 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black shadow-lg shadow-amber-500/20',
-                'disabled:opacity-60 disabled:cursor-not-allowed'
-              )}
-            >
-              {isClaiming ? (
-                <span className="flex items-center gap-1">
-                  <span className="animate-spin">↻</span>
-                  Claiming…
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between sm:justify-end gap-3 text-xs">
+              {/* Minimal Text with Strikethrough Price */}
+              <div className="flex items-center gap-2 text-neutral-300">
+                <Sparkles className="w-3.5 h-3.5 text-amber-400/80 shrink-0" />
+                <span className="text-neutral-400 text-[11px] sm:text-xs">
+                  Offer ends Dec 25:
                 </span>
-              ) : !isEmailVerified ? (
-                <>
-                  <ShieldCheck className="w-3 h-3" />
-                  Verify Email
-                </>
-              ) : (
-                <>
-                  <Sparkles className="w-3 h-3" />
-                  Claim Free
-                  <ArrowRight className="w-3 h-3" />
-                </>
-              )}
-            </button>
+                <span className="font-medium text-white text-[11px] sm:text-xs">
+                  1-Year Plus Plan for{' '}
+                  <span className="line-through text-neutral-500 font-normal mr-1">$79</span>
+                  <span className="text-white font-semibold">Free</span>
+                </span>
+              </div>
 
-            {/* Dismiss */}
-            <button
-              onClick={() => setDismissed(true)}
-              className="shrink-0 p-1 rounded-md text-white/30 hover:text-white/60 hover:bg-white/5 transition-colors"
-              aria-label="Dismiss"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </motion.div>
+              {/* Minimal Claim Button & Close Icon */}
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleClaimClick}
+                  disabled={isClaiming}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold transition-all duration-150 active:scale-95 cursor-pointer shadow-sm',
+                    'bg-white/10 hover:bg-white/20 text-white border border-white/20 hover:border-white/40',
+                    'disabled:opacity-50 disabled:cursor-not-allowed'
+                  )}
+                >
+                  {isClaiming ? (
+                    <>
+                      <Loader2 className="w-3 h-3 animate-spin" />
+                      <span>Claiming…</span>
+                    </>
+                  ) : (
+                    <span>Claim</span>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleDismiss}
+                  className="p-1 rounded-full text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  title="Dismiss"
+                  aria-label="Dismiss offer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </motion.aside>
+        )}
       </AnimatePresence>
 
+      {/* OTP Verification Modal */}
       <EmailVerificationModal
         isOpen={showVerifyModal}
         onClose={() => setShowVerifyModal(false)}
-        onVerified={handleVerified}
+        onVerified={handleVerifiedAndClaim}
       />
     </>
   );

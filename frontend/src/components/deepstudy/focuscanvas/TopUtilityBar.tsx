@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Flame, Trophy, Activity, BarChart2, ChevronDown, LogOut, Users, Clock, Edit3, Menu, X, Settings } from 'lucide-react';
+import { Flame, Trophy, Activity, BarChart2, ChevronDown, LogOut, Users, Clock, Edit3, Menu, X, Settings, Gift, Sparkles, Mail } from 'lucide-react';
 import { IconButton } from '../IconButton';
 import { toast } from 'sonner';
+import { useAuth } from '@/context/AuthContext';
+import { EmailVerificationModal } from '@/components/auth/EmailVerificationModal';
+import api from '@/services/api';
 import { useRoomStore } from '@/store/useRoomStore';
 import { useHistoryStore } from '@/store/useHistoryStore';
 import { useBadgeStore } from '@/store/useBadgeStore';
@@ -79,6 +82,38 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   );
   const currentStreak = streakData.current;
   const longestStreak = streakData.longest;
+
+  const { user, refreshUser } = useAuth();
+  const [showVerifyModal, setShowVerifyModal] = useState(false);
+  const [isClaiming, setIsClaiming] = useState(false);
+
+  const isFreePlan = (user?.subscription?.plan ?? 'free') === 'free';
+  const isEmailVerified = Boolean(user?.emailVerified);
+  const isGuest = Boolean(user?.isGuest);
+  const isPromoActive = new Date() <= new Date('2026-12-25T23:59:59Z');
+
+  const handleClaimOfferMobile = async () => {
+    if (!isEmailVerified) {
+      setShowVerifyModal(true);
+      return;
+    }
+    setIsClaiming(true);
+    try {
+      const res = await api.post('/subscription/upgrade', { plan: 'plus' });
+      await refreshUser();
+      toast.success(res.data?.message || '🎉 1 Year of Plus activated!');
+      setIsMobileMenuOpen(false);
+    } catch (err: any) {
+      const msg = err?.response?.data?.message || 'Failed to claim offer.';
+      if (msg.includes('verify your email')) {
+        setShowVerifyModal(true);
+      } else {
+        toast.error(msg);
+      }
+    } finally {
+      setIsClaiming(false);
+    }
+  };
 
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
   const [isRoomSettingsModalOpen, setIsRoomSettingsModalOpen] = useState(false);
@@ -362,6 +397,39 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                   </button>
                 </div>
 
+                {/* Early Bird & Verification Mobile Actions */}
+                {!isGuest && isFreePlan && isPromoActive && (
+                  <button
+                    type="button"
+                    onClick={handleClaimOfferMobile}
+                    disabled={isClaiming}
+                    className="w-full py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-between transition-all cursor-pointer bg-gradient-to-r from-amber-500/25 via-orange-500/20 to-emerald-500/25 border border-amber-500/40 text-amber-200 hover:brightness-110 shadow-sm"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Gift className="w-4 h-4 text-amber-400" />
+                      <span>Claim 1-Year Plus Free</span>
+                    </div>
+                    <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  </button>
+                )}
+
+                {!isGuest && !isEmailVerified && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      setShowVerifyModal(true);
+                    }}
+                    className="w-full py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-between transition-all cursor-pointer bg-violet-500/20 border border-violet-500/40 text-violet-200 hover:bg-violet-500/30"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Mail className="w-3.5 h-3.5 text-violet-400" />
+                      <span>Verify Email Address</span>
+                    </div>
+                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                  </button>
+                )}
+
                 {/* 2. Clock In / Out Full Button */}
                 <button
                   type="button"
@@ -497,6 +565,20 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
           roomName={activeRoom?.name || userName}
         />
       </div>
+
+      <EmailVerificationModal
+        isOpen={showVerifyModal}
+        onClose={() => setShowVerifyModal(false)}
+        onVerified={async () => {
+          try {
+            await api.post('/subscription/upgrade', { plan: 'plus' });
+            await refreshUser();
+            toast.success('🎉 Email verified & 1-Year Plus activated!');
+          } catch {
+            toast.info('Email verified!');
+          }
+        }}
+      />
     </header>
   );
 };

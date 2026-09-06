@@ -16,6 +16,7 @@ import { useBadgeStore } from '@/store/useBadgeStore';
 import { ActiveRoomWidget } from '@/components/rooms/ActiveRoomWidget';
 import { NotesModal } from './deepstudy/NotesModal';
 import { BottomMobileNav } from './BottomMobileNav';
+import { EarlyBirdClaimBanner } from '@/components/billing/EarlyBirdClaimBanner';
 
 export const Layout = () => {
   const location = useLocation();
@@ -95,6 +96,9 @@ export const Layout = () => {
             sidebarOpen ? 'lg:ml-72' : 'lg:ml-20'
           }`}
         >
+          {/* Top Promotional Strip */}
+          <EarlyBirdClaimBanner />
+
           <div
             className={
               sidebarOpen && (deviceType === 'mobile' || deviceType === 'tablet' || isScreenSmall)

@@ -15,6 +15,7 @@ import { CreditCard, Sparkles, Zap, Crown, Check, Loader2, X, ShieldCheck } from
 import { cn } from '@/lib/utils';
 import api from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
+import { EmailVerificationModal } from '@/components/auth/EmailVerificationModal';
 import { toast } from 'sonner';
 
 interface RazorpayOptions {
@@ -129,6 +130,7 @@ export function RazorpayCheckout({ isOpen, onClose, defaultPlan = 'plus', onSucc
   const [selectedPlan, setSelectedPlan] = useState<'plus' | 'pro' | 'lifetime'>(defaultPlan);
   const [isProcessing, setIsProcessing] = useState(false);
   const [scriptLoaded, setScriptLoaded] = useState(false);
+  const [showVerifyModal, setShowVerifyModal] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
@@ -139,6 +141,13 @@ export function RazorpayCheckout({ isOpen, onClose, defaultPlan = 'plus', onSucc
   const handlePayment = async () => {
     if (!scriptLoaded) {
       toast.error('Payment system is loading. Please try again.');
+      return;
+    }
+
+    // Must verify email before paying
+    if (!user?.emailVerified) {
+      toast.info('Please verify your email address before completing your payment.');
+      setShowVerifyModal(true);
       return;
     }
 
@@ -188,7 +197,12 @@ export function RazorpayCheckout({ isOpen, onClose, defaultPlan = 'plus', onSucc
 
       rzp.open();
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || 'Failed to initiate payment. Please try again.');
+      const msg = err?.response?.data?.message || 'Failed to initiate payment. Please try again.';
+      if (msg.toLowerCase().includes('verify your email')) {
+        setShowVerifyModal(true);
+      } else {
+        toast.error(msg);
+      }
       setIsProcessing(false);
     }
   };
@@ -308,6 +322,18 @@ export function RazorpayCheckout({ isOpen, onClose, defaultPlan = 'plus', onSucc
           </motion.div>
         </motion.div>
       )}
+
+      {/* Email Verification Modal triggered before payment */}
+      <EmailVerificationModal
+        isOpen={showVerifyModal}
+        onClose={() => setShowVerifyModal(false)}
+        onVerified={() => {
+          setShowVerifyModal(false);
+          toast.success('Email verified! You can now proceed to pay.');
+        }}
+        customTitle="Verify Email Before Payment"
+        customSubtitle="For account security and subscription invoicing, please verify your email address before proceeding with payment."
+      />
     </AnimatePresence>
   );
 }

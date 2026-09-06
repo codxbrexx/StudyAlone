@@ -25,6 +25,9 @@ import { cn } from '@/lib/utils';
 import { getLevelInfo, getProgressPercent } from '@/utils/levelUtils';
 import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 import { EmailVerificationModal } from '@/components/auth/EmailVerificationModal';
+import { RazorpayCheckout } from '@/components/billing/RazorpayCheckout';
+import api from '@/services/api';
+import { toast } from 'sonner';
 
 interface TopBarProps {
   onMenuClick?: () => void;
@@ -209,12 +212,18 @@ export function TopBar({ onMenuClick }: TopBarProps) {
                 {/* ── Early Bird Claim (free plan + promo active) ── */}
                 {!user?.isGuest && isFreePlan && PROMO_ACTIVE && (
                   <button
-                    onClick={() => {
+                    onClick={async () => {
                       setIsMenuOpen(false);
                       if (!isEmailVerified) {
                         setShowVerifyModal(true);
                       } else {
-                        navigate('/settings?tab=billing');
+                        try {
+                          const res = await api.post('/subscription/upgrade', { plan: 'plus' });
+                          await refreshUser();
+                          toast.success(res.data?.message || '🎉 1 Year of Plus activated!');
+                        } catch (err: any) {
+                          toast.error(err?.response?.data?.message || 'Failed to claim offer.');
+                        }
                       }
                     }}
                     className="w-full flex items-center gap-2.5 px-3 py-2 text-sm rounded-lg bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20 hover:from-amber-500/20 hover:to-orange-500/20 transition-all group/claim mb-1"
@@ -320,7 +329,16 @@ export function TopBar({ onMenuClick }: TopBarProps) {
       <EmailVerificationModal
         isOpen={showVerifyModal}
         onClose={() => setShowVerifyModal(false)}
-        onVerified={refreshUser}
+        onVerified={async () => {
+          try {
+            await api.post('/subscription/upgrade', { plan: 'plus' });
+            await refreshUser();
+            toast.success('🎉 Email verified & 1 Year of Plus activated!');
+          } catch {
+            await refreshUser();
+            toast.info('Email verified!');
+          }
+        }}
       />
     </header>
   );

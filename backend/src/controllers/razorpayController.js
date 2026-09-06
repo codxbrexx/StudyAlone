@@ -65,6 +65,12 @@ const createOrder = asyncHandler(async (req, res) => {
     );
   }
 
+  // Security & Compliance: Ensure user email is verified before accepting payment
+  if (!req.user.emailVerified) {
+    res.status(403);
+    throw new Error("Please verify your email address before upgrading to a paid plan.");
+  }
+
   const planDetails = PLAN_CONFIG[plan];
   const razorpay = getRazorpayInstance();
 

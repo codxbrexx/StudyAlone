@@ -30,6 +30,7 @@ import { BottomDock } from './focuscanvas/BottomDock';
 import { useRoomStore } from '../../store/useRoomStore';
 import { FloatingParticipantsList } from '../rooms/focusroom/FloatingParticipantsList';
 import { RoomChat } from '../rooms/focusroom/RoomChat';
+import { EarlyBirdClaimBanner } from '@/components/billing/EarlyBirdClaimBanner';
 
 interface FocusCanvasProps {
   userName?: string;
@@ -198,6 +199,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         sceneBlur={sceneBlur}
         selectedWeather={selectedWeather}
       />
+
+      <EarlyBirdClaimBanner />
 
       <TopUtilityBar
         isMinimalDisplayMode={isMinimalDisplayMode}

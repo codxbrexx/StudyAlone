@@ -69,6 +69,12 @@ const upgradeSubscription = asyncHandler(async (req, res) => {
     throw new Error("User not found");
   }
 
+  // Early bird promo requires verified email
+  if (plan !== "free" && !user.emailVerified) {
+    res.status(403);
+    throw new Error("Please verify your email address to claim your free 1-Year Plus access.");
+  }
+
   const now = new Date();
   // 1 full year from claim date
   const oneYearPeriod = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000);
