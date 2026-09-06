@@ -452,7 +452,7 @@ Uses Sonner toast as a fallback for level-up if the user is not on dashboard.
 |---|---|---|
 | Free | \$0 forever | `'free'` |
 | DeepStudy Plus | \$1.99/mo · \$9.99/yr | `'plus'` |
-| Premium AI | \$3.99/mo · \$19.99/yr | `'pro'` |
+| Pro AI | \$3.99/mo · \$19.99/yr | `'pro'` |
 | Lifetime Founder | \$19.99 one-time | `'lifetime'` |
 
 ### 8.2 Backend: User Schema Addition
@@ -620,8 +620,8 @@ if (!canUseAI) return <LockedFeature feature="AI Schedule Optimization" required
 // ┌──────────────────────────────────────┐
 // │  🔒  AI Schedule Optimization       │
 // │  Advanced AI-driven study planner   │
-// │  Available on Premium AI            │
-// │  [ Upgrade to Premium AI → ]        │
+// │  Available on Pro AI            │
+// │  [ Upgrade to Pro AI → ]        │
 // └──────────────────────────────────────┘
 // Link: navigate('/plans')
 ```
@@ -874,7 +874,7 @@ frontend/src/components/deepstudy/UserProfileModal.tsx  — profile frame, level
 
 1. **Restrained, not game-like.** No confetti explosions. Level-up modal is a clean overlay, not a fireworks show.
 2. **Color is accent, not sole indicator.** Every level-colored element also shows the level number/title in text.
-3. **Premium dark surfaces.** Gamification cards match the existing `bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20` style.
+3. **Pro dark surfaces.** Gamification cards match the existing `bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20` style.
 4. **Locked = explained.** Every locked feature shows what it does, which plan unlocks it, and a clear upgrade link.
 5. **Server is truth.** Frontend entitlement checks are UX-only. All meaningful gates are enforced in backend middleware.
 6. **No dead buttons.** Every "Upgrade", "View Progress", "Equip Frame" button leads somewhere functional.

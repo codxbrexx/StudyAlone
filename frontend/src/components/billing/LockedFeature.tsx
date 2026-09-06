@@ -17,7 +17,7 @@ export const LockedFeature: React.FC<LockedFeatureProps> = ({
 }) => {
   const planLabel = {
     plus: 'DeepStudy Plus',
-    pro: 'DeepStudy Premium AI',
+    pro: 'DeepStudy Pro AI',
     lifetime: 'Founder Lifetime Pass',
   }[requiredPlan];
 

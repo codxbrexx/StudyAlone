@@ -7,7 +7,7 @@ This is the React-based frontend for **FocusMaster**, built with TypeScript, Vit
 - **Dashboard**: Central hub for productivity stats and tasks.
 - **Pomodoro Timer**: Customizable focus timer with audio cues.
 - **Task Manager**: Kanban-style task management.
-- **Spotify Panel**: Integrated music player (requires Premium).
+- **Spotify Panel**: Integrated music player (requires Pro).
 - **Admin Panel**: "Dark Glass" themed operational console for system management.
 
 ## 🛠️ Tech Stack

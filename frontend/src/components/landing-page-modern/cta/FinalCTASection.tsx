@@ -9,7 +9,7 @@ export const FinalCTASection = () => {
       id="pricing"
       className="relative w-full overflow-hidden py-24 md:py-36 px-6 lg:px-16 xl:px-24"
     >
-      {/* Premium gradient background */}
+      {/* Pro gradient background */}
       <div
         className="absolute inset-0 -z-10"
         style={{

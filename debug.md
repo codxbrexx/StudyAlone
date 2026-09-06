@@ -37,7 +37,7 @@ Fix: Replaced misleading fallback values with null/empty states and honest error
 
 **[C-09] [RESOLVED] PlusModal upgrade buttons do nothing**
 File: frontend/src/components/deepstudy/PlusModal.tsx
-Fix: Added handleSubscribe CTA logic for Plus and Premium tiers with loading feedback and contact/checkout instructions.
+Fix: Added handleSubscribe CTA logic for Plus and Pro tiers with loading feedback and contact/checkout instructions.
 
 **[C-10] [RESOLVED] Session type enum mismatch — all sessions fail backend validation**
 File: useHistoryStore.ts

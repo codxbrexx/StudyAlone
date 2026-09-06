@@ -15,7 +15,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
 
   if (!isOpen) return null;
 
-  const handleSubscribe = async (plan: 'plus' | 'premium') => {
+  const handleSubscribe = async (plan: 'plus' | 'Pro') => {
     setIsSubscribing(plan);
     // Payment not yet integrated — show clear messaging and contact option
     await new Promise((r) => setTimeout(r, 600));
@@ -23,7 +23,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
       ? (billingCycle === 'yearly' ? '$9.99/yr' : '$1.99/mo')
       : (billingCycle === 'yearly' ? '$19.99/yr' : '$3.99/mo');
     toast.info(
-      `🚀 ${plan === 'plus' ? 'Plus' : 'Premium'} (${price}) — Payment coming soon! Email us at support@deepstudy.app to get early access.`,
+      `🚀 ${plan === 'plus' ? 'Plus' : 'Pro'} (${price}) — Payment coming soon! Email us at support@deepstudy.app to get early access.`,
       { duration: 6000 }
     );
     setIsSubscribing(null);
@@ -52,11 +52,11 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
     },
     {
       question: 'What is included in the AI Analysis?',
-      answer: 'Premium users get personalized study insights, task breakdowns, and schedule optimization powered by our advanced AI to maximize productivity.',
+      answer: 'Pro users get personalized study insights, task breakdowns, and schedule optimization powered by our advanced AI to maximize productivity.',
     },
     {
-      question: 'Is there a free trial for Premium?',
-      answer: 'Yes! We offer a 7-day free trial on the Premium yearly plan so you can experience the power of AI-driven studying risk-free.',
+      question: 'Is there a free trial for Pro?',
+      answer: 'Yes! We offer a 7-day free trial on the Pro yearly plan so you can experience the power of AI-driven studying risk-free.',
     },
     {
       question: 'Do you offer student discounts?',
@@ -199,11 +199,11 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
               </button>
             </div>
 
-            {/* Premium Plan (Pink / Rose Theme) */}
+            {/* Pro Plan (Pink / Rose Theme) */}
             <div className="p-7 sm:p-8 rounded-3xl border-2 border-pink-500/60 bg-[#19111c] shadow-[0_12px_40px_rgba(0,0,0,0.8),0_0_35px_rgba(236,72,153,0.15)] relative overflow-hidden text-white">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-2xl font-black text-pink-400 tracking-tight">Premium</h3>
+                  <h3 className="text-2xl font-black text-pink-400 tracking-tight">Pro</h3>
                   <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/40">
                     Pro AI Suite
                   </span>
@@ -241,13 +241,13 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
                 ))}
               </ul>
               <button
-                onClick={() => handleSubscribe('premium')}
-                disabled={isSubscribing === 'premium'}
+                onClick={() => handleSubscribe('Pro')}
+                disabled={isSubscribing === 'Pro'}
                 className="mt-7 w-full py-3.5 rounded-2xl bg-pink-500 hover:bg-pink-400 text-white font-extrabold text-sm transition-all shadow-[0_0_25px_rgba(236,72,153,0.35)] hover:scale-[1.01] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
               >
-                {isSubscribing === 'premium'
+                {isSubscribing === 'Pro'
                   ? 'Processing…'
-                  : `Get Premium — ${billingCycle === 'yearly' ? '$19.99/yr' : '$3.99/mo'}`}
+                  : `Get Pro — ${billingCycle === 'yearly' ? '$19.99/yr' : '$3.99/mo'}`}
               </button>
             </div>
           </div>
