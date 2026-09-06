@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Flame, Trophy, Activity, BarChart2, Video, ChevronDown, LogOut, Users, Clock, Edit3 } from 'lucide-react';
 import { Flame, Trophy, Activity, BarChart2, Video, ChevronDown, LogOut, Users, Clock, Edit3, Menu, X, Settings } from 'lucide-react';
 import { IconButton } from '../IconButton';
 import { toast } from 'sonner';
@@ -87,8 +86,6 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
         </div>
       </div>
 
-      {/* Top-Right Utility Cluster */}
-      <div className="flex items-center gap-1 sm:gap-2 relative max-w-full">
       {/* Desktop Top-Right Utility Cluster */}
       <div className="hidden md:flex items-center gap-1 sm:gap-2 relative max-w-full">
         {/* Active Room Status Pill in Top-Right */}
