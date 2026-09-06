@@ -138,7 +138,17 @@ export const BottomDock: React.FC<BottomDockProps> = ({
               isActive={isDeepFocus}
               className="w-8 h-8 sm:w-10 sm:h-10 p-1.5 sm:p-2 shrink-0 md:hidden"
               activeClassName="bg-[#f2d5e5] text-slate-900 font-bold shadow-lg"
-              onClick={() => setIsDeepFocus(!isDeepFocus)}
+              onClick={() => {
+                const nextState = !isDeepFocus;
+                setIsDeepFocus(nextState);
+                if (nextState) {
+                  toast.success('Deep Focus Mode enabled', {
+                    description: 'Distractions minimized for maximum flow.',
+                  });
+                } else {
+                  toast.info('Deep Focus Mode disabled');
+                }
+              }}
             />
             <IconButton
               icon={<History className="w-4 h-4 sm:w-5 sm:h-5" />}
@@ -201,7 +211,17 @@ export const BottomDock: React.FC<BottomDockProps> = ({
             label="Deep Focus Mode"
             isActive={isDeepFocus}
             activeClassName="bg-[#f2d5e5] text-slate-900 font-bold shadow-lg"
-            onClick={() => setIsDeepFocus(!isDeepFocus)}
+            onClick={() => {
+              const nextState = !isDeepFocus;
+              setIsDeepFocus(nextState);
+              if (nextState) {
+                toast.success('Deep Focus Mode enabled', {
+                  description: 'Distractions minimized for maximum flow.',
+                });
+              } else {
+                toast.info('Deep Focus Mode disabled');
+              }
+            }}
           />
           <IconButton
             icon={<History className="w-5 h-5" />}
