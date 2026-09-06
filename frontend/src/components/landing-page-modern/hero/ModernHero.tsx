@@ -98,14 +98,14 @@ export const ModernHero = () => {
             <div
               className="flex flex-col justify-center w-full lg:w-[46%] pb-12 lg:pb-20"
             >
-              {/* Headline — Solid Indigo (No Gradient) */}
+              {/* Headline — Solid Indigo */}
               <motion.div
                 initial={{ opacity: 0, y: 32 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.05 }}
               >
                 <h2
-                  className="font-serif font-black tracking-tight text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]"
+                  className="font-serif font-black tracking-tight text-4xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]"
                   style={{ color: '#0f172a', lineHeight: 0.98 }}
                 >
                   Transform<br />
@@ -121,7 +121,7 @@ export const ModernHero = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.18 }}
-                className="mt-6 text-sm sm:text-base md:text-lg leading-relaxed text-slate-600 max-w-[360px] sm:max-w-[420px]"
+                className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg leading-relaxed text-slate-600 max-w-[360px] sm:max-w-[420px]"
               >
                 We engineer immersive focus experiences through real-time study rooms, spatial audio, and adaptive AI learning.
               </motion.p>
@@ -131,7 +131,7 @@ export const ModernHero = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.28 }}
-                className="mt-8 mb-8 flex flex-col sm:flex-row w-full sm:w-auto gap-3.5"
+                className="mt-6 sm:mt-8 mb-6 flex flex-col sm:flex-row w-full sm:w-auto gap-3.5"
               >
                 <InteractiveHoverButton
                   onClick={() => navigate('/register')}
@@ -153,6 +153,27 @@ export const ModernHero = () => {
                   )}
                 </button>
               </motion.div>
+
+              {/* Mobile & Tablet Feature Strip (<1024px) */}
+              <div className="flex lg:hidden items-center gap-3 overflow-x-auto pb-4 pt-2 no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                {sideCards.map((card) => {
+                  const Icon = card.icon;
+                  return (
+                    <div
+                      key={card.title}
+                      className="shrink-0 w-64 p-3.5 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200 shadow-sm flex items-start gap-3"
+                    >
+                      <div className={`shrink-0 p-2 rounded-xl border ${card.bgColor}`}>
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold text-slate-900 mb-0.5">{card.title}</p>
+                        <p className="text-[11px] text-slate-500 leading-snug line-clamp-2">{card.description}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
             {/* CENTER spacer — hero background shows through */}

@@ -11,7 +11,9 @@ import {
   Trophy,
   User,
   Settings as SettingsIcon,
-  StickyNote,
+  ListTodo,
+  FileText,
+  Award,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
@@ -29,9 +31,11 @@ interface SidebarProps {
 
 const MENU_ITEMS = [
   { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { path: '/tasks', label: 'Tasks', icon: StickyNote },
+  { path: '/tasks', label: 'Tasks', icon: ListTodo },
   { path: '/rooms', label: 'Focus Rooms', icon: Users },
   { path: '/leaderboard', label: 'Leaderboards', icon: Trophy },
+  { path: '/progression', label: 'Progression', icon: Award },
+  { path: '/notes', label: 'Notes', icon: FileText },
   { path: '/analytics', label: 'Analytics', icon: BarChart2 },
   { path: '/calendar', label: 'Calendar', icon: CalendarIcon },
   { path: '/study', label: 'Study AI', icon: BookOpen },

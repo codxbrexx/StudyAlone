@@ -46,7 +46,7 @@ export const MediaPanel: React.FC<MediaPanelProps> = ({ isOpen, onClose }) => {
   };
 
   return (
-    <div className={`absolute bottom-[88px] left-6 z-40 w-80 bg-[#0c0c0e]/95 border border-white/10 rounded-2xl p-4 shadow-2xl backdrop-blur-xl text-white font-sans space-y-3 transition-opacity duration-200 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+    <div className={`absolute bottom-[88px] left-6 z-40 w-80 bg-[#0c0e14]/35 border border-white/20 rounded-2xl p-4 shadow-2xl backdrop-blur-2xl text-white font-sans space-y-3 transition-opacity duration-200 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
       {/* Header */}
       <div className="flex items-center justify-between">
         <h4 className="text-sm font-bold text-white tracking-wide">Media Player</h4>

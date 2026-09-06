@@ -8,6 +8,7 @@ export interface TimerState {
   timeLeft: number;
   isActive: boolean;
   totalDuration: number;
+  countdownDeadline: number | null;
 
   setMode: (mode: TimerMode) => void;
   setTimeLeft: (time: number) => void;
@@ -16,6 +17,7 @@ export interface TimerState {
   resetTimer: () => void;
   tick: () => void;
   setTotalDuration: (duration: number) => void;
+  setCountdownDeadline: (deadline: number | null) => void;
 
   // Custom User Tags State
   selectedTag: string;
@@ -79,6 +81,7 @@ export const useTimerStore = create<TimerState>((set, get) => ({
   timeLeft: DEFAULT_DURATIONS['pomodoro'],
   isActive: false,
   totalDuration: DEFAULT_DURATIONS['pomodoro'],
+  countdownDeadline: null,
 
   selectedTag: initialTags[0]?.name || 'Study',
   userTags: initialTags,
@@ -166,29 +169,43 @@ export const useTimerStore = create<TimerState>((set, get) => ({
     set((state) => ({
       timeLeft: state.timeLeft + seconds,
       totalDuration: Math.max(state.totalDuration, state.timeLeft + seconds),
+      countdownDeadline:
+        state.isActive && state.mode !== 'stopwatch' && state.countdownDeadline !== null
+          ? state.countdownDeadline + seconds * 1000
+          : state.countdownDeadline,
     })),
 
   subtractTime: (seconds) =>
-    set((state) => ({
-      timeLeft: Math.max(0, state.timeLeft - seconds),
-    })),
+    set((state) => {
+      const adjustment = Math.min(seconds, state.timeLeft);
+      return {
+        timeLeft: state.timeLeft - adjustment,
+        countdownDeadline:
+          state.isActive && state.mode !== 'stopwatch' && state.countdownDeadline !== null
+            ? state.countdownDeadline - adjustment * 1000
+            : state.countdownDeadline,
+      };
+    }),
 
   setMode: (mode) => {
     const duration = mode === 'stopwatch' ? 0 : (DEFAULT_DURATIONS[mode as keyof typeof DEFAULT_DURATIONS] || 25 * 60);
-    set({ mode, isActive: false, totalDuration: duration, timeLeft: duration });
+    set({ mode, isActive: false, totalDuration: duration, timeLeft: duration, countdownDeadline: null });
   },
 
-  setTotalDuration: (duration) => set({ totalDuration: duration, timeLeft: duration }),
+  setTotalDuration: (duration) => set({ totalDuration: duration, timeLeft: duration, countdownDeadline: null }),
+
+  setCountdownDeadline: (deadline) => set({ countdownDeadline: deadline }),
 
   setTimeLeft: (time) => set({ timeLeft: time }),
 
-  setIsActive: (isActive) => set({ isActive }),
+  setIsActive: (isActive) => set({ isActive, ...(isActive ? {} : { countdownDeadline: null }) }),
 
   toggleTimer: () => set((state) => ({ isActive: !state.isActive })),
 
   resetTimer: () =>
     set((state) => ({
       isActive: false,
+      countdownDeadline: null,
       timeLeft: state.mode === 'stopwatch' ? 0 : state.totalDuration,
     })),
 

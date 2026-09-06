@@ -25,6 +25,7 @@ const leaderboardRoutes = require("./routes/leaderboardRoutes");
 const timerPresetRoutes = require('./routes/timerPresetRoutes');
 const noteRoutes = require('./routes/noteRoutes');
 const tagRoutes = require('./routes/tagRoutes');
+const subscriptionRoutes = require('./routes/subscriptionRoutes');
 
 const app = express();
 app.set("trust proxy", 1);
@@ -116,6 +117,7 @@ app.use("/api/leaderboard", leaderboardRoutes);
 app.use('/api/presets', timerPresetRoutes);
 app.use('/api/notes', noteRoutes);
 app.use('/api/tags', tagRoutes);
+app.use('/api/subscription', subscriptionRoutes);
 
 app.get(["/favicon.ico", "/favicon.png"], (req, res) => res.status(204).end());
 

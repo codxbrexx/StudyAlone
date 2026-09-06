@@ -10,6 +10,8 @@ const { protect } = require("../middleware/authMiddleware");
 const { apiLimiter } = require("../middleware/rateLimitMiddleware");
 const { sanitizeBody } = require("../middleware/sanitizeMiddleware");
 const { validate } = require("../middleware/validateMiddleware");
+const { requireQuota } = require("../middleware/entitlementMiddleware");
+const Task = require("../models/Task");
 const {
   idParamSchema,
   taskBodySchema,
@@ -22,6 +24,7 @@ router
   .post(
     protect,
     apiLimiter,
+    requireQuota("tasks.max", (userId) => Task.countDocuments({ user: userId, status: { $ne: "completed" } })),
     sanitizeBody(),
     validate({ body: taskBodySchema }),
     createTask,

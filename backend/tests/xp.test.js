@@ -4,6 +4,7 @@ const { MongoMemoryServer } = require("mongodb-memory-server");
 const app = require("../src/app");
 const User = require("../src/models/User");
 const jwt = require("jsonwebtoken");
+const { ALL_BADGES } = require("../src/services/badgeService");
 
 let mongoServer;
 let token;
@@ -38,7 +39,7 @@ afterEach(async () => {
 });
 
 describe("XP & Gamification Endpoints", () => {
-  it("should return initial XP summary for a new user", async () => {
+  it("should return initial XP summary for a new user with level title and color token", async () => {
     const res = await request(app)
       .get("/api/xp/me")
       .set("Authorization", `Bearer ${token}`);
@@ -46,19 +47,23 @@ describe("XP & Gamification Endpoints", () => {
     expect(res.statusCode).toBe(200);
     expect(res.body.totalXP).toBe(0);
     expect(res.body.level).toBe(1);
+    expect(res.body.levelTitle).toBe("Newcomer");
+    expect(res.body.colorToken).toBe("level-newcomer");
     expect(res.body.currentStreak).toBe(0);
-    expect(res.body.totalBadgesCount).toBe(12);
+    expect(res.body.totalBadgesCount).toBe(ALL_BADGES.length);
+    expect(res.body.equippedFrame).toBe("default");
   });
 
-  it("should return the badge shelf with 12 badges", async () => {
+  it("should return the badge shelf with all badges annotated with rarity", async () => {
     const res = await request(app)
       .get("/api/xp/badges")
       .set("Authorization", `Bearer ${token}`);
 
     expect(res.statusCode).toBe(200);
     expect(Array.isArray(res.body)).toBe(true);
-    expect(res.body.length).toBe(12);
+    expect(res.body.length).toBe(ALL_BADGES.length);
     expect(res.body[0].unlocked).toBe(false);
+    expect(res.body[0].rarity).toBeDefined();
   });
 
   it("should award XP and first_focus badge when a session is completed", async () => {
@@ -87,5 +92,39 @@ describe("XP & Gamification Endpoints", () => {
     expect(res.statusCode).toBe(200);
     expect(res.body.streakShield.active).toBe(true);
     expect(res.body.streakShield.expiresAt).toBeDefined();
+  });
+
+  it("should return the deterministic frame of the day", async () => {
+    const res = await request(app)
+      .get("/api/xp/frame-of-day")
+      .set("Authorization", `Bearer ${token}`);
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body.frame).toBeDefined();
+    expect(res.body.frame.id).toBeDefined();
+    expect(typeof res.body.isUnlocked).toBe("boolean");
+  });
+
+  it("should return all frames and user equipped frame", async () => {
+    const res = await request(app)
+      .get("/api/xp/frames")
+      .set("Authorization", `Bearer ${token}`);
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body.equippedFrame).toBe("default");
+    expect(Array.isArray(res.body.frames)).toBe(true);
+    const defaultFrame = res.body.frames.find((f) => f.id === "default");
+    expect(defaultFrame.unlocked).toBe(true);
+    expect(defaultFrame.isEquipped).toBe(true);
+  });
+
+  it("should equip an unlocked frame", async () => {
+    const res = await request(app)
+      .post("/api/xp/frame/equip")
+      .set("Authorization", `Bearer ${token}`)
+      .send({ frameId: "default" });
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body.equippedFrame).toBe("default");
   });
 });

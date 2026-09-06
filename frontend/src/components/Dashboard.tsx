@@ -11,6 +11,7 @@ import { PriorityTasks } from './dashboard/PriorityTasks';
 import { DailyOverviewChart } from './dashboard/DailyOverviewChart';
 import { WeeklyDigestCard } from './dashboard/WeeklyDigestCard';
 import { FocusRoomsDashboardSection } from './dashboard/FocusRoomsDashboardSection';
+import { GamificationCard } from './gamification/GamificationCard';
 import { useAiStore } from '@/store/useAiStore';
 
 const MOTIVATIONAL_QUOTES = [
@@ -150,6 +151,10 @@ export function Dashboard() {
 
         {/* Live Focus Rooms Grid Section */}
         <FocusRoomsDashboardSection />
+
+        <div className="block lg:col-span-3">
+          <GamificationCard />
+        </div>
 
         <div className="block lg:col-span-3">
           <WeeklyDigestCard />

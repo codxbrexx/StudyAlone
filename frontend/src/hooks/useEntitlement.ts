@@ -1,0 +1,102 @@
+import { useAuth } from '@/context/AuthContext';
+
+export const ENTITLEMENT_MAP: Record<string, { free: boolean; plus: boolean; pro: boolean; lifetime: boolean }> = {
+  // Core functionality
+  'core.focus_timer': { free: true, plus: true, pro: true, lifetime: true },
+  'core.tasks': { free: true, plus: true, pro: true, lifetime: true },
+  'core.streaks': { free: true, plus: true, pro: true, lifetime: true },
+  'core.basic_analytics': { free: true, plus: true, pro: true, lifetime: true },
+  'core.public_rooms': { free: true, plus: true, pro: true, lifetime: true },
+  'core.gamification': { free: true, plus: true, pro: true, lifetime: true },
+
+  // Limits vs Unlimited
+  'tasks.unlimited': { free: false, plus: true, pro: true, lifetime: true },
+  'notes.unlimited': { free: false, plus: true, pro: true, lifetime: true },
+  'tags.unlimited': { free: false, plus: true, pro: true, lifetime: true },
+  'history.unlimited': { free: false, plus: true, pro: true, lifetime: true },
+  'sounds.all': { free: false, plus: true, pro: true, lifetime: true },
+  'scenes.custom': { free: false, plus: true, pro: true, lifetime: true },
+
+  // Plus & Pro
+  'analytics.advanced': { free: false, plus: true, pro: true, lifetime: true },
+  'profile.plus_badge': { free: false, plus: true, pro: true, lifetime: true },
+  'ads.free': { free: false, plus: true, pro: true, lifetime: true },
+
+  // Pro & Lifetime
+  'ai.analytics': { free: false, plus: false, pro: true, lifetime: true },
+  'ai.schedule': { free: false, plus: false, pro: true, lifetime: true },
+  'ai.task_breakdown': { free: false, plus: false, pro: true, lifetime: true },
+  'rooms.private_unlimited': { free: false, plus: false, pro: true, lifetime: true },
+  'support.priority': { free: false, plus: false, pro: true, lifetime: true },
+};
+
+export const QUOTA_MAP: Record<string, Record<string, number>> = {
+  free: {
+    'tasks.max': 20,
+    'notes.max': 10,
+    'tags.max': 5,
+    'history.days': 30,
+  },
+  plus: {
+    'tasks.max': Infinity,
+    'notes.max': Infinity,
+    'tags.max': Infinity,
+    'history.days': Infinity,
+  },
+  pro: {
+    'tasks.max': Infinity,
+    'notes.max': Infinity,
+    'tags.max': Infinity,
+    'history.days': Infinity,
+  },
+  lifetime: {
+    'tasks.max': Infinity,
+    'notes.max': Infinity,
+    'tags.max': Infinity,
+    'history.days': Infinity,
+  },
+};
+
+export function useEntitlement(key: string): boolean {
+  const { user } = useAuth();
+  if (!user) return false;
+  if (user.role === 'admin') return true;
+
+  const plan = user.subscription?.plan || 'free';
+  const status = user.subscription?.status || 'active';
+
+  const effectivePlan =
+    plan === 'lifetime' || status === 'active' || status === 'trialing' ? plan : 'free';
+
+  const mapping = ENTITLEMENT_MAP[key];
+  return mapping ? !!mapping[effectivePlan] : false;
+}
+
+export function useQuota(quotaKey: string): number {
+  const { user } = useAuth();
+  if (!user) return 0;
+  if (user.role === 'admin') return Infinity;
+
+  const plan = user.subscription?.plan || 'free';
+  const status = user.subscription?.status || 'active';
+
+  const effectivePlan =
+    plan === 'lifetime' || status === 'active' || status === 'trialing' ? plan : 'free';
+
+  const planQuotas = QUOTA_MAP[effectivePlan] || QUOTA_MAP.free;
+  return planQuotas[quotaKey] ?? 0;
+}
+
+export function useCurrentPlan(): {
+  plan: 'free' | 'plus' | 'pro' | 'lifetime';
+  isPaid: boolean;
+  status: string;
+} {
+  const { user } = useAuth();
+  const plan = user?.subscription?.plan || 'free';
+  const status = user?.subscription?.status || 'active';
+  const isPaid = plan !== 'free' && (status === 'active' || status === 'trialing');
+
+  return { plan, isPaid, status };
+}
+

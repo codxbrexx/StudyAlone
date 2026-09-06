@@ -102,7 +102,7 @@ export const FooterSection = () => {
             <h4 className="text-slate-900 font-bold mb-5 tracking-wide uppercase text-xs">Plans & Legal</h4>
             <ul className="space-y-3 text-xs sm:text-sm text-slate-500 font-medium">
               <li><a href="/plans" className="hover:text-indigo-600 transition-colors">Plus Scholar</a></li>
-              <li><a href="/plans" className="hover:text-indigo-600 transition-colors">Premium AI</a></li>
+              <li><a href="/plans" className="hover:text-indigo-600 transition-colors">Pro AI</a></li>
               <li><a href="/plans" className="hover:text-indigo-600 transition-colors">Lifetime Pass</a></li>
               <li><a href="/privacy-policy" className="hover:text-indigo-600 transition-colors">Privacy Policy</a></li>
               <li><a href="/terms-of-service" className="hover:text-indigo-600 transition-colors">Terms of Service</a></li>

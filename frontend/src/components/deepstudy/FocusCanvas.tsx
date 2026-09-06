@@ -166,11 +166,29 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
       if (interval) clearInterval(interval);
     };
   }, [isActive, tick]);
+  // Note: Timer tick mechanism is centrally managed by GlobalTimer (mounted at root in App.tsx)
+
 
   // Format Time Numerals
   const minutes = Math.floor(timeLeft / 60);
   const seconds = timeLeft % 60;
   const formattedTime = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+  const handleToggleClockIn = async () => {
+    if (!isClockedIn) {
+      try {
+        await addClockEntry({
+          clockIn: new Date(),
+          date: new Date().toLocaleDateString('en-CA'),
+          breakTime: 0,
+        });
+      } catch {}
+    } else if (activeClock) {
+      try {
+        await updateClockEntry(activeClock.id, { clockOut: new Date(), breakTime: 0 });
+      } catch {}
+    }
+  };
 
   return (
     <div className="relative w-full h-[100dvh] overflow-hidden bg-black font-sans text-white select-none">
@@ -194,6 +212,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         userName={userName}
         setIsProfilePanelOpen={setIsProfilePanelOpen}
         isClockedIn={isClockedIn}
+        onToggleClockIn={handleToggleClockIn}
         onOpenOwnProfile={() => setIsOwnProfileModalOpen(true)}
         onOpenSettings={() => setIsSettingsModalOpen(true)}
       />
@@ -343,27 +362,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         isOpen={isActivitiesModalOpen}
         onClose={() => setIsActivitiesModalOpen(false)}
         isClockedIn={isClockedIn}
-        onToggleClockIn={async () => {
-          if (!isClockedIn) {
-            // Clock In — call backend
-            try {
-              await addClockEntry({
-                clockIn: new Date(),
-                date: new Date().toLocaleDateString('en-CA'),
-                breakTime: 0,
-              });
-            } catch {
-              // toast already handled inside addClockEntry
-            }
-          } else if (activeClock) {
-            // Clock Out — call backend
-            try {
-              await updateClockEntry(activeClock.id, { clockOut: new Date(), breakTime: 0 });
-            } catch {
-              // toast already handled inside updateClockEntry
-            }
-          }
-        }}
+        onToggleClockIn={handleToggleClockIn}
       />
 
       <LeaderboardModal isOpen={isLeaderboardOpen} onClose={() => setIsLeaderboardOpen(false)} />

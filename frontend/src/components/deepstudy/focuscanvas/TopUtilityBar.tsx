@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Flame, Trophy, Activity, BarChart2, Video, ChevronDown, LogOut, Users, Clock } from 'lucide-react';
+import { Flame, Trophy, Activity, BarChart2, ChevronDown, LogOut, Users, Clock, Edit3, Menu, X, Settings } from 'lucide-react';
 import { IconButton } from '../IconButton';
 import { toast } from 'sonner';
 import { useRoomStore } from '@/store/useRoomStore';
@@ -10,6 +10,9 @@ import { computeStreak } from '@/utils/streakUtils';
 import { ProfileDropdown } from '../ProfileDropdown';
 import { RoomSettingsPopover } from '../../rooms/focusroom/RoomSettingsPopover';
 import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
+import { LevelBadge } from '@/components/gamification/LevelBadge';
+import { ProfileFrame } from '@/components/gamification/ProfileFrame';
+import { getLevelDef, getRankColor, calculateDynamicSaturation } from '@/utils/levelUtils';
 
 interface TopUtilityBarProps {
   isMinimalDisplayMode: boolean;
@@ -24,6 +27,7 @@ interface TopUtilityBarProps {
   userName: string;
   setIsProfilePanelOpen: (val: boolean) => void;
   isClockedIn?: boolean;
+  onToggleClockIn?: () => void;
   setIsClockedIn?: (val: boolean) => void;
   onOpenOwnProfile?: () => void;
   onOpenSettings?: () => void;
@@ -41,19 +45,37 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   setIsFocusRoomsModalOpen,
   userName,
   isClockedIn = false,
+  onToggleClockIn,
   setIsClockedIn,
   onOpenOwnProfile,
   onOpenSettings,
 }) => {
   const activeRoom = useRoomStore((s) => s.activeRoom);
   const leaveRoom = useRoomStore((s) => s.leaveRoom);
-  const { sessions } = useHistoryStore();
-  const { xpSummary } = useBadgeStore();
+  const { sessions, clockEntries } = useHistoryStore();
+  const { xpSummary, equippedFrame, fetchXpSummary } = useBadgeStore();
+  const userLevel = xpSummary?.level || 1;
+  const userLevelDef = getLevelDef(userLevel);
+  const userRankColor = getRankColor(userLevel, xpSummary?.totalXP);
+  const dynamicSat = calculateDynamicSaturation(userLevel, xpSummary?.totalXP);
+
+  useEffect(() => {
+    fetchXpSummary();
+  }, [fetchXpSummary]);
+
+  const combinedHistory = [
+    ...(sessions || []),
+    ...((clockEntries || []).map((c: any) => ({
+      type: 'work',
+      startTime: c.clockIn || c.startTime || c.date,
+      duration: c.breakTime ? 0 : 30,
+    }))),
+  ];
 
   const streakData = computeStreak(
-    sessions,
-    xpSummary?.currentStreak || 0,
-    xpSummary?.longestStreak || 0
+    combinedHistory,
+    xpSummary?.currentStreak || 1,
+    xpSummary?.longestStreak || 1
   );
   const currentStreak = streakData.current;
   const longestStreak = streakData.longest;
@@ -61,6 +83,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
   const [isRoomSettingsModalOpen, setIsRoomSettingsModalOpen] = useState(false);
   const [isRoomMenuOpen, setIsRoomMenuOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   if (isMinimalDisplayMode) return null;
 
@@ -83,8 +106,8 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
         </div>
       </div>
 
-      {/* Top-Right Utility Cluster */}
-      <div className="flex items-center gap-1 sm:gap-2 relative max-w-full overflow-x-auto scrollbar-none">
+      {/* Desktop Top-Right Utility Cluster */}
+      <div className="hidden md:flex items-center gap-1 sm:gap-2 relative max-w-full">
         {/* Active Room Status Pill in Top-Right */}
         {activeRoom && (
           <div className="relative">
@@ -105,7 +128,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.95 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute right-0 top-11 w-48 bg-[#0b0b0d] border border-white/10 rounded-xl shadow-2xl py-1 z-50 text-white font-sans overflow-hidden"
+                  className="absolute right-0 top-11 w-48 bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-xl shadow-2xl py-1 z-50 text-white font-sans overflow-hidden"
                 >
                   <div className="px-3 py-2 border-b border-white/5 flex items-center gap-2 text-xs text-white/70">
                     <Users className="w-3.5 h-3.5" />
@@ -145,7 +168,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.96 }}
               transition={{ duration: 0.15 }}
-              className="fixed top-16 right-52 z-50 w-64 bg-[#2b3136]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-5 text-white shadow-2xl select-none font-sans space-y-3"
+              className="fixed top-16 left-4 right-4 sm:left-auto sm:right-48 z-50 w-auto sm:w-64 max-w-xs mx-auto sm:mx-0 bg-[#2b3136]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-4 sm:p-5 text-white shadow-2xl select-none font-sans space-y-3"
             >
               <p className="text-xs font-semibold text-white/70">You are on a</p>
               <div className="flex items-center justify-between">
@@ -186,7 +209,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
         />
 
         <IconButton
-          icon={<Video className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
+          icon={<Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
           label="Focus Rooms"
           isActive={isFocusRoomsModalOpen}
           onClick={() => setIsFocusRoomsModalOpen(true)}
@@ -196,7 +219,9 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
         {/* Clock In / Clock Out Navigation Pill */}
         <button
           onClick={() => {
-            if (setIsClockedIn) {
+            if (onToggleClockIn) {
+              onToggleClockIn();
+            } else if (setIsClockedIn) {
               const nextState = !isClockedIn;
               setIsClockedIn(nextState);
               if (nextState) {
@@ -218,28 +243,37 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
 
         {/* Profile & Room Utility cluster */}
         <div className="relative flex items-center gap-1.5 ml-0.5 sm:ml-1">
-          {/* Name Pill -> Opens Room Settings Popover (Desktop / Tablet) */}
           <button
             onClick={() => {
               setIsRoomSettingsModalOpen(!isRoomSettingsModalOpen);
               setIsProfileDropdownOpen(false);
             }}
-            className="hidden sm:flex h-9 px-3.5 items-center justify-center bg-black/25 hover:bg-black/35 border border-white/5 text-white font-semibold rounded-xl backdrop-blur-md transition-all cursor-pointer shadow-sm"
+            className="group flex h-9 px-2 sm:px-3.5 items-center justify-center gap-1.5 bg-black/25 hover:bg-black/35 border border-white/5 text-white font-semibold rounded-xl backdrop-blur-md transition-all cursor-pointer shadow-sm"
+            title={`Level ${userLevel} ${userLevelDef.title} (${userLevelDef.rankTier.toUpperCase()} RANK · ${dynamicSat}% saturation)`}
           >
-            <span className="truncate max-w-[140px] tracking-tight text-sm font-medium">{userName}</span>
+            <span
+              className="truncate max-w-[75px] sm:max-w-[140px] tracking-tight text-xs sm:text-sm font-medium"
+              style={{ color: userRankColor }}
+            >
+              {userName}
+            </span>
+            <LevelBadge level={userLevel} size="xs" />
+            <Edit3 className="w-3 h-3 text-white/50 group-hover:text-white transition-colors shrink-0" />
           </button>
 
-          {/* Avatar Circle -> Opens Profile Dropdown Menu */}
-          <button
-            onClick={() => {
-              setIsProfileDropdownOpen(!isProfileDropdownOpen);
-              setIsRoomSettingsModalOpen(false);
-            }}
-            className="w-9 h-9 sm:w-10 sm:h-10 ml-1 sm:ml-2 rounded-full bg-[#1b232a] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center ring-2 ring-[#408fff] hover:ring-[#5b9eff] shadow-md transition-all cursor-pointer overflow-hidden shrink-0"
-            title={userName}
-          >
-            <span>{initials}</span>
-          </button>
+          {/* Avatar Circle wrapped in ProfileFrame -> Opens Profile Dropdown Menu */}
+          <ProfileFrame frameId={equippedFrame || 'default'} className="ml-1 sm:ml-2 shrink-0">
+            <button
+              onClick={() => {
+                setIsProfileDropdownOpen(!isProfileDropdownOpen);
+                setIsRoomSettingsModalOpen(false);
+              }}
+              className="w-8 h-8 rounded-full bg-black/35 text-white font-extrabold text-xs flex items-center justify-center shadow-md transition-all cursor-pointer overflow-hidden"
+              title={userName}
+            >
+              <span>{initials}</span>
+            </button>
+          </ProfileFrame>
 
           {/* Top-Right Floating Popover for Room Handle & Room Settings (Name Pill) */}
           <RoomSettingsPopover
@@ -261,6 +295,207 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
             onOpenSettings={onOpenSettings}
           />
         </div>
+      </div>
+
+      {/* Small Devices / Mobile Top-Right Menu */}
+      <div className="md:hidden relative">
+        <button
+          type="button"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="flex items-center justify-center w-9 h-9 rounded-xl bg-[#0c0e14]/40 hover:bg-[#0c0e14]/60 backdrop-blur-xl border border-white/20 text-white shadow-lg cursor-pointer transition-all active:scale-95"
+          aria-label="Open utilities menu"
+        >
+          {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+        </button>
+
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <>
+              {/* Invisible Backdrop to close menu on tap outside */}
+              <div
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="fixed inset-0 z-40 bg-transparent"
+              />
+
+              {/* Mobile Top-Right Utilities Menu */}
+              <motion.div
+                initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                transition={{ duration: 0.15, ease: 'easeOut' }}
+                className="absolute right-0 top-12 z-50 w-72 max-w-[calc(100vw-1.5rem)] bg-[#0c0e14]/95 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl p-4 text-white font-sans select-none space-y-3"
+              >
+                {/* 1. User Profile Section */}
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <ProfileFrame frameId={equippedFrame || 'default'} className="w-8 h-8 shrink-0">
+                      <div className="w-full h-full rounded-full bg-white/10 text-white font-extrabold text-xs flex items-center justify-center">
+                        {initials}
+                      </div>
+                    </ProfileFrame>
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="flex items-center gap-1.5">
+                        <p className="text-xs font-bold truncate" style={{ color: userRankColor }}>
+                          {userName}
+                        </p>
+                        <LevelBadge level={userLevel} size="xs" />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsMobileMenuOpen(false);
+                          setIsRoomSettingsModalOpen(true);
+                        }}
+                        className="text-[10px] text-purple-300 hover:text-purple-200 flex items-center gap-1 cursor-pointer"
+                      >
+                        <Edit3 className="w-2.5 h-2.5" />
+                        <span>Edit Profile / Room</span>
+                      </button>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="p-1 rounded-lg text-white/50 hover:text-white hover:bg-white/10 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* 2. Clock In / Out Full Button */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (onToggleClockIn) {
+                      onToggleClockIn();
+                    } else if (setIsClockedIn) {
+                      const nextState = !isClockedIn;
+                      setIsClockedIn(nextState);
+                      if (nextState) {
+                        toast.success('Clocked in! Focus session logged.');
+                      } else {
+                        toast.info('Clocked out. Session saved!');
+                      }
+                    }
+                  }}
+                  className={`w-full py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-between transition-all cursor-pointer border ${
+                    isClockedIn
+                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30'
+                      : 'bg-white/5 hover:bg-white/10 text-white/80 hover:text-white border-white/10'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <Clock className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>{isClockedIn ? 'Clocked In' : 'Clock In'}</span>
+                  </div>
+                  <span className="text-[10px] font-mono opacity-60">
+                    {isClockedIn ? 'Active' : 'Offline'}
+                  </span>
+                </button>
+
+                {/* 3. Streak Card */}
+                <div
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsStreakPopoverOpen(true);
+                  }}
+                  className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+                >
+                  <div className="flex items-center gap-2">
+                    <Flame className="w-4 h-4 text-amber-400 fill-amber-400" />
+                    <div className="text-left">
+                      <p className="text-xs font-bold text-white leading-tight">
+                        {currentStreak} {currentStreak === 1 ? 'Day Streak' : 'Days Streak'}
+                      </p>
+                      <p className="text-[10px] text-white/50 leading-tight">Best: {longestStreak} days</p>
+                    </div>
+                  </div>
+                  <Trophy className="w-3.5 h-3.5 text-amber-400/70" />
+                </div>
+
+                {/* 4. Utilities Menu List */}
+                <div className="space-y-1 pt-1 border-t border-white/10">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      setIsActivitiesModalOpen(true);
+                    }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left"
+                  >
+                    <Activity className="w-4 h-4 text-purple-400" />
+                    <span>Activities & Stats</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      setIsLeaderboardOpen(true);
+                    }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left"
+                  >
+                    <BarChart2 className="w-4 h-4 text-amber-400" />
+                    <span>Leaderboards & XP</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      setIsFocusRoomsModalOpen(true);
+                    }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left"
+                  >
+                    <Users className="w-4 h-4 text-blue-400" />
+                    <span>Focus Together Rooms</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      if (onOpenSettings) onOpenSettings();
+                    }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left"
+                  >
+                    <Settings className="w-4 h-4 text-white/60" />
+                    <span>Preferences & Settings</span>
+                  </button>
+                </div>
+
+                {/* 5. Active Room Leave Button (if in active room) */}
+                {activeRoom && (
+                  <div className="pt-2 border-t border-white/10">
+                    <div className="px-2 py-1 flex items-center justify-between text-[11px] text-white/60">
+                      <span className="truncate max-w-[150px]">Room: {activeRoom.name}</span>
+                      <span>{activeRoom.participants?.length || 1} members</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        leaveRoom();
+                        setIsMobileMenuOpen(false);
+                        toast.success('Left focus room');
+                      }}
+                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer text-left mt-1"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      <span>Leave Focus Room</span>
+                    </button>
+                  </div>
+                )}
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
+
+        {/* Room Settings Popover on mobile */}
+        <RoomSettingsPopover
+          isOpen={isRoomSettingsModalOpen}
+          onClose={() => setIsRoomSettingsModalOpen(false)}
+          roomName={activeRoom?.name || userName}
+        />
       </div>
     </header>
   );

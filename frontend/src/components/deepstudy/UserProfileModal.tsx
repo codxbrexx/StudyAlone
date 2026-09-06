@@ -19,6 +19,9 @@ import { toast } from 'sonner';
 import axios from 'axios';
 import type { LeaderboardUser } from '@/store/useLeaderboardStore';
 import { FocusHeatmap } from '../FocusHeatmap';
+import { LevelBadge } from '@/components/gamification/LevelBadge';
+import { ProfileFrame } from '@/components/gamification/ProfileFrame';
+import { getRankColor, calculateDynamicSaturation, getRankTier } from '@/utils/levelUtils';
 
 interface GiftReceivedItem {
   giftId?: string;
@@ -163,6 +166,12 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   const xpToNext = profileData?.xpToNext ?? 100;
   const progressPercent = nextLevelXp > 0 ? Math.min(100, Math.max(0, (currentXp / nextLevelXp) * 100)) : 0;
 
+  const userLevel = level > 0 ? level : 1;
+  const userRankColor = getRankColor(userLevel, currentXp);
+  const userSat = calculateDynamicSaturation(userLevel, currentXp);
+  const userTier = getRankTier(userLevel);
+  const frameId = (user as any)?.equippedFrame || (profileData as any)?.equippedFrame || 'default';
+
   const stats = profileData?.stats || {
     currentStreak: 0,
     bestStreak: 0,
@@ -258,13 +267,26 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 <img
                   src={displayAvatar}
                   alt={displayName}
-                  className="w-20 h-20 rounded-full object-cover ring-2 ring-white/20 bg-black shadow-lg"
+                  className="w-20 h-20 rounded-full object-cover bg-black shadow-lg"
                 />
               ) : (
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-neutral-800 to-black ring-2 ring-white/20 flex items-center justify-center text-white font-extrabold text-2xl tracking-wider shadow-lg">
+                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-neutral-800 to-black flex items-center justify-center text-white font-extrabold text-2xl tracking-wider shadow-lg">
                   {initials}
                 </div>
               )}
+              <ProfileFrame frameId={frameId}>
+                {displayAvatar && !displayAvatar.includes('shadcn') ? (
+                  <img
+                    src={displayAvatar}
+                    alt={displayName}
+                    className="w-20 h-20 rounded-full object-cover bg-black shadow-lg"
+                  />
+                ) : (
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-neutral-800 to-black flex items-center justify-center text-white font-extrabold text-2xl tracking-wider shadow-lg">
+                    {initials}
+                  </div>
+                )}
+              </ProfileFrame>
             </div>
 
             {/* User Details & XP Bar */}
@@ -273,6 +295,27 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 <div>
                   <h3 className="text-xl font-black text-white tracking-tight">{displayName}</h3>
                   <span className="text-xs font-bold text-white/80">Lv. {level}</span>
+                  <div className="flex items-center gap-2">
+                    <h3
+                      className="text-xl font-black tracking-tight drop-shadow-sm transition-colors duration-300"
+                      style={{ color: userRankColor }}
+                    >
+                      {displayName}
+                    </h3>
+                    <LevelBadge level={userLevel} size="sm" showTitle />
+                  </div>
+                  <div className="flex items-center gap-2 mt-1">
+                    <span
+                      className="text-[11px] font-bold px-2 py-0.5 rounded-full border"
+                      style={{
+                        backgroundColor: `${userRankColor}15`,
+                        borderColor: `${userRankColor}40`,
+                        color: userRankColor,
+                      }}
+                    >
+                      {userTier.name} Rank · {userSat}% Saturation
+                    </span>
+                  </div>
                 </div>
                 <span className="text-[11px] font-semibold text-white/50">
                   {xpToNext} XP to next
@@ -413,7 +456,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               <span className="text-base">🗺️</span> Heatmap
             </h4>
 
-            <FocusHeatmap />
+            <FocusHeatmap userId={profileData?.userId || user.userId} className="order-none" />
           </div>
 
           {/* Gifts Received Section (Matching Reference Image 2) */}
@@ -428,30 +471,36 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             </div>
 
             {/* List of Received Gift Cards */}
-            <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-              {giftsList.map((gift, idx) => (
-                <div
-                  key={idx}
-                  className="w-36 h-36 shrink-0 bg-[#ffd166] rounded-2xl p-3 flex flex-col items-center justify-between shadow-lg relative border border-black/10 text-black select-none"
-                >
-                  {/* Star Badge */}
-                  <div className="bg-black/20 backdrop-blur-sm border border-black/10 px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <span className="text-[10px] font-extrabold">{gift.cost || 1}</span>
-                    <Star className="w-3 h-3 text-black fill-black" />
-                  </div>
+            {giftsList.length > 0 ? (
+              <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                {giftsList.map((gift, idx) => (
+                  <div
+                    key={idx}
+                    className="w-36 h-36 shrink-0 bg-[#ffd166] rounded-2xl p-3 flex flex-col items-center justify-between shadow-lg relative border border-black/10 text-black select-none"
+                  >
+                    {/* Star Badge */}
+                    <div className="bg-black/20 backdrop-blur-sm border border-black/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+                      <span className="text-[10px] font-extrabold">{gift.cost || 1}</span>
+                      <Star className="w-3 h-3 text-black fill-black" />
+                    </div>
 
-                  {/* Center Sticker Emoji */}
-                  <div className="text-4xl filter drop-shadow-md">
-                    {gift.emoji || '🍕'}
-                  </div>
+                    {/* Center Sticker Emoji */}
+                    <div className="text-4xl filter drop-shadow-md">
+                      {gift.emoji || '🍕'}
+                    </div>
 
-                  {/* Sender Name */}
-                  <div className="text-[11px] font-semibold italic text-black/80">
-                    from <span className="font-extrabold text-black">{gift.senderName || 'arish'}</span>
+                    {/* Sender Name */}
+                    <div className="text-[11px] font-semibold italic text-black/80">
+                      from <span className="font-extrabold text-black">{gift.senderName || 'Peer'}</span>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-center text-xs text-white/50">
+                No gifts received yet. Be the first to send a gift!
+              </div>
+            )}
           </div>
         </motion.div>
       </div>

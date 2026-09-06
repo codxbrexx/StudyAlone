@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { cn } from '@/lib/utils';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu, X } from 'lucide-react';
 import { InteractiveHoverButton } from '@/components/ui/interactive-hover-button';
@@ -15,15 +14,7 @@ const navLinks = [
 ];
 
 const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -37,26 +28,7 @@ const Header = () => {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className={cn(
-        'fixed z-50 transition-all duration-500 ease-in-out left-0 right-0 mx-auto flex items-center',
-        isScrolled
-          ? 'top-4 w-[92%] max-w-[1000px] rounded-full py-2.5 px-6'
-          : 'top-0 w-full max-w-full py-6 px-6 md:px-16 lg:px-24'
-      )}
-      style={
-        isScrolled
-          ? {
-            background: 'rgba(248, 249, 252, 0.88)',
-            backdropFilter: 'blur(24px)',
-            WebkitBackdropFilter: 'blur(24px)',
-            border: '1px solid rgba(15,23,42,0.1)',
-            boxShadow: '0 4px 24px rgba(15,23,42,0.08)',
-          }
-          : {
-            background: 'transparent',
-            border: '1px solid transparent',
-          }
-      }
+      className="fixed top-0 left-0 right-0 z-50 w-full max-w-full mx-auto flex items-center py-4 px-6 md:px-16 lg:px-24 bg-[#FAF9F5] border-b border-[#E6E4DF] shadow-xs"
     >
       <div className="flex items-center justify-between w-full h-full">
         {/* ── Logo ── */}
@@ -85,7 +57,7 @@ const Header = () => {
               key={link.href}
               href={link.href}
               onClick={(e) => scrollToSection(e, link.href)}
-              className="px-4 py-2 text-[13px] font-semibold text-slate-500 hover:text-slate-900 rounded-full transition-all duration-300 hover:bg-slate-100"
+              className="px-4 py-2 text-[13px] font-semibold text-slate-600 hover:text-slate-900 rounded-full transition-all duration-200 hover:bg-black/5"
             >
               {link.label}
             </a>
@@ -96,7 +68,7 @@ const Header = () => {
         <div className="hidden md:flex items-center gap-3">
           <a
             href="/login"
-            className="text-[13px] font-semibold text-slate-600 hover:text-slate-900 transition-colors px-4 py-2"
+            className="text-[13px] font-semibold text-slate-700 hover:text-slate-900 transition-colors px-4 py-2"
           >
             Log in
           </a>
@@ -120,7 +92,7 @@ const Header = () => {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-full sm:w-[320px] p-0 border-l border-slate-200 bg-white/95 backdrop-blur-2xl"
+              className="w-full sm:w-[320px] p-0 border-l border-slate-200 bg-[#FAF9F5]"
             >
               <div className="flex flex-col h-full p-8">
                 {/* Mobile brand */}
@@ -143,7 +115,7 @@ const Header = () => {
                       key={link.href}
                       href={link.href}
                       onClick={(e) => scrollToSection(e, link.href)}
-                      className="px-4 py-3 text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors"
+                      className="px-4 py-3 text-sm font-semibold text-slate-700 hover:text-slate-900 hover:bg-black/5 rounded-xl transition-colors"
                     >
                       {link.label}
                     </a>

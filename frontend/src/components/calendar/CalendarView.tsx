@@ -221,6 +221,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
     <div
       className={cn(
         'w-full bg-[#0a0a0c] border border-white/10 rounded-2xl shadow-xl p-4 sm:p-6 font-sans text-white select-none',
+        'w-full bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl p-4 sm:p-6 font-sans text-white select-none',
         className
       )}
     >

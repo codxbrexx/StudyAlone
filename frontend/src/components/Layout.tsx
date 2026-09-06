@@ -12,6 +12,7 @@ import { useDevice } from '@/context/DeviceContext';
 import { useAuth } from '@/context/AuthContext';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { FocusCanvas } from './deepstudy/FocusCanvas';
+import { useBadgeStore } from '@/store/useBadgeStore';
 import { ActiveRoomWidget } from '@/components/rooms/ActiveRoomWidget';
 import { NotesModal } from './deepstudy/NotesModal';
 import { BottomMobileNav } from './BottomMobileNav';
@@ -27,12 +28,14 @@ export const Layout = () => {
   const { fetchTasks } = useTaskStore();
   const { fetchHistory } = useHistoryStore();
   const { fetchSettings } = useSettingsStore();
+  const { fetchXpSummary } = useBadgeStore();
   const { activeRoom } = useRoomStore();
 
   useEffect(() => {
     fetchTasks();
     fetchHistory();
     fetchSettings();
+    fetchXpSummary();
   }, []);
 
   // Is Main DeepStudy Focus Canvas View?

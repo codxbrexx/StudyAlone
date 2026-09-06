@@ -74,6 +74,9 @@ const loginGuest = asyncHandler(async (req, res) => {
       email,
       password,
       isGuest: true,
+      currentStreak: 1,
+      longestStreak: 1,
+      lastFocusDate: new Date(),
     });
   }
 
@@ -132,6 +135,9 @@ const googleLogin = asyncHandler(async (req, res) => {
         password: randomPassword,
         googleId: googleId,
         picture: picture,
+        currentStreak: 1,
+        longestStreak: 1,
+        lastFocusDate: new Date(),
       });
     }
 
@@ -178,6 +184,9 @@ const registerUser = asyncHandler(async (req, res) => {
     name,
     email,
     password,
+    currentStreak: 1,
+    longestStreak: 1,
+    lastFocusDate: new Date(),
   });
 
   if (user) {
@@ -229,6 +238,8 @@ const getUserProfile = asyncHandler(async (req, res) => {
     settings: req.user.settings,
     points: req.user.points,
     badges: req.user.badges,
+    currentStreak: Math.max(1, req.user.currentStreak || 1),
+    longestStreak: Math.max(1, req.user.longestStreak || 1),
   };
 
   res.status(200).json(user);

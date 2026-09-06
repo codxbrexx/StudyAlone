@@ -6,6 +6,13 @@ import { useSettingsStore } from '../store/useSettingsStore';
 import { useTaskStore } from '../store/useTaskStore';
 import { useHistoryStore } from '../store/useHistoryStore';
 
+interface Subscription {
+  plan: 'free' | 'plus' | 'pro' | 'lifetime';
+  status: 'active' | 'trialing' | 'past_due' | 'canceled' | 'expired';
+  currentPeriodEnd?: string | null;
+  cancelAtPeriodEnd?: boolean;
+}
+
 interface User {
   _id: string;
   name: string;
@@ -19,6 +26,12 @@ interface User {
   points?: number;
   badges?: string[];
   streak?: number;
+  subscription?: Subscription;
+  equippedFrame?: string;
+  xp?: {
+    total: number;
+    level: number;
+  };
 }
 
 interface AuthContextType {

@@ -130,7 +130,7 @@ export function SpotifyPanel() {
       await axios.put(`${API_URL}/spotify/${endpoint}`, {}, { withCredentials: true });
       setPlaybackState((prev) => (prev ? { ...prev, is_playing: !prev.is_playing } : null));
     } catch {
-      toast.error('Premium required or no active device found');
+      toast.error('Pro required or no active device found');
     }
   };
 
@@ -193,18 +193,18 @@ export function SpotifyPanel() {
             <div className="space-y-1">
               <h2 className="text-2xl font-bold tracking-tight text-white">Soundtrack Your Deep Work</h2>
               <p className="text-xs text-white/50 font-normal leading-relaxed max-w-md mx-auto">
-                Connect your Spotify Premium account to access playlists, control playback, and sync music with your focus timer.
+                Connect your Spotify Pro account to access playlists, control playback, and sync music with your focus timer.
               </p>
             </div>
             <button
               onClick={handleLogin}
               className="bg-[#1DB954] hover:bg-[#1ed760] text-black font-bold px-8 py-3.5 rounded-xl text-xs transition-all flex items-center gap-2 cursor-pointer shadow-lg"
             >
-              <span>Connect Spotify Premium</span>
+              <span>Connect Spotify Pro</span>
               <ExternalLink className="w-4 h-4" />
             </button>
             <p className="text-[11px] text-white/40 font-normal">
-              Requires Spotify Premium for live playback API controls.
+              Requires Spotify Pro for live playback API controls.
             </p>
           </motion.div>
         ) : (

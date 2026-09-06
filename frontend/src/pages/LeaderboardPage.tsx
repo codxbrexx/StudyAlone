@@ -2,6 +2,9 @@ import { useEffect, useRef } from 'react';
 import { Trophy, Flame, Crown, Award, Globe, Laptop, Stethoscope, TrendingUp, Star, Clock, Lock, ArrowUpRight, ArrowDownRight, Minus, Target } from 'lucide-react';
 import { useLeaderboardStore } from '@/store/useLeaderboardStore';
 import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
+import { LevelBadge } from '@/components/gamification/LevelBadge';
+import { ProfileFrame } from '@/components/gamification/ProfileFrame';
+import { getLevelFromXP, getLevelDef, getRankColor, calculateDynamicSaturation, getRankTier } from '@/utils/levelUtils';
 
 const STREAMS = [
   { id: 'global', label: 'Global', icon: Globe },
@@ -126,9 +129,9 @@ export function LeaderboardPage() {
     : DEFAULT_LEADERBOARD_ROWS;
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8 pb-16 px-1 sm:px-0 font-sans text-white">
+    <div className="max-w-7xl mx-auto space-y-6 pt-4 sm:pt-6 p-4 md:p-6 pb-24 font-sans text-white">
       {/* Hero Banner Header Card */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#0b0b0d] border border-white/10 p-6 sm:p-8 shadow-2xl">
+      <div className="relative overflow-hidden rounded-2xl bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 p-6 sm:p-8 shadow-2xl">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
           {/* Left Text Header */}
           <div className="space-y-3 max-w-xl text-center lg:text-left">
@@ -175,7 +178,7 @@ export function LeaderboardPage() {
       {/* Filter Controls Row */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         {/* Left Timeframe Selector */}
-        <div className="inline-flex p-1 bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl gap-1 overflow-x-auto max-w-full scrollbar-none shrink-0">
+        <div className="inline-flex p-1 bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl gap-1 overflow-x-auto max-w-full scrollbar-none shrink-0">
           {[
             { id: 'weekly', label: 'Weekly XP' },
             { id: 'monthly', label: 'Monthly XP' },
@@ -207,7 +210,7 @@ export function LeaderboardPage() {
                 className={`px-3.5 py-2 rounded-xl text-xs font-medium transition-all border shrink-0 flex items-center gap-1.5 cursor-pointer ${
                   isSelected
                     ? 'bg-white text-black border-white font-bold shadow-md'
-                    : 'bg-[#0b0b0d] border-white/10 text-white/60 hover:bg-white/5 hover:text-white'
+                    : 'bg-[#0c0e14]/35 backdrop-blur-xl border-white/20 text-white/60 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-black' : 'text-white/60'}`} />
@@ -219,7 +222,7 @@ export function LeaderboardPage() {
       </div>
 
       {/* Leaderboard Table Card */}
-      <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
+      <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl overflow-hidden">
         {/* Table Header Row */}
         <div className="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -291,31 +294,59 @@ export function LeaderboardPage() {
 
                     {/* Student Avatar + Name + Badges */}
                     <td className="py-3 px-2 sm:px-5">
-                      <div className="flex items-center gap-2 sm:gap-3">
-                        <img
-                          src={row.picture}
-                          alt={row.name}
-                          className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-white/10"
-                        />
-                        <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                          <span className="font-bold text-white text-xs">
-                            {row.name}
-                          </span>
+                      {(() => {
+                        const userLevel = (row as any).level || getLevelFromXP(row.xp || 0).level;
+                        const levelDef = getLevelDef(userLevel);
+                        const rowRankColor = getRankColor(userLevel, row.xp);
+                        const rowSat = calculateDynamicSaturation(userLevel, row.xp);
+                        const tierInfo = getRankTier(userLevel);
+                        const frameId =
+                          row.rank === 1
+                            ? 'vanguard_crown'
+                            : row.rank === 2
+                            ? 'elite_aura'
+                            : row.rank === 3
+                            ? 'streak_halo'
+                            : userLevel >= 5
+                            ? 'starter'
+                            : 'default';
 
-                          {row.isYou && (
-                            <span className="bg-white/10 text-white text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full border border-white/10">
-                              You
-                            </span>
-                          )}
+                        return (
+                          <div className="flex items-center gap-2 sm:gap-3">
+                            <ProfileFrame frameId={frameId} className="w-7 h-7 sm:w-8 sm:h-8 shrink-0">
+                              <img
+                                src={row.picture}
+                                alt={row.name}
+                                className="w-full h-full object-cover"
+                              />
+                            </ProfileFrame>
+                            <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                              <span
+                                className="font-bold text-xs transition-colors"
+                                style={{ color: rowRankColor }}
+                                title={`Level ${levelDef.level} ${levelDef.title} (${tierInfo.name} · ${rowSat}% saturation)`}
+                              >
+                                {row.name}
+                              </span>
 
-                          {row.isHost && (
-                            <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full flex items-center gap-1">
-                              <Crown className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-300 fill-amber-300" />
-                              Host
-                            </span>
-                          )}
-                        </div>
-                      </div>
+                              <LevelBadge level={userLevel} size="xs" />
+
+                              {row.isYou && (
+                                <span className="bg-white/10 text-white text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full border border-white/10">
+                                  You
+                                </span>
+                              )}
+
+                              {row.isHost && (
+                                <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full flex items-center gap-1">
+                                  <Crown className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-300 fill-amber-300" />
+                                  Host
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })()}
                     </td>
 
                     {/* Stream Pill */}
@@ -370,7 +401,7 @@ export function LeaderboardPage() {
       {/* Bottom 4 Dashboard User Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Your Rank */}
-        <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-5 shadow-2xl flex items-center gap-4">
+        <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-5 shadow-2xl flex items-center gap-4">
           <div className="w-11 h-11 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0 border border-amber-400/30">
             <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
           </div>
@@ -382,7 +413,7 @@ export function LeaderboardPage() {
         </div>
 
         {/* Card 2: XP This Week */}
-        <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-5 shadow-2xl flex items-center gap-4">
+        <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-5 shadow-2xl flex items-center gap-4">
           <div className="w-11 h-11 rounded-2xl bg-white/10 text-white flex items-center justify-center shrink-0 border border-white/10">
             <Lock className="w-5 h-5 text-white" />
           </div>
@@ -394,7 +425,7 @@ export function LeaderboardPage() {
         </div>
 
         {/* Card 3: Focus Time */}
-        <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-5 shadow-2xl flex items-center gap-4">
+        <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-5 shadow-2xl flex items-center gap-4">
           <div className="w-11 h-11 rounded-2xl bg-blue-500/20 text-blue-300 flex items-center justify-center shrink-0 border border-blue-500/30">
             <Clock className="w-5 h-5 text-blue-400" />
           </div>
@@ -406,7 +437,7 @@ export function LeaderboardPage() {
         </div>
 
         {/* Card 4: Current Streak */}
-        <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-5 shadow-2xl flex items-center gap-4">
+        <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-5 shadow-2xl flex items-center gap-4">
           <div className="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/30">
             <Flame className="w-5 h-5 fill-emerald-400 text-emerald-400" />
           </div>
