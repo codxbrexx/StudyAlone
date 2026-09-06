@@ -12,7 +12,7 @@ import { RoomSettingsPopover } from '../../rooms/focusroom/RoomSettingsPopover';
 import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 import { LevelBadge } from '@/components/gamification/LevelBadge';
 import { ProfileFrame } from '@/components/gamification/ProfileFrame';
-import { getLevelDef } from '@/utils/levelUtils';
+import { getLevelDef, getRankColor, calculateDynamicSaturation } from '@/utils/levelUtils';
 
 interface TopUtilityBarProps {
   isMinimalDisplayMode: boolean;
@@ -56,6 +56,8 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   const { xpSummary, equippedFrame } = useBadgeStore();
   const userLevel = xpSummary?.level || 1;
   const userLevelDef = getLevelDef(userLevel);
+  const userRankColor = getRankColor(userLevel, xpSummary?.totalXP);
+  const dynamicSat = calculateDynamicSaturation(userLevel, xpSummary?.totalXP);
 
   const streakData = computeStreak(
     sessions,
@@ -234,11 +236,11 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
               setIsProfileDropdownOpen(false);
             }}
             className="group flex h-9 px-2 sm:px-3.5 items-center justify-center gap-1.5 bg-black/25 hover:bg-black/35 border border-white/5 text-white font-semibold rounded-xl backdrop-blur-md transition-all cursor-pointer shadow-sm"
-            title="Edit Profile Name & Room Settings"
+            title={`Level ${userLevel} ${userLevelDef.title} (${userLevelDef.rankTier.toUpperCase()} RANK · ${dynamicSat}% saturation)`}
           >
             <span
               className="truncate max-w-[75px] sm:max-w-[140px] tracking-tight text-xs sm:text-sm font-medium"
-              style={{ color: userLevelDef.accentHex }}
+              style={{ color: userRankColor }}
             >
               {userName}
             </span>
@@ -320,7 +322,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                     </ProfileFrame>
                     <div className="min-w-0 space-y-0.5">
                       <div className="flex items-center gap-1.5">
-                        <p className="text-xs font-bold truncate" style={{ color: userLevelDef.accentHex }}>
+                        <p className="text-xs font-bold truncate" style={{ color: userRankColor }}>
                           {userName}
                         </p>
                         <LevelBadge level={userLevel} size="xs" />

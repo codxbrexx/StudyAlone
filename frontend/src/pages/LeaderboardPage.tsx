@@ -4,7 +4,7 @@ import { useLeaderboardStore } from '@/store/useLeaderboardStore';
 import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 import { LevelBadge } from '@/components/gamification/LevelBadge';
 import { ProfileFrame } from '@/components/gamification/ProfileFrame';
-import { getLevelFromXP, getLevelDef } from '@/utils/levelUtils';
+import { getLevelFromXP, getLevelDef, getRankColor, calculateDynamicSaturation, getRankTier } from '@/utils/levelUtils';
 
 const STREAMS = [
   { id: 'global', label: 'Global', icon: Globe },
@@ -297,6 +297,9 @@ export function LeaderboardPage() {
                       {(() => {
                         const userLevel = (row as any).level || getLevelFromXP(row.xp || 0).level;
                         const levelDef = getLevelDef(userLevel);
+                        const rowRankColor = getRankColor(userLevel, row.xp);
+                        const rowSat = calculateDynamicSaturation(userLevel, row.xp);
+                        const tierInfo = getRankTier(userLevel);
                         const frameId =
                           row.rank === 1
                             ? 'vanguard_crown'
@@ -320,8 +323,8 @@ export function LeaderboardPage() {
                             <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                               <span
                                 className="font-bold text-xs transition-colors"
-                                style={{ color: levelDef.accentHex }}
-                                title={`Level ${levelDef.level} ${levelDef.title}`}
+                                style={{ color: rowRankColor }}
+                                title={`Level ${levelDef.level} ${levelDef.title} (${tierInfo.name} · ${rowSat}% saturation)`}
                               >
                                 {row.name}
                               </span>

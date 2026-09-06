@@ -4,7 +4,7 @@ import type { Participant } from '@/store/useRoomStore';
 import { motion } from 'framer-motion';
 import { LevelBadge } from '@/components/gamification/LevelBadge';
 import { ProfileFrame } from '@/components/gamification/ProfileFrame';
-import { getLevelDef } from '@/utils/levelUtils';
+import { getLevelDef, getRankColor, calculateDynamicSaturation } from '@/utils/levelUtils';
 
 interface FloatingParticipantsListProps {
   participants: Participant[];
@@ -34,8 +34,11 @@ export const FloatingParticipantsList: React.FC<FloatingParticipantsListProps> =
             .substring(0, 2)
             .toUpperCase();
 
+          const pXP = (p.user as any)?.xp?.total || (p.user as any)?.points || 0;
           const pLevel = (p.user as any)?.xp?.level || (p.user as any)?.level || 1;
           const levelDef = getLevelDef(pLevel);
+          const pRankColor = getRankColor(pLevel, pXP);
+          const pSat = calculateDynamicSaturation(pLevel, pXP);
           const frameId = (p.user as any)?.equippedFrame || 'default';
 
           // Calculate duration since joinedAt
@@ -68,8 +71,8 @@ export const FloatingParticipantsList: React.FC<FloatingParticipantsListProps> =
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span
                       className="font-semibold text-[13px] truncate max-w-[85px]"
-                      style={{ color: levelDef.accentHex }}
-                      title={`Level ${levelDef.level} ${levelDef.title}`}
+                      style={{ color: pRankColor }}
+                      title={`Level ${levelDef.level} ${levelDef.title} (${levelDef.rankTier.toUpperCase()} RANK · ${pSat}% saturation)`}
                     >
                       {pName}
                     </span>

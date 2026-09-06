@@ -118,29 +118,59 @@ const XP_EVENTS = {
 
 ### 2.1 Color Design Tokens
 
-Create these CSS custom properties in `frontend/src/styles/levelTokens.css` (or Tailwind config):
+### 2.1 Color Design Tokens & Ranking Progression Pattern
+
+The username ranking and level identity follows the strict progression pattern:  
+**Gray → Green → Blue → Purple → Yellow → Red**
+
+Coupled with the **XP Saturation System**, saturation scales both across tiers (base saturation) and dynamically within each level (from base saturation to maximum vibrancy) as the user earns XP towards the next level:
 
 ```css
-/* frontend/src/styles/levelTokens.css  ← NEW FILE */
+/* frontend/src/styles/levelTokens.css */
 :root {
-  --level-newcomer:   #9CA3AF;  /* gray-400   — neutral */
-  --level-starter:    #60A5FA;  /* blue-400   — muted blue */
-  --level-focused:    #2DD4BF;  /* teal-400   — teal */
-  --level-consistent: #34D399;  /* emerald-400 — green */
-  --level-dedicated:  #818CF8;  /* indigo-400  — indigo */
-  --level-disciplined:#A78BFA;  /* violet-400  — violet */
-  --level-deepworker: #C084FC;  /* purple-400  — purple */
-  --level-focusmaster:#FBBF24;  /* amber-400   — gold */
-  --level-elite:      #FB923C;  /* orange-400  — orange */
-  --level-vanguard:   #F472B6;  /* pink-400    — premium rose */
-  --level-prestige1:  #E879F9;  /* fuchsia-400 */
-  --level-prestige2:  #38BDF8;  /* sky-400 */
-  --level-prestige3:  #4ADE80;  /* green-400 */
-  --level-prestige4:  #FCD34D;  /* yellow-300 */
-  --level-prestige5:  /* animated gradient — legendary */
-    linear-gradient(90deg, #f472b6, #818cf8, #34d399, #fbbf24);
+  /* Tier 1: Gray (Starter / Newcomer) — 15% - 30% saturation */
+  --level-newcomer:   #9CA3AF;  /* Level 1: Cool Gray (15% sat) */
+  --level-starter:    #CBD5E1;  /* Level 2: Slate Silver (30% sat) */
+
+  /* Tier 2: Green (Beginning / Focused) — 55% - 80% saturation */
+  --level-focused:    #6EE7B7;  /* Level 3: Mint Emerald (55% sat) */
+  --level-consistent: #22C55E;  /* Level 4: Deep Emerald Green (80% sat) */
+
+  /* Tier 3: Blue (Dedicated / Disciplined) — 65% - 90% saturation */
+  --level-dedicated:  #60A5FA;  /* Level 5: Sky Blue (65% sat) */
+  --level-disciplined:#3B82F6;  /* Level 6: Cobalt Blue (90% sat) */
+
+  /* Tier 4: Purple (Deep Worker / Focus Master / Elite) — 60% - 95% saturation */
+  --level-deepworker: #C084FC;  /* Level 7: Lavender Purple (60% sat) */
+  --level-focusmaster:#A855F7;  /* Level 8: Royal Purple (80% sat) */
+  --level-elite:      #9333EA;  /* Level 9: Deep Violet Purple (95% sat) */
+
+  /* Tier 5: Yellow (Vanguard / Prestige I / Prestige II) — 75% - 100% saturation */
+  --level-vanguard:   #FDE047;  /* Level 10: Canary Gold (75% sat) */
+  --level-prestige1:  #FACC15;  /* Level 11: Radiant Gold (90% sat) */
+  --level-prestige2:  #EAB308;  /* Level 12: Pure Amber Gold (100% sat) */
+
+  /* Tier 6: Red (Prestige III / Prestige IV / Prestige V) — 75% - 100% saturation */
+  --level-prestige3:  #FB7185;  /* Level 13: Crimson Red (75% sat) */
+  --level-prestige4:  #F43F5E;  /* Level 14: Scarlet Red (90% sat) */
+  --level-prestige5:  #EF4444;  /* Level 15: Pure Incandescent Champion Red (100% sat) */
 }
 ```
+
+### 2.1.1 Dynamic XP Saturation System
+- **Ranking Tier Mapping**:
+  - `Gray`: Levels 1–2 (0 to 399 XP)
+  - `Green`: Levels 3–4 (400 to 1,399 XP)
+  - `Blue`: Levels 5–6 (1,400 to 3,299 XP)
+  - `Purple`: Levels 7–9 (3,300 to 8,999 XP)
+  - `Yellow`: Levels 10–12 (9,000 to 22,999 XP)
+  - `Red`: Levels 13–15 (23,000 to 42,000+ XP)
+- **Dynamic Saturation Function (`getRankColor(level, currentXP)`)**:
+  Within any level, the user's progress percentage is calculated:  
+  `progress = clamp((currentXP - minXP) / (nextMinXP - minXP), 0, 1)`  
+  Saturation dynamically interpolates:  
+  `saturation = baseSat + progress * (maxSat - baseSat)`  
+  As a player approaches their next level, their name color becomes noticeably richer and more saturated in real time!
 
 ### 2.2 Frontend `levelUtils.ts`
 

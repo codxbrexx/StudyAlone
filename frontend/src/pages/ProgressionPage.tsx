@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useBadgeStore } from '@/store/useBadgeStore';
-import { LEVEL_CONFIG, getLevelDef, getNextLevelDef } from '@/utils/levelUtils';
+import { LEVEL_CONFIG, getLevelDef, getNextLevelDef, getRankColor, calculateDynamicSaturation, getRankTier } from '@/utils/levelUtils';
 import { LevelBadge } from '@/components/gamification/LevelBadge';
 import { BadgeGrid } from '@/components/gamification/BadgeGrid';
 import { FrameOfTheDay } from '@/components/gamification/FrameOfTheDay';
@@ -39,6 +39,9 @@ export function ProgressionPage() {
   const nextLevelXP = nextDef ? nextDef.minXP : currentLevelXP;
   const xpNeeded = Math.max(0, nextLevelXP - totalXP);
   const progressPercent = xpSummary?.progressPercent || 0;
+  const currentRankColor = getRankColor(currentLevel, totalXP);
+  const currentSaturation = calculateDynamicSaturation(currentLevel, totalXP);
+  const rankTierInfo = getRankTier(currentLevel);
 
   return (
     <div className="max-w-7xl mx-auto space-y-8 pt-4 sm:pt-6 p-4 md:p-6 pb-24 font-sans text-white">
@@ -49,10 +52,10 @@ export function ProgressionPage() {
           <div className="flex items-center gap-5 text-center md:text-left">
             <ProfileFrame frameId={equippedFrame} className="w-20 h-20 sm:w-24 sm:h-24 shrink-0">
               <div
-                className="w-full h-full rounded-full flex items-center justify-center font-extrabold text-2xl"
+                className="w-full h-full rounded-full flex items-center justify-center font-extrabold text-2xl transition-colors"
                 style={{
-                  backgroundColor: `${currentDef.accentHex}20`,
-                  color: currentDef.accentHex,
+                  backgroundColor: `${currentRankColor}20`,
+                  color: currentRankColor,
                 }}
               >
                 L{currentDef.level}
@@ -62,21 +65,32 @@ export function ProgressionPage() {
             <div className="space-y-1.5">
               <div className="flex items-center justify-center md:justify-start gap-2 flex-wrap">
                 <LevelBadge level={currentDef.level} size="md" showTitle />
+                <span
+                  className="text-xs font-semibold px-2.5 py-0.5 rounded-full border transition-colors"
+                  style={{
+                    backgroundColor: `${rankTierInfo.color}18`,
+                    borderColor: `${rankTierInfo.color}40`,
+                    color: rankTierInfo.color,
+                  }}
+                >
+                  {rankTierInfo.name} · {currentSaturation}% Saturation
+                </span>
                 <span className="text-xs text-white/50 font-mono">
                   {totalXP.toLocaleString()} Total XP
                 </span>
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Rank: <span style={{ color: currentDef.accentHex }}>{currentDef.title}</span>
+                Rank: <span style={{ color: currentRankColor }}>{currentDef.title}</span>
               </h1>
 
               <p className="text-xs text-white/60 max-w-lg">
                 Your username identity is proudly displayed in{' '}
-                <span className="font-semibold" style={{ color: currentDef.accentHex }}>
-                  {currentDef.title}
+                <span className="font-semibold" style={{ color: currentRankColor }}>
+                  {currentDef.title} ({rankTierInfo.name})
                 </span>{' '}
-                coloring on leaderboards and live focus rooms.
+                coloring with dynamic{' '}
+                <span className="font-mono text-white/90">{currentSaturation}%</span> saturation that increases as you gain XP towards the next level.
               </p>
             </div>
           </div>
