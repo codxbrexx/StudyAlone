@@ -339,7 +339,7 @@ export const ComparisonSection = () => {
 
       {/* Comparison Table Card */}
       <div className="w-full bg-white border border-[#E6E4DF] rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] overflow-hidden overflow-x-auto">
-        <table className="w-full text-left border-collapse min-w-[640px]">
+        <table className="w-full text-left border-collapse min-w-160">
           <thead>
             <tr className="border-b border-[#E6E4DF] bg-[#FAF9F5]">
               <th className="py-5 px-6 text-xs font-bold text-[#191918] uppercase tracking-wider w-2/5">

@@ -11,7 +11,7 @@ let token;
 let userId;
 
 beforeAll(async () => {
-  process.env.JWT_SECRET = "testsecret-longkey-for-jwt-1234";
+  process.env.JWT_SECRET = "test-secret-long-key-for-jwt-1234";
   mongoServer = await MongoMemoryServer.create();
   const uri = mongoServer.getUri();
   await mongoose.connect(uri);

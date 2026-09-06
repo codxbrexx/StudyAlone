@@ -78,7 +78,7 @@ export const FloatingParticipantsList: React.FC<FloatingParticipantsListProps> =
                 <div className="flex flex-col min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span
-                      className="font-semibold text-[13px] truncate max-w-[85px]"
+                      className="font-semibold text-[13px] truncate max-w-21.25"
                       style={{ color: pRankColor }}
                       title={`Level ${levelDef.level} ${levelDef.title} (${levelDef.rankTier.toUpperCase()} RANK · ${pSat}% saturation)`}
                     >
