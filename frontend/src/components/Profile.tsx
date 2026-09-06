@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { useHistoryStore } from '@/store/useHistoryStore';
 import { useBadgeStore } from '@/store/useBadgeStore';
+import { useCurrentPlan } from '@/hooks/useEntitlement';
 import { motion } from 'framer-motion';
 import {
   Flame,
@@ -14,6 +16,8 @@ import {
   Check,
   BarChart2,
   MapPin,
+  Sparkles,
+  ArrowRight,
 } from 'lucide-react';
 import { FocusHeatmap } from './FocusHeatmap';
 import { EditProfileModal } from './deepstudy/EditProfileModal';
@@ -23,6 +27,7 @@ import { toast } from 'sonner';
 
 export function Profile() {
   const { user } = useAuth();
+  const { plan } = useCurrentPlan();
   const { sessions } = useHistoryStore();
   const { xpSummary, fetchXpSummary } = useBadgeStore();
 
@@ -184,7 +189,112 @@ export function Profile() {
           </div>
         </div>
 
-        {/* --- STATS SECTION --- */}
+        {/* --- SUBSCRIPTION & MEMBERSHIP CARD --- */}
+        {(() => {
+          const oneYearFromUser = user?.subscription?.currentPeriodEnd
+            ? new Date(user.subscription.currentPeriodEnd)
+            : new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+          const expiryDateDisplay = oneYearFromUser.toLocaleDateString(undefined, {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+          });
+          const tierTitle =
+            plan === 'pro'
+              ? 'StudyAlone Pro AI'
+              : plan === 'plus'
+              ? 'StudyAlone Plus Scholar'
+              : 'StudyAlone Free';
+
+          return (
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#12151e] via-[#0b0d13] to-[#181320] border border-white/15 p-6 md:p-7 shadow-2xl space-y-5">
+              {/* Ambient radial glow */}
+              <div className="absolute top-0 right-0 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
+              <div className="absolute bottom-0 left-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none -ml-16 -mb-16" />
+
+              {/* Card Header */}
+              <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-black font-extrabold shadow-lg shadow-amber-500/20 shrink-0">
+                    <Sparkles className="w-5 h-5 fill-current" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="text-lg md:text-xl font-black text-white tracking-tight">
+                        Membership & Subscription
+                      </h3>
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                        Active • 1-Year Free Access
+                      </span>
+                    </div>
+                    <p className="text-xs text-white/60 mt-0.5 font-medium">
+                      Current Tier: <strong className="text-amber-400">{tierTitle}</strong>
+                    </p>
+                  </div>
+                </div>
+
+                <Link
+                  to="/plans"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-black font-extrabold text-xs hover:bg-white/90 transition-all shadow-md hover:scale-105 shrink-0 cursor-pointer"
+                >
+                  <span>Explore Plans</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              {/* Card Details Grid */}
+              <div className="relative grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Duration & Early Bird Term */}
+                <div className="bg-white/5 border border-white/10 rounded-2xl p-4.5 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-white/60 uppercase tracking-wider">Access Duration</span>
+                    <span className="text-[10px] font-extrabold text-amber-400 bg-amber-400/10 px-2.5 py-0.5 rounded-full border border-amber-400/30 uppercase">
+                      Early Bird Special
+                    </span>
+                  </div>
+                  <div className="text-xl font-extrabold text-white">
+                    Free for 1 Year
+                  </div>
+                  <p className="text-xs text-white/70 leading-relaxed">
+                    Your full free access period is active until <strong className="text-emerald-400">{expiryDateDisplay}</strong>.
+                  </p>
+                  <p className="text-[11px] text-white/50 pt-1 border-t border-white/5">
+                    🎉 Promotional early access is valid for all accounts registered on or before <strong>Dec 25, 2026</strong>.
+                  </p>
+                </div>
+
+                {/* Unlocked Benefits & Next Build */}
+                <div className="bg-white/5 border border-white/10 rounded-2xl p-4.5 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-white/60 uppercase tracking-wider">Plan Highlights</span>
+                    <span className="text-[10px] font-extrabold text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/30">
+                      All Unlocked
+                    </span>
+                  </div>
+                  <ul className="space-y-2 text-xs text-white/90 font-medium">
+                    <li className="flex items-center gap-2">
+                      <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span>Unlimited tasks, notes & personalized study scenes</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span>All ambient soundscapes & private focus rooms</span>
+                    </li>
+                    <li className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-white/80">
+                        <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                        <span>AI Study Analytics & Schedule Optimizer</span>
+                      </div>
+                      <span className="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
+                        Building Next
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
         <div className="space-y-4 pt-2">
           <div className="flex items-center gap-2">
             <BarChart2 className="w-5 h-5 text-white/90" />

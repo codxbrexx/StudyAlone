@@ -57,10 +57,25 @@ export const QUOTA_MAP: Record<string, Record<string, number>> = {
   },
 };
 
+// Early Bird Promotional Free Access: Offer valid until Dec 25, 2026.
+// Users registered or claimed before Dec 25, 2026 get 1 full year of free access.
+export const PROMO_DEADLINE = new Date('2026-12-25T23:59:59Z');
+export const isPromoWindowOpen = () => new Date() <= PROMO_DEADLINE;
+
+export const hasActiveSubscription = (user: any): boolean => {
+  if (!user) return false;
+  if (user.role === 'admin') return true;
+  if (user.subscription?.currentPeriodEnd && new Date(user.subscription.currentPeriodEnd) > new Date()) {
+    return true;
+  }
+  return isPromoWindowOpen();
+};
+
 export function useEntitlement(key: string): boolean {
   const { user } = useAuth();
   if (!user) return false;
   if (user.role === 'admin') return true;
+  if (hasActiveSubscription(user)) return true;
 
   const plan = user.subscription?.plan || 'free';
   const status = user.subscription?.status || 'active';
@@ -76,6 +91,7 @@ export function useQuota(quotaKey: string): number {
   const { user } = useAuth();
   if (!user) return 0;
   if (user.role === 'admin') return Infinity;
+  if (hasActiveSubscription(user)) return Infinity;
 
   const plan = user.subscription?.plan || 'free';
   const status = user.subscription?.status || 'active';
@@ -93,9 +109,10 @@ export function useCurrentPlan(): {
   status: string;
 } {
   const { user } = useAuth();
-  const plan = user?.subscription?.plan || 'free';
   const status = user?.subscription?.status || 'active';
-  const isPaid = plan !== 'free' && (status === 'active' || status === 'trialing');
+  const isEarlyAccess = hasActiveSubscription(user);
+  const plan = user?.subscription?.plan || (isEarlyAccess ? 'pro' : 'free');
+  const isPaid = isEarlyAccess || (plan !== 'free' && (status === 'active' || status === 'trialing'));
 
   return { plan, isPaid, status };
 }

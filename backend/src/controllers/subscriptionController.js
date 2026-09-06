@@ -70,24 +70,27 @@ const upgradeSubscription = asyncHandler(async (req, res) => {
   }
 
   const now = new Date();
-  const nextMonth = new Date();
-  nextMonth.setMonth(nextMonth.getMonth() + 1);
+  // 1 full year from claim date
+  const oneYearPeriod = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000);
 
   user.subscription = {
     plan,
     status: "active",
-    provider: "direct",
+    provider: "early_bird_promo",
     providerCustomerId: `cust_${user._id}`,
     providerSubId: `sub_${Date.now()}`,
     currentPeriodStart: now,
-    currentPeriodEnd: plan === "lifetime" ? null : nextMonth,
+    currentPeriodEnd: plan === "lifetime" ? null : oneYearPeriod,
     cancelAtPeriodEnd: false,
   };
 
   await user.save();
 
   res.status(200).json({
-    message: `Successfully upgraded to ${plan.toUpperCase()} plan!`,
+    message:
+      plan === "free"
+        ? "Switched to free plan."
+        : `Successfully activated 1-Year Free Access on ${plan.toUpperCase()} plan! Active for 1 full year.`,
     subscription: user.subscription,
   });
 });

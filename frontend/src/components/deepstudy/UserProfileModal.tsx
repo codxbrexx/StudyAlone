@@ -14,9 +14,12 @@ import {
   Loader2,
   Share2,
   Pencil,
+  Sparkles,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import axios from 'axios';
+import { useAuth } from '@/context/AuthContext';
+import { useCurrentPlan } from '@/hooks/useEntitlement';
 import type { LeaderboardUser } from '@/store/useLeaderboardStore';
 import { FocusHeatmap } from '../FocusHeatmap';
 import { LevelBadge } from '@/components/gamification/LevelBadge';
@@ -71,6 +74,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   onOpenSendGift,
   onOpenEditProfile,
 }) => {
+  const { user: currentUser } = useAuth();
+  const { plan } = useCurrentPlan();
   const [profileData, setProfileData] = useState<UserProfileData | null>(null);
   const [isFriend, setIsFriend] = useState(false);
   const [isFriendLoading, setIsFriendLoading] = useState(false);
@@ -171,6 +176,10 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   const userSat = calculateDynamicSaturation(userLevel, currentXp);
   const userTier = getRankTier(userLevel);
   const frameId = (user as any)?.equippedFrame || (profileData as any)?.equippedFrame || 'default';
+
+  const isSelf =
+    user?.userId === 'me' ||
+    (!!currentUser && (user?.userId === currentUser._id || user?.userId === (currentUser as any).id));
 
   const stats = profileData?.stats || {
     currentStreak: 0,
@@ -293,8 +302,6 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             <div className="flex-1 space-y-2">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-xl font-black text-white tracking-tight">{displayName}</h3>
-                  <span className="text-xs font-bold text-white/80">Lv. {level}</span>
                   <div className="flex items-center gap-2">
                     <h3
                       className="text-xl font-black tracking-tight drop-shadow-sm transition-colors duration-300"
@@ -304,7 +311,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                     </h3>
                     <LevelBadge level={userLevel} size="sm" showTitle />
                   </div>
-                  <div className="flex items-center gap-2 mt-1">
+                  <div className="flex items-center flex-wrap gap-2 mt-1">
                     <span
                       className="text-[11px] font-bold px-2 py-0.5 rounded-full border"
                       style={{
@@ -315,6 +322,12 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                     >
                       {userTier.name} Rank · {userSat}% Saturation
                     </span>
+                    {isSelf && (
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full border bg-amber-500/15 border-amber-500/30 text-amber-300 inline-flex items-center gap-1">
+                        <Sparkles className="w-3 h-3 text-amber-400" />
+                        {plan === 'pro' ? 'Pro Member · 1-Yr Free Access' : 'Free Tier'}
+                      </span>
+                    )}
                   </div>
                 </div>
                 <span className="text-[11px] font-semibold text-white/50">

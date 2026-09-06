@@ -180,13 +180,22 @@ const registerUser = asyncHandler(async (req, res) => {
     throw new Error("User already exists");
   }
 
+  const isPromoActive = process.env.NODE_ENV !== "test" && new Date() <= new Date("2026-12-25T23:59:59Z");
+  const now = new Date();
   const user = await User.create({
     name,
     email,
     password,
     currentStreak: 1,
     longestStreak: 1,
-    lastFocusDate: new Date(),
+    lastFocusDate: now,
+    subscription: isPromoActive ? {
+      plan: "plus",
+      status: "active",
+      provider: "early_bird_promo",
+      currentPeriodStart: now,
+      currentPeriodEnd: new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000),
+    } : undefined,
   });
 
   if (user) {
