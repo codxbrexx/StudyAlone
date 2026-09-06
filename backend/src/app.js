@@ -26,6 +26,7 @@ const timerPresetRoutes = require('./routes/timerPresetRoutes');
 const noteRoutes = require('./routes/noteRoutes');
 const tagRoutes = require('./routes/tagRoutes');
 const subscriptionRoutes = require('./routes/subscriptionRoutes');
+const paymentRoutes = require('./routes/paymentRoutes');
 
 const app = express();
 app.set("trust proxy", 1);
@@ -90,6 +91,20 @@ app.use(
     credentials: true,
   }),
 );
+// Capture raw body for Razorpay webhook signature verification
+// This MUST come before express.json() for the /api/payments/webhook path
+app.use("/api/payments/webhook", (req, _res, next) => {
+  let data = "";
+  req.setEncoding("utf8");
+  req.on("data", (chunk) => {
+    data += chunk;
+  });
+  req.on("end", () => {
+    req.rawBody = data;
+    next();
+  });
+});
+
 app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
@@ -118,6 +133,7 @@ app.use('/api/presets', timerPresetRoutes);
 app.use('/api/notes', noteRoutes);
 app.use('/api/tags', tagRoutes);
 app.use('/api/subscription', subscriptionRoutes);
+app.use('/api/payments', paymentRoutes);
 
 app.get(["/favicon.ico", "/favicon.png"], (req, res) => res.status(204).end());
 

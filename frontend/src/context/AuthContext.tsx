@@ -26,6 +26,7 @@ interface User {
   points?: number;
   badges?: string[];
   streak?: number;
+  emailVerified?: boolean;
   subscription?: Subscription;
   equippedFrame?: string;
   xp?: {

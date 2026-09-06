@@ -13,6 +13,7 @@ import { WeeklyDigestCard } from './dashboard/WeeklyDigestCard';
 import { FocusRoomsDashboardSection } from './dashboard/FocusRoomsDashboardSection';
 import { GamificationCard } from './gamification/GamificationCard';
 import { useAiStore } from '@/store/useAiStore';
+import { EarlyBirdClaimBanner } from '@/components/billing/EarlyBirdClaimBanner';
 
 const MOTIVATIONAL_QUOTES = [
   'Focus is the gateway to thinking, learning, and memory.',
@@ -125,6 +126,9 @@ export function Dashboard() {
       animate="show"
       className="max-w-7xl mx-auto space-y-6 sm:space-y-8 pb-10 px-0.5 sm:px-0"
     >
+      {/* Early Bird Offer Banner — visible for free-plan users during promo period */}
+      <EarlyBirdClaimBanner />
+
       <WelcomeHeader user={user} settings={settings} randomQuote={randomQuote} points={points} />
 
       <StatsOverview
