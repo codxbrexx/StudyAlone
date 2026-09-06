@@ -858,12 +858,14 @@ frontend/src/pages/ProgressionPage.tsx
 ```
 frontend/src/store/useBadgeStore.ts        — extend XpSummary + Badge interfaces
 frontend/src/context/AuthContext.tsx       — extend User interface
-frontend/src/pages/LeaderboardPage.tsx     — add LevelBadge to rows
+frontend/src/pages/LeaderboardPage.tsx     — add LevelBadge, ProfileFrame, dynamic rank saturation to rows
 frontend/src/pages/Plans.tsx               — current plan state, feature links
 frontend/src/routes/AppRoutes.tsx          — add /progression route
 frontend/src/components/sidebar/           — add Achievements nav item
-frontend/src/components/deepstudy/focuscanvas/TopUtilityBar.tsx  — level color ring
-frontend/src/components/rooms/focusroom/FloatingParticipantsList.tsx  — level badge
+frontend/src/components/deepstudy/focuscanvas/TopUtilityBar.tsx  — single profile trigger, rank coloring, saturation tag
+frontend/src/components/rooms/focusroom/FloatingParticipantsList.tsx  — level badge, profile frames, dynamic rank colors
+frontend/src/components/rooms/focusroom/ParticipantProfileModal.tsx  — profile frame, level badge, rank colors, stats parity
+frontend/src/components/deepstudy/UserProfileModal.tsx  — profile frame, level badge, dynamic rank colors, saturation pill
 ```
 
 ---

@@ -29,6 +29,22 @@ export function Analytics() {
   const todaySessions = sessions.filter((s) => new Date(s.startTime).toDateString() === todayStr);
   const todayPomodoros = todaySessions.filter((s) => s.type === 'pomodoro').length;
 
+  const periodDays = selectedPeriod === 'Week' ? 7 : selectedPeriod === 'Month' ? 30 : 365;
+  const periodCutoff = new Date(today.getTime() - periodDays * 24 * 60 * 60 * 1000);
+  const periodSessions = sessions.filter((s) => new Date(s.startTime) >= periodCutoff);
+  const periodPomodoros = periodSessions.filter((s) => s.type === 'pomodoro').length;
+
+  const periodFocusSeconds = periodSessions
+    .filter((s) => s.type === 'pomodoro')
+    .reduce((acc, s) => acc + s.duration, 0);
+  const periodBreakSeconds = periodSessions
+    .filter((s) => s.type !== 'pomodoro')
+    .reduce((acc, s) => acc + s.duration, 0);
+  const totalActivitySeconds = periodFocusSeconds + periodBreakSeconds;
+  const focusEfficiency = totalActivitySeconds > 0
+    ? Math.round((periodFocusSeconds / totalActivitySeconds) * 100)
+    : 100;
+
   const getLongestStreak = () => {
     const dates = [...new Set(sessions.map((s) => new Date(s.startTime).toDateString()))];
     let maxStreak = 0;
@@ -60,6 +76,8 @@ export function Analytics() {
 
   const getCategoryDistribution = () => {
     const categories = sessions
+    const targetSessions = periodSessions.length > 0 ? periodSessions : sessions;
+    const categories = targetSessions
       .filter((s) => s.type === 'pomodoro' && s.tag)
       .reduce((acc, s) => { acc[s.tag!] = (acc[s.tag!] || 0) + 1; return acc; }, {} as Record<string, number>);
     return Object.entries(categories)
@@ -83,6 +101,58 @@ export function Analytics() {
       );
       return { day: new Date(dateStr).toLocaleDateString('en-US', { weekday: 'short' }), focus, break: breaks };
     });
+    if (selectedPeriod === 'Week') {
+      const days = Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(today);
+        d.setDate(today.getDate() - 6 + i);
+        return d;
+      });
+      return days.map((date) => {
+        const dateStr = date.toDateString();
+        const daySessions = sessions.filter((s) => new Date(s.startTime).toDateString() === dateStr);
+        const focus = Math.floor(
+          daySessions.filter((s) => s.type === 'pomodoro').reduce((acc, s) => acc + s.duration, 0) / 60
+        );
+        const breaks = Math.floor(
+          daySessions.filter((s) => s.type !== 'pomodoro').reduce((acc, s) => acc + s.duration, 0) / 60
+        );
+        return { day: date.toLocaleDateString('en-US', { weekday: 'short' }), focus, break: breaks };
+      });
+    } else if (selectedPeriod === 'Month') {
+      return Array.from({ length: 4 }, (_, i) => {
+        const endDaysAgo = (3 - i) * 7;
+        const startDaysAgo = endDaysAgo + 7;
+        const startDate = new Date(today.getTime() - startDaysAgo * 24 * 60 * 60 * 1000);
+        const endDate = new Date(today.getTime() - endDaysAgo * 24 * 60 * 60 * 1000);
+        const weekSessions = sessions.filter((s) => {
+          const t = new Date(s.startTime);
+          return t >= startDate && t < endDate;
+        });
+        const focus = Math.floor(
+          weekSessions.filter((s) => s.type === 'pomodoro').reduce((acc, s) => acc + s.duration, 0) / 60
+        );
+        const breaks = Math.floor(
+          weekSessions.filter((s) => s.type !== 'pomodoro').reduce((acc, s) => acc + s.duration, 0) / 60
+        );
+        return { day: `Week ${i + 1}`, focus, break: breaks };
+      });
+    } else {
+      return Array.from({ length: 12 }, (_, i) => {
+        const monthDate = new Date(today.getFullYear(), today.getMonth() - 11 + i, 1);
+        const nextMonthDate = new Date(today.getFullYear(), today.getMonth() - 10 + i, 1);
+        const monthSessions = sessions.filter((s) => {
+          const t = new Date(s.startTime);
+          return t >= monthDate && t < nextMonthDate;
+        });
+        const focus = Math.floor(
+          monthSessions.filter((s) => s.type === 'pomodoro').reduce((acc, s) => acc + s.duration, 0) / 60
+        );
+        const breaks = Math.floor(
+          monthSessions.filter((s) => s.type !== 'pomodoro').reduce((acc, s) => acc + s.duration, 0) / 60
+        );
+        return { day: monthDate.toLocaleDateString('en-US', { month: 'short' }), focus, break: breaks };
+      });
+    }
   };
 
   const getTotalWorkHours = () => {
@@ -152,10 +222,19 @@ export function Analytics() {
         completionRate={completionRate}
         longestStreak={longestStreak}
         totalWorkHours={totalWorkHours}
+        periodSessions={periodPomodoros}
+        focusEfficiency={focusEfficiency}
+        selectedPeriod={selectedPeriod}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Suspense fallback={fallback}><FocusActivityChart data={focusBreakData} /></Suspense>
+        <Suspense fallback={fallback}>
+          <FocusActivityChart
+            data={focusBreakData}
+            periodLabel={selectedPeriod === 'Week' ? 'the past 7 days' : selectedPeriod === 'Month' ? 'the past 30 days' : 'the past 12 months'}
+          />
+        </Suspense>
         <Suspense fallback={fallback}><WeeklyIntensityChart data={heatmapData} /></Suspense>
         <Suspense fallback={fallback}><CategoryDistributionChart data={categoryData} colors={COLORS} /></Suspense>
       </div>

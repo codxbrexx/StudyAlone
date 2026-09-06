@@ -6,6 +6,8 @@ import api from '../services/api';
 import { format, subDays, eachDayOfInterval, startOfToday, isSameMonth, getDay } from 'date-fns';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
+import { useHistoryStore } from '@/store/useHistoryStore';
+
 interface HeatmapData {
   date: string;
   count: number;
@@ -17,17 +19,20 @@ const WEEKS_TO_SHOW = 52;
 
 interface FocusHeatmapProps {
   variant?: 'dark' | 'light';
+  userId?: string;
 }
 
-export function FocusHeatmap({ variant = 'dark' }: FocusHeatmapProps) {
+export function FocusHeatmap({ variant = 'dark', userId }: FocusHeatmapProps) {
   const isLight = variant === 'light';
   const [data, setData] = useState<HeatmapData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const { sessions, clockEntries } = useHistoryStore();
 
   useEffect(() => {
     const fetchHeatmap = async () => {
       try {
-        const { data } = await api.get('/analytics/heatmap');
+        const url = userId ? `/analytics/heatmap?userId=${userId}` : '/analytics/heatmap';
+        const { data } = await api.get(url);
         setData(data);
       } catch (error) {
         console.error('Failed to fetch heatmap data', error);
@@ -36,14 +41,48 @@ export function FocusHeatmap({ variant = 'dark' }: FocusHeatmapProps) {
       }
     };
     fetchHeatmap();
-  }, []);
+  }, [userId]);
 
   // 1. Prepare Data Map
+  // 1. Prepare Data Map - merge backend data with real-time historyStore sessions
   const dataMap = useMemo(() => {
     const map = new Map<string, number>();
     data.forEach((d) => map.set(d.date, d.count));
+
+    if (!userId) {
+      sessions.forEach((s) => {
+        if (s.startTime) {
+          const dStr = format(new Date(s.startTime), 'yyyy-MM-dd');
+          map.set(dStr, (map.get(dStr) || 0) + 1);
+        }
+      });
+      clockEntries.forEach((c) => {
+        if (c.clockIn) {
+          const dStr = format(new Date(c.clockIn), 'yyyy-MM-dd');
+          map.set(dStr, (map.get(dStr) || 0) + 1);
+        }
+      });
+    }
+
     return map;
   }, [data]);
+  }, [data, userId, sessions, clockEntries]);
+
+  const totalActiveDays = useMemo(() => {
+    let count = 0;
+    dataMap.forEach((val) => {
+      if (val > 0) count++;
+    });
+    return count;
+  }, [dataMap]);
+
+  const totalFocusCount = useMemo(() => {
+    let count = 0;
+    dataMap.forEach((val) => {
+      count += val;
+    });
+    return count;
+  }, [dataMap]);
 
   const { weeks, monthLabels } = useMemo(() => {
     const today = startOfToday();
@@ -124,6 +163,26 @@ export function FocusHeatmap({ variant = 'dark' }: FocusHeatmapProps) {
             <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(3)}`} />
             <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(10)}`} />
             <span>More</span>
+          {/* Stats & Modern Legend */}
+          <div className="flex items-center gap-3">
+            <div className="hidden sm:flex items-center gap-3 text-xs font-semibold">
+              <span className={`px-2.5 py-1 rounded-full border ${isLight ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25'}`}>
+                <strong>{totalActiveDays}</strong> Active Days
+              </span>
+              <span className={`px-2.5 py-1 rounded-full border ${isLight ? 'bg-slate-100 text-slate-700 border-slate-200' : 'bg-white/5 text-white/80 border-white/10'}`}>
+                <strong>{totalFocusCount}</strong> Sessions Logged
+              </span>
+            </div>
+
+            {/* Modern Legend */}
+            <div className={`flex items-center gap-2 text-[10px] px-3 py-1.5 rounded-full border ${isLight ? 'text-slate-500 bg-slate-50 border-slate-200' : 'text-white/60 bg-white/5 border-white/10'}`}>
+              <span>Less</span>
+              <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(0)}`} />
+              <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(1)}`} />
+              <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(3)}`} />
+              <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(10)}`} />
+              <span>More</span>
+            </div>
           </div>
         </div>
       </CardHeader>

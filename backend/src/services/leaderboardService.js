@@ -3,6 +3,13 @@ const User = require("../models/User");
 const Session = require("../models/Session");
 const WorkLog = require("../models/WorkLog");
 const LeaderboardSnapshot = require("../models/LeaderboardSnapshot");
+const {
+  calculateLevel,
+  getLevelDef,
+  getRankColor,
+  calculateDynamicSaturation,
+  getRankTier,
+} = require("../config/levelConfig");
 
 /**
  * Format duration in minutes into display string (e.g. "8h 20m", "5h 0m", "45m")
@@ -317,7 +324,28 @@ const getUserProfile = async (targetUserId, currentUserId) => {
     const level = user.xp?.level || Math.floor((user.xp?.total || 0) / 250) + 19;
     const currentXp = user.xp?.total || 4820;
     const nextLevelXp = (level + 1) * 250;
+    const totalXP = user.xp?.total || 0;
+    const level = user.xp?.level || calculateLevel(totalXP);
+    const levelDef = getLevelDef(level);
+    const nextLevelDef = getLevelDef(level + 1);
+    const currentXp = totalXP;
+    const nextLevelXp = nextLevelDef?.minXP || levelDef.minXP;
     const xpToNext = Math.max(0, nextLevelXp - currentXp);
+    const rankColor = getRankColor(level, currentXp);
+    const dynamicSaturation = calculateDynamicSaturation(level, currentXp);
+    const rankTier = getRankTier(level);
+
+    // Compute actual focus stats from Session collection if available
+    let completedFocusCount = 0;
+    let focusMinutes = 0;
+    try {
+      const userSessions = await Session.find({ user: user._id, type: "focus" }).lean();
+      completedFocusCount = userSessions.length;
+      const totalFocusSecs = userSessions.reduce((acc, s) => acc + (s.duration || 0), 0);
+      focusMinutes = Math.floor(totalFocusSecs / 60);
+    } catch {
+      focusMinutes = Math.floor(totalXP * 1.5);
+    }
 
     const receivedGifts = user.receivedGifts && user.receivedGifts.length > 0
       ? user.receivedGifts
@@ -332,6 +360,19 @@ const getUserProfile = async (targetUserId, currentUserId) => {
             createdAt: new Date(),
           },
         ];
+    // Compute actual focus stats from Session collection if available
+    let completedFocusCount = 0;
+    let focusMinutes = 0;
+    try {
+      const userSessions = await Session.find({ user: user._id, type: "focus" }).lean();
+      completedFocusCount = userSessions.length;
+      const totalFocusSecs = userSessions.reduce((acc, s) => acc + (s.duration || 0), 0);
+      focusMinutes = Math.floor(totalFocusSecs / 60);
+    } catch {
+      focusMinutes = Math.floor(totalXP * 1.5);
+    }
+
+    const receivedGifts = Array.isArray(user.receivedGifts) ? user.receivedGifts : [];
 
     return {
       userId: user._id.toString(),
@@ -340,6 +381,14 @@ const getUserProfile = async (targetUserId, currentUserId) => {
       bio: user.bio || "Focusing on deep work & growth",
       flag: user.countryFlag || "🇮🇳",
       level,
+      levelTitle: levelDef.title,
+      colorToken: levelDef.colorToken,
+      accentHex: levelDef.accentHex,
+      rankColor,
+      dynamicSaturation,
+      rankTier,
+      equippedFrame: user.equippedFrame || "default",
+      unlockedFrames: user.unlockedFrames || ["default"],
       currentXp,
       nextLevelXp,
       xpToNext,
@@ -351,6 +400,12 @@ const getUserProfile = async (targetUserId, currentUserId) => {
         pomodorosCompleted: Math.floor((user.xp?.total || 4440) / 30) || 148,
         thisWeekPomodoros: Math.floor((user.xp?.weekly || 1320) / 30) || 44,
         dailyAverage: "2h 27m",
+        currentStreak: user.currentStreak || 0,
+        bestStreak: user.longestStreak || user.currentStreak || 0,
+        totalHours: formatDuration(focusMinutes),
+        pomodorosCompleted: completedFocusCount,
+        thisWeekPomodoros: Math.floor(completedFocusCount / 2),
+        dailyAverage: focusMinutes > 0 ? formatDuration(Math.round(focusMinutes / 14)) : "—",
       },
       giftsCount: user.giftsCount || receivedGifts.length,
       receivedGifts,
@@ -358,6 +413,10 @@ const getUserProfile = async (targetUserId, currentUserId) => {
   }
 
   // Fallback high-fidelity user profile
+  const fallbackLevel = 3;
+  const fallbackLevelDef = getLevelDef(fallbackLevel);
+  const fallbackNextLevelDef = getLevelDef(fallbackLevel + 1);
+  const fallbackTotalXP = 520;
   return {
     userId: targetUserId,
     name: targetUserId === "u_mailinh" ? "Mai Linh" : targetUserId === "u_spoorthi" ? "Spoorthi" : "Nikhitha N",
@@ -370,6 +429,18 @@ const getUserProfile = async (targetUserId, currentUserId) => {
     currentXp: 4820,
     nextLevelXp: 4847,
     xpToNext: 127,
+    level: fallbackLevel,
+    levelTitle: fallbackLevelDef.title,
+    colorToken: fallbackLevelDef.colorToken,
+    accentHex: fallbackLevelDef.accentHex,
+    rankColor: getRankColor(fallbackLevel, fallbackTotalXP),
+    dynamicSaturation: calculateDynamicSaturation(fallbackLevel, fallbackTotalXP),
+    rankTier: getRankTier(fallbackLevel),
+    equippedFrame: "default",
+    unlockedFrames: ["default"],
+    currentXp: fallbackTotalXP,
+    nextLevelXp: fallbackNextLevelDef.minXP,
+    xpToNext: Math.max(0, fallbackNextLevelDef.minXP - fallbackTotalXP),
     isFriend: false,
     stats: {
       currentStreak: 8,
@@ -378,6 +449,12 @@ const getUserProfile = async (targetUserId, currentUserId) => {
       pomodorosCompleted: 148,
       thisWeekPomodoros: 44,
       dailyAverage: "2h 27m",
+      currentStreak: 4,
+      bestStreak: 7,
+      totalHours: "12h 30m",
+      pomodorosCompleted: 24,
+      thisWeekPomodoros: 12,
+      dailyAverage: "1h 45m",
     },
     giftsCount: 1,
     receivedGifts: [
@@ -391,6 +468,8 @@ const getUserProfile = async (targetUserId, currentUserId) => {
         createdAt: new Date(),
       },
     ],
+    giftsCount: 0,
+    receivedGifts: [],
   };
 };
 

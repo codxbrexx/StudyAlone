@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Flame, Trophy, Activity, BarChart2, Video, ChevronDown, LogOut, Users, Clock, Edit3, Menu, X, Settings } from 'lucide-react';
+import { Flame, Trophy, Activity, BarChart2, ChevronDown, LogOut, Users, Clock, Edit3, Menu, X, Settings } from 'lucide-react';
 import { IconButton } from '../IconButton';
 import { toast } from 'sonner';
 import { useRoomStore } from '@/store/useRoomStore';
@@ -196,7 +196,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
         />
 
         <IconButton
-          icon={<Video className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
+          icon={<Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
           label="Focus Rooms"
           isActive={isFocusRoomsModalOpen}
           onClick={() => setIsFocusRoomsModalOpen(true)}
@@ -434,7 +434,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                     }}
                     className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left"
                   >
-                    <Video className="w-4 h-4 text-blue-400" />
+                    <Users className="w-4 h-4 text-blue-400" />
                     <span>Focus Together Rooms</span>
                   </button>
 

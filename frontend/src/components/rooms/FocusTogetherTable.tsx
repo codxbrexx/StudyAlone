@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Search, X, ArrowRight, RefreshCw, Radio, Sparkles } from 'lucide-react';
+import { Plus, Search, X, ArrowRight, RefreshCw, Radio } from 'lucide-react';
 import type { FocusRoom } from '@/store/useRoomStore';
 
 interface FocusTogetherTableProps {
@@ -47,7 +47,6 @@ export const FocusTogetherTable: React.FC<FocusTogetherTableProps> = ({
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
             <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-purple-400" />
               Focus Rooms
             </h2>
           </div>
@@ -59,7 +58,8 @@ export const FocusTogetherTable: React.FC<FocusTogetherTableProps> = ({
         <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={onCreateClick}
-            className="bg-purple-600 hover:bg-purple-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow-lg transition-all cursor-pointer"
+            className="bg-black/20 border border-gray/60 hover:bg-white text-white  hover:text-black font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+            className="bg-black/20 border border-white/20 hover:bg-white text-white hover:text-black font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4 stroke-[2.5]" />
             <span>Create Room</span>

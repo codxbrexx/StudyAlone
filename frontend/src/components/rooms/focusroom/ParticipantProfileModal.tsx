@@ -4,6 +4,9 @@ import type { Participant } from '@/store/useRoomStore';
 import { useHistoryStore } from '@/store/useHistoryStore';
 import { useBadgeStore } from '@/store/useBadgeStore';
 import { computeStreak } from '@/utils/streakUtils';
+import { LevelBadge } from '@/components/gamification/LevelBadge';
+import { ProfileFrame } from '@/components/gamification/ProfileFrame';
+import { getLevelDef, getRankColor, calculateDynamicSaturation, getRankTier } from '@/utils/levelUtils';
 import { toast } from 'sonner';
 
 interface ParticipantProfileModalProps {
@@ -36,6 +39,14 @@ export const ParticipantProfileModal: React.FC<ParticipantProfileModalProps> = (
   const status = participant.status || 'focusing';
   const displayStreak = isMe ? myStreak : (participant.streak ?? 1);
 
+  const pLevel = isMe ? (xpSummary?.level || 1) : ((user as any)?.xp?.level || participant.level || 1);
+  const pXP = isMe ? (xpSummary?.totalXP || 0) : ((user as any)?.xp?.total || participant.xp || 0);
+  const levelDef = getLevelDef(pLevel);
+  const rankColor = getRankColor(pLevel, pXP);
+  const saturation = calculateDynamicSaturation(pLevel, pXP);
+  const tierInfo = getRankTier(pLevel);
+  const frameId = isMe ? (xpSummary?.equippedFrame || 'default') : ((user as any)?.equippedFrame || 'default');
+
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.origin + `/profile/${user._id}`);
     setCopied(true);
@@ -66,6 +77,13 @@ export const ParticipantProfileModal: React.FC<ParticipantProfileModalProps> = (
               alt={name}
               className="w-20 h-20 rounded-full object-cover border-2 border-white/20 shadow-lg"
             />
+            <ProfileFrame frameId={frameId} className="w-20 h-20 shrink-0">
+              <img
+                src={user?.picture || 'https://github.com/shadcn.png'}
+                alt={name}
+                className="w-full h-full rounded-full object-cover"
+              />
+            </ProfileFrame>
             <span
               className={`absolute bottom-0 right-0 w-4 h-4 rounded-full ring-2 ring-[#07090c] ${
                 status === 'focusing'
@@ -82,6 +100,27 @@ export const ParticipantProfileModal: React.FC<ParticipantProfileModalProps> = (
             <p className="text-xs text-white/60 capitalize font-medium">
               ● {status === 'focusing' ? 'Focusing now' : status}
             </p>
+            <div className="flex items-center justify-center gap-1.5 flex-wrap">
+              <h3 className="text-base font-bold tracking-tight" style={{ color: rankColor }}>
+                {name}
+              </h3>
+              <LevelBadge level={pLevel} size="xs" />
+            </div>
+            <div className="flex items-center justify-center gap-2 mt-1">
+              <span
+                className="text-[10px] font-semibold px-2 py-0.5 rounded-full border"
+                style={{
+                  backgroundColor: `${tierInfo.color}15`,
+                  borderColor: `${tierInfo.color}35`,
+                  color: tierInfo.color,
+                }}
+              >
+                {tierInfo.name} · {saturation}% Sat
+              </span>
+              <p className="text-xs text-white/60 capitalize font-medium">
+                ● {status === 'focusing' ? 'Focusing now' : status}
+              </p>
+            </div>
           </div>
         </div>
 
@@ -99,14 +138,17 @@ export const ParticipantProfileModal: React.FC<ParticipantProfileModalProps> = (
             <div className="flex items-center justify-center gap-1 text-emerald-400 text-xs font-bold">
               <Shield className="w-3.5 h-3.5" />
               <span>Lvl {participant.level || 12}</span>
+              <span>Lvl {pLevel}</span>
             </div>
             <span className="text-[10px] text-white/50 block mt-0.5">Focus Level</span>
+            <span className="text-[10px] text-white/50 block mt-0.5">{levelDef.title}</span>
           </div>
 
           <div className="bg-white/5 p-2.5 rounded-xl text-center border border-white/5">
             <div className="flex items-center justify-center gap-1 text-blue-400 text-xs font-bold">
               <Award className="w-3.5 h-3.5" />
               <span>{participant.xp || 1450}</span>
+              <span>{pXP.toLocaleString()}</span>
             </div>
             <span className="text-[10px] text-white/50 block mt-0.5">Total XP</span>
           </div>

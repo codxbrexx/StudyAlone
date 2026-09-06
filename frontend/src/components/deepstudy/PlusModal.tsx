@@ -114,15 +114,25 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
           </div>
 
           {/* Pricing Cards (Stacked Sticky) */}
+          {/* Pricing Cards */}
           <div className="flex flex-col gap-6 w-full max-w-2xl mb-12 relative pb-8">
             {/* Free Plan */}
                         <div className="sticky top-0 p-8 rounded-2xl border border-white/15 bg-white/[0.04] backdrop-blur-md shadow-xl z-10" >
+            <div className="p-7 sm:p-8 rounded-3xl border border-white/15 bg-[#12141c] shadow-2xl relative overflow-hidden text-white">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-2xl font-bold text-white">Free</h3>
                 <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-white/70">Current plan</span>
+                <h3 className="text-2xl font-black text-white tracking-tight">Free</h3>
+                <span className="text-[11px] font-bold bg-white/10 px-3 py-1 rounded-full text-white/80 border border-white/10">
+                  Current plan
+                </span>
               </div>
               <div className="text-xl font-bold text-white/50 mb-6">$0 <span className="text-sm">/forever</span></div>
               <ul className="space-y-4">
+              <div className="text-2xl font-black text-white/70 mb-6">
+                $0 <span className="text-sm font-medium text-white/40">/forever</span>
+              </div>
+              <ul className="space-y-3.5">
                 {[
                   'Limited tags',
                   'Limited tasks',
@@ -131,6 +141,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
                   'Ambient sounds',
                 ].map((feature, i) => (
                   <li key={i} className="flex items-center gap-3 text-white/60 text-sm font-medium">
+                  <li key={i} className="flex items-center gap-3 text-white/70 text-sm font-medium">
                     <div className="p-1 rounded-full bg-white/10 text-white/60">
                       <Check className="w-3.5 h-3.5" />
                     </div>
@@ -145,8 +156,24 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
               <h3 className="text-2xl font-bold text-[#FFB800] italic mb-2">Plus</h3>
               <div className="text-3xl font-bold text-white mb-6">
                 ${billingCycle === 'yearly' ? '9.99' : '1.99'} <span className="text-sm font-medium text-white/50">/{billingCycle === 'yearly' ? 'year' : 'month'}</span>
+            {/* Plus Plan (Gold / Yellow Theme) */}
+            <div className="p-7 sm:p-8 rounded-3xl border-2 border-[#FFB800]/60 bg-[#161510] shadow-[0_12px_40px_rgba(0,0,0,0.8),0_0_35px_rgba(255,184,0,0.12)] relative overflow-hidden text-white">
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-2">
+                  <h3 className="text-2xl font-black text-[#FFB800] tracking-tight">Plus</h3>
+                  <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-[#FFB800]/20 text-[#FFB800] border border-[#FFB800]/40">
+                    Most Popular
+                  </span>
+                </div>
               </div>
               <ul className="space-y-4">
+              <div className="text-3xl font-black text-white mb-6">
+                ${billingCycle === 'yearly' ? '9.99' : '1.99'}{' '}
+                <span className="text-sm font-semibold text-white/50">
+                  /{billingCycle === 'yearly' ? 'year' : 'month'}
+                </span>
+              </div>
+              <ul className="space-y-3.5">
                 {[
                   { text: 'Unlimited tags', iconColor: 'text-white' },
                   { text: 'Unlimited tasks', iconColor: 'text-white' },
@@ -159,6 +186,17 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
                 ].map((item, i) => (
                   <li key={i} className={`flex items-center gap-3 text-sm font-semibold ${item.highlight ? 'text-[#FFB800]' : 'text-white/90'}`}>
                     <div className={`p-1 rounded-full ${item.highlight ? 'bg-[#FFB800]/20 text-[#FFB800]' : 'bg-white/10 text-white/80'}`}>
+                  <li
+                    key={i}
+                    className={`flex items-center gap-3 text-sm font-semibold ${
+                      item.highlight ? 'text-[#FFB800]' : 'text-white/90'
+                    }`}
+                  >
+                    <div
+                      className={`p-1 rounded-full ${
+                        item.highlight ? 'bg-[#FFB800]/20 text-[#FFB800]' : 'bg-white/10 text-white/80'
+                      }`}
+                    >
                       <Check className="w-3.5 h-3.5" />
                     </div>
                     {item.text}
@@ -169,8 +207,12 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
                 onClick={() => handleSubscribe('plus')}
                 disabled={isSubscribing === 'plus'}
                                 className="mt-6 w-full py-3 rounded-xl bg-[#FFB800] hover:bg-[#e6a600] text-black font-extrabold text-sm transition-all shadow-[0_0_20px_rgba(255,184,0,0.3)] hover:scale-[1.02] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer" 
+                className="mt-7 w-full py-3.5 rounded-2xl bg-[#FFB800] hover:bg-[#e6a600] text-black font-extrabold text-sm transition-all shadow-[0_0_25px_rgba(255,184,0,0.35)] hover:scale-[1.01] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isSubscribing === 'plus' ? 'Processing…' : `Get Plus — ${billingCycle === 'yearly' ? '$9.99/yr' : '$1.99/mo'}`}
+                {isSubscribing === 'plus'
+                  ? 'Processing…'
+                  : `Get Plus — ${billingCycle === 'yearly' ? '$9.99/yr' : '$1.99/mo'}`}
               </button>
             </div>
 
@@ -179,17 +221,46 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
               <h3 className="text-2xl font-bold text-pink-500 italic mb-2">Premium</h3>
               <div className="text-3xl font-bold text-white mb-6">
                 ${billingCycle === 'yearly' ? '19.99' : '3.99'} <span className="text-sm font-medium text-white/50">/{billingCycle === 'yearly' ? 'year' : 'month'}</span>
+            {/* Premium Plan (Pink / Rose Theme) */}
+            <div className="p-7 sm:p-8 rounded-3xl border-2 border-pink-500/60 bg-[#19111c] shadow-[0_12px_40px_rgba(0,0,0,0.8),0_0_35px_rgba(236,72,153,0.15)] relative overflow-hidden text-white">
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-2">
+                  <h3 className="text-2xl font-black text-pink-400 tracking-tight">Premium</h3>
+                  <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/40">
+                    Pro AI Suite
+                  </span>
+                </div>
               </div>
               <ul className="space-y-4">
+              <div className="text-3xl font-black text-white mb-6">
+                ${billingCycle === 'yearly' ? '19.99' : '3.99'}{' '}
+                <span className="text-sm font-semibold text-white/50">
+                  /{billingCycle === 'yearly' ? 'year' : 'month'}
+                </span>
+              </div>
+              <ul className="space-y-3.5">
                 {[
                   { text: 'Everything in Plus', iconColor: 'text-pink-500' },
+                  { text: 'Everything in Plus', iconColor: 'text-pink-400' },
                   { text: 'Advanced AI Study Analytics', highlight: true },
                   { text: 'AI-driven schedule optimization', highlight: true },
                   { text: 'AI Task breakdown & insights', highlight: true },
                   { text: 'Priority Support', iconColor: 'text-pink-500' },
+                  { text: 'Priority Support', iconColor: 'text-pink-400' },
                 ].map((item, i) => (
                   <li key={i} className={`flex items-center gap-3 text-sm font-semibold ${item.highlight ? 'text-pink-400' : 'text-white/90'}`}>
                     <div className={`p-1 rounded-full ${item.highlight ? 'bg-pink-400/20 text-pink-400' : 'bg-pink-500/20 text-pink-500'}`}>
+                  <li
+                    key={i}
+                    className={`flex items-center gap-3 text-sm font-semibold ${
+                      item.highlight ? 'text-pink-300' : 'text-white/90'
+                    }`}
+                  >
+                    <div
+                      className={`p-1 rounded-full ${
+                        item.highlight ? 'bg-pink-400/20 text-pink-400' : 'bg-pink-500/20 text-pink-500'
+                      }`}
+                    >
                       <Check className="w-3.5 h-3.5" />
                     </div>
                     {item.text}
@@ -200,8 +271,12 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
                 onClick={() => handleSubscribe('premium')}
                 disabled={isSubscribing === 'premium'}
                                 className="mt-6 w-full py-3 rounded-xl bg-pink-500 hover:bg-pink-400 text-white font-extrabold text-sm transition-all shadow-[0_0_20px_rgba(236,72,153,0.3)] hover:scale-[1.02] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer" 
+                className="mt-7 w-full py-3.5 rounded-2xl bg-pink-500 hover:bg-pink-400 text-white font-extrabold text-sm transition-all shadow-[0_0_25px_rgba(236,72,153,0.35)] hover:scale-[1.01] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isSubscribing === 'premium' ? 'Processing…' : `Get Premium — ${billingCycle === 'yearly' ? '$19.99/yr' : '$3.99/mo'}`}
+                {isSubscribing === 'premium'
+                  ? 'Processing…'
+                  : `Get Premium — ${billingCycle === 'yearly' ? '$19.99/yr' : '$3.99/mo'}`}
               </button>
             </div>
           </div>
