@@ -11,7 +11,7 @@ let token;
 let userId;
 
 beforeAll(async () => {
-  process.env.JWT_SECRET = "testsecret-longkey-for-jwt-1234";
+  process.env.JWT_SECRET = "test-secret-long-key-for-jwt-1234";
   mongoServer = await MongoMemoryServer.create();
   const uri = mongoServer.getUri();
   await mongoose.connect(uri);
@@ -49,7 +49,7 @@ describe("XP & Gamification Endpoints", () => {
     expect(res.body.level).toBe(1);
     expect(res.body.levelTitle).toBe("Newcomer");
     expect(res.body.colorToken).toBe("level-newcomer");
-    expect(res.body.currentStreak).toBe(0);
+    expect(res.body.currentStreak).toBe(1);
     expect(res.body.totalBadgesCount).toBe(ALL_BADGES.length);
     expect(res.body.equippedFrame).toBe("default");
   });

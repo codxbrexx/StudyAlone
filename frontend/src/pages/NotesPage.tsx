@@ -155,7 +155,7 @@ export const NotesPage: React.FC = () => {
       </div>
 
       {/* Main Notes Hub Card */}
-      <div className="w-full h-[calc(100dvh-18rem)] min-h-[520px] bg-[#0c0e14]/35 backdrop-blur-2xl text-white flex font-sans overflow-hidden border border-white/20 rounded-2xl shadow-2xl">
+      <div className="w-full h-[calc(100dvh-18rem)] min-h-130 bg-[#0c0e14]/35 backdrop-blur-2xl text-white flex font-sans overflow-hidden border border-white/20 rounded-2xl shadow-2xl">
         {/* Left Pane — Folder & Notes Browser */}
         <div className="w-80 border-r border-white/10 bg-black/20 flex flex-col shrink-0">
           {/* Header */}
@@ -234,7 +234,7 @@ export const NotesPage: React.FC = () => {
                     className={`p-3 rounded-xl cursor-pointer transition-all border group relative ${
                       isActive
                         ? 'bg-purple-600/15 border-purple-500/40 text-white shadow-sm'
-                        : 'bg-white/[0.02] hover:bg-white/[0.06] border-white/5 text-white/70 hover:text-white'
+                        : 'bg-white/2 hover:bg-white/6 border-white/5 text-white/70 hover:text-white'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -267,7 +267,7 @@ export const NotesPage: React.FC = () => {
         {activeNote ? (
           <div className="flex-1 flex flex-col bg-transparent">
             {/* Top Bar */}
-            <div className="px-6 py-3 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+            <div className="px-6 py-3 border-b border-white/10 flex items-center justify-between bg-white/2">
               <div className="flex items-center gap-3 flex-1">
                 <input
                   type="text"
@@ -342,7 +342,7 @@ export const NotesPage: React.FC = () => {
 
             {/* Quick Formatting Toolbar (Edit mode only) */}
             {viewMode === 'edit' && (
-              <div className="px-6 py-2 border-b border-white/5 flex items-center gap-1 bg-white/[0.01] text-white/60 text-xs">
+              <div className="px-6 py-2 border-b border-white/5 flex items-center gap-1 bg-white/1 text-white/60 text-xs">
                 <button
                   onClick={() => handleContentChange(localContent + ' **bold**')}
                   className="p-1 hover:bg-white/10 rounded transition-colors"
@@ -397,7 +397,7 @@ export const NotesPage: React.FC = () => {
             </div>
 
             {/* Footer Info */}
-            <div className="px-6 py-2 border-t border-white/10 text-[11px] text-white/40 flex items-center justify-between font-mono bg-white/[0.02]">
+            <div className="px-6 py-2 border-t border-white/10 text-[11px] text-white/40 flex items-center justify-between font-mono bg-white/2">
               <div>
                 <span>Words: {wordCount}</span>
                 <span className="mx-2">|</span>

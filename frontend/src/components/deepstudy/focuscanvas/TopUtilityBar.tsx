@@ -117,7 +117,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
               title="Room Menu"
             >
               <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse" />
-              <span className="truncate max-w-[110px]">{activeRoom.name}</span>
+              <span className="truncate max-w-27.5">{activeRoom.name}</span>
               <ChevronDown className={`w-3.5 h-3.5 text-purple-300 opacity-80 transition-transform ${isRoomMenuOpen ? 'rotate-180' : ''}`} />
             </button>
 
@@ -252,7 +252,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
             title={`Level ${userLevel} ${userLevelDef.title} (${userLevelDef.rankTier.toUpperCase()} RANK · ${dynamicSat}% saturation)`}
           >
             <span
-              className="truncate max-w-[75px] sm:max-w-[140px] tracking-tight text-xs sm:text-sm font-medium"
+              className="truncate max-w-18.75 sm:max-w-35 tracking-tight text-xs sm:text-sm font-medium"
               style={{ color: userRankColor }}
             >
               {userName}
@@ -468,7 +468,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                 {activeRoom && (
                   <div className="pt-2 border-t border-white/10">
                     <div className="px-2 py-1 flex items-center justify-between text-[11px] text-white/60">
-                      <span className="truncate max-w-[150px]">Room: {activeRoom.name}</span>
+                      <span className="truncate max-w-37.5">Room: {activeRoom.name}</span>
                       <span>{activeRoom.participants?.length || 1} members</span>
                     </div>
                     <button
