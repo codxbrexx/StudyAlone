@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ModalShell } from './ModalShell';
 import { SegmentedTabs } from './SegmentedTabs';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import {
   BarChart3,
@@ -25,6 +25,7 @@ import {
 import { useHistoryStore } from '@/store/useHistoryStore';
 import { useTaskStore } from '@/store/useTaskStore';
 import { computeStreak } from '@/utils/streakUtils';
+import { FocusHeatmap } from '../FocusHeatmap';
 
 interface SessionItem {
   id: string;
@@ -92,8 +93,6 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
     }
     return () => clearInterval(timer);
   }, [isClockedIn]);
-
-  const months = ['Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'];
 
   const formatHoursMins = (totalSec: number) => {
     const h = Math.floor(totalSec / 3600);
@@ -209,72 +208,12 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
               </Card>
             </div>
 
-            {/* Consistency Heatmap UI Card */}
-            <Card className="bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl">
-              <CardHeader className="p-5 pb-2">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle className="text-sm font-extrabold text-white flex items-center gap-2">
-                      <Flame className="w-4 h-4 text-amber-400" />
-                      Consistency
-                    </CardTitle>
-                    <CardDescription className="text-xs text-white/50">
-                      Your focus history over the last year
-                    </CardDescription>
-                  </div>
-
-                  <div className="flex items-center gap-2 text-[10px] text-white/40 font-medium">
-                    <span>Less</span>
-                    <div className="flex gap-1">
-                      <span className="w-2.5 h-2.5 rounded-xs bg-white/5 border border-white/10" />
-                      <span className="w-2.5 h-2.5 rounded-xs bg-purple-900/60" />
-                      <span className="w-2.5 h-2.5 rounded-xs bg-purple-700" />
-                      <span className="w-2.5 h-2.5 rounded-xs bg-purple-500" />
-                    </div>
-                    <span>More</span>
-                  </div>
-                </div>
-              </CardHeader>
-
-              <CardContent className="p-5 pt-2">
-                <div className="overflow-x-auto pt-2 pb-1 scrollbar-hide no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                  <div className="min-w-[650px] space-y-1.5">
-                    {/* Month headers */}
-                    <div className="flex text-[10px] text-white/40 pl-8 gap-7 font-semibold">
-                      {months.map((m, idx) => (
-                        <span key={idx}>{m}</span>
-                      ))}
-                    </div>
-
-                    {/* Day grid */}
-                    <div className="flex gap-2 items-start">
-                      <div className="flex flex-col justify-between text-[9px] text-white/30 h-16 py-0.5 font-mono">
-                        <span>Mon</span>
-                        <span>Wed</span>
-                        <span>Fri</span>
-                      </div>
-
-                      <div className="grid grid-flow-col grid-rows-7 gap-1 flex-1">
-                        {Array.from({ length: 52 * 7 }, (_, i) => {
-                          const active = i % 13 === 0 || i % 29 === 0;
-                          return (
-                            <div
-                              key={i}
-                              className={`w-2.5 h-2.5 rounded-xs transition-colors ${
-                                active
-                                  ? 'bg-purple-600 border border-purple-400/50'
-                                  : 'bg-white/[0.04] border border-white/5 hover:bg-white/10'
-                              }`}
-                              title={`Day ${i + 1}`}
-                            />
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            {/* Consistency Heatmap - Real Connected Heatmap */}
+            <FocusHeatmap
+              variant="dark"
+              colorScheme="purple"
+              className="bg-white/[0.04] backdrop-blur-md border-white/10 text-white rounded-2xl order-none"
+            />
 
             {(() => {
               const selectedDateStr = selectedDate.toLocaleDateString('en-CA');

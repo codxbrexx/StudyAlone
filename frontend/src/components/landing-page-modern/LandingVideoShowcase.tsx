@@ -1,4 +1,4 @@
-import { ShieldCheck, Flame, Users } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 
 export const LandingVideoShowcase = () => {
   return (
@@ -44,27 +44,6 @@ export const LandingVideoShowcase = () => {
             playsInline
             className="w-full h-full object-cover"
           />
-
-          {/* Floating UI Overlays inside Video */}
-          <div className="absolute top-4 left-4 sm:top-6 sm:left-6 bg-slate-900/80 backdrop-blur-md border border-white/10 text-white px-3.5 py-2 rounded-2xl flex items-center gap-3 text-xs shadow-lg select-none">
-            <div className="p-1.5 rounded-lg bg-indigo-500/20 text-indigo-400">
-              <Flame className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="font-bold">25:00 Focus Sprint</div>
-              <div className="text-[10px] text-white/60">Multiplayer Room #104</div>
-            </div>
-          </div>
-
-          <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 bg-slate-900/80 backdrop-blur-md border border-white/10 text-white px-3.5 py-2 rounded-2xl flex items-center gap-3 text-xs shadow-lg select-none">
-            <div className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400">
-              <Users className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="font-bold">14 Students Active</div>
-              <div className="text-[10px] text-emerald-400">Synchronized Lofi Beats</div>
-            </div>
-          </div>
         </div>
       </div>
     </section>

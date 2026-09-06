@@ -157,7 +157,7 @@ export function AuthPricingSection() {
           </button>
         </div>
 
-        {/* Card 3: DeepStudy Premium (Orange Theme) */}
+        {/* Card 3: DeepStudy Pro (Orange Theme) */}
         <div className="bg-[#191918] text-white rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_16px_40px_rgba(249,115,22,0.15)] relative transition-all duration-300 border border-orange-500/30">
           <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-orange-500 text-white text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">
             <Zap className="w-3 h-3 fill-current" />
@@ -166,10 +166,10 @@ export function AuthPricingSection() {
 
           <div>
             <div className="text-orange-400 text-xs font-semibold uppercase tracking-wider mb-2 flex items-center gap-1">
-              <span>DeepStudy Premium</span>
+              <span>DeepStudy Pro</span>
               <Star className="w-3.5 h-3.5 text-orange-400 fill-orange-400" />
             </div>
-            <h3 className="font-serif text-2xl font-bold text-white">Premium AI</h3>
+            <h3 className="font-serif text-2xl font-bold text-white">Pro AI</h3>
             <p className="text-xs text-[#A1A09A] mt-1 min-h-[36px]">
               Advanced AI schedule optimization, exam generator & private focus rooms.
             </p>
@@ -208,10 +208,10 @@ export function AuthPricingSection() {
           </div>
 
           <button
-            onClick={() => handleSelectPlan('DeepStudy Premium')}
+            onClick={() => handleSelectPlan('DeepStudy Pro')}
             className="w-full mt-8 py-3.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-semibold text-xs transition-colors flex items-center justify-center gap-2 shadow-sm"
           >
-            <span>Get Premium AI</span>
+            <span>Get Pro AI</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -231,7 +231,7 @@ export function AuthPricingSection() {
               Lifetime Access for just <span className="text-blue-400">$29.99</span>
             </h4>
             <p className="text-xs text-blue-200/70 mt-1">
-              Pay once, access all current & future DeepStudy Plus & Premium features forever.
+              Pay once, access all current & future DeepStudy Plus & Pro features forever.
             </p>
           </div>
         </div>

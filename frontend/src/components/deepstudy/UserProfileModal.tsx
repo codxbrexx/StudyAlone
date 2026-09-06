@@ -456,8 +456,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               <span className="text-base">🗺️</span> Heatmap
             </h4>
 
-            <FocusHeatmap />
-            <FocusHeatmap userId={profileData?.userId || user.userId} />
+            <FocusHeatmap userId={profileData?.userId || user.userId} className="order-none" />
           </div>
 
           {/* Gifts Received Section (Matching Reference Image 2) */}
