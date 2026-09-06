@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Flame, Trophy, Activity, BarChart2, Video, ChevronDown, LogOut, Users, Clock, Edit3 } from 'lucide-react';
+import { Flame, Trophy, Activity, BarChart2, Video, ChevronDown, LogOut, Users, Clock, Edit3, Menu, X, Settings } from 'lucide-react';
 import { IconButton } from '../IconButton';
 import { toast } from 'sonner';
 import { useRoomStore } from '@/store/useRoomStore';
@@ -63,6 +64,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
   const [isRoomSettingsModalOpen, setIsRoomSettingsModalOpen] = useState(false);
   const [isRoomMenuOpen, setIsRoomMenuOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   if (isMinimalDisplayMode) return null;
 
@@ -87,6 +89,8 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
 
       {/* Top-Right Utility Cluster */}
       <div className="flex items-center gap-1 sm:gap-2 relative max-w-full">
+      {/* Desktop Top-Right Utility Cluster */}
+      <div className="hidden md:flex items-center gap-1 sm:gap-2 relative max-w-full">
         {/* Active Room Status Pill in Top-Right */}
         {activeRoom && (
           <div className="relative">
@@ -266,6 +270,200 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
             onOpenSettings={onOpenSettings}
           />
         </div>
+      </div>
+
+      {/* Small Devices / Mobile Top-Right Menu */}
+      <div className="md:hidden relative">
+        <button
+          type="button"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="flex items-center justify-center w-9 h-9 rounded-xl bg-[#0c0e14]/40 hover:bg-[#0c0e14]/60 backdrop-blur-xl border border-white/20 text-white shadow-lg cursor-pointer transition-all active:scale-95"
+          aria-label="Open utilities menu"
+        >
+          {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+        </button>
+
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <>
+              {/* Invisible Backdrop to close menu on tap outside */}
+              <div
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="fixed inset-0 z-40 bg-transparent"
+              />
+
+              {/* Mobile Top-Right Utilities Menu */}
+              <motion.div
+                initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                transition={{ duration: 0.15, ease: 'easeOut' }}
+                className="absolute right-0 top-12 z-50 w-72 max-w-[calc(100vw-1.5rem)] bg-[#0c0e14]/95 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl p-4 text-white font-sans select-none space-y-3"
+              >
+                {/* 1. User Profile Section */}
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-8 h-8 rounded-full bg-white/10 text-white font-extrabold text-xs flex items-center justify-center border border-white/20 shrink-0">
+                      {initials}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-white truncate">{userName}</p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsMobileMenuOpen(false);
+                          setIsRoomSettingsModalOpen(true);
+                        }}
+                        className="text-[10px] text-purple-300 hover:text-purple-200 flex items-center gap-1 cursor-pointer"
+                      >
+                        <Edit3 className="w-2.5 h-2.5" />
+                        <span>Edit Profile / Room</span>
+                      </button>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="p-1 rounded-lg text-white/50 hover:text-white hover:bg-white/10 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* 2. Clock In / Out Full Button */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (onToggleClockIn) {
+                      onToggleClockIn();
+                    } else if (setIsClockedIn) {
+                      const nextState = !isClockedIn;
+                      setIsClockedIn(nextState);
+                      if (nextState) {
+                        toast.success('Clocked in! Focus session logged.');
+                      } else {
+                        toast.info('Clocked out. Session saved!');
+                      }
+                    }
+                  }}
+                  className={`w-full py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-between transition-all cursor-pointer border ${
+                    isClockedIn
+                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30'
+                      : 'bg-white/5 hover:bg-white/10 text-white/80 hover:text-white border-white/10'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <Clock className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>{isClockedIn ? 'Clocked In' : 'Clock In'}</span>
+                  </div>
+                  <span className="text-[10px] font-mono opacity-60">
+                    {isClockedIn ? 'Active' : 'Offline'}
+                  </span>
+                </button>
+
+                {/* 3. Streak Card */}
+                <div
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsStreakPopoverOpen(true);
+                  }}
+                  className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+                >
+                  <div className="flex items-center gap-2">
+                    <Flame className="w-4 h-4 text-amber-400 fill-amber-400" />
+                    <div className="text-left">
+                      <p className="text-xs font-bold text-white leading-tight">
+                        {currentStreak} {currentStreak === 1 ? 'Day Streak' : 'Days Streak'}
+                      </p>
+                      <p className="text-[10px] text-white/50 leading-tight">Best: {longestStreak} days</p>
+                    </div>
+                  </div>
+                  <Trophy className="w-3.5 h-3.5 text-amber-400/70" />
+                </div>
+
+                {/* 4. Utilities Menu List */}
+                <div className="space-y-1 pt-1 border-t border-white/10">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      setIsActivitiesModalOpen(true);
+                    }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left"
+                  >
+                    <Activity className="w-4 h-4 text-purple-400" />
+                    <span>Activities & Stats</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      setIsLeaderboardOpen(true);
+                    }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left"
+                  >
+                    <BarChart2 className="w-4 h-4 text-amber-400" />
+                    <span>Leaderboards & XP</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      setIsFocusRoomsModalOpen(true);
+                    }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left"
+                  >
+                    <Video className="w-4 h-4 text-blue-400" />
+                    <span>Focus Together Rooms</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      if (onOpenSettings) onOpenSettings();
+                    }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left"
+                  >
+                    <Settings className="w-4 h-4 text-white/60" />
+                    <span>Preferences & Settings</span>
+                  </button>
+                </div>
+
+                {/* 5. Active Room Leave Button (if in active room) */}
+                {activeRoom && (
+                  <div className="pt-2 border-t border-white/10">
+                    <div className="px-2 py-1 flex items-center justify-between text-[11px] text-white/60">
+                      <span className="truncate max-w-[150px]">Room: {activeRoom.name}</span>
+                      <span>{activeRoom.participants?.length || 1} members</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        leaveRoom();
+                        setIsMobileMenuOpen(false);
+                        toast.success('Left focus room');
+                      }}
+                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer text-left mt-1"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      <span>Leave Focus Room</span>
+                    </button>
+                  </div>
+                )}
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
+
+        {/* Room Settings Popover on mobile */}
+        <RoomSettingsPopover
+          isOpen={isRoomSettingsModalOpen}
+          onClose={() => setIsRoomSettingsModalOpen(false)}
+          roomName={activeRoom?.name || userName}
+        />
       </div>
     </header>
   );
