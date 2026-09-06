@@ -318,12 +318,6 @@ const getUserProfile = async (targetUserId, currentUserId) => {
   }
 
   if (user) {
-    const totalMinutes = (user.xp?.total || 0) * 1.5;
-    const hours = Math.floor(totalMinutes / 60);
-    const mins = Math.round(totalMinutes % 60);
-    const level = user.xp?.level || Math.floor((user.xp?.total || 0) / 250) + 19;
-    const currentXp = user.xp?.total || 4820;
-    const nextLevelXp = (level + 1) * 250;
     const totalXP = user.xp?.total || 0;
     const level = user.xp?.level || calculateLevel(totalXP);
     const levelDef = getLevelDef(level);
@@ -360,19 +354,6 @@ const getUserProfile = async (targetUserId, currentUserId) => {
             createdAt: new Date(),
           },
         ];
-    // Compute actual focus stats from Session collection if available
-    let completedFocusCount = 0;
-    let focusMinutes = 0;
-    try {
-      const userSessions = await Session.find({ user: user._id, type: "focus" }).lean();
-      completedFocusCount = userSessions.length;
-      const totalFocusSecs = userSessions.reduce((acc, s) => acc + (s.duration || 0), 0);
-      focusMinutes = Math.floor(totalFocusSecs / 60);
-    } catch {
-      focusMinutes = Math.floor(totalXP * 1.5);
-    }
-
-    const receivedGifts = Array.isArray(user.receivedGifts) ? user.receivedGifts : [];
 
     return {
       userId: user._id.toString(),
@@ -394,12 +375,6 @@ const getUserProfile = async (targetUserId, currentUserId) => {
       xpToNext,
       isFriend,
       stats: {
-        currentStreak: user.currentStreak || 8,
-        bestStreak: user.longestStreak || user.currentStreak || 8,
-        totalHours: `${hours || 90}h ${mins || 25}m`,
-        pomodorosCompleted: Math.floor((user.xp?.total || 4440) / 30) || 148,
-        thisWeekPomodoros: Math.floor((user.xp?.weekly || 1320) / 30) || 44,
-        dailyAverage: "2h 27m",
         currentStreak: user.currentStreak || 0,
         bestStreak: user.longestStreak || user.currentStreak || 0,
         totalHours: formatDuration(focusMinutes),
@@ -425,10 +400,6 @@ const getUserProfile = async (targetUserId, currentUserId) => {
       : "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80",
     bio: "Focusing on deep work & growth",
     flag: "🇻🇳",
-    level: 19,
-    currentXp: 4820,
-    nextLevelXp: 4847,
-    xpToNext: 127,
     level: fallbackLevel,
     levelTitle: fallbackLevelDef.title,
     colorToken: fallbackLevelDef.colorToken,
@@ -443,12 +414,6 @@ const getUserProfile = async (targetUserId, currentUserId) => {
     xpToNext: Math.max(0, fallbackNextLevelDef.minXP - fallbackTotalXP),
     isFriend: false,
     stats: {
-      currentStreak: 8,
-      bestStreak: 8,
-      totalHours: "90h 25m",
-      pomodorosCompleted: 148,
-      thisWeekPomodoros: 44,
-      dailyAverage: "2h 27m",
       currentStreak: 4,
       bestStreak: 7,
       totalHours: "12h 30m",
@@ -468,8 +433,6 @@ const getUserProfile = async (targetUserId, currentUserId) => {
         createdAt: new Date(),
       },
     ],
-    giftsCount: 0,
-    receivedGifts: [],
   };
 };
 

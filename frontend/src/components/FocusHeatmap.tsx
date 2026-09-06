@@ -65,7 +65,6 @@ export function FocusHeatmap({ variant = 'dark', userId }: FocusHeatmapProps) {
     }
 
     return map;
-  }, [data]);
   }, [data, userId, sessions, clockEntries]);
 
   const totalActiveDays = useMemo(() => {
@@ -155,14 +154,6 @@ export function FocusHeatmap({ variant = 'dark', userId }: FocusHeatmapProps) {
             </p>
           </div>
 
-          {/* Modern Legend */}
-          <div className={`flex items-center gap-2 text-[10px] px-3 py-1.5 rounded-full border ${isLight ? 'text-slate-500 bg-slate-50 border-slate-200' : 'text-white/60 bg-white/5 border-white/10'}`}>
-            <span>Less</span>
-            <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(0)}`} />
-            <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(1)}`} />
-            <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(3)}`} />
-            <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(10)}`} />
-            <span>More</span>
           {/* Stats & Modern Legend */}
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center gap-3 text-xs font-semibold">

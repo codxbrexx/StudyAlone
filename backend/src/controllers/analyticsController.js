@@ -106,12 +106,6 @@ const getHeatmap = asyncHandler(async (req, res) => {
 
   const yearStart = subDays(new Date(), 365);
 
-  const sessions = await Session.find({
-    user: req.user._id,
-    user: targetUserId,
-    startTime: { $gte: yearStart },
-    type: "focus",
-  });
   const [sessions, workLogs] = await Promise.all([
     Session.find({
       user: targetUserId,
@@ -127,9 +121,6 @@ const getHeatmap = asyncHandler(async (req, res) => {
   const map = {};
 
   sessions.forEach((s) => {
-    const date = format(s.startTime, "yyyy-MM-dd");
-    if (!map[date]) map[date] = 0;
-    map[date] += 1;
     if (s.startTime) {
       const date = format(new Date(s.startTime), "yyyy-MM-dd");
       map[date] = (map[date] || 0) + 1;

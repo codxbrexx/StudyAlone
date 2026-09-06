@@ -58,7 +58,6 @@ export const FocusTogetherTable: React.FC<FocusTogetherTableProps> = ({
         <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={onCreateClick}
-            className="bg-black/20 border border-gray/60 hover:bg-white text-white  hover:text-black font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition-all cursor-pointer"
             className="bg-black/20 border border-white/20 hover:bg-white text-white hover:text-black font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4 stroke-[2.5]" />

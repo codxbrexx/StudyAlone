@@ -32,18 +32,6 @@ export function Analytics() {
   const periodDays = selectedPeriod === 'Week' ? 7 : selectedPeriod === 'Month' ? 30 : 365;
   const periodCutoff = new Date(today.getTime() - periodDays * 24 * 60 * 60 * 1000);
   const periodSessions = sessions.filter((s) => new Date(s.startTime) >= periodCutoff);
-  const periodPomodoros = periodSessions.filter((s) => s.type === 'pomodoro').length;
-
-  const periodFocusSeconds = periodSessions
-    .filter((s) => s.type === 'pomodoro')
-    .reduce((acc, s) => acc + s.duration, 0);
-  const periodBreakSeconds = periodSessions
-    .filter((s) => s.type !== 'pomodoro')
-    .reduce((acc, s) => acc + s.duration, 0);
-  const totalActivitySeconds = periodFocusSeconds + periodBreakSeconds;
-  const focusEfficiency = totalActivitySeconds > 0
-    ? Math.round((periodFocusSeconds / totalActivitySeconds) * 100)
-    : 100;
 
   const getLongestStreak = () => {
     const dates = [...new Set(sessions.map((s) => new Date(s.startTime).toDateString()))];
@@ -75,7 +63,6 @@ export function Analytics() {
   };
 
   const getCategoryDistribution = () => {
-    const categories = sessions
     const targetSessions = periodSessions.length > 0 ? periodSessions : sessions;
     const categories = targetSessions
       .filter((s) => s.type === 'pomodoro' && s.tag)
@@ -86,21 +73,6 @@ export function Analytics() {
   };
 
   const getFocusBreakData = () => {
-    const last7Days = Array.from({ length: 7 }, (_, i) => {
-      const date = new Date(today);
-      date.setDate(today.getDate() - 6 + i);
-      return date.toDateString();
-    });
-    return last7Days.map((dateStr) => {
-      const daySessions = sessions.filter((s) => new Date(s.startTime).toDateString() === dateStr);
-      const focus = Math.floor(
-        daySessions.filter((s) => s.type === 'pomodoro').reduce((acc, s) => acc + s.duration, 0) / 60
-      );
-      const breaks = Math.floor(
-        daySessions.filter((s) => s.type !== 'pomodoro').reduce((acc, s) => acc + s.duration, 0) / 60
-      );
-      return { day: new Date(dateStr).toLocaleDateString('en-US', { weekday: 'short' }), focus, break: breaks };
-    });
     if (selectedPeriod === 'Week') {
       const days = Array.from({ length: 7 }, (_, i) => {
         const d = new Date(today);
@@ -222,19 +194,10 @@ export function Analytics() {
         completionRate={completionRate}
         longestStreak={longestStreak}
         totalWorkHours={totalWorkHours}
-        periodSessions={periodPomodoros}
-        focusEfficiency={focusEfficiency}
-        selectedPeriod={selectedPeriod}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Suspense fallback={fallback}><FocusActivityChart data={focusBreakData} /></Suspense>
-        <Suspense fallback={fallback}>
-          <FocusActivityChart
-            data={focusBreakData}
-            periodLabel={selectedPeriod === 'Week' ? 'the past 7 days' : selectedPeriod === 'Month' ? 'the past 30 days' : 'the past 12 months'}
-          />
-        </Suspense>
         <Suspense fallback={fallback}><WeeklyIntensityChart data={heatmapData} /></Suspense>
         <Suspense fallback={fallback}><CategoryDistributionChart data={categoryData} colors={COLORS} /></Suspense>
       </div>
