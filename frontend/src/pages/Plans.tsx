@@ -150,7 +150,7 @@ export function Plans() {
           </div>
 
           {/* 1-Year Free Promotional Banner */}
-          <div className="mt-8 max-w-2xl mx-auto bg-gradient-to-r from-amber-500/10 via-emerald-500/15 to-blue-500/10 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex items-center gap-4 text-left shadow-sm">
+          <div className="mt-8 max-w-2xl mx-auto bg-gradient-to-r from-amber-500/10 via-emerald-500/15 to-amber-500/10 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex items-center gap-4 text-left shadow-sm">
             <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-700 flex items-center justify-center text-2xl shrink-0">
               🎉
             </div>
@@ -160,14 +160,14 @@ export function Plans() {
                   Early Bird Special
                 </span>
                 <span className="bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
-                  100% Free for 1 Year
+                  100% Free Plus for 1 Year
                 </span>
                 <span className="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase">
                   Valid Till Dec 25, 2026 Only
                 </span>
               </div>
               <p className="text-xs text-[#55534E] mt-1.5 leading-relaxed">
-                All Plus & Pro features are <strong>100% free for 1 full year</strong> from when you register or claim! Offer is strictly valid for accounts registered on or before <strong>December 25, 2026</strong>. Zero card required!
+                StudyAlone Plus is <strong>100% free for 1 full year</strong> when you register or claim! Offer is strictly valid for accounts registered on or before <strong>December 25, 2026</strong>. Zero credit card required!
               </p>
             </div>
           </div>
@@ -370,18 +370,15 @@ export function Plans() {
 
               <div className="my-6">
                 <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="text-2xl font-serif text-neutral-500 line-through">
+                  <span className="text-4xl font-serif font-black text-white">
                     ${billingCycle === 'yearly' ? '19.99' : '3.99'}
                   </span>
-                  <span className="text-4xl font-serif font-black text-white">
-                    $0
-                  </span>
-                  <span className="text-[11px] font-bold text-emerald-400 bg-emerald-500/20 border border-emerald-500/30 px-2 py-0.5 rounded-full">
-                    FREE FOR 1 YEAR
+                  <span className="text-xs text-[#A1A09A]">
+                    /{billingCycle === 'yearly' ? 'year' : 'month'}
                   </span>
                 </div>
                 <span className="text-xs text-[#A1A09A] block mt-1.5 font-medium">
-                  Complete Pro AI suite for 1 full year from registration • 100% Free
+                  Supercharge your productivity with advanced AI features &amp; unlimited private rooms
                 </span>
               </div>
 
@@ -434,7 +431,7 @@ export function Plans() {
             </div>
 
             <button
-              onClick={() => handleSelectPlan('pro', 'StudyAlone Pro AI (1 Year Free)')}
+              onClick={() => handleSelectPlan('pro', 'StudyAlone Pro AI')}
               disabled={currentPlan === 'pro' || isUpgrading}
               className={`w-full mt-8 py-3.5 px-4 rounded-xl font-semibold text-xs transition-all flex items-center justify-center gap-2 shadow-sm ${
                 currentPlan === 'pro'
@@ -442,7 +439,7 @@ export function Plans() {
                   : 'bg-orange-500 hover:bg-orange-400 text-white cursor-pointer'
               }`}
             >
-              <span>{currentPlan === 'pro' ? 'Pro AI Active (Free Access)' : 'Claim Free 1-Year Pro AI'}</span>
+              <span>{currentPlan === 'pro' ? 'Pro AI Active' : 'Upgrade to Pro AI'}</span>
               {currentPlan !== 'pro' && <ArrowRight className="w-4 h-4" />}
             </button>
           </div>

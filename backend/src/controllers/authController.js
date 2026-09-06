@@ -190,6 +190,7 @@ const registerUser = asyncHandler(async (req, res) => {
     longestStreak: 1,
     lastFocusDate: now,
     subscription: isPromoActive ? {
+      plan: "pro",
       plan: "plus",
       status: "active",
       provider: "early_bird_promo",

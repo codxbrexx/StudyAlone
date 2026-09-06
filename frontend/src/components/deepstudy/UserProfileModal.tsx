@@ -325,7 +325,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                     {isSelf && (
                       <span className="text-[11px] font-bold px-2 py-0.5 rounded-full border bg-amber-500/15 border-amber-500/30 text-amber-300 inline-flex items-center gap-1">
                         <Sparkles className="w-3 h-3 text-amber-400" />
-                        {plan === 'pro' ? 'Pro Member · 1-Yr Free Access' : 'Free Tier'}
+                        {plan === 'pro' ? 'Pro Member' : plan === 'plus' ? 'Plus Member · 1-Yr Free' : 'Free Tier'}
                       </span>
                     )}
                   </div>

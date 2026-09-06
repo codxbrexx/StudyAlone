@@ -16,28 +16,36 @@ export const RoadmapSection = () => {
 
   const upcomingFeatures = [
     {
-      icon: Mic,
-      tag: "Q4 2026",
-      title: "AI Voice Study Companion",
+      icon: Brain,
+      tag: "Pro Plan • Q4 2026",
+      title: "Advanced AI Study Analytics & Trends",
       description:
-        "Interactive AI voice companion that quizzes you verbally on your uploaded study notes and PDF documents.",
+        "Deep predictive learning insights that analyze your peak retention hours, focus drop-offs, and study patterns to recommend personalized study schedules.",
+      bgColor: "bg-[#F5F3FF]",
+    },
+    {
+      icon: Mic,
+      tag: "Pro Plan • Q4 2026",
+      title: "AI Study Copilot & Voice Companion",
+      description:
+        "Interactive AI study partner that quizzes you verbally, summarizes complex lecture notes, and generates instant flashcard decks from your uploaded PDFs.",
       bgColor: "bg-[#F0F9FF]",
     },
     {
+      icon: Trophy,
+      tag: "Pro Plan • Q1 2027",
+      title: "AI Task Breakdown & Exam Insights",
+      description:
+        "Automated syllabus deconstruction that breaks down bulky coursework into daily bite-sized Pomodoro sessions with deadline predictions.",
+      bgColor: "bg-[#FFFBEB]",
+    },
+    {
       icon: GraduationCap,
-      tag: "Q4 2026",
+      tag: "Q1 2027",
       title: "Verified Campus Hubs",
       description:
         "Join verified university focus rooms (MIT, Harvard, Oxford) and rank on your school’s study leaderboard.",
       bgColor: "bg-[#ECFDF5]",
-    },
-    {
-      icon: Trophy,
-      tag: "Q1 2027",
-      title: "Sprint Tournaments & Rewards",
-      description:
-        "Compete in weekly 24-hour multiplayer focus marathons with real study badges, gift vouchers & prizes.",
-      bgColor: "bg-[#FFFBEB]",
     },
     {
       icon: Smartphone,
@@ -46,14 +54,6 @@ export const RoadmapSection = () => {
       description:
         "Dedicated iOS & Android apps with live lockscreen widgets, standby focus timers & background audio.",
       bgColor: "bg-[#FFF0F2]",
-    },
-    {
-      icon: Brain,
-      tag: "Q2 2027",
-      title: "Neural Brainwave Focus Sync",
-      description:
-        "Integrate hardware EEG sensors (Muse/Neurable) to track deep focus vs fatigue levels in real time.",
-      bgColor: "bg-[#FAF5FF]",
     },
     {
       icon: MessageSquarePlus,

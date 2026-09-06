@@ -117,6 +117,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
           <div className="mb-8 px-4 py-2 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold tracking-wide flex items-center gap-2 shadow-sm flex-wrap justify-center">
             <Sparkles className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400" />
             <span>Early Bird Offer: 100% Free for 1 Year • Valid Till Dec 25, 2026 Only</span>
+            <span>Early Bird Offer: 100% Free Plus for 1 Year • Valid Till Dec 25, 2026 Only</span>
           </div>
 
           {/* Toggle */}
@@ -244,18 +245,15 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
               </div>
               <div className="mb-6">
                 <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="text-xl font-black text-white/40 line-through">
+                  <span className="text-3xl font-black text-white">
                     ${billingCycle === 'yearly' ? '19.99' : '3.99'}
                   </span>
-                  <span className="text-3xl font-black text-white">
-                    $0
-                  </span>
-                  <span className="text-[11px] font-bold text-pink-300 bg-pink-500/20 border border-pink-500/40 px-2 py-0.5 rounded-full">
-                    FREE FOR 1 YEAR
+                  <span className="text-xs text-white/50">
+                    /{billingCycle === 'yearly' ? 'year' : 'month'}
                   </span>
                 </div>
                 <span className="text-xs text-white/60 block mt-1">
-                  Complete Pro AI suite for 1 full year from registration • 100% Free
+                  Complete Pro AI suite with advanced analytics &amp; schedule optimization
                 </span>
               </div>
               <ul className="space-y-3.5">
@@ -302,7 +300,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
               >
                 {isSubscribing === 'pro'
                   ? 'Activating…'
-                  : 'Claim Free Pro AI (1 Year Free)'}
+                  : 'Upgrade to Pro AI'}
               </button>
             </div>
           </div>

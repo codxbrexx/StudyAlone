@@ -75,13 +75,20 @@ export function useEntitlement(key: string): boolean {
   const { user } = useAuth();
   if (!user) return false;
   if (user.role === 'admin') return true;
-  if (hasActiveSubscription(user)) return true;
 
-  const plan = user.subscription?.plan || 'free';
+  const rawPlan = user.subscription?.plan;
   const status = user.subscription?.status || 'active';
+  const isEarlyAccess = hasActiveSubscription(user);
 
-  const effectivePlan =
-    plan === 'lifetime' || status === 'active' || status === 'trialing' ? plan : 'free';
+  let effectivePlan: 'free' | 'plus' | 'pro' | 'lifetime' =
+    rawPlan === 'lifetime' || status === 'active' || status === 'trialing'
+      ? (rawPlan as any) || 'free'
+      : 'free';
+
+  // Elevate to 'plus' during early bird promo (valid till Dec 25, 2026)
+  if (effectivePlan === 'free' && isEarlyAccess) {
+    effectivePlan = 'plus';
+  }
 
   const mapping = ENTITLEMENT_MAP[key];
   return mapping ? !!mapping[effectivePlan] : false;
@@ -91,13 +98,19 @@ export function useQuota(quotaKey: string): number {
   const { user } = useAuth();
   if (!user) return 0;
   if (user.role === 'admin') return Infinity;
-  if (hasActiveSubscription(user)) return Infinity;
 
-  const plan = user.subscription?.plan || 'free';
+  const rawPlan = user.subscription?.plan;
   const status = user.subscription?.status || 'active';
+  const isEarlyAccess = hasActiveSubscription(user);
 
-  const effectivePlan =
-    plan === 'lifetime' || status === 'active' || status === 'trialing' ? plan : 'free';
+  let effectivePlan: 'free' | 'plus' | 'pro' | 'lifetime' =
+    rawPlan === 'lifetime' || status === 'active' || status === 'trialing'
+      ? (rawPlan as any) || 'free'
+      : 'free';
+
+  if (effectivePlan === 'free' && isEarlyAccess) {
+    effectivePlan = 'plus';
+  }
 
   const planQuotas = QUOTA_MAP[effectivePlan] || QUOTA_MAP.free;
   return planQuotas[quotaKey] ?? 0;
@@ -111,7 +124,7 @@ export function useCurrentPlan(): {
   const { user } = useAuth();
   const status = user?.subscription?.status || 'active';
   const isEarlyAccess = hasActiveSubscription(user);
-  const plan = user?.subscription?.plan || (isEarlyAccess ? 'pro' : 'free');
+  const plan = user?.subscription?.plan || (isEarlyAccess ? 'plus' : 'free');
   const isPaid = isEarlyAccess || (plan !== 'free' && (status === 'active' || status === 'trialing'));
 
   return { plan, isPaid, status };
