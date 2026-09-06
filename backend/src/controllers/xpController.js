@@ -58,6 +58,8 @@ const getXpSummary = asyncHandler(async (req, res) => {
     progressPercent,
     currentStreak: user.currentStreak || 0,
     longestStreak: user.longestStreak || 0,
+    currentStreak: Math.max(1, user.currentStreak || 1),
+    longestStreak: Math.max(1, user.longestStreak || 1),
     streakShield: user.streakShield || { active: false },
     equippedFrame: user.equippedFrame || "default",
     unlockedFrames: user.unlockedFrames || ["default"],

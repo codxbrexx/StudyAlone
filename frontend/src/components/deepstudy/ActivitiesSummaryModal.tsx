@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { useHistoryStore } from '@/store/useHistoryStore';
 import { useTaskStore } from '@/store/useTaskStore';
+import { useBadgeStore } from '@/store/useBadgeStore';
 import { computeStreak } from '@/utils/streakUtils';
 import { FocusHeatmap } from '../FocusHeatmap';
 
@@ -53,10 +54,12 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
 }) => {
   const { sessions: historySessions, clockEntries, updateSession, deleteSession: removeSession, fetchHistory } = useHistoryStore();
   const { tasks } = useTaskStore();
+  const { xpSummary, fetchXpSummary } = useBadgeStore();
 
   useEffect(() => {
     if (isOpen) {
       fetchHistory();
+      fetchXpSummary();
     }
   }, [isOpen]);
 
@@ -116,7 +119,19 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
   const todayFocusCount = todaySessions.length;
   const todayMinutes = todaySessions.reduce((acc, s) => acc + (s.duration || 0), 0);
   const todayHours = (todayMinutes / 60).toFixed(1);
-  const streakInfo = computeStreak(historySessions);
+  const combinedStreakSessions = [
+    ...(historySessions || []),
+    ...((clockEntries || []).map((c: any) => ({
+      type: 'work',
+      startTime: c.clockIn || c.startTime || c.date,
+      duration: c.breakTime ? 0 : 30,
+    }))),
+  ];
+  const streakInfo = computeStreak(
+    combinedStreakSessions,
+    xpSummary?.currentStreak || 1,
+    xpSummary?.longestStreak || 1
+  );
   const completedTasksCount = tasks.filter((t) => t.isCompleted).length;
 
   return (

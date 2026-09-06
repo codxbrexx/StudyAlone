@@ -377,6 +377,8 @@ const getUserProfile = async (targetUserId, currentUserId) => {
       stats: {
         currentStreak: user.currentStreak || 0,
         bestStreak: user.longestStreak || user.currentStreak || 0,
+        currentStreak: Math.max(1, user.currentStreak || 1),
+        bestStreak: Math.max(1, user.longestStreak || user.currentStreak || 1),
         totalHours: formatDuration(focusMinutes),
         pomodorosCompleted: completedFocusCount,
         thisWeekPomodoros: Math.floor(completedFocusCount / 2),

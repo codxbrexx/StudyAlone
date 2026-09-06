@@ -52,7 +52,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ isOpen, onClose }) => {
 
   return (
     /* Right-edge full-height panel — matches reference screenshot 6 */
-    <div className="absolute top-0 right-0 z-40 w-80 h-full bg-[#0c0e14]/35 border-l border-white/20 backdrop-blur-2xl text-white font-sans flex flex-col">
+    <div className="absolute top-0 right-0 z-40 w-80 h-full bg-[#0c0e14]/35 border-l border-white/20 backdrop-blur-2xl text-white font-sans flex flex-col overflow-hidden">
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 shrink-0">
         <h4 className="text-sm font-bold text-white tracking-wide">Chat</h4>
@@ -67,8 +67,8 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ isOpen, onClose }) => {
         </div>
       </div>
 
-      {/* Messages area */}
-      <div className="flex-1 overflow-y-auto py-4 px-5 space-y-3">
+      {/* Messages area — scrollbar completely hidden */}
+      <div className="flex-1 overflow-y-auto scrollbar-none no-scrollbar py-4 px-5 space-y-3 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
         {messages.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center space-y-5 px-2">
             <p className="text-xs text-white/60 font-medium">Study together with your friends!</p>

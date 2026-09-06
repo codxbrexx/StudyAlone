@@ -36,12 +36,9 @@ export const NotesPage: React.FC = () => {
   const [viewMode, setViewMode] = useState<'edit' | 'preview'>('edit');
   const [localTitle, setLocalTitle] = useState('');
   const [localContent, setLocalContent] = useState('');
-
-  useEffect(() => {
-    fetchNotes();
-  }, [fetchNotes]);
-
-  useEffect(() => {
+  const [prevNoteId, setPrevNoteId] = useState<string | null>(null);
+  if (activeNote?._id !== prevNoteId) {
+    setPrevNoteId(activeNote?._id || null);
     if (activeNote) {
       setLocalTitle(activeNote.title || '');
       // Strip html tags if legacy html content format exists
@@ -53,7 +50,11 @@ export const NotesPage: React.FC = () => {
       setLocalTitle('');
       setLocalContent('');
     }
-  }, [activeNote]);
+  }
+
+  useEffect(() => {
+    fetchNotes();
+  }, [fetchNotes]);
 
   const handleTitleChange = (val: string) => {
     setLocalTitle(val);

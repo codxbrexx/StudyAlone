@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Flame, Trophy, Activity, BarChart2, ChevronDown, LogOut, Users, Clock, Edit3, Menu, X, Settings } from 'lucide-react';
 import { IconButton } from '../IconButton';
@@ -52,17 +52,30 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
 }) => {
   const activeRoom = useRoomStore((s) => s.activeRoom);
   const leaveRoom = useRoomStore((s) => s.leaveRoom);
-  const { sessions } = useHistoryStore();
-  const { xpSummary, equippedFrame } = useBadgeStore();
+  const { sessions, clockEntries } = useHistoryStore();
+  const { xpSummary, equippedFrame, fetchXpSummary } = useBadgeStore();
   const userLevel = xpSummary?.level || 1;
   const userLevelDef = getLevelDef(userLevel);
   const userRankColor = getRankColor(userLevel, xpSummary?.totalXP);
   const dynamicSat = calculateDynamicSaturation(userLevel, xpSummary?.totalXP);
 
+  useEffect(() => {
+    fetchXpSummary();
+  }, [fetchXpSummary]);
+
+  const combinedHistory = [
+    ...(sessions || []),
+    ...((clockEntries || []).map((c: any) => ({
+      type: 'work',
+      startTime: c.clockIn || c.startTime || c.date,
+      duration: c.breakTime ? 0 : 30,
+    }))),
+  ];
+
   const streakData = computeStreak(
-    sessions,
-    xpSummary?.currentStreak || 0,
-    xpSummary?.longestStreak || 0
+    combinedHistory,
+    xpSummary?.currentStreak || 1,
+    xpSummary?.longestStreak || 1
   );
   const currentStreak = streakData.current;
   const longestStreak = streakData.longest;

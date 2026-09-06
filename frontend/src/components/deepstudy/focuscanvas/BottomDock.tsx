@@ -62,6 +62,8 @@ export const BottomDock: React.FC<BottomDockProps> = ({
 }) => {
   const [draft, setDraft] = useState('');
   const sendChatMessage = useRoomStore((s) => s.sendChatMessage);
+  const isNotesModalOpen = useNoteStore((s) => s.isNotesModalOpen);
+  const setIsNotesModalOpen = useNoteStore((s) => s.setIsNotesModalOpen);
 
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,14 +107,11 @@ export const BottomDock: React.FC<BottomDockProps> = ({
               onClick={() => setIsTaskModalOpen(true)}
             />
             <IconButton
-              icon={useNoteStore((s) => s.isNotesModalOpen) ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <StickyNote className="w-4 h-4 sm:w-5 sm:h-5" />}
+              icon={isNotesModalOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <StickyNote className="w-4 h-4 sm:w-5 sm:h-5" />}
               label="Notes Workspace"
-              isActive={useNoteStore((s) => s.isNotesModalOpen)}
+              isActive={isNotesModalOpen}
               className="w-8 h-8 sm:w-10 sm:h-10 p-1.5 sm:p-2 shrink-0"
-              onClick={() => {
-                const current = useNoteStore.getState().isNotesModalOpen;
-                useNoteStore.getState().setIsNotesModalOpen(!current);
-              }}
+              onClick={() => setIsNotesModalOpen(!isNotesModalOpen)}
             />
 
             <div className="w-px h-4 bg-white/20 mx-0.5 md:hidden shrink-0" />

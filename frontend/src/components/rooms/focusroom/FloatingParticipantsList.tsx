@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Users, Clock } from 'lucide-react';
 import type { Participant } from '@/store/useRoomStore';
 import { motion } from 'framer-motion';
@@ -11,6 +11,13 @@ interface FloatingParticipantsListProps {
 }
 
 export const FloatingParticipantsList: React.FC<FloatingParticipantsListProps> = ({ participants }) => {
+  const [now, setNow] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 30000);
+    return () => clearInterval(timer);
+  }, []);
+
   if (participants.length === 0) return null;
 
   return (
@@ -46,6 +53,7 @@ export const FloatingParticipantsList: React.FC<FloatingParticipantsListProps> =
           if (p.joinedAt) {
             const joinedMs = new Date(p.joinedAt).getTime();
             activeMinutes = Math.floor((Date.now() - joinedMs) / 60000);
+            activeMinutes = Math.floor((now - joinedMs) / 60000);
           }
 
           return (

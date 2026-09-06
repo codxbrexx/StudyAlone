@@ -40,6 +40,7 @@ async function awardXP(userId, amount, reason = "focus_session", sessionContext 
 
     if (lastFocusStr === yesterdayStr) {
       user.currentStreak += 1;
+      user.currentStreak = Math.max(1, user.currentStreak || 1) + 1;
     } else if (!lastFocusStr) {
       user.currentStreak = 1;
     } else {
@@ -55,6 +56,7 @@ async function awardXP(userId, amount, reason = "focus_session", sessionContext 
     if (user.currentStreak > user.longestStreak) {
       user.longestStreak = user.currentStreak;
     }
+    user.longestStreak = Math.max(user.longestStreak || 1, user.currentStreak);
 
     // Milestone streak XP bonuses
     if (user.currentStreak === 7) totalAwarded += 50;
