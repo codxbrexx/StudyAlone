@@ -91,43 +91,43 @@ export const ComparisonSection = () => {
   const comparisonData = [
     {
       feature: 'Real-Time Multiplayer Focus Rooms & Peer Lofi Streams',
-      deepstudy: true,
+      StudyAlone: true,
       generic: false,
       notion: false,
     },
     {
       feature: 'AI Study Pattern Analytics & Weekly Focus Heatmaps',
-      deepstudy: true,
+      StudyAlone: true,
       generic: false,
       notion: false,
     },
     {
       feature: 'Interactive PDF Companion & Auto-Quiz Generator',
-      deepstudy: true,
+      StudyAlone: true,
       generic: false,
       notion: false,
     },
     {
       feature: 'Gamified Focus XP, Daily Streaks & Global Leaderboards',
-      deepstudy: true,
+      StudyAlone: true,
       generic: false,
       notion: false,
     },
     {
       feature: 'Spatial Lofi Beats & Customizable Ambient Sound Mixer',
-      deepstudy: true,
+      StudyAlone: true,
       generic: false,
       notion: false,
     },
     {
       feature: 'Integrated Drag-and-Drop Task Kanban Boards',
-      deepstudy: true,
+      StudyAlone: true,
       generic: false,
       notion: true,
     },
     {
       feature: 'Workplace Time Tracking & Clock-In/Out Logbook',
-      deepstudy: true,
+      StudyAlone: true,
       generic: true,
       notion: false,
     },
@@ -138,10 +138,10 @@ export const ComparisonSection = () => {
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-16">
         <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#191918]">
-          Why Students & Creators Choose DeepStudy
+          Why Students & Creators Choose StudyAlone
         </h2>
         <p className="text-sm sm:text-base text-[#666560] mt-4 max-w-xl mx-auto font-normal leading-relaxed">
-          Unlike fragmented single-purpose tools, DeepStudy integrates your study environment, peer accountability, AI assistance, and task management into one high-efficiency workspace.
+          Unlike fragmented single-purpose tools, StudyAlone integrates your study environment, peer accountability, AI assistance, and task management into one high-efficiency workspace.
         </p>
       </div>
 
@@ -347,7 +347,7 @@ export const ComparisonSection = () => {
               </th>
               <th className="py-5 px-4 text-center text-sm font-extrabold text-[#191918] bg-indigo-50/60 w-1/5 border-x border-indigo-100/80">
                 <div className="flex items-center justify-center gap-1.5">
-                  <span className="font-serif text-base text-[#4338CA]">DeepStudy</span>
+                  <span className="font-serif text-base text-[#4338CA]">StudyAlone</span>
                   <span className="text-[10px] bg-[#4338CA] text-white px-2 py-0.5 rounded-full font-sans font-bold">
                     ALL-IN-ONE
                   </span>

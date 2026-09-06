@@ -126,7 +126,7 @@ app.get("/api/health", (req, res) => {
   const dbStatus = mongoose.connection.readyState === 1 ? "connected" : "disconnected";
   res.status(200).json({
     status: "ok",
-    service: "DeepStudy Core Backend",
+    service: "StudyAlone Core Backend",
     environment: process.env.NODE_ENV || "development",
     database: dbStatus,
     uptimeSeconds: Math.floor(process.uptime()),
@@ -136,7 +136,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.get("/", (req, res) => {
-  res.send("DeepStudy API is running...");
+  res.send("StudyAlone API is running...");
 });
 
 //error handling

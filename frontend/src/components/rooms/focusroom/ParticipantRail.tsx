@@ -108,7 +108,7 @@ export const ParticipantRail: React.FC<ParticipantRailProps> = ({
         {/* Mascot Avatar Icon at bottom of left rail */}
         <div className="pt-2">
           <div
-            title="DeepStudy Mascot"
+            title="StudyAlone Mascot"
             className="focusroom-glass rounded-[16px] p-2 flex flex-col items-center justify-center hover:border-emerald-500/40 transition-all cursor-pointer bg-gradient-to-b from-emerald-500/10 to-transparent border border-emerald-500/20"
           >
             <div className="w-9 h-9 rounded-full bg-emerald-400/20 flex items-center justify-center text-emerald-300 font-bold text-lg shadow-inner">

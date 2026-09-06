@@ -74,7 +74,7 @@ export function QuizGenerator() {
             <HelpCircle className="h-4 w-4" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-white">Interactive DeepStudy Quiz</h3>
+            <h3 className="text-sm font-bold text-white">Interactive StudyAlone Quiz</h3>
             <p className="text-[11px] text-white/50 font-normal">Active recall assessment</p>
           </div>
         </div>

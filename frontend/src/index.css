@@ -285,25 +285,25 @@
 }
 
 @layer components {
-  .deepstudy-backdrop {
+  .StudyAlone-backdrop {
     background-color: rgba(0, 0, 0, 0.55);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
   }
 
-  .deepstudy-modal {
+  .StudyAlone-modal {
     background-color: #0b0b0c;
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
   }
 
-  .deepstudy-pill {
+  .StudyAlone-pill {
     background-color: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.12);
     color: #e5e5e5;
   }
 
-  .deepstudy-pill:hover {
+  .StudyAlone-pill:hover {
     background-color: rgba(255, 255, 255, 0.14);
   }
 

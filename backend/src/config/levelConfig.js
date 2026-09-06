@@ -1,5 +1,5 @@
 /**
- * Centralized Level Configuration for DeepStudy
+ * Centralized Level Configuration for StudyAlone
  * Hard exponential curve: Level 10 takes ~100 days of consistent daily study;
  * Level 15 takes ~15+ months of daily use.
  */

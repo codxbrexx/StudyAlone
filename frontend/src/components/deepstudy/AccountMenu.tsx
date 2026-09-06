@@ -58,7 +58,7 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
       icon: <Crown className="w-4 h-4 text-white/80" />,
       isExternal: false,
       onClick: () => {
-        toast.info('DeepStudy Plus is active for your account!');
+        toast.info('StudyAlone Plus is active for your account!');
         onClose();
       },
     },
@@ -125,7 +125,7 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
       icon: <Grid className="w-4 h-4 text-white/80" />,
       isExternal: false,
       onClick: () => {
-        toast.info('Explore all DeepStudy productivity apps!');
+        toast.info('Explore all StudyAlone productivity apps!');
         onClose();
       },
     },

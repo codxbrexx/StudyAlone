@@ -1,4 +1,4 @@
-# DeepStudy — Gamification, Level Identity & Tier Access Plan
+# StudyAlone — Gamification, Level Identity & Tier Access Plan
 > **Version:** 1.0 · **Date:** 2026-09-06  
 > **Scope:** Full-stack (frontend + backend). Additive only — no existing route or component is removed.  
 > **Ground truth:** Merged from existing codebase audit + `/home/codxbrexx/DS/DeepStudy_Gamification_Plans_Implementation.md`
@@ -451,7 +451,7 @@ Uses Sonner toast as a fallback for level-up if the user is not on dashboard.
 | Plan | Price | Internal Key |
 |---|---|---|
 | Free | \$0 forever | `'free'` |
-| DeepStudy Plus | \$1.99/mo · \$9.99/yr | `'plus'` |
+| StudyAlone Plus | \$1.99/mo · \$9.99/yr | `'plus'` |
 | Pro AI | \$3.99/mo · \$19.99/yr | `'pro'` |
 | Lifetime Founder | \$19.99 one-time | `'lifetime'` |
 
@@ -862,10 +862,10 @@ frontend/src/pages/LeaderboardPage.tsx     — add LevelBadge, ProfileFrame, dyn
 frontend/src/pages/Plans.tsx               — current plan state, feature links
 frontend/src/routes/AppRoutes.tsx          — add /progression route
 frontend/src/components/sidebar/           — add Achievements nav item
-frontend/src/components/deepstudy/focuscanvas/TopUtilityBar.tsx  — single profile trigger, rank coloring, saturation tag
+frontend/src/components/StudyAlone/focuscanvas/TopUtilityBar.tsx  — single profile trigger, rank coloring, saturation tag
 frontend/src/components/rooms/focusroom/FloatingParticipantsList.tsx  — level badge, profile frames, dynamic rank colors
 frontend/src/components/rooms/focusroom/ParticipantProfileModal.tsx  — profile frame, level badge, rank colors, stats parity
-frontend/src/components/deepstudy/UserProfileModal.tsx  — profile frame, level badge, dynamic rank colors, saturation pill
+frontend/src/components/StudyAlone/UserProfileModal.tsx  — profile frame, level badge, dynamic rank colors, saturation pill
 ```
 
 ---

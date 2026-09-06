@@ -29,9 +29,9 @@ export function LandingPageModern() {
         <div className="relative z-10 flex-grow flex flex-col pointer-events-auto w-full">
           <Header />
           <h1 className="sr-only">
-            DeepStudy — Free Pomodoro Timer, Task Manager &amp; Productivity Dashboard
+            StudyAlone — Free Pomodoro Timer, Task Manager &amp; Productivity Dashboard
           </h1>
-          <main aria-label="DeepStudy productivity app landing page">
+          <main aria-label="StudyAlone productivity app landing page">
             {/* Hero Section */}
             <ModernHero />
 

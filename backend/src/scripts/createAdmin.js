@@ -8,12 +8,12 @@ dotenv.config({ path: path.join(__dirname, "../../.env") });
 const createAdmin = async () => {
   try {
     await mongoose.connect(
-      process.env.MONGO_URI || "mongodb://localhost:27017/deepstudy",
+      process.env.MONGO_URI || "mongodb://localhost:27017/StudyAlone",
     ); // Fallback if env not set
     console.log("Connected to MongoDB");
 
     const existingAdmin = await User.findOne({
-      email: "admin@deepstudy.app",
+      email: "admin@StudyAlone.app",
     });
     if (existingAdmin) {
       console.log("Admin already exists");
@@ -26,7 +26,7 @@ const createAdmin = async () => {
     } else {
       const admin = await User.create({
         name: "Test Admin",
-        email: "admin@deepstudy.app",
+        email: "admin@StudyAlone.app",
         password: "admin123", // Will be hashed by pre-save hook
         role: "admin",
       });

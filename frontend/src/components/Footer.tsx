@@ -6,7 +6,7 @@ export const Footer = () => {
     <footer className="hidden lg:block w-full mt-auto py-4 border-t border-border bg-background">
       <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-muted-foreground/60">
         <div className="flex items-center gap-2 font-mono order-2 md:order-1">
-          <span>DeepStudy V_2.0.0</span>
+          <span>StudyAlone V_2.0.0</span>
           <span className="hidden md:inline">•</span>
           <span className="opacity-75">
             Built by{' '}

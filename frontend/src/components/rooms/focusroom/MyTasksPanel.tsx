@@ -12,7 +12,7 @@ import { useRoomStore } from '@/store/useRoomStore';
  * unless the user explicitly shares their current task (§16), and even then only that one
  * task's title leaves the client.
  *
- * Reuses DeepStudy's existing task model rather than introducing a room-specific one, per
+ * Reuses StudyAlone's existing task model rather than introducing a room-specific one, per
  * FOCUSROOM_IMPLEMENTATION.md §Tasks.
  */
 export const MyTasksPanel: React.FC = () => {

@@ -147,11 +147,11 @@ export function Register() {
         <Link to="/" className="flex items-center gap-3 group">
           <img
             src={CLOUDINARY_ASSETS.iconDark}
-            alt="DeepStudy Logo"
+            alt="StudyAlone Logo"
             className="h-8 w-8 object-contain transition-transform group-hover:scale-105 duration-300"
           />
           <span className="font-serif text-2xl font-bold tracking-tight text-[#191918]">
-            DeepStudy
+            StudyAlone
           </span>
         </Link>
 
@@ -449,7 +449,7 @@ export function Register() {
 
       {/* Footer */}
       <footer className="w-full px-6 sm:px-12 py-6 text-center text-[11px] text-[#9C9A92] border-t border-[#E6E4DF] bg-white">
-        By continuing, you agree to DeepStudy’s{' '}
+        By continuing, you agree to StudyAlone’s{' '}
         <Link to="/terms-of-service" className="underline hover:text-[#191918] transition-colors">
           Terms of Service
         </Link>{' '}

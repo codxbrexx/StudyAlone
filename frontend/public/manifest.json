@@ -1,6 +1,6 @@
 {
-  "name": "DeepStudy",
-  "short_name": "DeepStudy",
+  "name": "StudyAlone",
+  "short_name": "StudyAlone",
   "description": "Immersive focus workspace with Pomodoro timer, focus scenes, study rooms, and analytics.",
   "start_url": "/",
   "display": "standalone",

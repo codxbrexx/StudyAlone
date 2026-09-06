@@ -41,7 +41,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({ isOpen, onClose })
 
         {/* Footer */}
         <div className="px-6 py-3.5 border-t border-white/10 bg-white/[0.02] flex items-center justify-between text-xs text-white/50 font-medium">
-          <span>Synced with DeepStudy Pomodoro Engine</span>
+          <span>Synced with StudyAlone Pomodoro Engine</span>
           <button
             onClick={() => (window.location.href = '/calendar')}
             className="text-white hover:text-white/80 font-bold underline transition-colors cursor-pointer"

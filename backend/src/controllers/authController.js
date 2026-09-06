@@ -66,7 +66,7 @@ const loginGuest = asyncHandler(async (req, res) => {
   if (!user) {
     const guestId = require("crypto").randomBytes(4).toString("hex");
     const name = `Guest ${guestId}`;
-    const email = `guest_${guestId}_${Date.now()}@temp.deepstudy`;
+    const email = `guest_${guestId}_${Date.now()}@temp.StudyAlone`;
     const password = require("crypto").randomBytes(10).toString("hex");
 
     user = await User.create({
@@ -394,11 +394,11 @@ const sendEmailOTP = asyncHandler(async (req, res) => {
   // Send OTP Email using sendEmail utility
   await sendEmail({
     to: newEmail,
-    subject: "DeepStudy - Email Verification OTP",
-    text: `Hello ${user.name},\n\nYour 6-digit verification code to update your DeepStudy email is: ${otp}\n\nThis code will expire in 10 minutes. If you did not request this change, please secure your account immediately.`,
+    subject: "StudyAlone - Email Verification OTP",
+    text: `Hello ${user.name},\n\nYour 6-digit verification code to update your StudyAlone email is: ${otp}\n\nThis code will expire in 10 minutes. If you did not request this change, please secure your account immediately.`,
     html: `
       <div style="font-family: Arial, sans-serif; padding: 20px; color: #333; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; rounded-lg: 12px;">
-        <h2 style="color: #6366f1; margin-bottom: 8px;">DeepStudy Email Verification</h2>
+        <h2 style="color: #6366f1; margin-bottom: 8px;">StudyAlone Email Verification</h2>
         <p>Hello <strong>${user.name}</strong>,</p>
         <p>You requested to update your email address. Use the 6-digit verification code below to verify this change:</p>
         <div style="background-color: #f1f5f9; padding: 16px; border-radius: 8px; text-align: center; font-size: 28px; font-weight: bold; letter-spacing: 4px; color: #1e293b; margin: 20px 0;">

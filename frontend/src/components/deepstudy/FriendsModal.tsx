@@ -206,7 +206,7 @@ export const FriendsModal: React.FC<FriendsModalProps> = ({ isOpen, onClose }) =
                   onClick={() => {
                     if (navigator.share) {
                       navigator.share({
-                        title: 'Study with me on DeepStudy',
+                        title: 'Study with me on StudyAlone',
                         text: `Join my focus session using code: ${userFriendCode}`,
                       });
                     } else {

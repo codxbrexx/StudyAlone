@@ -38,7 +38,7 @@ export const Layout = () => {
     fetchXpSummary();
   }, []);
 
-  // Is Main DeepStudy Focus Canvas View?
+  // Is Main StudyAlone Focus Canvas View?
   // Only /dashboard and /pomodoro show the immersive FocusCanvas workspace.
   // /study renders StudyPage (AI Hub) in the standard sidebar layout.
   //

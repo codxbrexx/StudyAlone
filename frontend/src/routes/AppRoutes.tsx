@@ -131,7 +131,7 @@ export const AppRoutes: React.FC = () => {
             <Route path="/achievements" element={<ProgressionPage />} />
             <Route path="/callback" element={<SpotifyCallback />} />
 
-            {/* DEEPSTUDY CANVAS INTEGRATED MODAL REDIRECTS (Unified Dashboard Experience) */}
+            {/* StudyAlone CANVAS INTEGRATED MODAL REDIRECTS (Unified Dashboard Experience) */}
             <Route path="/pomodoro" element={<Navigate to="/dashboard" replace />} />
             <Route path="/clock" element={<Navigate to="/dashboard" replace />} />
             <Route path="/settings" element={<Navigate to="/dashboard" replace />} />

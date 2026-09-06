@@ -111,7 +111,7 @@ const FALLBACK_ROOMS: FocusRoom[] = [
     name: 'General Study Lounge ☕',
     slug: 'general-study-lounge',
     description: 'Open co-working space for all students, deep work, and quiet reading.',
-    host: { _id: 'sys-1', name: 'DeepStudy Bot', picture: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150' },
+    host: { _id: 'sys-1', name: 'StudyAlone Bot', picture: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150' },
     maxParticipants: 50,
     visibility: 'public',
     stream: 'general',

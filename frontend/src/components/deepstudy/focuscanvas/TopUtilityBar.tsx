@@ -96,13 +96,13 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
 
   return (
     <header className="relative z-30 flex items-center justify-between px-3 sm:px-8 py-3 sm:py-6">
-      {/* official logo Deep Study */}
+      {/* official logo StudyAlone */}
       <div className="flex items-center gap-2 sm:gap-3 cursor-pointer select-none shrink-0">
         <div className="flex items-center font-bold tracking-tight text-xl text-white drop-shadow-md">
-          <img src={CLOUDINARY_ASSETS.iconLight} alt="Deep Study Icon" className="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow" />
+          <img src={CLOUDINARY_ASSETS.iconLight} alt="Study Alone Icon" className="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow" />
         </div>
         <div className="hidden sm:flex items-center font-bold tracking-tight text-xl text-white drop-shadow-md">
-          <span className="font-heading text-[1.2em] xs:text-[1.2em] sm:text-[1.5em] md:text-[1.8em] font-bold tracking-tight transition-colors notranslate text-white opacity-80">Deep Study</span>
+          <span className="font-heading text-[1.2em] xs:text-[1.2em] sm:text-[1.5em] md:text-[1.8em] font-bold tracking-tight transition-colors notranslate text-white opacity-80">Study Alone</span>
         </div>
       </div>
 

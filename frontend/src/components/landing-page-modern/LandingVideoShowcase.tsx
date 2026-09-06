@@ -6,7 +6,7 @@ export const LandingVideoShowcase = () => {
       {/* Badge & Heading */}
       <div className="text-center max-w-3xl mx-auto mb-12">
         <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900">
-          See DeepStudy in Action
+          See StudyAlone in Action
         </h2>
         <p className="text-sm sm:text-base text-slate-600 mt-3 max-w-xl mx-auto">
           Immersive focus timers, live multiplayer study rooms, custom lofi soundscapes, and AI study tools combined into one seamless platform.
@@ -25,7 +25,7 @@ export const LandingVideoShowcase = () => {
 
           <div className="hidden sm:flex items-center gap-2 bg-white px-4 py-1 rounded-full border border-slate-200 text-xs text-slate-500 font-mono">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            <span>app.deepstudy.com/focus-room</span>
+            <span>app.StudyAlone.com/focus-room</span>
           </div>
 
           <div className="flex items-center gap-2 text-xs text-slate-500 font-semibold">

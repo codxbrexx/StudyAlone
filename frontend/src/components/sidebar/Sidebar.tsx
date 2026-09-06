@@ -105,7 +105,7 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
           <div className="relative shrink-0 flex items-center justify-center">
             <img
               src={CLOUDINARY_ASSETS.iconLight}
-              alt="DeepStudy Logo"
+              alt="StudyAlone Logo"
               className="w-8 h-8 transition-transform duration-300 shrink-0 object-contain group-hover:scale-105"
             />
           </div>
@@ -120,7 +120,7 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
                 className="flex flex-col min-w-0"
               >
                 <h1 className="font-bold text-base tracking-tight text-slate-900 leading-tight">
-                  DeepStudy
+                  StudyAlone
                 </h1>
                 <span className="text-[9px] text-[#6E36E4] font-bold uppercase tracking-wider">
                   Deep Work Workspace

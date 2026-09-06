@@ -39,14 +39,14 @@ const Header = () => {
         >
           <img
             src={CLOUDINARY_ASSETS.iconDark}
-            alt="DeepStudy"
+            alt="StudyAlone"
             crossOrigin="anonymous"
             referrerPolicy="no-referrer"
             onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.iconDark; }}
             className="w-auto h-8 md:h-9 object-contain"
           />
           <span className="font-serif text-2xl font-bold tracking-tight text-[#191918]">
-            DeepStudy
+            StudyAlone
           </span>
         </a>
 
@@ -99,13 +99,13 @@ const Header = () => {
                 <a href="/" className="flex items-center gap-3 mb-12">
                   <img
                     src={CLOUDINARY_ASSETS.iconDark}
-                    alt="DeepStudy"
+                    alt="StudyAlone"
                     crossOrigin="anonymous"
                     referrerPolicy="no-referrer"
                     onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.iconDark; }}
                     className="h-10 w-auto object-contain"
                   />
-                  <span className="text-[15px] font-bold text-slate-900 tracking-tight">DeepStudy</span>
+                  <span className="text-[15px] font-bold text-slate-900 tracking-tight">StudyAlone</span>
                 </a>
 
                 {/* Nav links */}

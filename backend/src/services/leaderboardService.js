@@ -32,7 +32,7 @@ const ensureTestUsers = async () => {
       const testUsers = [
         {
           name: "Mai Linh",
-          email: "mailinh@deepstudy.test",
+          email: "mailinh@StudyAlone.test",
           password: "password123",
           picture: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
           countryFlag: "🇻🇳",
@@ -53,7 +53,7 @@ const ensureTestUsers = async () => {
         },
         {
           name: "Spoorthi",
-          email: "spoorthi@deepstudy.test",
+          email: "spoorthi@StudyAlone.test",
           password: "password123",
           picture: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80",
           countryFlag: "🇮🇳",
@@ -63,7 +63,7 @@ const ensureTestUsers = async () => {
         },
         {
           name: "✨Sunshine✨",
-          email: "sunshine@deepstudy.test",
+          email: "sunshine@StudyAlone.test",
           password: "password123",
           picture: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80",
           countryFlag: "🇸🇬",

@@ -38,7 +38,7 @@ export function StudyAssistant() {
           <Bot className="h-4 w-4" />
         </div>
         <div>
-          <h3 className="text-sm font-bold text-white">DeepStudy AI Notes Assistant</h3>
+          <h3 className="text-sm font-bold text-white">StudyAlone AI Notes Assistant</h3>
           <p className="text-[11px] text-white/50 font-normal">Context-aware RAG notes retrieval</p>
         </div>
       </div>

@@ -45,12 +45,12 @@ export const Navbar = () => {
                 <div className="absolute inset-0 bg-primary/40 blur-lg rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 <img
                   src={CLOUDINARY_ASSETS.iconDark}
-                  alt="DeepStudy Logo"
+                  alt="StudyAlone Logo"
                   className="w-12 h-12 sm:w-12 sm:h-12 rounded-xl shadow-lg relative z-10 object-contain"
                 />
               </div>
               <span className="text-xl sm:text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70">
-                DeepStudy
+                StudyAlone
               </span>
             </Link>
 

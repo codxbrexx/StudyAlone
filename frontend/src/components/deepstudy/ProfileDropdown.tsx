@@ -61,7 +61,7 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
             <span className="font-bold text-sm text-white truncate max-w-[210px]">
               {displayName}
             </span>
-            <span className="text-[10px] text-white/50 font-medium">DeepStudy Pro Account</span>
+            <span className="text-[10px] text-white/50 font-medium">StudyAlone Pro Account</span>
           </div>
           <button
             onClick={onClose}

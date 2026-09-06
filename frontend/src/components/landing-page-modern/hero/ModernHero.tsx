@@ -69,7 +69,7 @@ export const ModernHero = () => {
         <div className="absolute inset-0 z-0">
           <img
             src={CLOUDINARY_ASSETS.heroLight}
-            alt="DeepStudy Hero Illustration"
+            alt="StudyAlone Hero Illustration"
             aria-hidden="true"
             crossOrigin="anonymous"
             referrerPolicy="no-referrer"

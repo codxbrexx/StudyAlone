@@ -13,7 +13,7 @@ const logger = require("./logger");
 const sendEmail = async ({ to, subject, text, html }) => {
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, EMAIL_FROM } = process.env;
 
-  const from = EMAIL_FROM || '"DeepStudy" <noreply@deepstudy.app>';
+  const from = EMAIL_FROM || '"StudyAlone" <noreply@StudyAlone.app>';
 
   // If SMTP config is present, send actual email via Nodemailer
   if (SMTP_HOST && SMTP_USER && SMTP_PASS) {

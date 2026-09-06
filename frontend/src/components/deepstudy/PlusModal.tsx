@@ -23,7 +23,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
       ? (billingCycle === 'yearly' ? '$9.99/yr' : '$1.99/mo')
       : (billingCycle === 'yearly' ? '$19.99/yr' : '$3.99/mo');
     toast.info(
-      `🚀 ${plan === 'plus' ? 'Plus' : 'Pro'} (${price}) — Payment coming soon! Email us at support@deepstudy.app to get early access.`,
+      `🚀 ${plan === 'plus' ? 'Plus' : 'Pro'} (${price}) — Payment coming soon! Email us at support@StudyAlone.app to get early access.`,
       { duration: 6000 }
     );
     setIsSubscribing(null);
@@ -40,7 +40,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
     },
     {
       question: 'How do I cancel?',
-      answer: 'Email support@deepstudy.app and we will process your cancellation within 24 hours.',
+      answer: 'Email support@StudyAlone.app and we will process your cancellation within 24 hours.',
     },
     {
       question: 'Can I switch between plans?',
@@ -60,7 +60,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
     },
     {
       question: 'Do you offer student discounts?',
-      answer: 'Yes, we offer a 50% discount for students. Contact support@deepstudy.app with your .edu email to claim it.',
+      answer: 'Yes, we offer a 50% discount for students. Contact support@StudyAlone.app with your .edu email to claim it.',
     },
   ];
 
@@ -92,7 +92,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
 
         <div className="p-10 flex flex-col items-center">
           <h2 className="text-3xl font-bold text-white mb-2 flex items-center gap-2">
-            DeepStudy <span className="text-[#FFB800] italic">Plus</span>
+            StudyAlone <span className="text-[#FFB800] italic">Plus</span>
           </h2>
           <p className="text-white/60 text-lg mb-8">Eliminate Noise. Amplify Results.</p>
 

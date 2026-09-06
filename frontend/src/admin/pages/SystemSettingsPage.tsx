@@ -22,7 +22,7 @@ export const SystemSettingsPage = () => {
             System Settings
           </h1>
           <p className="text-muted-foreground mt-2">
-            Manage global configurations for DeepStudy.
+            Manage global configurations for StudyAlone.
           </p>
         </header>
 
@@ -78,7 +78,7 @@ const GeneralSettings = () => (
           <label className="text-sm font-medium text-muted-foreground">App Name</label>
           <input
             type="text"
-            defaultValue="DeepStudy"
+            defaultValue="StudyAlone"
             className="w-full bg-secondary/30 border border-border/50 rounded-lg px-4 py-2 text-foreground focus:border-primary/50 focus:outline-none"
           />
         </div>
@@ -86,7 +86,7 @@ const GeneralSettings = () => (
           <label className="text-sm font-medium text-muted-foreground">Support Email</label>
           <input
             type="email"
-            defaultValue="support@deepstudy.app"
+            defaultValue="support@StudyAlone.app"
             className="w-full bg-secondary/30 border border-border/50 rounded-lg px-4 py-2 text-foreground focus:border-primary/50 focus:outline-none"
           />
         </div>

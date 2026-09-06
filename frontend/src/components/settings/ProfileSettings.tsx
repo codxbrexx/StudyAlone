@@ -19,7 +19,7 @@ const PRESET_AVATARS = [
   CLOUDINARY_ASSETS.profileLogo,
   'https://github.com/shadcn.png',
   'https://api.dicebear.com/7.x/bottts/svg?seed=scholar',
-  'https://api.dicebear.com/7.x/avataaars/svg?seed=deepstudy',
+  'https://api.dicebear.com/7.x/avataaars/svg?seed=StudyAlone',
   'https://api.dicebear.com/7.x/open-peeps/svg?seed=academic',
   'https://api.dicebear.com/7.x/personas/svg?seed=pro',
 ];

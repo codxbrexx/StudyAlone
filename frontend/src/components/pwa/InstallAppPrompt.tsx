@@ -80,7 +80,7 @@ export const InstallAppPrompt: React.FC = () => {
         await deferredPrompt.prompt();
         const choice = await deferredPrompt.userChoice;
         if (choice.outcome === 'accepted') {
-          toast.success('Thank you for installing DeepStudy!');
+          toast.success('Thank you for installing StudyAlone!');
           setIsVisible(false);
           setDeferredPrompt(null);
         } else {
@@ -110,7 +110,7 @@ export const InstallAppPrompt: React.FC = () => {
   return (
     <AnimatePresence>
       <motion.aside
-        aria-label="Install DeepStudy Application"
+        aria-label="Install StudyAlone Application"
         initial={{ opacity: 0, y: 30, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -138,7 +138,7 @@ export const InstallAppPrompt: React.FC = () => {
             <div className="w-12 h-12 rounded-2xl bg-[#181a20] border border-white/10 flex items-center justify-center p-1.5 shrink-0 shadow-lg overflow-hidden">
               <img
                 src="/deep_study_logo.png"
-                alt="DeepStudy App"
+                alt="StudyAlone App"
                 className="w-full h-full object-contain rounded-xl"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';
@@ -149,7 +149,7 @@ export const InstallAppPrompt: React.FC = () => {
 
             <div className="flex-1 min-w-0">
               <h3 className="text-sm font-bold text-white tracking-tight leading-snug">
-                Install DeepStudy as an App
+                Install StudyAlone as an App
               </h3>
               <p className="text-xs text-white/70 leading-relaxed mt-0.5">
                 Add to your home screen for full-screen focus, faster loading, and zero browser distractions.

@@ -64,7 +64,7 @@ export const StatsSection = () => {
         </h2>
         <p className="text-slate-300 text-lg md:text-xl max-w-2xl">
           Join thousands of professionals who have transformed their productivity
-          with DeepStudy.
+          with StudyAlone.
         </p>
       </motion.div>
 

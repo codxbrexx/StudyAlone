@@ -60,7 +60,7 @@ export const RoadmapSection = () => {
       tag: "Q2 2027",
       title: "Community Feature Voting",
       description:
-        "Vote on upcoming feature requests directly from your dashboard and shape the roadmap of DeepStudy.",
+        "Vote on upcoming feature requests directly from your dashboard and shape the roadmap of StudyAlone.",
       bgColor: "bg-[#EEF2FF]",
     },
   ];
@@ -96,7 +96,7 @@ export const RoadmapSection = () => {
           What We’re Building Next
         </h2>
         <p className="text-sm sm:text-base text-[#666560] mt-3 max-w-xl mx-auto font-normal">
-          DeepStudy is built by students and engineers who study every day. Here’s a glimpse into the
+          StudyAlone is built by students and engineers who study every day. Here’s a glimpse into the
           innovations launching next.
         </p>
       </div>

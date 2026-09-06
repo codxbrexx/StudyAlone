@@ -49,12 +49,12 @@ export function Plans() {
         <Link to="/" className="flex items-center gap-3 group">
           <img
             src={CLOUDINARY_ASSETS.iconDark}
-            alt="DeepStudy Logo"
+            alt="StudyAlone Logo"
             className="h-8 w-8 object-contain transition-transform group-hover:scale-105 duration-300"
           />
           <div className="flex items-center gap-2">
             <span className="font-serif text-2xl font-bold tracking-tight text-[#191918]">
-              DeepStudy
+              StudyAlone
             </span>
             <span className="bg-[#191918] text-amber-400 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full tracking-wider">
               PLUS
@@ -112,7 +112,7 @@ export function Plans() {
         {/* Hero Banner */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFECE6] border border-[#E0DDD5] text-[#191918] text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
-            <span>DeepStudy Membership Plans</span>
+            <span>StudyAlone Membership Plans</span>
           </div>
 
           <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#191918]">
@@ -165,7 +165,7 @@ export function Plans() {
                   </span>
                 )}
               </div>
-              <h2 className="font-serif text-2xl font-bold text-[#191918]">DeepStudy Free</h2>
+              <h2 className="font-serif text-2xl font-bold text-[#191918]">StudyAlone Free</h2>
               <p className="text-xs text-[#666560] mt-1 min-h-[36px]">
                 Essential focus timers & public study rooms for everyday productivity.
               </p>
@@ -225,7 +225,7 @@ export function Plans() {
             </div>
 
             <button
-              onClick={() => handleSelectPlan('free', 'DeepStudy Free')}
+              onClick={() => handleSelectPlan('free', 'StudyAlone Free')}
               disabled={currentPlan === 'free' || isUpgrading}
               className={`w-full mt-8 py-3 px-4 rounded-xl border text-xs font-medium transition-colors ${
                 currentPlan === 'free'
@@ -237,7 +237,7 @@ export function Plans() {
             </button>
           </div>
 
-          {/* Card 2: DeepStudy Plus (Light Yellow Theme) */}
+          {/* Card 2: StudyAlone Plus (Light Yellow Theme) */}
           <div className={`bg-[#FFFDF5] border-2 rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_8px_28px_rgba(251,191,36,0.15)] hover:shadow-[0_16px_40px_rgba(251,191,36,0.25)] transition-all duration-300 hover:-translate-y-1 relative ${currentPlan === 'plus' ? 'border-amber-500 ring-2 ring-amber-500' : 'border-amber-300'}`}>
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-amber-400 text-amber-950 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">
               <Sparkles className="w-3 h-3 fill-current" />
@@ -247,7 +247,7 @@ export function Plans() {
             <div>
               <div className="flex items-center justify-between mb-2">
                 <div className="text-amber-800 text-xs font-semibold uppercase tracking-wider flex items-center gap-1">
-                  <span>DeepStudy Plus</span>
+                  <span>StudyAlone Plus</span>
                   <span className="bg-amber-200/80 text-amber-900 text-[10px] px-1.5 py-0.5 rounded-full font-bold">PLUS</span>
                 </div>
                 {currentPlan === 'plus' && (
@@ -300,7 +300,7 @@ export function Plans() {
             </div>
 
             <button
-              onClick={() => handleSelectPlan('plus', 'DeepStudy Plus')}
+              onClick={() => handleSelectPlan('plus', 'StudyAlone Plus')}
               disabled={currentPlan === 'plus' || isUpgrading}
               className={`w-full mt-8 py-3.5 px-4 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-sm ${
                 currentPlan === 'plus'
@@ -308,12 +308,12 @@ export function Plans() {
                   : 'bg-amber-400 hover:bg-amber-300 text-amber-950 cursor-pointer'
               }`}
             >
-              <span>{currentPlan === 'plus' ? 'Current Plan' : 'Get DeepStudy Plus'}</span>
+              <span>{currentPlan === 'plus' ? 'Current Plan' : 'Get StudyAlone Plus'}</span>
               {currentPlan !== 'plus' && <ArrowRight className="w-4 h-4" />}
             </button>
           </div>
 
-          {/* Card 3: DeepStudy Pro AI (Orange Theme) */}
+          {/* Card 3: StudyAlone Pro AI (Orange Theme) */}
           <div className={`bg-[#191918] text-white rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_16px_40px_rgba(249,115,22,0.15)] relative hover:-translate-y-1.5 transition-all duration-300 border ${currentPlan === 'pro' ? 'border-orange-400 ring-2 ring-orange-400' : 'border-orange-500/30'}`}>
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-orange-500 text-white text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">
               <Zap className="w-3 h-3 fill-current" />
@@ -323,7 +323,7 @@ export function Plans() {
             <div>
               <div className="flex items-center justify-between mb-2">
                 <div className="text-orange-400 text-xs font-semibold uppercase tracking-wider flex items-center gap-1">
-                  <span>DeepStudy Pro</span>
+                  <span>StudyAlone Pro</span>
                   <Star className="w-3.5 h-3.5 text-orange-400 fill-orange-400" />
                 </div>
                 {currentPlan === 'pro' && (
@@ -376,7 +376,7 @@ export function Plans() {
             </div>
 
             <button
-              onClick={() => handleSelectPlan('pro', 'DeepStudy Pro')}
+              onClick={() => handleSelectPlan('pro', 'StudyAlone Pro')}
               disabled={currentPlan === 'pro' || isUpgrading}
               className={`w-full mt-8 py-3.5 px-4 rounded-xl font-semibold text-xs transition-all flex items-center justify-center gap-2 shadow-sm ${
                 currentPlan === 'pro'
@@ -404,7 +404,7 @@ export function Plans() {
                 Lifetime Access for just <span className="text-blue-400">$19.99</span>
               </h4>
               <p className="text-xs text-blue-200/70 mt-1">
-                Pay once, access all current & future DeepStudy Plus & Pro features forever.
+                Pay once, access all current & future StudyAlone Plus & Pro features forever.
               </p>
             </div>
           </div>
@@ -432,7 +432,7 @@ export function Plans() {
 
       {/* Footer */}
       <footer className="w-full px-6 sm:px-12 py-6 text-center text-[11px] text-[#9C9A92] border-t border-[#E6E4DF] bg-white">
-        By selecting a plan, you agree to DeepStudy’s{' '}
+        By selecting a plan, you agree to StudyAlone’s{' '}
         <Link to="/terms-of-service" className="underline hover:text-[#191918] transition-colors">
           Terms of Service
         </Link>{' '}

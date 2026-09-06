@@ -58,7 +58,7 @@ export function AuthPricingSection() {
             <div className="text-[#666560] text-xs font-semibold uppercase tracking-wider mb-2">
               Free Plan
             </div>
-            <h3 className="font-serif text-2xl font-bold text-[#191918]">DeepStudy Free</h3>
+            <h3 className="font-serif text-2xl font-bold text-[#191918]">StudyAlone Free</h3>
             <p className="text-xs text-[#666560] mt-1 min-h-[36px]">
               Essential focus timers & public study rooms for daily productivity.
             </p>
@@ -93,21 +93,21 @@ export function AuthPricingSection() {
           </div>
 
           <button
-            onClick={() => handleSelectPlan('DeepStudy Free')}
+            onClick={() => handleSelectPlan('StudyAlone Free')}
             className="w-full mt-8 py-3 px-4 rounded-xl border border-[#E6E4DF] text-[#191918] font-medium text-xs hover:bg-[#F4F4F0] transition-colors"
           >
             Current Plan
           </button>
         </div>
 
-        {/* Card 2: DeepStudy Plus (Light Yellow Theme) */}
+        {/* Card 2: StudyAlone Plus (Light Yellow Theme) */}
         <div className="bg-[#FFFDF5] border-2 border-amber-300 rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_8px_28px_rgba(251,191,36,0.15)] hover:shadow-[0_16px_40px_rgba(251,191,36,0.25)] transition-all duration-300 relative">
           <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-amber-400 text-amber-950 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">            <span>Best Value</span>
           </div>
 
           <div>
             <div className="text-amber-800 text-xs font-semibold uppercase tracking-wider mb-2 flex items-center gap-1">
-              <span>DeepStudy Plus</span>
+              <span>StudyAlone Plus</span>
               <span className="bg-amber-200/80 text-amber-900 text-[10px] px-1.5 py-0.5 rounded-full font-bold">PLUS</span>
             </div>
             <h3 className="font-serif text-2xl font-bold text-amber-950">Plus Scholar</h3>
@@ -149,7 +149,7 @@ export function AuthPricingSection() {
           </div>
 
           <button
-            onClick={() => handleSelectPlan('DeepStudy Plus')}
+            onClick={() => handleSelectPlan('StudyAlone Plus')}
             className="w-full mt-8 py-3.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-bold text-xs transition-colors flex items-center justify-center gap-2 shadow-sm"
           >
             <span>Upgrade to Plus</span>
@@ -157,7 +157,7 @@ export function AuthPricingSection() {
           </button>
         </div>
 
-        {/* Card 3: DeepStudy Pro (Orange Theme) */}
+        {/* Card 3: StudyAlone Pro (Orange Theme) */}
         <div className="bg-[#191918] text-white rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_16px_40px_rgba(249,115,22,0.15)] relative transition-all duration-300 border border-orange-500/30">
           <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-orange-500 text-white text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">
             <Zap className="w-3 h-3 fill-current" />
@@ -166,7 +166,7 @@ export function AuthPricingSection() {
 
           <div>
             <div className="text-orange-400 text-xs font-semibold uppercase tracking-wider mb-2 flex items-center gap-1">
-              <span>DeepStudy Pro</span>
+              <span>StudyAlone Pro</span>
               <Star className="w-3.5 h-3.5 text-orange-400 fill-orange-400" />
             </div>
             <h3 className="font-serif text-2xl font-bold text-white">Pro AI</h3>
@@ -208,7 +208,7 @@ export function AuthPricingSection() {
           </div>
 
           <button
-            onClick={() => handleSelectPlan('DeepStudy Pro')}
+            onClick={() => handleSelectPlan('StudyAlone Pro')}
             className="w-full mt-8 py-3.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-semibold text-xs transition-colors flex items-center justify-center gap-2 shadow-sm"
           >
             <span>Get Pro AI</span>
@@ -231,7 +231,7 @@ export function AuthPricingSection() {
               Lifetime Access for just <span className="text-blue-400">$29.99</span>
             </h4>
             <p className="text-xs text-blue-200/70 mt-1">
-              Pay once, access all current & future DeepStudy Plus & Pro features forever.
+              Pay once, access all current & future StudyAlone Plus & Pro features forever.
             </p>
           </div>
         </div>
