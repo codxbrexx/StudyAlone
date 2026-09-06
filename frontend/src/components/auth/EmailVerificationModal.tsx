@@ -1,17 +1,12 @@
 /**
  * EmailVerificationModal
- * Pixel-perfect 6-digit OTP verification card matching user specification:
- *   - Illustrated security envelope header with key & passcode badge
- *   - Auto-advancing 6-box digit input with paste & backspace navigation
- *   - Clear active box indicator
- *   - Prominent orange/amber "Verify Email" pill button
- *   - Resend cooldown timer & attempt limits
- *   - Seamless auto-claim / callback on success
+ * Clean, minimal 6-digit OTP verification card.
+ * Design: Blue / indigo palette — matches the primary "Sign In" button style.
  */
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle2, Loader2, AlertCircle } from 'lucide-react';
+import { X, CheckCircle2, Loader2, AlertCircle, Mail } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import api from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
@@ -192,91 +187,67 @@ export function EmailVerificationModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget) handleClose();
           }}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 16 }}
-            transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-            className="relative w-full max-w-md bg-[#13151b] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl text-white font-sans text-center overflow-hidden"
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+            className="relative w-full max-w-sm bg-[#0f1117] border border-white/[0.08] rounded-2xl p-7 shadow-2xl text-white font-sans text-center overflow-hidden"
           >
-            {/* Top Close Button */}
+            {/* Close Button */}
             {!isVerified && (
               <button
                 type="button"
                 onClick={handleClose}
-                className="absolute top-4 right-4 p-2 rounded-full text-white/40 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="absolute top-4 right-4 p-1.5 rounded-lg text-white/30 hover:text-white/70 hover:bg-white/[0.06] transition-colors cursor-pointer"
                 aria-label="Close"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             )}
 
             {isVerified ? (
-              /* Success State */
-              <div className="py-8 flex flex-col items-center animate-fade-in">
-                <div className="w-18 h-18 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mb-4 text-emerald-400 shadow-lg shadow-emerald-500/20">
-                  <CheckCircle2 className="w-10 h-10" />
+              /* ── Success State ─────────────────────────────────── */
+              <div className="py-8 flex flex-col items-center">
+                <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mb-4 text-emerald-400">
+                  <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-1">Email Verified!</h3>
-                <p className="text-xs text-white/60 max-w-xs">
-                  Your email has been confirmed. Activating your membership...
+                <h3 className="text-lg font-semibold text-white mb-1.5">Email Verified</h3>
+                <p className="text-xs text-white/50 max-w-[220px] leading-relaxed">
+                  Your email has been confirmed. Activating your membership…
                 </p>
               </div>
             ) : (
-              /* OTP Form State */
+              /* ── OTP Form State ────────────────────────────────── */
               <div className="flex flex-col items-center">
-                {/* ── Illustrated Envelope with Key & Password Dots Badge ── */}
-                <div className="relative w-28 h-24 mb-4 flex items-center justify-center">
-                  {/* Glowing backdrop circle */}
-                  <div className="absolute inset-0 bg-amber-500/15 rounded-full blur-xl" />
 
-                  {/* Envelope Base */}
-                  <div className="relative w-24 h-16 bg-gradient-to-br from-amber-400 to-amber-500 rounded-2xl shadow-lg shadow-amber-500/20 flex items-center justify-center overflow-hidden border border-amber-300/40">
-                    {/* Envelope Flap Lines */}
-                    <div className="absolute top-0 inset-x-0 h-8 border-b-2 border-amber-600/30 bg-amber-400/80 [clip-path:polygon(0_0,100%_0,50%_100%)]" />
-                  </div>
-
-                  {/* Key Badge (Left) */}
-                  <div className="absolute -left-2 top-3 w-8 h-8 rounded-full bg-gradient-to-tr from-rose-500 to-orange-400 border-2 border-[#13151b] shadow-md flex items-center justify-center">
-                    <svg className="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                      <circle cx="8" cy="8" r="5" />
-                      <path d="M11.5 11.5L20 20M17 17l2 2M15 19l2 2" />
-                    </svg>
-                  </div>
-
-                  {/* Password Dots Badge (Right) */}
-                  <div className="absolute -right-2 bottom-2 px-2.5 py-1 rounded-full bg-white text-neutral-900 border-2 border-[#13151b] shadow-md flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-800" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-800" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-800" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-800" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-800" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-800" />
-                  </div>
+                {/* Icon */}
+                <div className="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-5 text-blue-400">
+                  <Mail className="w-6 h-6" />
                 </div>
 
-                {/* Heading & Subheading */}
-                <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-2">
-                  {customTitle || 'Verify Your Email Address'}
+                {/* Heading */}
+                <h3 className="text-base font-semibold text-white mb-1.5">
+                  {customTitle || 'Check your inbox'}
                 </h3>
-                <p className="text-xs sm:text-[13px] text-white/60 max-w-xs leading-relaxed mb-6">
+                <p className="text-[12px] text-white/50 max-w-[260px] leading-relaxed mb-6">
                   {customSubtitle || (
                     <>
-                      We've sent a 6-digit verification code to{' '}
-                      <span className="text-amber-300 font-semibold">{user?.email || 'your email'}</span>.
-                      Please enter it below.
+                      We sent a 6-digit code to{' '}
+                      <span className="text-white/80 font-medium">{user?.email || 'your email'}</span>.
+                      Enter it below to verify.
                     </>
                   )}
                 </p>
 
-                {/* 6 Digit Input Boxes */}
+                {/* 6-Digit OTP Input */}
                 <div
-                  className="flex items-center justify-center gap-2 sm:gap-2.5 mb-4"
+                  className="flex items-center justify-center gap-2 mb-4"
                   onPaste={handlePaste}
                 >
                   {digits.map((digit, index) => {
@@ -296,72 +267,68 @@ export function EmailVerificationModal({
                         onChange={(e) => handleDigitChange(index, e.target.value)}
                         onKeyDown={(e) => handleKeyDown(index, e)}
                         className={cn(
-                          'w-11 h-14 sm:w-12 sm:h-14 rounded-xl text-center text-xl sm:text-2xl font-bold transition-all duration-150',
-                          'bg-white/[0.06] text-white caret-transparent select-none focus:outline-none',
+                          'w-10 h-12 rounded-xl text-center text-lg font-bold transition-all duration-150',
+                          'bg-white/[0.04] text-white caret-transparent select-none focus:outline-none',
                           isFocused
-                            ? 'border-2 border-amber-400 ring-2 ring-amber-400/20 bg-amber-400/10 text-amber-200'
+                            ? 'border-2 border-blue-500 ring-2 ring-blue-500/15 bg-blue-500/10'
                             : digit
-                            ? 'border border-amber-400/60 text-white bg-white/[0.08]'
-                            : 'border border-white/15 hover:border-white/30',
-                          error && 'border-rose-500/60 bg-rose-500/5 text-rose-300'
+                            ? 'border border-blue-500/40 text-white bg-white/[0.06]'
+                            : 'border border-white/10 hover:border-white/20',
+                          error && 'border-rose-500/50 bg-rose-500/[0.04]'
                         )}
                       />
                     );
                   })}
                 </div>
 
-                {/* Error Banner */}
+                {/* Error */}
                 {error && (
-                  <div className="flex items-center gap-1.5 text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 px-3 py-1.5 rounded-lg mb-4">
+                  <div className="flex items-center gap-1.5 text-[11px] text-rose-400 bg-rose-500/[0.08] border border-rose-500/15 px-3 py-2 rounded-lg mb-4 w-full">
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                     <span>{error}</span>
                   </div>
                 )}
 
-                {/* Helper notice */}
-                <p className="text-[11px] text-white/40 mb-6">
-                  Didn't receive the email? Check your spam folder or request a new code below.
-                </p>
-
-                {/* Main Action Button: Orange / Amber Pill */}
+                {/* Verify Button — Blue */}
                 <button
                   type="button"
                   onClick={handleVerify}
                   disabled={isVerifying || digits.join('').length < OTP_LENGTH}
                   className={cn(
-                    'w-full py-3.5 px-6 rounded-2xl font-bold text-sm sm:text-base text-neutral-950 transition-all duration-150 cursor-pointer shadow-lg active:scale-[0.98]',
-                    'bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500 hover:from-amber-300 hover:to-orange-400 shadow-orange-500/25',
-                    'disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none'
+                    'w-full py-3 px-6 rounded-xl font-semibold text-sm text-white transition-all duration-150 cursor-pointer',
+                    'bg-blue-600 hover:bg-blue-500 active:scale-[0.98]',
+                    'disabled:opacity-40 disabled:cursor-not-allowed',
+                    'shadow-lg shadow-blue-600/20'
                   )}
                 >
                   {isVerifying ? (
                     <span className="flex items-center justify-center gap-2">
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Verifying Code…</span>
+                      <span>Verifying…</span>
                     </span>
                   ) : (
-                    <span>Verify Email</span>
+                    'Verify Email'
                   )}
                 </button>
 
-                {/* Bottom Resend Link with Cooldown Timer */}
-                <div className="mt-4 pt-2">
+                {/* Resend */}
+                <div className="mt-4">
                   <button
                     type="button"
                     onClick={handleSendOTP}
                     disabled={cooldown > 0 || isSending}
                     className={cn(
-                      'text-xs font-semibold underline-offset-4 hover:underline transition-colors',
+                      'text-[11px] font-medium transition-colors',
                       cooldown > 0
-                        ? 'text-white/40 cursor-default'
-                        : 'text-amber-400 hover:text-amber-300 cursor-pointer'
+                        ? 'text-white/30 cursor-default'
+                        : 'text-white/50 hover:text-white/80 cursor-pointer underline underline-offset-2'
                     )}
                   >
                     {isSending
-                      ? 'Sending code…'
+                      ? 'Sending…'
                       : cooldown > 0
-                      ? `Resend code in ${cooldown}s`
-                      : 'Resend Code'}
+                      ? `Resend in ${cooldown}s`
+                      : 'Resend code'}
                   </button>
                 </div>
               </div>

@@ -11,9 +11,7 @@ import {
   Palette,
   ChevronDown,
   ChevronRight,
-  Gift,
-  Sparkles,
-  Mail,
+  Crown,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -25,7 +23,6 @@ import { cn } from '@/lib/utils';
 import { getLevelInfo, getProgressPercent } from '@/utils/levelUtils';
 import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 import { EmailVerificationModal } from '@/components/auth/EmailVerificationModal';
-import { RazorpayCheckout } from '@/components/billing/RazorpayCheckout';
 import api from '@/services/api';
 import { toast } from 'sonner';
 
@@ -46,10 +43,6 @@ export function TopBar({ onMenuClick }: TopBarProps) {
   const userPoints = user?.points || 0;
   const level = getLevelInfo(userPoints);
   const progress = getProgressPercent(userPoints);
-
-  const isFreePlan = !user?.subscription?.plan || user.subscription.plan === 'free';
-  const isEmailVerified = user?.emailVerified ?? false;
-  const PROMO_ACTIVE = new Date() <= new Date('2026-12-25T23:59:59Z');
 
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
@@ -209,48 +202,12 @@ export function TopBar({ onMenuClick }: TopBarProps) {
               {/* Menu items */}
               <div className="p-1.5 space-y-0.5">
 
-                {/* ── Early Bird Claim (free plan + promo active) ── */}
-                {!user?.isGuest && isFreePlan && PROMO_ACTIVE && (
-                  <button
-                    onClick={async () => {
-                      setIsMenuOpen(false);
-                      if (!isEmailVerified) {
-                        setShowVerifyModal(true);
-                      } else {
-                        try {
-                          const res = await api.post('/subscription/upgrade', { plan: 'plus' });
-                          await refreshUser();
-                          toast.success(res.data?.message || '🎉 1 Year of Plus activated!');
-                        } catch (err: any) {
-                          toast.error(err?.response?.data?.message || 'Failed to claim offer.');
-                        }
-                      }
-                    }}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 text-sm rounded-lg bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-500/20 hover:from-amber-500/20 hover:to-orange-500/20 transition-all group/claim mb-1"
-                  >
-                    <Gift className="w-4 h-4 text-amber-400 group-hover/claim:scale-110 transition-transform" />
-                    <div className="flex-1 text-left">
-                      <span className="text-amber-300 font-semibold text-xs block">Claim 1-Year Plus Free</span>
-                      <span className="text-white/30 text-[10px]">Early Bird · till Dec 25, 2026</span>
-                    </div>
-                    <Sparkles className="w-3 h-3 text-amber-400/60" />
-                  </button>
-                )}
-
-                {/* ── Email Verification prompt (unverified non-Google) ── */}
-                {!user?.isGuest && !isEmailVerified && (
-                  <button
-                    onClick={() => { setIsMenuOpen(false); setShowVerifyModal(true); }}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 text-sm rounded-lg bg-violet-500/8 border border-violet-500/15 hover:bg-violet-500/15 transition-all group/verify mb-1"
-                  >
-                    <Mail className="w-4 h-4 text-violet-400" />
-                    <div className="flex-1 text-left">
-                      <span className="text-violet-300 font-medium text-xs block">Verify Email Address</span>
-                      <span className="text-white/30 text-[10px]">Secure your account</span>
-                    </div>
-                    <span className="w-2 h-2 rounded-full bg-orange-400 animate-pulse" />
-                  </button>
-                )}
+                <MenuItem
+                  icon={Crown}
+                  label="Membership Plans"
+                  onClick={() => handleNav('/plans')}
+                  iconClass="text-amber-400"
+                />
 
                 <MenuItem icon={User} label="My Profile" onClick={() => handleNav('/profile')} />
                 <MenuItem icon={Settings} label="Settings" onClick={() => handleNav('/settings')} />

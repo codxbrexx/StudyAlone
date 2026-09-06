@@ -11,7 +11,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Sparkles, Loader2 } from 'lucide-react';
+import { X, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 import { EmailVerificationModal } from '@/components/auth/EmailVerificationModal';
@@ -58,7 +58,7 @@ export function EarlyBirdClaimBanner({ className, forceShow = false }: EarlyBird
     setDismissed(true);
     try {
       sessionStorage.setItem('studyalone_dismiss_promo_banner', 'true');
-    } catch {}
+    } catch { }
   };
 
   const handleClaimClick = async () => {
@@ -112,22 +112,21 @@ export function EarlyBirdClaimBanner({ className, forceShow = false }: EarlyBird
             aria-label="Promotional Offer"
             className={cn(
               'relative z-40 w-full overflow-hidden shrink-0 select-none font-sans',
-              // Clean, translucent gray matching minimal modern design
-              'bg-[#121316]/70 backdrop-blur-md border-b border-white/[0.08] text-neutral-300',
+              // Clean, translucent dark backdrop matching minimal modern design
+              'bg-black/30 backdrop-blur-md border-b border-white/[0.06] text-neutral-300',
               className
             )}
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between sm:justify-end gap-3 text-xs">
+            <div className="w-full px-3 sm:px-8 py-1.5 flex items-center justify-between sm:justify-end gap-3 text-xs">
               {/* Minimal Text with Strikethrough Price */}
               <div className="flex items-center gap-2 text-neutral-300">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400/80 shrink-0" />
                 <span className="text-neutral-400 text-[11px] sm:text-xs">
                   Offer ends Dec 25:
                 </span>
                 <span className="font-medium text-white text-[11px] sm:text-xs">
                   1-Year Plus Plan for{' '}
                   <span className="line-through text-neutral-500 font-normal mr-1">$79</span>
-                  <span className="text-white font-semibold">Free</span>
+                  <span className="text-emerald-400 font-semibold">Free</span>
                 </span>
               </div>
 
@@ -138,8 +137,8 @@ export function EarlyBirdClaimBanner({ className, forceShow = false }: EarlyBird
                   onClick={handleClaimClick}
                   disabled={isClaiming}
                   className={cn(
-                    'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold transition-all duration-150 active:scale-95 cursor-pointer shadow-sm',
-                    'bg-white/10 hover:bg-white/20 text-white border border-white/20 hover:border-white/40',
+                    'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[11px] font-semibold transition-all duration-150 active:scale-95 cursor-pointer shadow-sm',
+                    'bg-white/10 hover:bg-white/20 text-white border border-white/15',
                     'disabled:opacity-50 disabled:cursor-not-allowed'
                   )}
                 >
@@ -156,7 +155,7 @@ export function EarlyBirdClaimBanner({ className, forceShow = false }: EarlyBird
                 <button
                   type="button"
                   onClick={handleDismiss}
-                  className="p-1 rounded-full text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  className="p-1 rounded-md text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                   title="Dismiss"
                   aria-label="Dismiss offer"
                 >

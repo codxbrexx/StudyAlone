@@ -14,12 +14,10 @@ import {
   Loader2,
   Share2,
   Pencil,
-  Sparkles,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import axios from 'axios';
 import { useAuth } from '@/context/AuthContext';
-import { useCurrentPlan } from '@/hooks/useEntitlement';
 import type { LeaderboardUser } from '@/store/useLeaderboardStore';
 import { FocusHeatmap } from '../FocusHeatmap';
 import { LevelBadge } from '@/components/gamification/LevelBadge';
@@ -75,7 +73,6 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   onOpenEditProfile,
 }) => {
   const { user: currentUser } = useAuth();
-  const { plan } = useCurrentPlan();
   const [profileData, setProfileData] = useState<UserProfileData | null>(null);
   const [isFriend, setIsFriend] = useState(false);
   const [isFriendLoading, setIsFriendLoading] = useState(false);
@@ -219,21 +216,23 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             </h2>
 
             <div className="flex items-center gap-2">
-              {/* Send Gift Button */}
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  if (onOpenSendGift) onOpenSendGift(user as LeaderboardUser);
-                }}
-                className="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/15 flex items-center gap-1.5 cursor-pointer transition-all shadow-sm"
-              >
-                <Gift className="w-3.5 h-3.5 text-amber-400" />
-                <span>Send Gift</span>
-              </button>
+              {/* Send Gift Button - only for other users */}
+              {!isSelf && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    if (onOpenSendGift) onOpenSendGift(user as LeaderboardUser);
+                  }}
+                  className="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/15 flex items-center gap-1.5 cursor-pointer transition-all shadow-sm"
+                >
+                  <Gift className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Send Gift</span>
+                </button>
+              )}
 
               {/* Edit Button */}
-              {onOpenEditProfile && (
+              {isSelf && onOpenEditProfile && (
                 <button
                   type="button"
                   onClick={() => {
