@@ -9,7 +9,6 @@ import {
   LogOut,
   Sliders,
   Crown,
-  ExternalLink,
   ShieldCheck,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -61,7 +60,7 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 8, scale: 0.96 }}
           transition={{ duration: 0.14, ease: 'easeOut' }}
-          className="fixed top-16 right-3 sm:top-20 sm:right-8 z-50 w-72 max-w-[calc(100vw-1.5rem)] bg-[#0b0c0e]/97 backdrop-blur-2xl border border-white/10 rounded-2xl p-3 shadow-2xl text-white font-sans text-xs select-none"
+          className="fixed top-14 right-2 sm:top-20 sm:right-8 z-50 w-72 max-w-[calc(100vw-1rem)] max-h-[calc(100vh-4.5rem)] overflow-y-auto bg-[#0b0c0e]/97 backdrop-blur-2xl border border-white/10 rounded-2xl p-3 shadow-2xl text-white font-sans text-xs select-none"
         >
           {/* ── Header ─────────────────────────────────────────── */}
           <div className="flex items-center justify-between px-2 pb-2.5 mb-1 border-b border-white/[0.07]">
@@ -94,9 +93,9 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
 
           {/* ── Plan Badge (if paid) ────────────────────────────── */}
           {!isFreePlan && (
-            <div className="mx-1 mb-2 px-3 py-2 rounded-xl bg-emerald-500/[0.08] border border-emerald-500/20 flex items-center gap-2">
-              <Crown className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span className="text-[11px] font-semibold text-emerald-300 uppercase tracking-wider">
+            <div className="mx-1 mb-2 px-3 py-2 rounded-xl bg-white/[0.05] border border-white/10 flex items-center gap-2">
+              <Crown className="w-3.5 h-3.5 text-white/70 shrink-0" />
+              <span className="text-[11px] font-semibold text-white/90 uppercase tracking-wider">
                 {plan} — Active
               </span>
             </div>
@@ -107,14 +106,14 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
             {/* Membership Plans / Upgrade */}
             <button
               onClick={() => setShowPaymentModal(true)}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer group"
+              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-white/70 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer group"
             >
               <div className="flex items-center gap-2.5">
-                <Crown className="w-4 h-4 text-amber-400/70 group-hover:text-amber-300 transition-colors" />
+                <Crown className="w-4 h-4 text-white/40 group-hover:text-white/70 transition-colors" />
                 <span className="font-medium text-[13px]">Membership Plans</span>
               </div>
               {isFreePlan && (
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/20 font-medium">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/15 font-medium">
                   Upgrade
                 </span>
               )}
@@ -199,13 +198,13 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
             {/* Logout */}
             <button
               onClick={handleLogout}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-rose-400/80 hover:text-rose-300 hover:bg-rose-500/[0.06] transition-colors cursor-pointer group"
+              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-white/70 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer group"
             >
               <div className="flex items-center gap-2.5">
-                <LogOut className="w-4 h-4" />
+                <LogOut className="w-4 h-4 text-white/40 group-hover:text-white/70 transition-colors" />
                 <span className="font-medium text-[13px]">Log Out</span>
               </div>
-              <ExternalLink className="w-3.5 h-3.5 text-rose-400/40 group-hover:text-rose-400/70" />
+              <ChevronRight className="w-3.5 h-3.5 text-white/25 group-hover:text-white/50" />
             </button>
           </div>
         </motion.div>

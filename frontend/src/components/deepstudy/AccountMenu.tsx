@@ -135,7 +135,7 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
     {
       label: 'Logout',
       icon: <LogOut className="w-4 h-4 text-white/80" />,
-      isExternal: true,
+      isExternal: false,
       onClick: () => {
         if (onLogout) onLogout();
         onClose();
@@ -146,7 +146,7 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
   return (
     <div
       ref={menuRef}
-      className="fixed top-16 right-6 z-50 w-72 bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl overflow-hidden text-white font-sans select-none"
+      className="fixed top-14 right-2 sm:top-16 sm:right-6 z-50 w-72 max-w-[calc(100vw-1rem)] max-h-[calc(100vh-4.5rem)] overflow-y-auto bg-[#0c0e14]/90 sm:bg-[#0c0e14]/75 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl text-white font-sans select-none"
     >
       {/* Menu Header */}
       <div className="flex items-center justify-between px-4 py-3.5 border-b border-white/10">

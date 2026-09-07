@@ -164,7 +164,7 @@ export function TopBar({ onMenuClick }: TopBarProps) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -6, scale: 0.97 }}
               transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-              className="absolute right-0 top-[calc(100%+8px)] w-64 rounded-2xl border border-border/50 bg-background/80 backdrop-blur-2xl shadow-2xl overflow-hidden z-50"
+              className="absolute right-0 top-[calc(100%+8px)] w-64 max-h-[calc(100vh-5rem)] overflow-y-auto rounded-2xl border border-border/50 bg-background/80 backdrop-blur-2xl shadow-2xl z-50"
               onClick={(e) => e.stopPropagation()}
             >
               {/* User card header */}
@@ -206,7 +206,6 @@ export function TopBar({ onMenuClick }: TopBarProps) {
                   icon={Crown}
                   label="Membership Plans"
                   onClick={() => handleNav('/plans')}
-                  iconClass="text-amber-400"
                 />
 
                 <MenuItem icon={User} label="My Profile" onClick={() => handleNav('/profile')} />
@@ -216,8 +215,6 @@ export function TopBar({ onMenuClick }: TopBarProps) {
                     icon={ShieldCheck}
                     label="Admin Panel"
                     onClick={() => handleNav('/admin')}
-                    className="text-amber-500 hover:text-amber-400 hover:bg-amber-500/10"
-                    iconClass="text-amber-500"
                   />
                 )}
 
@@ -229,7 +226,7 @@ export function TopBar({ onMenuClick }: TopBarProps) {
                   className="w-full flex items-center justify-between px-3 py-2 text-sm rounded-lg hover:bg-accent/50 transition-colors group"
                 >
                   <div className="flex items-center gap-2.5">
-                    <Palette className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    <Palette className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
                     <span className="text-foreground/80 group-hover:text-foreground transition-colors">Theme</span>
                   </div>
                   <ChevronRight className={cn('w-4 h-4 text-muted-foreground transition-transform duration-200', showTheme && 'rotate-90')} />
@@ -271,9 +268,9 @@ export function TopBar({ onMenuClick }: TopBarProps) {
 
                 <button
                   onClick={handleLogout}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-red-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-foreground/80 hover:text-foreground hover:bg-accent/50 rounded-lg transition-colors group"
                 >
-                  <LogOut className="w-4 h-4" />
+                  <LogOut className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
                   <span>Log out</span>
                 </button>
               </div>
