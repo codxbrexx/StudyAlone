@@ -2,7 +2,11 @@ import { useState } from 'react';
 import { Check, Zap, ShieldCheck, ArrowRight, Star } from 'lucide-react';
 import { toast } from 'sonner';
 
-export function AuthPricingSection() {
+interface AuthPricingSectionProps {
+  showPromotionalBanner?: boolean;
+}
+
+export function AuthPricingSection({ showPromotionalBanner = true }: AuthPricingSectionProps = {}) {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('yearly');
 
   const handleSelectPlan = (planName: string) => {
@@ -50,27 +54,29 @@ export function AuthPricingSection() {
         </div>
 
         {/* 1-Year Free Promotional Banner */}
-        <div className="mt-8 max-w-2xl mx-auto bg-gradient-to-r from-amber-500/10 via-emerald-500/15 to-amber-500/10 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex items-center gap-4 text-left shadow-sm">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-700 flex items-center justify-center text-2xl shrink-0">
-            🎉
-          </div>
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-900">
-                Early Bird Special
-              </span>
-              <span className="bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
-                100% Free Plus for 1 Year
-              </span>
-              <span className="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase">
-                Valid Till Dec 25, 2026 Only
-              </span>
+        {showPromotionalBanner && (
+          <div className="mt-8 max-w-2xl mx-auto bg-gradient-to-r from-amber-500/10 via-emerald-500/15 to-amber-500/10 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex items-center gap-4 text-left shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-700 flex items-center justify-center text-2xl shrink-0">
+              🎉
             </div>
-            <p className="text-xs text-[#55534E] mt-1.5 leading-relaxed">
-              StudyAlone Plus is completely free for <strong>1 full year</strong> when you register! Offer is strictly valid for registrations on or before <strong>December 25, 2026</strong>. Zero credit card required!
-            </p>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-xs font-bold uppercase tracking-wider text-emerald-900">
+                  Early Bird Special
+                </span>
+                <span className="bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
+                  100% Free Plus for 1 Year
+                </span>
+                <span className="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase">
+                  Valid Till Dec 25, 2026 Only
+                </span>
+              </div>
+              <p className="text-xs text-[#55534E] mt-1.5 leading-relaxed">
+                StudyAlone Plus is completely free for <strong>1 full year</strong> when you register! Offer is strictly valid for registrations on or before <strong>December 25, 2026</strong>. Zero credit card required!
+              </p>
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Pricing Cards Grid */}

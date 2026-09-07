@@ -157,33 +157,7 @@ export const ModernHero = () => {
                 </button>
               </motion.div>
 
-              {/* Early Bird Offer Hero Card / Banner */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
-                onClick={() => navigate('/register')}
-                className="mb-6 p-3 sm:p-4.5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-white/95 to-amber-500/10 border-2 border-amber-400/80 shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer group backdrop-blur-md max-w-xl"
-              >
-                <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-amber-400/30 border border-amber-500/50 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                    <span className="text-xl">🎁</span>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 font-sans">
-                        Early Bird Offer
-                      </span>
-                      <span className="text-[11px] font-bold text-emerald-800 flex items-center gap-1 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                        Valid till 25 Dec 2026 only
-                      </span>
-                    </div>
-                    <p className="text-xs sm:text-sm font-extrabold text-slate-900 mt-1">
-                      Register yourself today &amp; get <span className="text-amber-800 underline decoration-amber-500 decoration-2 underline-offset-2">1 Year of Plus completely free!</span>
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
+
 
               {/* Mobile & Tablet Feature Strip (<1024px) */}
               <div className="flex lg:hidden items-center gap-3 overflow-x-auto pb-4 pt-2 no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">

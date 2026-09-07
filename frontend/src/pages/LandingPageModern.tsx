@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { ModernHero } from '../components/landing-page-modern/hero/ModernHero';
+import { HeroOfferBanner } from '../components/landing-page-modern/hero/HeroOfferBanner';
 import { DetailedFeaturesSection } from '../components/landing-page-modern/detailed-features/DetailedFeaturesSection';
 import { LandingVideoShowcase } from '../components/landing-page-modern/LandingVideoShowcase';
 import { ComparisonSection } from '../components/landing-page-modern/ComparisonSection';
@@ -35,6 +36,9 @@ export function LandingPageModern() {
             {/* Hero Section */}
             <ModernHero />
 
+            {/* Early Bird Offer Banner Section Line */}
+            <HeroOfferBanner />
+
             {/* Interactive Video Showcase */}
             <LandingVideoShowcase />
 
@@ -48,7 +52,7 @@ export function LandingPageModern() {
 
             {/* Embedded Pricing Section */}
             <div id="pricing" className="w-full bg-[#FAF9F5] border-y border-[#E6E4DF]">
-              <AuthPricingSection />
+              <AuthPricingSection showPromotionalBanner={false} />
             </div>
 
             {/* Innovation Roadmap */}

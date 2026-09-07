@@ -112,39 +112,38 @@ export function EarlyBirdClaimBanner({ className, forceShow = false }: EarlyBird
             aria-label="Promotional Offer"
             className={cn(
               'relative z-40 w-full overflow-hidden shrink-0 select-none font-sans',
-              // Clean, translucent dark backdrop matching minimal modern design
-              'bg-black/30 backdrop-blur-md border-b border-white/[0.06] text-neutral-300',
+              'bg-black/30 border-b border-white/[0.06] text-neutral-100',
               className
             )}
           >
-            <div className="w-full px-3 sm:px-8 py-1.5 flex items-center justify-between sm:justify-end gap-3 text-xs">
+            <div className="w-full px-3 sm:px-10 py-0.5 sm:py-1 flex items-center justify-between sm:justify-end gap-2 sm:gap-3 text-[10px] sm:text-[11px] leading-tight">
               {/* Minimal Text with Strikethrough Price */}
-              <div className="flex items-center gap-2 text-neutral-300">
-                <span className="text-neutral-400 text-[11px] sm:text-xs">
+              <div className="flex items-center gap-1.5 text-neutral-300 min-w-0 truncate">
+                <span className="text-neutral-100 text-[10px] sm:text-[11px] shrink-0">
                   Offer ends Dec 25:
                 </span>
-                <span className="font-medium text-white text-[11px] sm:text-xs">
-                  1-Year Plus Plan for{' '}
-                  <span className="line-through text-neutral-500 font-normal mr-1">$79</span>
+                <span className="font-medium text-white text-[10px] sm:text-[11px] truncate">
+                  1-Year Plus for{' '}
+                  <span className="line-through text-neutral-500 font-normal mr-0.5">$19</span>
                   <span className="text-emerald-400 font-semibold">Free</span>
                 </span>
               </div>
 
               {/* Minimal Claim Button & Close Icon */}
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
                   onClick={handleClaimClick}
                   disabled={isClaiming}
                   className={cn(
-                    'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[11px] font-semibold transition-all duration-150 active:scale-95 cursor-pointer shadow-sm',
+                    'inline-flex items-center gap-1 px-2 py-0.5 h-5 rounded text-[10px] font-semibold transition-all duration-150 active:scale-95 cursor-pointer shadow-xs',
                     'bg-white/10 hover:bg-white/20 text-white border border-white/15',
                     'disabled:opacity-50 disabled:cursor-not-allowed'
                   )}
                 >
                   {isClaiming ? (
                     <>
-                      <Loader2 className="w-3 h-3 animate-spin" />
+                      <Loader2 className="w-2.5 h-2.5 animate-spin" />
                       <span>Claiming…</span>
                     </>
                   ) : (
@@ -155,11 +154,11 @@ export function EarlyBirdClaimBanner({ className, forceShow = false }: EarlyBird
                 <button
                   type="button"
                   onClick={handleDismiss}
-                  className="p-1 rounded-md text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  className="p-0.5 rounded text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                   title="Dismiss"
                   aria-label="Dismiss offer"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="w-3 h-3" />
                 </button>
               </div>
             </div>
