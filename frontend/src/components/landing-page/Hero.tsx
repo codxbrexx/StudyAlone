@@ -36,7 +36,7 @@ export const Hero = () => {
       >
         <motion.div variants={fadeInUpModified} className="flex justify-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-secondary/50 border border-border/50 text-secondary-foreground text-xs sm:text-sm font-medium backdrop-blur-sm">
-            <span>Welcome to DeepStudy</span>
+            <span>Welcome to StudyAlone</span>
           </div>
         </motion.div>
 

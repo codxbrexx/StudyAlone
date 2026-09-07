@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import axios from 'axios';
+import { useAuth } from '@/context/AuthContext';
 import type { LeaderboardUser } from '@/store/useLeaderboardStore';
 import { FocusHeatmap } from '../FocusHeatmap';
 import { LevelBadge } from '@/components/gamification/LevelBadge';
@@ -71,6 +72,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   onOpenSendGift,
   onOpenEditProfile,
 }) => {
+  const { user: currentUser } = useAuth();
   const [profileData, setProfileData] = useState<UserProfileData | null>(null);
   const [isFriend, setIsFriend] = useState(false);
   const [isFriendLoading, setIsFriendLoading] = useState(false);
@@ -172,6 +174,10 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   const userTier = getRankTier(userLevel);
   const frameId = (user as any)?.equippedFrame || (profileData as any)?.equippedFrame || 'default';
 
+  const isSelf =
+    user?.userId === 'me' ||
+    (!!currentUser && (user?.userId === currentUser._id || user?.userId === (currentUser as any).id));
+
   const stats = profileData?.stats || {
     currentStreak: 0,
     bestStreak: 0,
@@ -210,21 +216,23 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             </h2>
 
             <div className="flex items-center gap-2">
-              {/* Send Gift Button */}
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  if (onOpenSendGift) onOpenSendGift(user as LeaderboardUser);
-                }}
-                className="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/15 flex items-center gap-1.5 cursor-pointer transition-all shadow-sm"
-              >
-                <Gift className="w-3.5 h-3.5 text-amber-400" />
-                <span>Send Gift</span>
-              </button>
+              {/* Send Gift Button - only for other users */}
+              {!isSelf && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    if (onOpenSendGift) onOpenSendGift(user as LeaderboardUser);
+                  }}
+                  className="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/15 flex items-center gap-1.5 cursor-pointer transition-all shadow-sm"
+                >
+                  <Gift className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Send Gift</span>
+                </button>
+              )}
 
               {/* Edit Button */}
-              {onOpenEditProfile && (
+              {isSelf && onOpenEditProfile && (
                 <button
                   type="button"
                   onClick={() => {
@@ -293,8 +301,6 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             <div className="flex-1 space-y-2">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-xl font-black text-white tracking-tight">{displayName}</h3>
-                  <span className="text-xs font-bold text-white/80">Lv. {level}</span>
                   <div className="flex items-center gap-2">
                     <h3
                       className="text-xl font-black tracking-tight drop-shadow-sm transition-colors duration-300"
@@ -304,7 +310,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                     </h3>
                     <LevelBadge level={userLevel} size="sm" showTitle />
                   </div>
-                  <div className="flex items-center gap-2 mt-1">
+                  <div className="flex items-center flex-wrap gap-2 mt-1">
                     <span
                       className="text-[11px] font-bold px-2 py-0.5 rounded-full border"
                       style={{

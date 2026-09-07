@@ -1,8 +1,8 @@
-# DeepStudy
+# StudyAlone
 
 <div align="center">
-  <img src="./frontend/public/icon.png" alt="DeepStudy Logo" width="120" />
-  <h2>DeepStudy Inc. — AI-Powered Ambient Productivity Platform</h2>
+  <img src="./frontend/public/icon.png" alt="StudyAlone Logo" width="120" />
+  <h2>StudyAlone Inc. — AI-Powered Ambient Productivity Platform</h2>
   <p><i>The intelligent digital workspace engineered for cognitive flow states, real-time study collaboration, and RAG-driven knowledge management.</i></p>
 </div>
 
@@ -20,7 +20,7 @@
 
 ## Executive Summary
 
-DeepStudy is an enterprise-grade productivity platform engineered to reduce context switching, eliminate visual clutter, and maximize deep work output. By unifying real-time multiplayer focus rooms, procedural audio synthesis, context-aware AI note retrieval, and structured time analytics into a single cohesive interface, DeepStudy delivers a high-performance workspace for students, researchers, and technical professionals.
+StudyAlone is an enterprise-grade productivity platform engineered to reduce context switching, eliminate visual clutter, and maximize deep work output. By unifying real-time multiplayer focus rooms, procedural audio synthesis, context-aware AI note retrieval, and structured time analytics into a single cohesive interface, StudyAlone delivers a high-performance workspace for students, researchers, and technical professionals.
 
 ---
 
@@ -122,7 +122,7 @@ cd FocusMaster/Deep_Study
 Create a `.env` file in the `backend/` directory:
 ```env
 PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/deepstudy
+MONGO_URI=mongodb://127.0.0.1:27017/StudyAlone
 JWT_SECRET=your_production_jwt_secret_key
 FRONTEND_URL=http://localhost:5173
 GEMINI_API_KEY=your_google_gemini_api_key
@@ -182,6 +182,6 @@ For detailed architectural schematics, database entity-relationship models, and 
 ---
 
 <div align="center">
-  <p><b>DeepStudy Inc.</b> &mdash; Engineered for Peak Cognitive Performance</p>
+  <p><b>StudyAlone Inc.</b> &mdash; Engineered for Peak Cognitive Performance</p>
   <p><i>Released under the MIT License.</i></p>
 </div>

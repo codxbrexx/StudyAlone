@@ -30,6 +30,7 @@ import { BottomDock } from './focuscanvas/BottomDock';
 import { useRoomStore } from '../../store/useRoomStore';
 import { FloatingParticipantsList } from '../rooms/focusroom/FloatingParticipantsList';
 import { RoomChat } from '../rooms/focusroom/RoomChat';
+import { EarlyBirdClaimBanner } from '@/components/billing/EarlyBirdClaimBanner';
 
 interface FocusCanvasProps {
   userName?: string;
@@ -191,7 +192,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   };
 
   return (
-    <div className="relative w-full h-[100dvh] overflow-hidden bg-black font-sans text-white select-none">
+    <div className="relative w-full h-[100dvh] overflow-hidden bg-black font-sans text-white select-none flex flex-col justify-between">
       <BackgroundRenderer
         currentScene={activeScene}
         sceneBrightness={sceneBrightness}
@@ -199,26 +200,30 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         selectedWeather={selectedWeather}
       />
 
-      <TopUtilityBar
-        isMinimalDisplayMode={isMinimalDisplayMode}
-        isStreakPopoverOpen={isStreakPopoverOpen}
-        setIsStreakPopoverOpen={setIsStreakPopoverOpen}
-        isActivitiesModalOpen={isActivitiesModalOpen}
-        setIsActivitiesModalOpen={setIsActivitiesModalOpen}
-        isLeaderboardOpen={isLeaderboardOpen}
-        setIsLeaderboardOpen={setIsLeaderboardOpen}
-        isFocusRoomsModalOpen={isFocusRoomsModalOpen}
-        setIsFocusRoomsModalOpen={setIsFocusRoomsModalOpen}
-        userName={userName}
-        setIsProfilePanelOpen={setIsProfilePanelOpen}
-        isClockedIn={isClockedIn}
-        onToggleClockIn={handleToggleClockIn}
-        onOpenOwnProfile={() => setIsOwnProfileModalOpen(true)}
-        onOpenSettings={() => setIsSettingsModalOpen(true)}
-      />
+      {/* Top Header & Offer Section */}
+      <div className="relative z-30 shrink-0 w-full flex flex-col">
+        <EarlyBirdClaimBanner />
+        <TopUtilityBar
+          isMinimalDisplayMode={isMinimalDisplayMode}
+          isStreakPopoverOpen={isStreakPopoverOpen}
+          setIsStreakPopoverOpen={setIsStreakPopoverOpen}
+          isActivitiesModalOpen={isActivitiesModalOpen}
+          setIsActivitiesModalOpen={setIsActivitiesModalOpen}
+          isLeaderboardOpen={isLeaderboardOpen}
+          setIsLeaderboardOpen={setIsLeaderboardOpen}
+          isFocusRoomsModalOpen={isFocusRoomsModalOpen}
+          setIsFocusRoomsModalOpen={setIsFocusRoomsModalOpen}
+          userName={userName}
+          setIsProfilePanelOpen={setIsProfilePanelOpen}
+          isClockedIn={isClockedIn}
+          onToggleClockIn={handleToggleClockIn}
+          onOpenOwnProfile={() => setIsOwnProfileModalOpen(true)}
+          onOpenSettings={() => setIsSettingsModalOpen(true)}
+        />
+      </div>
 
       {/* Main Timer Display */}
-      <main className="relative z-20 flex flex-col items-center justify-center h-[calc(100dvh-160px)] -mt-2">
+      <main className="relative z-20 flex-1 min-h-0 flex flex-col items-center justify-center">
         {isRealTimeMode ? (
           <div className="flex flex-col items-center justify-center animate-fade-in select-none">
             {/* Real-time Clock */}

@@ -66,17 +66,21 @@ export const ModernHero = () => {
       >
 
         {/* Hero Background Illustration with subtle, refined light blur overlay */}
-        <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          {/* Clean modern gradient on mobile & tablet to avoid visual clutter and text clashes */}
+          <div className="absolute inset-0 bg-gradient-to-b from-indigo-50/70 via-[#f8f9fc] to-[#f8f9fc] lg:hidden" />
+
+          {/* Desktop Illustration - visible only on large screens */}
           <img
             src={CLOUDINARY_ASSETS.heroLight}
-            alt="DeepStudy Hero Illustration"
+            alt="StudyAlone Hero Illustration"
             aria-hidden="true"
             crossOrigin="anonymous"
             referrerPolicy="no-referrer"
             onError={(e) => {
               (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.heroLight;
             }}
-            className="w-full h-full object-cover opacity-95"
+            className="hidden lg:block w-full h-full object-cover opacity-95"
             style={{ objectPosition: 'center center' }}
           />
           {/* Top edge blur & white fade (for navbar readability) */}
@@ -91,12 +95,11 @@ export const ModernHero = () => {
         >
           {/* Content row — fills the viewport */}
           <div
-            className="flex-1 flex items-stretch w-full px-6 lg:px-16 xl:px-24"
-            style={{ paddingTop: '100px' }} /* clears fixed header */
+            className="flex-1 flex items-stretch w-full px-4 sm:px-8 lg:px-16 xl:px-24 pt-20 sm:pt-24 lg:pt-[100px]"
           >
             {/* LEFT column — headline, sub, CTAs */}
             <div
-              className="flex flex-col justify-center w-full lg:w-[46%] pb-12 lg:pb-20"
+              className="flex flex-col justify-center w-full lg:w-[46%] pb-8 sm:pb-12 lg:pb-20"
             >
               {/* Headline — Solid Indigo */}
               <motion.div
@@ -105,7 +108,7 @@ export const ModernHero = () => {
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.05 }}
               >
                 <h2
-                  className="font-serif font-black tracking-tight text-4xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]"
+                  className="font-serif font-black tracking-tight text-3xl xs:text-4xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]"
                   style={{ color: '#0f172a', lineHeight: 0.98 }}
                 >
                   Transform<br />
@@ -154,6 +157,8 @@ export const ModernHero = () => {
                 </button>
               </motion.div>
 
+
+
               {/* Mobile & Tablet Feature Strip (<1024px) */}
               <div className="flex lg:hidden items-center gap-3 overflow-x-auto pb-4 pt-2 no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                 {sideCards.map((card) => {
@@ -161,7 +166,7 @@ export const ModernHero = () => {
                   return (
                     <div
                       key={card.title}
-                      className="shrink-0 w-64 p-3.5 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200 shadow-sm flex items-start gap-3"
+                      className="shrink-0 w-60 sm:w-64 p-3 sm:p-3.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-sm flex items-start gap-3"
                     >
                       <div className={`shrink-0 p-2 rounded-xl border ${card.bgColor}`}>
                         <Icon className="w-4 h-4" />

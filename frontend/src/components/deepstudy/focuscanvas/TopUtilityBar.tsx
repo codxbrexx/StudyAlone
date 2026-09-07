@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Flame, Trophy, Activity, BarChart2, ChevronDown, LogOut, Users, Clock, Edit3, Menu, X, Settings } from 'lucide-react';
+import { Flame, Trophy, Activity, BarChart2, ChevronDown, LogOut, Users, Clock, Edit3, Menu, X, Settings, Crown } from 'lucide-react';
 import { IconButton } from '../IconButton';
 import { toast } from 'sonner';
+import { useAuth } from '@/context/AuthContext';
+import { EmailVerificationModal } from '@/components/auth/EmailVerificationModal';
+import api from '@/services/api';
 import { useRoomStore } from '@/store/useRoomStore';
 import { useHistoryStore } from '@/store/useHistoryStore';
 import { useBadgeStore } from '@/store/useBadgeStore';
@@ -80,6 +84,17 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   const currentStreak = streakData.current;
   const longestStreak = streakData.longest;
 
+  const navigate = useNavigate();
+  const { refreshUser, logout } = useAuth();
+  const [showVerifyModal, setShowVerifyModal] = useState(false);
+
+  const handleLogout = () => {
+    logout();
+    setIsMobileMenuOpen(false);
+    toast.info('Logged out successfully');
+    navigate('/login');
+  };
+
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
   const [isRoomSettingsModalOpen, setIsRoomSettingsModalOpen] = useState(false);
   const [isRoomMenuOpen, setIsRoomMenuOpen] = useState(false);
@@ -95,14 +110,14 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
     .toUpperCase();
 
   return (
-    <header className="relative z-30 flex items-center justify-between px-3 sm:px-8 py-3 sm:py-6">
-      {/* official logo Deep Study */}
+    <header className="relative z-30 flex items-center justify-between px-3 sm:px-8 py-2.5 sm:py-3.5">
+      {/* official logo StudyAlone */}
       <div className="flex items-center gap-2 sm:gap-3 cursor-pointer select-none shrink-0">
         <div className="flex items-center font-bold tracking-tight text-xl text-white drop-shadow-md">
-          <img src={CLOUDINARY_ASSETS.iconLight} alt="Deep Study Icon" className="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow" />
+          <img src={CLOUDINARY_ASSETS.iconLight} alt="Study Alone Icon" className="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow" />
         </div>
         <div className="hidden sm:flex items-center font-bold tracking-tight text-xl text-white drop-shadow-md">
-          <span className="font-heading text-[1.2em] xs:text-[1.2em] sm:text-[1.5em] md:text-[1.8em] font-bold tracking-tight transition-colors notranslate text-white opacity-80">Deep Study</span>
+          <span className="font-heading text-[1.2em] xs:text-[1.2em] sm:text-[1.5em] md:text-[1.8em] font-bold tracking-tight transition-colors notranslate text-white opacity-80">Study Alone</span>
         </div>
       </div>
 
@@ -323,7 +338,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.96 }}
                 transition={{ duration: 0.15, ease: 'easeOut' }}
-                className="absolute right-0 top-12 z-50 w-72 max-w-[calc(100vw-1.5rem)] bg-[#0c0e14]/95 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl p-4 text-white font-sans select-none space-y-3"
+                className="absolute right-0 top-12 z-50 w-72 max-w-[calc(100vw-1.5rem)] max-h-[calc(100vh-4.5rem)] overflow-y-auto bg-[#0c0e14]/95 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl p-4 text-white font-sans select-none space-y-3"
               >
                 {/* 1. User Profile Section */}
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
@@ -346,9 +361,9 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                           setIsMobileMenuOpen(false);
                           setIsRoomSettingsModalOpen(true);
                         }}
-                        className="text-[10px] text-purple-300 hover:text-purple-200 flex items-center gap-1 cursor-pointer"
+                        className="text-[10px] text-white/60 hover:text-white/90 flex items-center gap-1 cursor-pointer transition-colors"
                       >
-                        <Edit3 className="w-2.5 h-2.5" />
+                        <Edit3 className="w-2.5 h-2.5 text-white/50" />
                         <span>Edit Profile / Room</span>
                       </button>
                     </div>
@@ -356,11 +371,29 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="p-1 rounded-lg text-white/50 hover:text-white hover:bg-white/10 cursor-pointer"
+                    className="p-1 rounded-lg text-white/50 hover:text-white hover:bg-white/10 cursor-pointer transition-colors"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
+
+                {/* Membership Plans */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    navigate('/plans');
+                  }}
+                  className="w-full py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-between transition-all cursor-pointer bg-white/5 hover:bg-white/10 text-white/90 border border-white/10 group"
+                >
+                  <div className="flex items-center gap-2">
+                    <Crown className="w-4 h-4 text-white/60 group-hover:text-white/80 transition-colors" />
+                    <span>Membership Plans</span>
+                  </div>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/15 font-medium">
+                    Upgrade
+                  </span>
+                </button>
 
                 {/* 2. Clock In / Out Full Button */}
                 <button
@@ -378,14 +411,14 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                       }
                     }
                   }}
-                  className={`w-full py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-between transition-all cursor-pointer border ${
+                  className={`w-full py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-between transition-all cursor-pointer border group ${
                     isClockedIn
-                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30'
+                      ? 'bg-white/10 text-white border-white/20 hover:bg-white/15'
                       : 'bg-white/5 hover:bg-white/10 text-white/80 hover:text-white border-white/10'
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <Clock className="w-3.5 h-3.5 text-emerald-400" />
+                    <Clock className="w-3.5 h-3.5 text-white/60 group-hover:text-white/80 transition-colors" />
                     <span>{isClockedIn ? 'Clocked In' : 'Clock In'}</span>
                   </div>
                   <span className="text-[10px] font-mono opacity-60">
@@ -399,10 +432,10 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                     setIsMobileMenuOpen(false);
                     setIsStreakPopoverOpen(true);
                   }}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors"
+                  className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:bg-white/10 transition-colors group"
                 >
                   <div className="flex items-center gap-2">
-                    <Flame className="w-4 h-4 text-amber-400 fill-amber-400" />
+                    <Flame className="w-4 h-4 text-white/60 group-hover:text-white/80 transition-colors" />
                     <div className="text-left">
                       <p className="text-xs font-bold text-white leading-tight">
                         {currentStreak} {currentStreak === 1 ? 'Day Streak' : 'Days Streak'}
@@ -410,7 +443,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                       <p className="text-[10px] text-white/50 leading-tight">Best: {longestStreak} days</p>
                     </div>
                   </div>
-                  <Trophy className="w-3.5 h-3.5 text-amber-400/70" />
+                  <Trophy className="w-3.5 h-3.5 text-white/40 group-hover:text-white/60 transition-colors" />
                 </div>
 
                 {/* 4. Utilities Menu List */}
@@ -421,9 +454,9 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                       setIsMobileMenuOpen(false);
                       setIsActivitiesModalOpen(true);
                     }}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left"
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left group"
                   >
-                    <Activity className="w-4 h-4 text-purple-400" />
+                    <Activity className="w-4 h-4 text-white/60 group-hover:text-white/80 transition-colors" />
                     <span>Activities & Stats</span>
                   </button>
 
@@ -433,9 +466,9 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                       setIsMobileMenuOpen(false);
                       setIsLeaderboardOpen(true);
                     }}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left"
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left group"
                   >
-                    <BarChart2 className="w-4 h-4 text-amber-400" />
+                    <BarChart2 className="w-4 h-4 text-white/60 group-hover:text-white/80 transition-colors" />
                     <span>Leaderboards & XP</span>
                   </button>
 
@@ -445,9 +478,9 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                       setIsMobileMenuOpen(false);
                       setIsFocusRoomsModalOpen(true);
                     }}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left"
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left group"
                   >
-                    <Users className="w-4 h-4 text-blue-400" />
+                    <Users className="w-4 h-4 text-white/60 group-hover:text-white/80 transition-colors" />
                     <span>Focus Together Rooms</span>
                   </button>
 
@@ -457,10 +490,20 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                       setIsMobileMenuOpen(false);
                       if (onOpenSettings) onOpenSettings();
                     }}
-                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left"
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left group"
                   >
-                    <Settings className="w-4 h-4 text-white/60" />
+                    <Settings className="w-4 h-4 text-white/60 group-hover:text-white/80 transition-colors" />
                     <span>Preferences & Settings</span>
+                  </button>
+
+                  {/* Account Logout */}
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left group"
+                  >
+                    <LogOut className="w-4 h-4 text-white/60 group-hover:text-white/80 transition-colors" />
+                    <span>Log Out</span>
                   </button>
                 </div>
 
@@ -478,9 +521,9 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                         setIsMobileMenuOpen(false);
                         toast.success('Left focus room');
                       }}
-                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer text-left mt-1"
+                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left mt-1 group"
                     >
-                      <LogOut className="w-3.5 h-3.5" />
+                      <LogOut className="w-3.5 h-3.5 text-white/60 group-hover:text-white/80 transition-colors" />
                       <span>Leave Focus Room</span>
                     </button>
                   </div>
@@ -497,6 +540,20 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
           roomName={activeRoom?.name || userName}
         />
       </div>
+
+      <EmailVerificationModal
+        isOpen={showVerifyModal}
+        onClose={() => setShowVerifyModal(false)}
+        onVerified={async () => {
+          try {
+            await api.post('/subscription/upgrade', { plan: 'plus' });
+            await refreshUser();
+            toast.success('🎉 Email verified & 1-Year Plus activated!');
+          } catch {
+            toast.info('Email verified!');
+          }
+        }}
+      />
     </header>
   );
 };

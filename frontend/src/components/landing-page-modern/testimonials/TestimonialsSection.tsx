@@ -13,7 +13,7 @@ const testimonials: TestimonialProps[] = [
     role: 'Computer Science Student',
     company: 'Stanford University',
     quote:
-      'DeepStudy helped me ace my exams. The Pomodoro timer + analytics made studying incredibly efficient.',
+      'StudyAlone helped me ace my exams. The Pomodoro timer + analytics made studying incredibly efficient.',
     rating: 5,
   },
   {
@@ -43,7 +43,7 @@ const testimonials: TestimonialProps[] = [
     role: 'Product Manager',
     company: 'Tech Startup',
     quote:
-      'My productivity increased by 40% using DeepStudy. It\'s like having a personal coaching system.',
+      'My productivity increased by 40% using StudyAlone. It\'s like having a personal coaching system.',
     rating: 5,
   },
   {
@@ -109,7 +109,7 @@ export const TestimonialsSection = () => {
           Loved by Professionals
         </h2>
         <p className="text-slate-300 text-lg md:text-xl max-w-2xl">
-          Discover how DeepStudy is transforming the way people work and
+          Discover how StudyAlone is transforming the way people work and
           achieve their goals.
         </p>
       </motion.div>

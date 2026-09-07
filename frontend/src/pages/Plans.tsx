@@ -1,23 +1,31 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Check, Sparkles, Zap, ShieldCheck, ArrowRight, X, ArrowLeft, Star, Infinity as InfinityIcon } from 'lucide-react';
+import { Check, Sparkles, Zap, ShieldCheck, ArrowRight, X, ArrowLeft, Star } from 'lucide-react';
 import { toast } from 'sonner';
 import { CLOUDINARY_ASSETS } from '../constants/cloudinaryAssets';
 import { useAuth } from '@/context/AuthContext';
+import { EmailVerificationModal } from '@/components/auth/EmailVerificationModal';
+import { RazorpayCheckout } from '@/components/billing/RazorpayCheckout';
 import api from '@/services/api';
 
 export function Plans() {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('yearly');
   const [isUpgrading, setIsUpgrading] = useState(false);
+  const [showVerifyModal, setShowVerifyModal] = useState(false);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [paymentPlan, setPaymentPlan] = useState<'plus' | 'pro' | 'lifetime'>('pro');
+  const [pendingAction, setPendingAction] = useState<'claim_plus' | 'pay_pro' | 'pay_lifetime' | null>(null);
+
   const navigate = useNavigate();
   const { user, isAuthenticated, refreshUser } = useAuth();
 
   const currentPlan = user?.subscription?.plan || 'free';
+  const isEmailVerified = Boolean(user?.emailVerified);
 
   const handleSelectPlan = async (planKey: 'free' | 'plus' | 'pro' | 'lifetime', planName: string) => {
     if (!isAuthenticated) {
-      toast.success(`Selected ${planName} Plan!`, {
-        description: 'Please sign in or create an account to activate your subscription.',
+      toast.success(`Selected ${planName}!`, {
+        description: 'Please sign in or create an account to proceed.',
       });
       navigate('/register');
       return;
@@ -28,17 +36,83 @@ export function Plans() {
       return;
     }
 
-    try {
-      setIsUpgrading(true);
-      const res = await api.post('/subscription/upgrade', { plan: planKey });
-      await refreshUser();
-      toast.success(res.data.message || `Subscribed to ${planName}!`, {
-        description: 'Your account entitlements and limits have been updated immediately.',
-      });
-    } catch (err: any) {
-      toast.error(err.response?.data?.message || 'Failed to update subscription');
-    } finally {
-      setIsUpgrading(false);
+    // Downgrade to Free
+    if (planKey === 'free') {
+      try {
+        setIsUpgrading(true);
+        const res = await api.post('/subscription/upgrade', { plan: 'free' });
+        await refreshUser();
+        toast.success(res.data.message || 'Switched to Free plan.');
+      } catch (err: any) {
+        toast.error(err.response?.data?.message || 'Failed to update plan');
+      } finally {
+        setIsUpgrading(false);
+      }
+      return;
+    }
+
+    // Claim 1-Year Free Plus Early Bird
+    if (planKey === 'plus') {
+      if (!isEmailVerified) {
+        setPendingAction('claim_plus');
+        setShowVerifyModal(true);
+        return;
+      }
+
+      try {
+        setIsUpgrading(true);
+        const res = await api.post('/subscription/upgrade', { plan: 'plus' });
+        await refreshUser();
+        toast.success(res.data.message || '🎉 1 Year of Plus activated for free!');
+      } catch (err: any) {
+        const msg = err.response?.data?.message || 'Failed to claim Plus';
+        if (msg.toLowerCase().includes('verify your email')) {
+          setPendingAction('claim_plus');
+          setShowVerifyModal(true);
+        } else {
+          toast.error(msg);
+        }
+      } finally {
+        setIsUpgrading(false);
+      }
+      return;
+    }
+
+    // Paid Plans (Pro or Lifetime) -> Require verified email first, then open Razorpay
+    if (planKey === 'pro' || planKey === 'lifetime') {
+      if (!isEmailVerified) {
+        setPendingAction(planKey === 'pro' ? 'pay_pro' : 'pay_lifetime');
+        setShowVerifyModal(true);
+        return;
+      }
+
+      // Email is verified -> open Razorpay payment checkout
+      setPaymentPlan(planKey);
+      setShowPaymentModal(true);
+    }
+  };
+
+  const handleVerificationSuccess = async () => {
+    if (pendingAction === 'claim_plus') {
+      try {
+        setIsUpgrading(true);
+        const res = await api.post('/subscription/upgrade', { plan: 'plus' });
+        await refreshUser();
+        toast.success(res.data.message || '🎉 Email verified & 1 Year of Plus activated!');
+      } catch {
+        toast.info('Email verified! Click Claim to activate your Plus membership.');
+      } finally {
+        setIsUpgrading(false);
+        setPendingAction(null);
+      }
+    } else if (pendingAction === 'pay_pro') {
+      setPendingAction(null);
+      setPaymentPlan('pro');
+      setShowPaymentModal(true);
+    } else if (pendingAction === 'pay_lifetime') {
+      setPendingAction(null);
+      setPaymentPlan('lifetime');
+      setShowPaymentModal(true);
     }
   };
 
@@ -49,12 +123,12 @@ export function Plans() {
         <Link to="/" className="flex items-center gap-3 group">
           <img
             src={CLOUDINARY_ASSETS.iconDark}
-            alt="DeepStudy Logo"
+            alt="StudyAlone Logo"
             className="h-8 w-8 object-contain transition-transform group-hover:scale-105 duration-300"
           />
           <div className="flex items-center gap-2">
             <span className="font-serif text-2xl font-bold tracking-tight text-[#191918]">
-              DeepStudy
+              StudyAlone
             </span>
             <span className="bg-[#191918] text-amber-400 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full tracking-wider">
               PLUS
@@ -112,7 +186,7 @@ export function Plans() {
         {/* Hero Banner */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFECE6] border border-[#E0DDD5] text-[#191918] text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
-            <span>DeepStudy Membership Plans</span>
+            <span>StudyAlone Membership Plans</span>
           </div>
 
           <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#191918]">
@@ -148,6 +222,29 @@ export function Plans() {
               </span>
             </button>
           </div>
+
+          {/* 1-Year Free Promotional Banner */}
+          <div className="mt-8 max-w-2xl mx-auto bg-gradient-to-r from-amber-500/10 via-emerald-500/15 to-amber-500/10 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex items-center gap-4 text-left shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-700 flex items-center justify-center text-2xl shrink-0">
+              🎉
+            </div>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-xs font-bold uppercase tracking-wider text-emerald-900">
+                  Early Bird Special
+                </span>
+                <span className="bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
+                  100% Free Plus for 1 Year
+                </span>
+                <span className="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase">
+                  Valid Till Dec 25, 2026 Only
+                </span>
+              </div>
+              <p className="text-xs text-[#55534E] mt-1.5 leading-relaxed">
+                StudyAlone Plus is <strong>100% free for 1 full year</strong> when you register or claim! Offer is strictly valid for accounts registered on or before <strong>December 25, 2026</strong>. Zero credit card required!
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Pricing Cards Grid */}
@@ -165,7 +262,7 @@ export function Plans() {
                   </span>
                 )}
               </div>
-              <h2 className="font-serif text-2xl font-bold text-[#191918]">DeepStudy Free</h2>
+              <h2 className="font-serif text-2xl font-bold text-[#191918]">StudyAlone Free</h2>
               <p className="text-xs text-[#666560] mt-1 min-h-[36px]">
                 Essential focus timers & public study rooms for everyday productivity.
               </p>
@@ -225,7 +322,7 @@ export function Plans() {
             </div>
 
             <button
-              onClick={() => handleSelectPlan('free', 'DeepStudy Free')}
+              onClick={() => handleSelectPlan('free', 'StudyAlone Free')}
               disabled={currentPlan === 'free' || isUpgrading}
               className={`w-full mt-8 py-3 px-4 rounded-xl border text-xs font-medium transition-colors ${
                 currentPlan === 'free'
@@ -237,7 +334,7 @@ export function Plans() {
             </button>
           </div>
 
-          {/* Card 2: DeepStudy Plus (Light Yellow Theme) */}
+          {/* Card 2: StudyAlone Plus (Light Yellow Theme) */}
           <div className={`bg-[#FFFDF5] border-2 rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_8px_28px_rgba(251,191,36,0.15)] hover:shadow-[0_16px_40px_rgba(251,191,36,0.25)] transition-all duration-300 hover:-translate-y-1 relative ${currentPlan === 'plus' ? 'border-amber-500 ring-2 ring-amber-500' : 'border-amber-300'}`}>
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-amber-400 text-amber-950 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">
               <Sparkles className="w-3 h-3 fill-current" />
@@ -247,7 +344,7 @@ export function Plans() {
             <div>
               <div className="flex items-center justify-between mb-2">
                 <div className="text-amber-800 text-xs font-semibold uppercase tracking-wider flex items-center gap-1">
-                  <span>DeepStudy Plus</span>
+                  <span>StudyAlone Plus</span>
                   <span className="bg-amber-200/80 text-amber-900 text-[10px] px-1.5 py-0.5 rounded-full font-bold">PLUS</span>
                 </div>
                 {currentPlan === 'plus' && (
@@ -261,12 +358,20 @@ export function Plans() {
                 Unlimited tasks, custom study scenes & ad-free immersion.
               </p>
 
-              <div className="my-6 flex items-baseline">
-                <span className="text-4xl font-serif font-normal text-amber-950">
-                  ${billingCycle === 'yearly' ? '9.99' : '1.99'}
-                </span>
-                <span className="text-xs text-amber-900/60 ml-1.5">
-                  / {billingCycle === 'yearly' ? 'year' : 'month'}
+              <div className="my-6">
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="text-2xl font-serif text-amber-900/40 line-through">
+                    ${billingCycle === 'yearly' ? '9.99' : '1.99'}
+                  </span>
+                  <span className="text-4xl font-serif font-black text-amber-950">
+                    $0
+                  </span>
+                  <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full">
+                    FREE FOR 1 YEAR
+                  </span>
+                </div>
+                <span className="text-xs text-amber-900/70 block mt-1.5 font-medium">
+                  Full Plus access for 1 full year from registration • No card required
                 </span>
               </div>
 
@@ -300,7 +405,7 @@ export function Plans() {
             </div>
 
             <button
-              onClick={() => handleSelectPlan('plus', 'DeepStudy Plus')}
+              onClick={() => handleSelectPlan('plus', 'StudyAlone Plus (1 Year Free)')}
               disabled={currentPlan === 'plus' || isUpgrading}
               className={`w-full mt-8 py-3.5 px-4 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-sm ${
                 currentPlan === 'plus'
@@ -308,12 +413,12 @@ export function Plans() {
                   : 'bg-amber-400 hover:bg-amber-300 text-amber-950 cursor-pointer'
               }`}
             >
-              <span>{currentPlan === 'plus' ? 'Current Plan' : 'Get DeepStudy Plus'}</span>
+              <span>{currentPlan === 'plus' ? 'Plus Active (Free Access)' : 'Claim Free 1-Year Plus'}</span>
               {currentPlan !== 'plus' && <ArrowRight className="w-4 h-4" />}
             </button>
           </div>
 
-          {/* Card 3: DeepStudy Pro AI (Orange Theme) */}
+          {/* Card 3: StudyAlone Pro AI (Orange Theme) */}
           <div className={`bg-[#191918] text-white rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_16px_40px_rgba(249,115,22,0.15)] relative hover:-translate-y-1.5 transition-all duration-300 border ${currentPlan === 'pro' ? 'border-orange-400 ring-2 ring-orange-400' : 'border-orange-500/30'}`}>
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-orange-500 text-white text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">
               <Zap className="w-3 h-3 fill-current" />
@@ -323,7 +428,7 @@ export function Plans() {
             <div>
               <div className="flex items-center justify-between mb-2">
                 <div className="text-orange-400 text-xs font-semibold uppercase tracking-wider flex items-center gap-1">
-                  <span>DeepStudy Pro</span>
+                  <span>StudyAlone Pro</span>
                   <Star className="w-3.5 h-3.5 text-orange-400 fill-orange-400" />
                 </div>
                 {currentPlan === 'pro' && (
@@ -337,12 +442,17 @@ export function Plans() {
                 Advanced AI schedule optimization, exam generator & private focus rooms.
               </p>
 
-              <div className="my-6 flex items-baseline">
-                <span className="text-4xl font-serif font-normal text-white">
-                  ${billingCycle === 'yearly' ? '19.99' : '3.99'}
-                </span>
-                <span className="text-xs text-[#A1A09A] ml-1.5">
-                  / {billingCycle === 'yearly' ? 'year' : 'month'}
+              <div className="my-6">
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="text-4xl font-serif font-black text-white">
+                    ${billingCycle === 'yearly' ? '19.99' : '3.99'}
+                  </span>
+                  <span className="text-xs text-[#A1A09A]">
+                    /{billingCycle === 'yearly' ? 'year' : 'month'}
+                  </span>
+                </div>
+                <span className="text-xs text-[#A1A09A] block mt-1.5 font-medium">
+                  Supercharge your productivity with advanced AI features &amp; unlimited private rooms
                 </span>
               </div>
 
@@ -351,17 +461,32 @@ export function Plans() {
                   <Check className="w-4 h-4 text-orange-400 shrink-0" />
                   <span>Everything in Plus included</span>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-orange-400 shrink-0" />
-                  <span>Advanced AI Study Analytics & Trends</span>
+                <li className="flex items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-orange-400 shrink-0" />
+                    <span>Advanced AI Study Analytics & Trends</span>
+                  </div>
+                  <span className="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
+                    Building Next
+                  </span>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-orange-400 shrink-0" />
-                  <span>AI-Driven Schedule Optimization</span>
+                <li className="flex items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-orange-400 shrink-0" />
+                    <span>AI-Driven Schedule Optimization</span>
+                  </div>
+                  <span className="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
+                    Building Next
+                  </span>
                 </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-orange-400 shrink-0" />
-                  <span>AI Task Breakdown & Exam Insights</span>
+                <li className="flex items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-orange-400 shrink-0" />
+                    <span>AI Task Breakdown & Exam Insights</span>
+                  </div>
+                  <span className="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
+                    Building Next
+                  </span>
                 </li>
                 <li className="flex items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2">
@@ -373,54 +498,25 @@ export function Plans() {
                   </Link>
                 </li>
               </ul>
+
+              <div className="mt-4 pt-3 border-t border-[#262624] text-[11px] text-[#A1A09A]/80 italic">
+                * Note: AI Analysis & Schedule features are actively being built for our next release. All other Plus & Pro room/timer features are 100% live now.
+              </div>
             </div>
 
             <button
-              onClick={() => handleSelectPlan('pro', 'DeepStudy Pro')}
+              onClick={() => handleSelectPlan('pro', 'StudyAlone Pro AI')}
               disabled={currentPlan === 'pro' || isUpgrading}
               className={`w-full mt-8 py-3.5 px-4 rounded-xl font-semibold text-xs transition-all flex items-center justify-center gap-2 shadow-sm ${
                 currentPlan === 'pro'
-                  ? 'bg-neutral-800 text-neutral-400 cursor-default'
+                  ? 'bg-neutral-800 text-emerald-400 cursor-default'
                   : 'bg-orange-500 hover:bg-orange-400 text-white cursor-pointer'
               }`}
             >
-              <span>{currentPlan === 'pro' ? 'Current Plan' : 'Get Pro AI'}</span>
+              <span>{currentPlan === 'pro' ? 'Pro AI Active' : 'Upgrade to Pro AI'}</span>
               {currentPlan !== 'pro' && <ArrowRight className="w-4 h-4" />}
             </button>
           </div>
-        </div>
-
-        {/* Lifetime Banner (Royal Blue Theme) */}
-        <div className={`w-full max-w-4xl mx-auto bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] rounded-[24px] p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 border shadow-xl relative overflow-hidden mb-12 ${currentPlan === 'lifetime' ? 'border-blue-400 ring-2 ring-blue-400' : 'border-blue-500/30'}`}>
-          <div className="flex items-center gap-4 z-10">
-            <div className="w-12 h-12 rounded-2xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-400 shrink-0">
-              <InfinityIcon className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-blue-400 uppercase tracking-wider mb-1">
-                <span>Limited Time Founder Pass</span>
-              </div>
-              <h4 className="font-serif text-xl sm:text-2xl font-bold">
-                Lifetime Access for just <span className="text-blue-400">$19.99</span>
-              </h4>
-              <p className="text-xs text-blue-200/70 mt-1">
-                Pay once, access all current & future DeepStudy Plus & Pro features forever.
-              </p>
-            </div>
-          </div>
-
-          <button
-            onClick={() => handleSelectPlan('lifetime', 'Founder Lifetime Special Pass')}
-            disabled={currentPlan === 'lifetime' || isUpgrading}
-            className={`font-bold px-6 py-3 rounded-xl text-xs transition-all shadow-md shrink-0 flex items-center gap-2 z-10 ${
-              currentPlan === 'lifetime'
-                ? 'bg-blue-900/50 text-blue-300 border border-blue-400/40 cursor-default'
-                : 'bg-blue-600 hover:bg-blue-500 text-white shadow-blue-950/60 cursor-pointer'
-            }`}
-          >
-            <span>{currentPlan === 'lifetime' ? 'Lifetime Pass Active' : 'Claim Lifetime Pass'}</span>
-            {currentPlan !== 'lifetime' && <ArrowRight className="w-4 h-4" />}
-          </button>
         </div>
 
         {/* Guarantee Section */}
@@ -432,7 +528,7 @@ export function Plans() {
 
       {/* Footer */}
       <footer className="w-full px-6 sm:px-12 py-6 text-center text-[11px] text-[#9C9A92] border-t border-[#E6E4DF] bg-white">
-        By selecting a plan, you agree to DeepStudy’s{' '}
+        By selecting a plan, you agree to StudyAlone’s{' '}
         <Link to="/terms-of-service" className="underline hover:text-[#191918] transition-colors">
           Terms of Service
         </Link>{' '}
@@ -442,6 +538,37 @@ export function Plans() {
         </Link>
         .
       </footer>
+
+      {/* Email Verification Modal */}
+      <EmailVerificationModal
+        isOpen={showVerifyModal}
+        onClose={() => {
+          setShowVerifyModal(false);
+          setPendingAction(null);
+        }}
+        onVerified={handleVerificationSuccess}
+        customTitle={
+          pendingAction === 'claim_plus'
+            ? 'Verify to Claim 1-Year Plus'
+            : 'Verify Email to Proceed'
+        }
+        customSubtitle={
+          pendingAction === 'claim_plus'
+            ? undefined
+            : 'Please verify your email address before continuing with payment.'
+        }
+      />
+
+      {/* Razorpay Payment Checkout Modal */}
+      <RazorpayCheckout
+        isOpen={showPaymentModal}
+        onClose={() => setShowPaymentModal(false)}
+        defaultPlan={paymentPlan}
+        onSuccess={() => {
+          setShowPaymentModal(false);
+          refreshUser();
+        }}
+      />
     </div>
   );
 }

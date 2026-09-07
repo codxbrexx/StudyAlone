@@ -1,4 +1,4 @@
-# DeepStudy — Final QA Audit (Senior Developer Review)
+# StudyAlone — Final QA Audit (Senior Developer Review)
 > Audit Date: 2026-08-31 | 60 Issues Found
 
 ## 🔴 CRITICAL (10)
@@ -16,15 +16,15 @@ File: frontend/src/context/AuthContext.tsx
 Fix: Completely removed client-side role escalation for adminali@gmail.com; user role is strictly server-validated.
 
 **[C-04] [RESOLVED] Gift coins are local hardcoded state — no backend deduction**
-File: frontend/src/components/deepstudy/SendGiftModal.tsx
+File: frontend/src/components/StudyAlone/SendGiftModal.tsx
 Fix: Integrated AuthContext to fetch user.points, deduct points via backend API payload on gift send, and added toast feedback.
 
 **[C-05] [RESOLVED] Friends feature is entirely UI-only — no backend**
-File: frontend/src/components/deepstudy/FriendsModal.tsx
+File: frontend/src/components/StudyAlone/FriendsModal.tsx
 Fix: Connected to GET /api/leaderboard?scope=friends and POST /api/leaderboard/friend/:userId. Supports fetching real friends, adding via user ID/code, and removing friends.
 
 **[C-06] [RESOLVED] ActivitiesSummaryModal — all analytics are hardcoded**
-File: frontend/src/components/deepstudy/ActivitiesSummaryModal.tsx
+File: frontend/src/components/StudyAlone/ActivitiesSummaryModal.tsx
 Fix: Connected to useHistoryStore (sessions, clock entries) and useTaskStore (completed tasks), and computeStreak for dynamic analytics calculation.
 
 **[C-07] [RESOLVED] Clock In/Out never persists to backend**
@@ -32,11 +32,11 @@ File: FocusCanvas.tsx + ActivitiesSummaryModal.tsx + useHistoryStore.ts
 Fix: Wired clockIn and clockOut actions to backend endpoints /api/clock/start and /api/clock/stop with real-time persistent state.
 
 **[C-08] [RESOLVED] UserProfileModal shows hardcoded fallback as real data**
-File: frontend/src/components/deepstudy/UserProfileModal.tsx
+File: frontend/src/components/StudyAlone/UserProfileModal.tsx
 Fix: Replaced misleading fallback values with null/empty states and honest error messaging when profiles fail to load.
 
 **[C-09] [RESOLVED] PlusModal upgrade buttons do nothing**
-File: frontend/src/components/deepstudy/PlusModal.tsx
+File: frontend/src/components/StudyAlone/PlusModal.tsx
 Fix: Added handleSubscribe CTA logic for Plus and Pro tiers with loading feedback and contact/checkout instructions.
 
 **[C-10] [RESOLVED] Session type enum mismatch — all sessions fail backend validation**

@@ -1,4 +1,4 @@
-name: DeepStudy Continuous Integration
+name: StudyAlone Continuous Integration
 
 on:
   push:

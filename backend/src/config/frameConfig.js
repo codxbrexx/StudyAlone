@@ -7,7 +7,7 @@ const ALL_FRAMES = [
   {
     id: "default",
     name: "Standard Ring",
-    description: "The classic minimalist DeepStudy avatar ring.",
+    description: "The classic minimalist StudyAlone avatar ring.",
     requirementType: "default",
     requirementValue: null,
     previewClass: "border-white/20",

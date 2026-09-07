@@ -5,9 +5,11 @@ const sendEmail = require("../utils/sendEmail");
 const { OAuth2Client } = require("google-auth-library");
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 const bcrypt = require("bcryptjs");
+const crypto = require("crypto");
 
-const OTP_EXPIRY_MS = 10 * 60 * 1000;
-const OTP_ATTEMPT_WINDOW_MS = 60 * 60 * 1000;
+const OTP_EXPIRY_MS = 10 * 60 * 1000;        // 10 minutes
+const OTP_ATTEMPT_WINDOW_MS = 60 * 60 * 1000; // 1 hour window for attempt count
+const OTP_RESEND_COOLDOWN_MS = 60 * 1000;     // 60 seconds cooldown between sends
 const MAX_OTP_ATTEMPTS = 3;
 
 // @desc    Auth user/set token
@@ -66,7 +68,7 @@ const loginGuest = asyncHandler(async (req, res) => {
   if (!user) {
     const guestId = require("crypto").randomBytes(4).toString("hex");
     const name = `Guest ${guestId}`;
-    const email = `guest_${guestId}_${Date.now()}@temp.deepstudy`;
+    const email = `guest_${guestId}_${Date.now()}@temp.StudyAlone`;
     const password = require("crypto").randomBytes(10).toString("hex");
 
     user = await User.create({
@@ -125,6 +127,10 @@ const googleLogin = asyncHandler(async (req, res) => {
       if (!user.picture) {
         user.picture = picture;
       }
+      // Google-verified accounts are always email-verified
+      if (!user.emailVerified) {
+        user.emailVerified = true;
+      }
       await user.save();
     } else {
       // User does not exist, create a new one
@@ -135,6 +141,7 @@ const googleLogin = asyncHandler(async (req, res) => {
         password: randomPassword,
         googleId: googleId,
         picture: picture,
+        emailVerified: true, // Google already verified the email
         currentStreak: 1,
         longestStreak: 1,
         lastFocusDate: new Date(),
@@ -149,6 +156,8 @@ const googleLogin = asyncHandler(async (req, res) => {
       email: user.email,
       picture: user.picture,
       isGuest: user.isGuest,
+      emailVerified: user.emailVerified,
+      subscription: user.subscription,
       token: authToken,
     });
   } catch (error) {
@@ -180,21 +189,33 @@ const registerUser = asyncHandler(async (req, res) => {
     throw new Error("User already exists");
   }
 
+  const now = new Date();
   const user = await User.create({
     name,
     email,
     password,
     currentStreak: 1,
     longestStreak: 1,
-    lastFocusDate: new Date(),
+    lastFocusDate: now,
+    emailVerified: false,
+    subscription: {
+      plan: "free",
+      status: "active",
+    },
   });
 
   if (user) {
+    // Send verification OTP asynchronously (don't block registration)
+    _sendVerificationEmailAsync(user).catch((err) =>
+      console.error("Failed to send verification email:", err.message)
+    );
     const authToken = generateToken(res, user._id, req);
     res.status(201).json({
       _id: user._id,
       name: user.name,
       email: user.email,
+      emailVerified: user.emailVerified,
+      subscription: user.subscription,
       token: authToken,
     });
   } else {
@@ -227,22 +248,34 @@ const logoutUser = asyncHandler(async (req, res) => {
 // @route   GET /api/auth/profile
 // @access  Private
 const getUserProfile = asyncHandler(async (req, res) => {
-  const user = {
-    _id: req.user._id,
-    name: req.user.name,
-    email: req.user.email,
-    picture: req.user.picture,
-    bio: req.user.bio || "",
-    country: req.user.country || req.user.countryFlag || "Select your country...",
-    role: req.user.role,
-    settings: req.user.settings,
-    points: req.user.points,
-    badges: req.user.badges,
-    currentStreak: Math.max(1, req.user.currentStreak || 1),
-    longestStreak: Math.max(1, req.user.longestStreak || 1),
-  };
+  // Re-fetch to get fresh data including emailVerified & subscription
+  const user = await User.findById(req.user._id).select(
+    "+emailVerified"
+  );
+  if (!user) {
+    res.status(404);
+    throw new Error("User not found");
+  }
 
-  res.status(200).json(user);
+  res.status(200).json({
+    _id: user._id,
+    name: user.name,
+    email: user.email,
+    picture: user.picture,
+    bio: user.bio || "",
+    country: user.country || user.countryFlag || "Select your country...",
+    role: user.role,
+    settings: user.settings,
+    points: user.points,
+    badges: user.badges,
+    currentStreak: Math.max(1, user.currentStreak || 1),
+    longestStreak: Math.max(1, user.longestStreak || 1),
+    emailVerified: user.emailVerified || false,
+    subscription: user.subscription || { plan: "free", status: "active" },
+    isGuest: user.isGuest || false,
+    xp: user.xp,
+    equippedFrame: user.equippedFrame,
+  });
 });
 
 // @desc    Update user profile
@@ -394,11 +427,11 @@ const sendEmailOTP = asyncHandler(async (req, res) => {
   // Send OTP Email using sendEmail utility
   await sendEmail({
     to: newEmail,
-    subject: "DeepStudy - Email Verification OTP",
-    text: `Hello ${user.name},\n\nYour 6-digit verification code to update your DeepStudy email is: ${otp}\n\nThis code will expire in 10 minutes. If you did not request this change, please secure your account immediately.`,
+    subject: "StudyAlone - Email Verification OTP",
+    text: `Hello ${user.name},\n\nYour 6-digit verification code to update your StudyAlone email is: ${otp}\n\nThis code will expire in 10 minutes. If you did not request this change, please secure your account immediately.`,
     html: `
       <div style="font-family: Arial, sans-serif; padding: 20px; color: #333; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; rounded-lg: 12px;">
-        <h2 style="color: #6366f1; margin-bottom: 8px;">DeepStudy Email Verification</h2>
+        <h2 style="color: #6366f1; margin-bottom: 8px;">StudyAlone Email Verification</h2>
         <p>Hello <strong>${user.name}</strong>,</p>
         <p>You requested to update your email address. Use the 6-digit verification code below to verify this change:</p>
         <div style="background-color: #f1f5f9; padding: 16px; border-radius: 8px; text-align: center; font-size: 28px; font-weight: bold; letter-spacing: 4px; color: #1e293b; margin: 20px 0;">
@@ -492,6 +525,199 @@ const verifyEmailOTP = asyncHandler(async (req, res) => {
   });
 });
 
+// ─────────────────────────────────────────────────────────────────────
+// INTERNAL HELPER — send OTP email without blocking registration
+// ─────────────────────────────────────────────────────────────────────
+async function _sendVerificationEmailAsync(user) {
+  const rawOtp = crypto.randomInt(100000, 999999).toString();
+  const otpHash = await bcrypt.hash(rawOtp, 10);
+  const now = new Date();
+
+  await User.findByIdAndUpdate(user._id, {
+    $set: {
+      emailOTP: otpHash,
+      emailOTPExpires: new Date(now.getTime() + OTP_EXPIRY_MS),
+      emailOTPAttempts: 0,
+      emailOTPAttemptWindowStartedAt: now,
+      emailOTPResendCooldown: new Date(now.getTime() + OTP_RESEND_COOLDOWN_MS),
+      newEmail: null,
+    },
+  });
+
+  await sendEmail({
+    to: user.email,
+    subject: "StudyAlone — Verify Your Email Address",
+    text: `Hello ${user.name},\n\nYour 6-digit email verification code is: ${rawOtp}\n\nThis code expires in 10 minutes.`,
+    html: _buildOtpHtml(user.name, rawOtp, "Verify Your Email", "Use this code to verify your StudyAlone account."),
+  });
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// HTML email builder
+// ─────────────────────────────────────────────────────────────────────
+function _buildOtpHtml(name, otp, title, subtitle) {
+  return `
+  <!DOCTYPE html>
+  <html>
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+  <body style="margin:0;padding:0;background:#0b0b0d;font-family:'Segoe UI',Arial,sans-serif;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#0b0b0d;padding:40px 20px">
+      <tr><td align="center">
+        <table width="560" cellpadding="0" cellspacing="0" style="background:#16161a;border-radius:16px;border:1px solid #2a2a35;overflow:hidden;">
+          <!-- Header -->
+          <tr><td style="background:linear-gradient(135deg,#6366f1,#8b5cf6);padding:32px 40px;text-align:center">
+            <h1 style="margin:0;color:#fff;font-size:24px;font-weight:700;letter-spacing:-0.5px">📚 StudyAlone</h1>
+          </td></tr>
+          <!-- Body -->
+          <tr><td style="padding:40px;">
+            <h2 style="margin:0 0 8px;color:#e2e8f0;font-size:20px">${title}</h2>
+            <p style="color:#94a3b8;font-size:14px;margin:0 0 28px">Hello <strong style="color:#c4b5fd">${name}</strong>, ${subtitle}</p>
+            <!-- OTP Box -->
+            <div style="background:#0b0b0d;border:2px solid #6366f1;border-radius:12px;padding:28px;text-align:center;margin:0 0 28px">
+              <p style="margin:0 0 8px;font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:2px">Your Verification Code</p>
+              <p style="margin:0;font-size:42px;font-weight:800;letter-spacing:8px;color:#a78bfa;font-family:monospace">${otp}</p>
+              <p style="margin:12px 0 0;font-size:12px;color:#64748b">⏱ Expires in 10 minutes</p>
+            </div>
+            <p style="color:#475569;font-size:12px;margin:0">If you didn't request this, you can safely ignore this email. Your account remains secure.</p>
+          </td></tr>
+          <!-- Footer -->
+          <tr><td style="background:#0b0b0d;padding:20px 40px;border-top:1px solid #1e1e2a;text-align:center">
+            <p style="margin:0;font-size:11px;color:#334155">© ${new Date().getFullYear()} StudyAlone. All rights reserved.</p>
+          </td></tr>
+        </table>
+      </td></tr>
+    </table>
+  </body>
+  </html>`;
+}
+
+// @desc    Send OTP to current user's email for verification
+// @route   POST /api/auth/otp/send-verification
+// @access  Private
+const sendVerificationOTP = asyncHandler(async (req, res) => {
+  const user = await User.findById(req.user._id).select(
+    "+emailOTP +emailOTPExpires +emailOTPAttempts +emailOTPAttemptWindowStartedAt +emailOTPResendCooldown"
+  );
+
+  if (!user) {
+    res.status(404);
+    throw new Error("User not found");
+  }
+
+  if (user.emailVerified) {
+    return res.status(200).json({ message: "Email already verified.", alreadyVerified: true });
+  }
+
+  // Enforce 60-second resend cooldown
+  if (user.emailOTPResendCooldown && new Date() < user.emailOTPResendCooldown) {
+    const secondsLeft = Math.ceil(
+      (user.emailOTPResendCooldown.getTime() - Date.now()) / 1000
+    );
+    res.status(429);
+    throw new Error(`Please wait ${secondsLeft} seconds before requesting a new code.`);
+  }
+
+  const rawOtp = crypto.randomInt(100000, 999999).toString();
+  const otpHash = await bcrypt.hash(rawOtp, 10);
+  const now = new Date();
+
+  user.emailOTP = otpHash;
+  user.emailOTPExpires = new Date(now.getTime() + OTP_EXPIRY_MS);
+  user.emailOTPAttempts = 0;
+  user.emailOTPAttemptWindowStartedAt = now;
+  user.emailOTPResendCooldown = new Date(now.getTime() + OTP_RESEND_COOLDOWN_MS);
+  user.newEmail = null; // this is account verification, not email change
+  await user.save();
+
+  await sendEmail({
+    to: user.email,
+    subject: "StudyAlone — Verify Your Email Address",
+    text: `Hello ${user.name},\n\nYour 6-digit email verification code is: ${rawOtp}\n\nThis code expires in 10 minutes.`,
+    html: _buildOtpHtml(user.name, rawOtp, "Verify Your Email", "Use this code to verify your StudyAlone account."),
+  });
+
+  res.status(200).json({
+    message: "Verification code sent to your email.",
+    resendAvailableAt: new Date(now.getTime() + OTP_RESEND_COOLDOWN_MS).toISOString(),
+  });
+});
+
+// @desc    Verify OTP and mark emailVerified = true
+// @route   PUT /api/auth/otp/verify-email
+// @access  Private
+const verifyCurrentEmailOTP = asyncHandler(async (req, res) => {
+  const { otp } = req.body;
+  const user = await User.findById(req.user._id).select(
+    "+emailOTP +emailOTPExpires +emailOTPAttempts +emailOTPAttemptWindowStartedAt"
+  );
+
+  if (!user) {
+    res.status(404);
+    throw new Error("User not found");
+  }
+
+  if (user.emailVerified) {
+    return res.status(200).json({ message: "Email already verified.", emailVerified: true });
+  }
+
+  if (!user.emailOTP || !user.emailOTPExpires) {
+    res.status(400);
+    throw new Error("No verification code found. Please request a new one.");
+  }
+
+  const now = Date.now();
+  const attemptWindowStart = user.emailOTPAttemptWindowStartedAt
+    ? new Date(user.emailOTPAttemptWindowStartedAt).getTime()
+    : now;
+
+  // Reset attempt counter if window expired
+  if (now - attemptWindowStart >= OTP_ATTEMPT_WINDOW_MS) {
+    user.emailOTPAttempts = 0;
+    user.emailOTPAttemptWindowStartedAt = new Date(now);
+  }
+
+  if ((user.emailOTPAttempts || 0) >= MAX_OTP_ATTEMPTS) {
+    res.status(429);
+    throw new Error("Too many failed attempts. Please request a new verification code.");
+  }
+
+  if (Date.now() > user.emailOTPExpires) {
+    user.emailOTP = undefined;
+    user.emailOTPExpires = undefined;
+    user.emailOTPAttempts = 0;
+    await user.save();
+    res.status(400);
+    throw new Error("Verification code expired. Please request a new one.");
+  }
+
+  const isValid = await user.matchEmailOTP(otp);
+
+  if (!isValid) {
+    user.emailOTPAttempts = (user.emailOTPAttempts || 0) + 1;
+    await user.save();
+    const attemptsLeft = MAX_OTP_ATTEMPTS - user.emailOTPAttempts;
+    res.status(400);
+    throw new Error(
+      attemptsLeft > 0
+        ? `Invalid code. ${attemptsLeft} attempt${attemptsLeft > 1 ? "s" : ""} remaining.`
+        : "Invalid code. Please request a new verification code."
+    );
+  }
+
+  // ✅ OTP valid — mark email as verified
+  user.emailVerified = true;
+  user.emailOTP = undefined;
+  user.emailOTPExpires = undefined;
+  user.emailOTPAttempts = 0;
+  user.emailOTPAttemptWindowStartedAt = undefined;
+  await user.save();
+
+  res.status(200).json({
+    message: "Email verified successfully! 🎉",
+    emailVerified: true,
+  });
+});
+
 module.exports = {
   authUser,
   registerUser,
@@ -504,4 +730,6 @@ module.exports = {
   resetUserStats,
   sendEmailOTP,
   verifyEmailOTP,
+  sendVerificationOTP,
+  verifyCurrentEmailOTP,
 };

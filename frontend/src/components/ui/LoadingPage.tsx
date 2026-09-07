@@ -18,14 +18,14 @@ export const LoadingPage: React.FC<LoadingPageProps> = ({ customMessage }) => {
           <div className="absolute -inset-2 rounded-2xl bg-indigo-500/10 blur-md animate-pulse" />
           <img
             src={CLOUDINARY_ASSETS.iconDark}
-            alt="DeepStudy"
+            alt="StudyAlone"
             className="relative h-12 w-12 object-contain drop-shadow-sm transition-transform duration-500"
           />
         </div>
 
         {/* Brand Name */}
         <h1 className="font-serif text-2xl font-bold tracking-tight text-[#191918] mb-1">
-          DeepStudy
+          StudyAlone
         </h1>
 
         {/* Optional Custom Message or Clean Status Indicator */}

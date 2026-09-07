@@ -47,7 +47,7 @@ export const useNoteStore = create<NoteStore>((set, get) => ({
       
       // If no notes exist, create a default one
       if (data.length === 0) {
-        const body = { title: 'Welcome to DeepStudy', content: '<p>Start typing your thoughts...</p>', folder: 'General' };
+        const body = { title: 'Welcome to StudyAlone', content: '<p>Start typing your thoughts...</p>', folder: 'General' };
         const res = await api.post('/notes', body);
         set({ notes: [res.data], activeNote: res.data });
       } else {

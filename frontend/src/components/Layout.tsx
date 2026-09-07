@@ -16,6 +16,7 @@ import { useBadgeStore } from '@/store/useBadgeStore';
 import { ActiveRoomWidget } from '@/components/rooms/ActiveRoomWidget';
 import { NotesModal } from './deepstudy/NotesModal';
 import { BottomMobileNav } from './BottomMobileNav';
+import { EarlyBirdClaimBanner } from '@/components/billing/EarlyBirdClaimBanner';
 
 export const Layout = () => {
   const location = useLocation();
@@ -38,7 +39,7 @@ export const Layout = () => {
     fetchXpSummary();
   }, []);
 
-  // Is Main DeepStudy Focus Canvas View?
+  // Is Main StudyAlone Focus Canvas View?
   // Only /dashboard and /pomodoro show the immersive FocusCanvas workspace.
   // /study renders StudyPage (AI Hub) in the standard sidebar layout.
   //
@@ -95,6 +96,9 @@ export const Layout = () => {
             sidebarOpen ? 'lg:ml-72' : 'lg:ml-20'
           }`}
         >
+          {/* Top Promotional Strip */}
+          <EarlyBirdClaimBanner />
+
           <div
             className={
               sidebarOpen && (deviceType === 'mobile' || deviceType === 'tablet' || isScreenSmall)

@@ -135,7 +135,7 @@ export function TermsOfService() {
               <CardContent className="p-6 space-y-3">
                 <h3 className="font-semibold text-lg">Please read carefully</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Welcome to DeepStudy. These Terms of Service ("Terms") govern your access to and use of DeepStudy's website, products, and services. By accessing or using our services, you agree to be bound by these Terms and our Privacy Policy.
+                  Welcome to StudyAlone. These Terms of Service ("Terms") govern your access to and use of StudyAlone's website, products, and services. By accessing or using our services, you agree to be bound by these Terms and our Privacy Policy.
                 </p>
               </CardContent>
             </Card>
@@ -154,7 +154,7 @@ export function TermsOfService() {
                       <h2 className="text-xl md:text-2xl font-bold font-heading print:text-[10px] print:text-black">1. Acceptance of Terms</h2>
                     </div>
                     <p className="text-muted-foreground text-sm md:text-base leading-relaxed print:text-[8px] print:leading-normal print:text-gray-700">
-                      By accessing, signing up for, or using DeepStudy ("the Service"), you agree to be bound by these Terms of Service. If you do not agree to these terms, you may not use the Service. These terms apply to all visitors, users, and others who access or use the Service.
+                      By accessing, signing up for, or using StudyAlone ("the Service"), you agree to be bound by these Terms of Service. If you do not agree to these terms, you may not use the Service. These terms apply to all visitors, users, and others who access or use the Service.
                     </p>
                   </CardContent>
                 </Card>
@@ -171,7 +171,7 @@ export function TermsOfService() {
                       <h2 className="text-xl md:text-2xl font-bold font-heading print:text-[10px] print:text-black">2. Description of Service</h2>
                     </div>
                     <p className="text-muted-foreground text-sm md:text-base leading-relaxed print:text-[8px] print:leading-normal print:text-gray-700">
-                      DeepStudy provides productivity tools including task management systems, Pomodoro timers, third-party integrations (e.g., Spotify playback features), calendar syncing, and analytics visualizers. We reserve the right to modify, suspend, or discontinue any feature or part of the Service at any time without notice.
+                      StudyAlone provides productivity tools including task management systems, Pomodoro timers, third-party integrations (e.g., Spotify playback features), calendar syncing, and analytics visualizers. We reserve the right to modify, suspend, or discontinue any feature or part of the Service at any time without notice.
                     </p>
                   </CardContent>
                 </Card>
@@ -205,7 +205,7 @@ export function TermsOfService() {
                       <h2 className="text-xl md:text-2xl font-bold font-heading print:text-[10px] print:text-black">4. Acceptable Use</h2>
                     </div>
                     <p className="text-muted-foreground text-sm md:text-base leading-relaxed print:text-[8px] print:leading-normal print:text-gray-700">
-                      You agree to use DeepStudy for legitimate productivity purposes. You explicitly agree not to use the Service to:
+                      You agree to use StudyAlone for legitimate productivity purposes. You explicitly agree not to use the Service to:
                     </p>
                     <ul className="list-disc list-inside text-muted-foreground text-sm space-y-1 pl-1 print:text-[7px] print:leading-tight print:text-gray-700">
                       <li>Violate any local, state, national, or international laws or regulations.</li>
@@ -228,7 +228,7 @@ export function TermsOfService() {
                       <h2 className="text-xl md:text-2xl font-bold font-heading print:text-[10px] print:text-black">5. Intellectual Property</h2>
                     </div>
                     <p className="text-muted-foreground text-sm md:text-base leading-relaxed print:text-[8px] print:leading-normal print:text-gray-700">
-                      The Service, including original code, logos, visual designs, assets, and databases are and remain the exclusive property of DeepStudy. Our trademarks and assets may not be used in connection with any product or service without prior written consent.
+                      The Service, including original code, logos, visual designs, assets, and databases are and remain the exclusive property of StudyAlone. Our trademarks and assets may not be used in connection with any product or service without prior written consent.
                     </p>
                   </CardContent>
                 </Card>
@@ -245,7 +245,7 @@ export function TermsOfService() {
                       <h2 className="text-xl md:text-2xl font-bold font-heading print:text-[10px] print:text-black">6. Limitation of Liability</h2>
                     </div>
                     <p className="text-muted-foreground text-sm md:text-base leading-relaxed print:text-[8px] print:leading-normal print:text-gray-700">
-                      In no event shall DeepStudy, its developers, or affiliates be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, use, or other intangible losses, resulting from your access or use of the Service.
+                      In no event shall StudyAlone, its developers, or affiliates be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, use, or other intangible losses, resulting from your access or use of the Service.
                     </p>
                   </CardContent>
                 </Card>
@@ -262,7 +262,7 @@ export function TermsOfService() {
                       <h2 className="text-xl md:text-2xl font-bold font-heading print:text-[10px] print:text-black">7. Termination</h2>
                     </div>
                     <p className="text-muted-foreground text-sm md:text-base leading-relaxed print:text-[8px] print:leading-normal print:text-gray-700">
-                      We may suspend or terminate your access to DeepStudy immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms. Upon termination, your right to use the Service will cease immediately.
+                      We may suspend or terminate your access to StudyAlone immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms. Upon termination, your right to use the Service will cease immediately.
                     </p>
                   </CardContent>
                 </Card>
@@ -279,7 +279,7 @@ export function TermsOfService() {
                       <h2 className="text-xl md:text-2xl font-bold font-heading print:text-[10px] print:text-black">8. Dispute Resolution</h2>
                     </div>
                     <p className="text-muted-foreground text-sm md:text-base leading-relaxed print:text-[8px] print:leading-normal print:text-gray-700">
-                      These Terms shall be governed and construed in accordance with the laws of the jurisdiction in which DeepStudy operates, without regard to conflict of law provisions. Disputes will be settled in local courts of the operating jurisdiction.
+                      These Terms shall be governed and construed in accordance with the laws of the jurisdiction in which StudyAlone operates, without regard to conflict of law provisions. Disputes will be settled in local courts of the operating jurisdiction.
                     </p>
                   </CardContent>
                 </Card>
@@ -300,8 +300,8 @@ export function TermsOfService() {
                     </p>
                     <div className="p-4 bg-muted/40 rounded-lg border border-border flex items-center gap-3 print:p-1 print:bg-gray-50 print:border-gray-250">
                       <Mail className="w-5 h-5 text-primary print:hidden" />
-                      <a href="mailto:legal@deepstudy.app" className="text-primary hover:underline font-semibold print:text-[8px] print:text-black">
-                        legal@deepstudy.app
+                      <a href="mailto:legal@StudyAlone.app" className="text-primary hover:underline font-semibold print:text-[8px] print:text-black">
+                        legal@StudyAlone.app
                       </a>
                     </div>
                   </CardContent>

@@ -129,7 +129,7 @@ export function PrivacyPolicy() {
               <CardContent className="p-6 space-y-3">
                 <h3 className="font-semibold text-lg">Your Privacy is Paramount</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  At DeepStudy, we believe in complete transparency and data ownership. This policy explains what information we collect, how it is processed, and your rights concerning your personal information. We do not sell your personal data to third parties.
+                  At StudyAlone, we believe in complete transparency and data ownership. This policy explains what information we collect, how it is processed, and your rights concerning your personal information. We do not sell your personal data to third parties.
                 </p>
               </CardContent>
             </Card>
@@ -262,8 +262,8 @@ export function PrivacyPolicy() {
                     </p>
                     <div className="p-4 bg-muted/40 rounded-lg border border-border flex items-center gap-3 print:p-1 print:bg-gray-50 print:border-gray-250">
                       <Mail className="w-5 h-5 text-primary print:hidden" />
-                      <a href="mailto:privacy@deepstudy.app" className="text-primary hover:underline font-semibold print:text-[8px] print:text-black">
-                        privacy@deepstudy.app
+                      <a href="mailto:privacy@StudyAlone.app" className="text-primary hover:underline font-semibold print:text-[8px] print:text-black">
+                        privacy@StudyAlone.app
                       </a>
                     </div>
                   </CardContent>

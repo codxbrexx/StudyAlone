@@ -61,6 +61,12 @@ const NotesPage = lazy(() =>
 const ProgressionPage = lazy(() =>
   import('@/pages/ProgressionPage').then((m) => ({ default: m.ProgressionPage }))
 );
+const Profile = lazy(() =>
+  import('@/components/Profile').then((m) => ({ default: m.Profile }))
+);
+const EditProfilePage = lazy(() =>
+  import('@/pages/EditProfilePage').then((m) => ({ default: m.EditProfilePage }))
+);
 
 // Admin Control Panel
 const AdminShell = lazy(() =>
@@ -131,12 +137,13 @@ export const AppRoutes: React.FC = () => {
             <Route path="/achievements" element={<ProgressionPage />} />
             <Route path="/callback" element={<SpotifyCallback />} />
 
-            {/* DEEPSTUDY CANVAS INTEGRATED MODAL REDIRECTS (Unified Dashboard Experience) */}
+            {/* StudyAlone CANVAS INTEGRATED MODAL REDIRECTS (Unified Dashboard Experience) */}
             <Route path="/pomodoro" element={<Navigate to="/dashboard" replace />} />
             <Route path="/clock" element={<Navigate to="/dashboard" replace />} />
             <Route path="/settings" element={<Navigate to="/dashboard" replace />} />
-            <Route path="/profile" element={<Navigate to="/dashboard" replace />} />
-            <Route path="/profile/edit" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/profile/:userId" element={<Profile />} />
+            <Route path="/profile/edit" element={<EditProfilePage />} />
           </Route>
         </Route>
 

@@ -42,7 +42,7 @@ export const FeaturesGrid = () => {
           Your All-in-One Productivity Ecosystem
         </h2>
         <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto px-4">
-          Stop switching apps. DeepStudy combines scientifically-proven tools to keep you in the
+          Stop switching apps. StudyAlone combines scientifically-proven tools to keep you in the
           flow state.
         </p>
       </div>

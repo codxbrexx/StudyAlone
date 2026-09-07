@@ -131,7 +131,7 @@ export const ProfileMenu = ({ isOpen }: ProfileMenuProps) => {
               exit={{ opacity: 0, y: 10, scale: 0.95 }}
               transition={{ type: 'spring', stiffness: 300, damping: 24, duration: 0.2 }}
               className={cn(
-                'bg-black/45 backdrop-blur-[50px] border border-border/50 p-2 rounded-xl shadow-2xl overflow-hidden transition-all duration-300 text-popover-foreground',
+                'bg-black/45 backdrop-blur-[50px] border border-border/50 p-2 rounded-xl shadow-2xl max-h-[calc(100vh-5rem)] overflow-y-auto transition-all duration-300 text-popover-foreground',
                 isOpen ? 'w-full' : 'w-64'
               )}
             >
@@ -159,7 +159,7 @@ export const ProfileMenu = ({ isOpen }: ProfileMenuProps) => {
                   }}
                   className="w-full flex items-center gap-3 px-3 py-2 text-sm text-foreground/80 hover:text-foreground hover:bg-accent/50 rounded-md transition-colors text-left group/item"
                 >
-                  <User className="w-4 h-4 text-muted-foreground group-hover/item:text-primary transition-colors" />
+                  <User className="w-4 h-4 text-muted-foreground group-hover/item:text-foreground transition-colors" />
                   <span className="text-foreground">My Profile</span>
                 </button>
 
@@ -170,7 +170,7 @@ export const ProfileMenu = ({ isOpen }: ProfileMenuProps) => {
                   }}
                   className="w-full flex items-center gap-3 px-3 py-2 text-sm text-foreground/80 hover:text-foreground hover:bg-accent/50 rounded-md transition-colors text-left group/item"
                 >
-                  <Settings className="w-4 h-4 text-muted-foreground group-hover/item:text-primary transition-colors" />
+                  <Settings className="w-4 h-4 text-muted-foreground group-hover/item:text-foreground transition-colors" />
                   <span className="text-foreground">Settings</span>
                 </button>
 
@@ -180,9 +180,9 @@ export const ProfileMenu = ({ isOpen }: ProfileMenuProps) => {
                       navigate('/admin');
                       setIsProfileMenuOpen(false);
                     }}
-                    className="w-full flex items-center gap-3 px-3 py-2 text-sm text-amber-500 hover:text-amber-400 hover:bg-amber-500/10 rounded-md transition-colors text-left group/item"
+                    className="w-full flex items-center gap-3 px-3 py-2 text-sm text-foreground/80 hover:text-foreground hover:bg-accent/50 rounded-md transition-colors text-left group/item"
                   >
-                    <ShieldCheck className="w-4 h-4" />
+                    <ShieldCheck className="w-4 h-4 text-muted-foreground group-hover/item:text-foreground transition-colors" />
                     <span className="font-medium">Admin</span>
                   </button>
                 )}
@@ -197,11 +197,11 @@ export const ProfileMenu = ({ isOpen }: ProfileMenuProps) => {
                     e.stopPropagation();
                     setShowAppearance(!showAppearance);
                   }}
-                  className="w-full flex items-center justify-between px-2 py-2 rounded-md hover:bg-muted/50 transition-colors group"
+                  className="w-full flex items-center justify-between px-2 py-2 rounded-md hover:bg-muted/50 transition-colors group/item"
                 >
                   <div className="flex items-center gap-3">
-                    <Palette className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                    <span className="text-sm text-foreground/80 group-hover:text-foreground transition-colors">
+                    <Palette className="w-4 h-4 text-muted-foreground group-hover/item:text-foreground transition-colors" />
+                    <span className="text-sm text-foreground/80 group-hover/item:text-foreground transition-colors">
                       Theme
                     </span>
                   </div>
@@ -256,10 +256,10 @@ export const ProfileMenu = ({ isOpen }: ProfileMenuProps) => {
               {/* Logout */}
               <button
                 onClick={() => handleLogout()}
-                className="w-full flex items-center gap-3 px-3 py-2 text-sm text-red-500 hover:text-red-600 hover:bg-red-500/10 rounded-md transition-colors text-left"
+                className="w-full flex items-center gap-3 px-3 py-2 text-sm text-foreground/80 hover:text-foreground hover:bg-accent/50 rounded-md transition-colors text-left group/item"
               >
-                <LogOut className="w-4 h-4" />
-                Logout
+                <LogOut className="w-4 h-4 text-muted-foreground group-hover/item:text-foreground transition-colors" />
+                <span>Logout</span>
               </button>
             </motion.div>
           </div>

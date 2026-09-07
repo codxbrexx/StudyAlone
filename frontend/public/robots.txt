@@ -1,5 +1,5 @@
-# robots.txt — DeepStudy
-# https://deepstudy.app
+# robots.txt — StudyAlone
+# https://StudyAlone.app
 
 User-agent: *
 
@@ -28,4 +28,4 @@ Disallow: /callback
 Disallow: /assets/
 
 # Sitemap location
-Sitemap: https://deepstudy.app/sitemap.xml
+Sitemap: https://StudyAlone.app/sitemap.xml

@@ -26,6 +26,7 @@ interface User {
   points?: number;
   badges?: string[];
   streak?: number;
+  emailVerified?: boolean;
   subscription?: Subscription;
   equippedFrame?: string;
   xp?: {
@@ -105,7 +106,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           let fallbackUser: User = {
             _id: savedId,
             name: 'Guest Scholar',
-            email: 'guest@deepstudy.app',
+            email: 'guest@StudyAlone.app',
             isGuest: true,
           };
           if (savedUserRaw) {
@@ -259,7 +260,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const guestUser: User = {
         _id: guestId,
         name: 'Guest Scholar',
-        email: 'guest@deepstudy.app',
+        email: 'guest@StudyAlone.app',
         isGuest: true,
       };
       localStorage.setItem('guest_id', guestUser._id);

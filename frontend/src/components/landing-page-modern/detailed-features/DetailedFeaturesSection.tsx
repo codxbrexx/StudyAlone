@@ -72,7 +72,7 @@ const detailedFeatures = [
     icon: Bot,
     color: 'cyan',
     title: 'AI that actually helps you focus.',
-    subtitle: 'DeepStudy AI',
+    subtitle: 'StudyAlone AI',
     features: [
       'Upload PDFs to chat with your study materials and generate pop quizzes',
       'Auto-adjusting Pomodoro intervals based on your historical drop-off times',
@@ -86,7 +86,7 @@ const detailedFeatures = [
     title: 'Your music, your flow.',
     subtitle: 'Spotify Control',
     features: [
-      'Play, pause, skip directly from DeepStudy',
+      'Play, pause, skip directly from StudyAlone',
       'Manage playlists seamlessly',
       'No context switching required',
     ],
@@ -219,10 +219,10 @@ export const DetailedFeaturesSection = () => {
                         className="w-full h-auto object-contain"
                       />
                     )}
-                    {feature.subtitle === 'DeepStudy AI' && (
+                    {feature.subtitle === 'StudyAlone AI' && (
                       <img
                         src={CLOUDINARY_ASSETS.aiElements}
-                        alt="DeepStudy AI"
+                        alt="StudyAlone AI"
                         crossOrigin="anonymous"
                         referrerPolicy="no-referrer"
                         onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.aiElements; }}

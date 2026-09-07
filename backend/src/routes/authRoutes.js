@@ -8,11 +8,12 @@ const {
   updateUserProfile,
   loginGuest,
   googleLogin,
-
   deleteUserAccount,
   resetUserStats,
   sendEmailOTP,
   verifyEmailOTP,
+  sendVerificationOTP,
+  verifyCurrentEmailOTP,
 } = require("../controllers/authController");
 const { protect } = require("../middleware/authMiddleware");
 const {
@@ -61,6 +62,7 @@ router
 
 router.route("/profile/stats").delete(protect, apiLimiter, resetUserStats);
 
+// Email change OTP (change to a new email address)
 router.post(
   "/otp/send",
   protect,
@@ -76,6 +78,22 @@ router.put(
   sanitizeBody(["otp"]),
   validate({ body: authSchemas.otpVerify }),
   verifyEmailOTP,
+);
+
+// Email account verification OTP (verify current email)
+router.post(
+  "/otp/send-verification",
+  protect,
+  otpLimiter,
+  sendVerificationOTP,
+);
+router.put(
+  "/otp/verify-email",
+  protect,
+  otpLimiter,
+  sanitizeBody(["otp"]),
+  validate({ body: authSchemas.otpVerify }),
+  verifyCurrentEmailOTP,
 );
 
 module.exports = router;

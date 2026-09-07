@@ -63,7 +63,7 @@ router.get('/export', protect, asyncHandler(async (req, res) => {
   };
   
   res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Content-Disposition', 'attachment; filename=deepstudy-data.json');
+  res.setHeader('Content-Disposition', 'attachment; filename=StudyAlone-data.json');
   res.json(data);
 }));
 

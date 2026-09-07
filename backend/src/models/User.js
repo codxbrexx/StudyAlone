@@ -20,6 +20,15 @@ const userSchema = mongoose.Schema(
       type: String,
       required: true,
     },
+    googleId: {
+      type: String,
+      default: null,
+      select: false,
+    },
+    emailVerified: {
+      type: Boolean,
+      default: false,
+    },
     settings: {
       theme: { type: String, default: "light" },
       autoStartSession: { type: Boolean, default: false },
@@ -133,6 +142,10 @@ const userSchema = mongoose.Schema(
       select: false,
     },
     emailOTPAttemptWindowStartedAt: {
+      type: Date,
+      select: false,
+    },
+    emailOTPResendCooldown: {
       type: Date,
       select: false,
     },

@@ -12,7 +12,7 @@ const seedData = asyncHandler(async (req, res) => {
   if (!user) {
     user = await User.create({
       name: "Demo User",
-      email: "demo@deepstudy.app",
+      email: "demo@StudyAlone.app",
       password: "password123",
       isGuest: false,
     });

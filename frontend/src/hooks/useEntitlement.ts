@@ -57,16 +57,38 @@ export const QUOTA_MAP: Record<string, Record<string, number>> = {
   },
 };
 
+// Early Bird Promotional Free Access: Offer valid until Dec 25, 2026.
+// Users registered or claimed before Dec 25, 2026 get 1 full year of free access.
+export const PROMO_DEADLINE = new Date('2026-12-25T23:59:59Z');
+export const isPromoWindowOpen = () => new Date() <= PROMO_DEADLINE;
+
+export const hasActiveSubscription = (user: any): boolean => {
+  if (!user) return false;
+  if (user.role === 'admin') return true;
+  if (user.subscription?.currentPeriodEnd && new Date(user.subscription.currentPeriodEnd) > new Date()) {
+    return true;
+  }
+  return isPromoWindowOpen();
+};
+
 export function useEntitlement(key: string): boolean {
   const { user } = useAuth();
   if (!user) return false;
   if (user.role === 'admin') return true;
 
-  const plan = user.subscription?.plan || 'free';
+  const rawPlan = user.subscription?.plan;
   const status = user.subscription?.status || 'active';
+  const isEarlyAccess = hasActiveSubscription(user);
 
-  const effectivePlan =
-    plan === 'lifetime' || status === 'active' || status === 'trialing' ? plan : 'free';
+  let effectivePlan: 'free' | 'plus' | 'pro' | 'lifetime' =
+    rawPlan === 'lifetime' || status === 'active' || status === 'trialing'
+      ? (rawPlan as any) || 'free'
+      : 'free';
+
+  // Elevate to 'plus' during early bird promo (valid till Dec 25, 2026)
+  if (effectivePlan === 'free' && isEarlyAccess) {
+    effectivePlan = 'plus';
+  }
 
   const mapping = ENTITLEMENT_MAP[key];
   return mapping ? !!mapping[effectivePlan] : false;
@@ -77,11 +99,18 @@ export function useQuota(quotaKey: string): number {
   if (!user) return 0;
   if (user.role === 'admin') return Infinity;
 
-  const plan = user.subscription?.plan || 'free';
+  const rawPlan = user.subscription?.plan;
   const status = user.subscription?.status || 'active';
+  const isEarlyAccess = hasActiveSubscription(user);
 
-  const effectivePlan =
-    plan === 'lifetime' || status === 'active' || status === 'trialing' ? plan : 'free';
+  let effectivePlan: 'free' | 'plus' | 'pro' | 'lifetime' =
+    rawPlan === 'lifetime' || status === 'active' || status === 'trialing'
+      ? (rawPlan as any) || 'free'
+      : 'free';
+
+  if (effectivePlan === 'free' && isEarlyAccess) {
+    effectivePlan = 'plus';
+  }
 
   const planQuotas = QUOTA_MAP[effectivePlan] || QUOTA_MAP.free;
   return planQuotas[quotaKey] ?? 0;
@@ -93,9 +122,10 @@ export function useCurrentPlan(): {
   status: string;
 } {
   const { user } = useAuth();
-  const plan = user?.subscription?.plan || 'free';
   const status = user?.subscription?.status || 'active';
-  const isPaid = plan !== 'free' && (status === 'active' || status === 'trialing');
+  const isEarlyAccess = hasActiveSubscription(user);
+  const plan = user?.subscription?.plan || (isEarlyAccess ? 'plus' : 'free');
+  const isPaid = isEarlyAccess || (plan !== 'free' && (status === 'active' || status === 'trialing'));
 
   return { plan, isPaid, status };
 }

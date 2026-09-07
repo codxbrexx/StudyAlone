@@ -60,6 +60,22 @@ const QUOTAS = {
   },
 };
 
+// Early Bird Promotion: Valid strictly until Dec 25, 2026.
+// Users claiming or registering before this deadline receive 1 full year of free access.
+const PROMO_DEADLINE = new Date("2026-12-25T23:59:59Z");
+
+const isEarlyAccessActive = (user) => {
+  if (process.env.NODE_ENV === "test") return false;
+  
+  // If user has an active subscription period that has not expired
+  if (user?.subscription?.currentPeriodEnd && new Date(user.subscription.currentPeriodEnd) > new Date()) {
+    return true;
+  }
+
+  // During active promo window before Dec 25, 2026
+  return new Date() <= PROMO_DEADLINE;
+};
+
 /**
  * Check if a user possesses an entitlement
  */
@@ -72,10 +88,15 @@ function can(user, entitlementKey) {
   const status = user.subscription?.status || "active";
 
   // If subscription is canceled/expired and not lifetime, fallback to free
-  const effectivePlan =
+  let effectivePlan =
     plan === "lifetime" || status === "active" || status === "trialing"
       ? plan
       : "free";
+
+  // During early bird promo, elevate free users to 'plus' (not pro)
+  if (effectivePlan === "free" && isEarlyAccessActive(user)) {
+    effectivePlan = "plus";
+  }
 
   const entitlement = ENTITLEMENTS[entitlementKey];
   if (!entitlement) return false;
@@ -93,10 +114,15 @@ function getQuota(user, quotaKey) {
   const plan = user.subscription?.plan || "free";
   const status = user.subscription?.status || "active";
 
-  const effectivePlan =
+  let effectivePlan =
     plan === "lifetime" || status === "active" || status === "trialing"
       ? plan
       : "free";
+
+  // During early bird promo, elevate free users to 'plus' quotas
+  if (effectivePlan === "free" && isEarlyAccessActive(user)) {
+    effectivePlan = "plus";
+  }
 
   const planQuotas = QUOTAS[effectivePlan] || QUOTAS.free;
   return planQuotas[quotaKey] !== undefined ? planQuotas[quotaKey] : 0;
@@ -107,5 +133,7 @@ module.exports = {
   QUOTAS,
   can,
   getQuota,
+  PROMO_DEADLINE,
+  isEarlyAccessActive,
 };
 

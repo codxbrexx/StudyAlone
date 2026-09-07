@@ -62,11 +62,11 @@ export const FooterSection = () => {
             <div className="flex items-center gap-3">
               <img
                 src={CLOUDINARY_ASSETS.iconDark}
-                alt="DeepStudy Logo"
+                alt="StudyAlone Logo"
                 className="h-9 w-auto object-contain"
               />
               <span className="font-serif text-2xl font-bold tracking-tight text-slate-900">
-                DeepStudy
+                StudyAlone
               </span>
             </div>
             <p className="text-slate-500 text-xs sm:text-sm leading-relaxed max-w-sm">
@@ -81,7 +81,7 @@ export const FooterSection = () => {
               <li><a href="#features" className="hover:text-indigo-600 transition-colors">Focus Engine</a></li>
               <li><a href="#features" className="hover:text-indigo-600 transition-colors">Task Kanban</a></li>
               <li><a href="#features" className="hover:text-indigo-600 transition-colors">AI Study Companion</a></li>
-              <li><a href="#compare" className="hover:text-indigo-600 transition-colors">Why DeepStudy</a></li>
+              <li><a href="#compare" className="hover:text-indigo-600 transition-colors">Why StudyAlone</a></li>
               <li><a href="#roadmap" className="hover:text-indigo-600 transition-colors">Roadmap</a></li>
             </ul>
           </div>
@@ -115,7 +115,7 @@ export const FooterSection = () => {
 
         {/* Bottom Section */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-medium">
-          <p>© {new Date().getFullYear()} DeepStudy Technologies Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} StudyAlone Technologies Inc. All rights reserved.</p>
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
             <span>End-to-end encrypted focus analytics & secure payments</span>

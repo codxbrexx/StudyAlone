@@ -187,7 +187,7 @@ export const FeatureShowcaseSection = () => {
             <span style={{ color: '#6D5EF9' }}>do your best work</span>
           </h2>
           <p className="text-slate-500 text-lg leading-relaxed">
-            DeepStudy brings together the tools that high performers rely on —
+            StudyAlone brings together the tools that high performers rely on —
             packaged in a single, distraction-free experience.
           </p>
         </motion.div>
