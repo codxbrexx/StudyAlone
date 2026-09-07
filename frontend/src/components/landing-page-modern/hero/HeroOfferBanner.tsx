@@ -13,8 +13,8 @@ export const HeroOfferBanner: React.FC = () => {
           className="w-full bg-white border border-indigo-100/90 rounded-2xl p-4 sm:p-5 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-left shadow-lg cursor-pointer hover:border-indigo-200 transition-colors"
         >
           <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 flex-1">
-            <div className="w-16 h-16 sm:w-12 sm:h-12 border-l border-t border-indigo-700/80  rounded-2xl  text-indigo-700 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
-              🎉
+            <div className="w-16 h-16 sm:w-12 sm:h-12 border-l border-t border-indigo-700/80 rounded-2xl text-indigo-700 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+              <Sparkles className="w-6 h-6 text-indigo-700 stroke-[1.75]" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap mb-1.5">

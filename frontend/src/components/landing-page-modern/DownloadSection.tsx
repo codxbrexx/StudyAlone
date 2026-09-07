@@ -24,6 +24,7 @@ import {
   Sparkles,
   Globe,
   Bot,
+  Star,
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -138,10 +139,6 @@ export const DownloadSection: React.FC = () => {
 
       <div className="max-w-6xl mx-auto relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 border border-purple-100 text-[#6E36E4] text-xs font-bold uppercase tracking-wider mb-4 shadow-2xs">
-            <Sparkles className="w-3.5 h-3.5 stroke-[1.75]" />
-            <span>Cross-Platform Ecosystem</span>
-          </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-slate-900 tracking-tight leading-tight mb-4">
             Focus Without Boundaries
@@ -239,7 +236,10 @@ export const DownloadSection: React.FC = () => {
 
               <div className="mt-5 flex items-center gap-2 text-xs text-slate-500 font-medium">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 stroke-[1.75] shrink-0" />
-                <span>Open source · No data sold · Rated 4.9★ by students</span>
+                <span className="inline-flex items-center gap-1">
+                  Open source · No data sold · Rated 4.9/5 by students
+                  <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 stroke-[1.75]" />
+                </span>
               </div>
             </div>
 

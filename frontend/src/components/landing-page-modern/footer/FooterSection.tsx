@@ -72,12 +72,6 @@ export const FooterSection = () => {
             <p className="text-slate-500 text-xs sm:text-sm leading-relaxed max-w-sm mb-4">
               The multiplayer deep work & focus operating system. Built with modern cognitive science to make focus inevitable.
             </p>
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                All Systems Normal
-              </span>
-            </div>
           </div>
 
           {/* Links - Product */}
@@ -117,14 +111,14 @@ export const FooterSection = () => {
                 <a href="/#download" className="hover:text-indigo-600 transition-colors flex items-center gap-2">
                   <Smartphone className="w-4 h-4 text-slate-400 stroke-[1.75]" />
                   <span>iOS App</span>
-                  <span className="text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full font-semibold ml-1">Soon</span>
+                  <span className="text-[10px] text-amber-700 px-1.5 py-0.5 font-semibold ml-1">Soon</span>
                 </a>
               </li>
               <li>
                 <a href="/#download" className="hover:text-indigo-600 transition-colors flex items-center gap-2">
                   <Bot className="w-4 h-4 text-slate-400 stroke-[1.75]" />
                   <span>Android App</span>
-                  <span className="text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full font-semibold ml-1">Soon</span>
+                  <span className="text-[10px] text-amber-700 px-1.5 py-0.5 font-semibold ml-1">Soon</span>
                 </a>
               </li>
             </ul>

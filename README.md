@@ -1,13 +1,15 @@
-# StudyAlone
+# DeepStudy
 
 <div align="center">
-  <img src="./frontend/public/icon.png" alt="StudyAlone Logo" width="120" />
-  <h2>StudyAlone Inc. — AI-Powered Ambient Productivity Platform</h2>
+  <img src="./frontend/public/icon.png" alt="DeepStudy Logo" width="120" />
+  <h2>DeepStudy Inc. — AI-Powered Ambient Productivity & Real-Time Collaboration Platform</h2>
   <p><i>The intelligent digital workspace engineered for cognitive flow states, real-time study collaboration, and RAG-driven knowledge management.</i></p>
 </div>
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-production_ready-emerald?style=flat-square" alt="Status" />
+  <img src="https://img.shields.io/badge/qa_suite-automated_passing-6E36E4?style=flat-square" alt="QA Suite" />
+  <img src="https://img.shields.io/badge/extension-Manifest_V3-brightgreen?style=flat-square" alt="Manifest V3" />
   <img src="https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square" alt="License" />
   <img src="https://img.shields.io/badge/frontend-React_19-61DAFB?logo=react&logoColor=black&style=flat-square" alt="React 19" />
   <img src="https://img.shields.io/badge/backend-Node.js_Express-339933?logo=nodedotjs&logoColor=white&style=flat-square" alt="Node.js" />
@@ -20,7 +22,7 @@
 
 ## Executive Summary
 
-StudyAlone is an enterprise-grade productivity platform engineered to reduce context switching, eliminate visual clutter, and maximize deep work output. By unifying real-time multiplayer focus rooms, procedural audio synthesis, context-aware AI note retrieval, and structured time analytics into a single cohesive interface, StudyAlone delivers a high-performance workspace for students, researchers, and technical professionals.
+**DeepStudy** is an enterprise-grade productivity platform engineered to reduce context switching, eliminate visual clutter, and maximize deep work output. By unifying real-time multiplayer focus rooms, procedural audio synthesis, context-aware AI note retrieval, structured time analytics, and a companion Chrome extension into a single cohesive interface, DeepStudy delivers a high-performance workspace for students, researchers, and technical professionals.
 
 ---
 
@@ -57,6 +59,12 @@ StudyAlone is an enterprise-grade productivity platform engineered to reduce con
 - **Micro-Gifting Protocol**: Peer recognition system supporting virtual micro-gifts (coffee, pizza, rocket) tied to user XP points.
 - **User Profiles**: Detailed performance cards showing streak stats, total focused hours, and activity logs.
 
+### 7. DeepStudy Chrome Extension Companion (Manifest V3)
+- **Browser Companion**: Quick-access popup and side panel for distraction-free focus while reading research papers or articles.
+- **Live Tab Badge**: Real-time Pomodoro timer countdown directly displayed in the Chrome extension badge.
+- **Task Synchronization**: Quick task checklist synced with the DeepStudy cloud backend.
+- **Zero Remote Code**: 100% compliant with Chrome Web Store Manifest V3 security requirements (`script-src 'self'`).
+
 ---
 
 ## Technical Stack Architecture
@@ -64,13 +72,14 @@ StudyAlone is an enterprise-grade productivity platform engineered to reduce con
 | Layer | Technologies | Key Capabilities |
 |---|---|---|
 | **Frontend Framework** | React 19.0, TypeScript 5.9, Vite 7.2 | Component architecture, strict type enforcement, optimized HMR bundle |
-| **User Interface** | Tailwind CSS 4.1, Framer Motion, Shadcn UI | Responsive design system, GPU-accelerated micro-animations |
+| **User Interface** | Tailwind CSS 4.1, Framer Motion, Lucide Icons | Responsive design system, GPU-accelerated micro-animations, clean vector iconography |
 | **State Engine** | Zustand 5.0 | Decoupled modular stores for timer, audio synthesis, rooms, notes, and leaderboard |
 | **Real-Time Gateway** | Socket.IO WebSockets | Event-driven WebSocket client-server room architecture |
 | **Backend API** | Node.js 18+, Express 5.2, Mongoose 9.0 | RESTful service architecture, ODM data persistence |
-| **Data Validation** | Zod | Runtime schema validation for API payloads and user inputs |
+| **Security & Auth** | OWASP Headers, JWT, Timing-Safe HMAC, HttpOnly | Helmet-grade headers, constant-time webhook signatures, CORS whitelisting |
 | **AI Subsystem** | Google Gemini 2.0 Flash API, PDF.js | Natural language understanding, document parsing, RAG embeddings |
-| **Security & Auth** | JWT, bcryptjs, HttpOnly Cookies | Secure token authentication, password hashing, RBAC permissions |
+| **Chrome Extension** | Manifest V3, Webpack / Vanilla JS | Service worker, side panel, popup, chrome.storage API |
+| **QA Automation** | Custom QA Runner, Jest, Vitest, Supertest | Full-stack automated security scanning, secrets auditing, unit/integration testing |
 
 ---
 
@@ -81,15 +90,15 @@ Deep_Study/
 ├── backend/
 │   ├── src/
 │   │   ├── config/          # Database connection & server environment
-│   │   ├── controllers/     # Express route handlers (Auth, Rooms, Tasks, Notes, XP)
-│   │   ├── middleware/      # JWT verification, Zod input validation, error handling
+│   │   ├── controllers/     # Express route handlers (Auth, Rooms, Tasks, Notes, XP, Payments)
+│   │   ├── middleware/      # JWT verification, Zod input validation, error handling, security
 │   │   ├── models/          # Mongoose schemas (User, FocusRoom, Note, Task, Session)
 │   │   ├── routes/          # RESTful API route definitions
 │   │   ├── services/        # External integrations (Gemini AI RAG, Spotify Web API)
 │   │   ├── validation/      # Zod validation schema contracts
-│   │   ├── app.js           # Express application configuration
+│   │   ├── app.js           # Express application & OWASP security headers
 │   │   └── server.js        # Server boot & Socket.IO gateway setup
-│   └── tests/               # Backend test suites (Supertest / Vitest)
+│   └── tests/               # Backend test suites (Jest / Supertest / Security)
 ├── frontend/
 │   ├── src/
 │   │   ├── components/      # Modular React components & workspace dialogs
@@ -100,6 +109,11 @@ Deep_Study/
 │   │   ├── App.tsx          # Master routing & layout container
 │   │   └── main.tsx         # React DOM hydration entry point
 │   └── vite.config.ts       # Vite compilation & build pipeline
+├── extension/               # Chrome Extension (Manifest V3 popup, sidepanel, service worker)
+├── qa/                      # Automated Pre-Production QA & Security Runner Suite
+│   ├── qa-runner.js         # Master CLI orchestrator
+│   ├── checks/              # Modular checkers (security, typecheck, tests, design, build)
+│   └── utils/               # Formatter and terminal logging utilities
 └── docs/                    # Complete engineering & architectural documentation
 ```
 
@@ -122,11 +136,14 @@ cd FocusMaster/Deep_Study
 Create a `.env` file in the `backend/` directory:
 ```env
 PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/StudyAlone
+MONGO_URI=mongodb://127.0.0.1:27017/DeepStudy
 JWT_SECRET=your_production_jwt_secret_key
 FRONTEND_URL=http://localhost:5173
 GEMINI_API_KEY=your_google_gemini_api_key
 DEFAULT_LLM_MODEL=gemini-2.0-flash
+RAZORPAY_KEY_ID=your_razorpay_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_key_secret
+RAZORPAY_WEBHOOK_SECRET=your_razorpay_webhook_secret
 ```
 
 Install backend dependencies and launch development server:
@@ -153,35 +170,45 @@ The application will be accessible at `http://localhost:5173`.
 
 ---
 
-## Quality Assurance & Verification
+## Quality Assurance & Pre-Production Verification
 
-### Build Verification
-Execute TypeScript compilation and production bundle build:
+DeepStudy includes an automated, full-spectrum Pre-Production QA & Security verification engine. Run all checks with a single command from the project root:
+
 ```bash
-cd frontend
-npm run build
+# Execute complete pre-production verification suite
+npm run qa
+
+# Or execute specific phases:
+npm run qa:security    # Security & secrets leakage scanner
+npm run qa:tests       # Automated test suites (Jest + Vitest)
+npm run qa:build       # TypeScript compilation & production build
 ```
 
-### Automated Backend Tests
-Run server-side unit and endpoint integration test suites:
-```bash
-cd backend
-npm test
-```
+### Automated Checks Covered:
+1. **Security & Secrets Scanner**: Scans git history, source files for API keys/tokens, tests Express OWASP headers, CORS origin restrictions, and Extension MV3 CSP.
+2. **Type Safety & Syntax Integrity**: Strict `tsc -b` compilation, Chrome extension `node -c` verification, JSON config parsing.
+3. **Automated Test Suites**:
+   - Backend Jest: 8 suites / 56 tests (including `security.test.js`).
+   - Frontend Vitest: 13 test files / 38 unit and component tests.
+4. **Design & Iconography Integrity**: Asserts 0 raw unicode emojis in landing page components and validates `ModernHero.tsx` layout.
+5. **Production Bundle Verification**: Verifies `frontend/dist` generation, asset chunk sizes, and minification.
 
 ---
 
 ## Enterprise Documentation
 
-For detailed architectural schematics, database entity-relationship models, and API specifications, refer to the [`docs/`](./docs) directory:
+For detailed architectural schematics, database entity-relationship models, security audits, and QA manuals, refer to:
+- [QA Manual & Architecture](./QA.md)
+- [Pre-Production QA Certification Report](./PRE_PRODUCTION_QA_REPORT.md)
+- [Comprehensive Security Audit & Remediation Report](./SECURITY_AUDIT_REPORT.md)
+- [Chrome Web Store Extension Guide](./extension/EXTENSION_GUIDE.md)
 - [System Architecture Specification](./docs/architecture/system-overview.md)
 - [Database Entity Schemas](./docs/architecture/database-schema.md)
 - [API Reference Manual](./docs/api/README.md)
-- [Testing & Quality Assurance Guide](./docs/guides/testing.md)
 
 ---
 
 <div align="center">
-  <p><b>StudyAlone Inc.</b> &mdash; Engineered for Peak Cognitive Performance</p>
+  <p><b>DeepStudy Inc.</b> &mdash; Engineered for Peak Cognitive Performance</p>
   <p><i>Released under the MIT License.</i></p>
 </div>
