@@ -62,7 +62,7 @@ const Header: React.FC = () => {
           >
             <img
               src={CLOUDINARY_ASSETS.iconDark}
-              alt="StudyAlone"
+              alt="DeepStudy"
               crossOrigin="anonymous"
               referrerPolicy="no-referrer"
               onError={(e) => {
@@ -71,7 +71,7 @@ const Header: React.FC = () => {
               className="w-6 h-6 md:w-8 md:h-8 object-contain"
             />
             <span className="font-serif text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-[#191918]">
-              StudyAlone
+              DeepStudy
             </span>
           </a>
 
@@ -166,7 +166,7 @@ const Header: React.FC = () => {
                     className="h-8 w-auto object-contain"
                   />
                   <span className="text-xl font-bold text-slate-900 tracking-tight font-serif">
-                    StudyAlone
+                    DeepStudy
                   </span>
                 </a>
 
