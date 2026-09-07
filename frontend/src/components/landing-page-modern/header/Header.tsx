@@ -28,13 +28,13 @@ const Header = () => {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-0 left-0 right-0 z-50 w-full max-w-full mx-auto flex items-center py-4 px-6 md:px-16 lg:px-24 bg-[#FAF9F5] border-b border-[#E6E4DF] shadow-xs"
+      className="fixed top-0 left-0 right-0 z-40 w-full max-w-full mx-auto flex items-center justify-between py-3 px-4 md:py-4 md:px-16 lg:px-24 bg-transparent md:bg-[#FAF9F5] md:border-b md:border-[#E6E4DF] md:shadow-xs pointer-events-none"
     >
       <div className="flex items-center justify-between w-full h-full">
-        {/* ── Logo ── */}
+        {/* ── Desktop Logo (Hidden on mobile per request: no top navbar on small devices) ── */}
         <a
           href="/"
-          className="flex items-center gap-0.5 transition-opacity hover:opacity-80"
+          className="hidden md:flex items-center gap-0.5 transition-opacity hover:opacity-80 pointer-events-auto"
           style={{ textDecoration: 'none' }}
         >
           <img
@@ -50,8 +50,8 @@ const Header = () => {
           </span>
         </a>
 
-        {/* ── Center Nav ── */}
-        <nav className="hidden md:flex items-center gap-1.5 absolute left-1/2 -translate-x-1/2">
+        {/* ── Center Nav (Desktop only) ── */}
+        <nav className="hidden md:flex items-center gap-1.5 absolute left-1/2 -translate-x-1/2 pointer-events-auto">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -64,8 +64,8 @@ const Header = () => {
           ))}
         </nav>
 
-        {/* ── Right CTAs ── */}
-        <div className="hidden md:flex items-center gap-3">
+        {/* ── Right CTAs (Desktop only) ── */}
+        <div className="hidden md:flex items-center gap-3 pointer-events-auto">
           <a
             href="/login"
             className="text-[13px] font-semibold text-slate-700 hover:text-slate-900 transition-colors px-4 py-2"
@@ -79,15 +79,15 @@ const Header = () => {
           />
         </div>
 
-        {/* ── Mobile Hamburger ── */}
-        <div className="md:hidden">
+        {/* ── Mobile Menu (In the right for small devices) ── */}
+        <div className="md:hidden ml-auto pointer-events-auto">
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
               <button
                 aria-label="Open navigation menu"
-                className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200 transition-colors"
+                className="flex items-center justify-center w-11 h-11 rounded-2xl bg-white/90 backdrop-blur-xl border border-slate-200/80 shadow-md text-slate-800 hover:bg-white active:scale-95 transition-all cursor-pointer"
               >
-                {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+                {mobileOpen ? <X size={20} /> : <Menu size={20} />}
               </button>
             </SheetTrigger>
             <SheetContent
@@ -96,16 +96,16 @@ const Header = () => {
             >
               <div className="flex flex-col h-full p-8">
                 {/* Mobile brand */}
-                <a href="/" className="flex items-center gap-3 mb-12">
+                <a href="/" className="flex items-center gap-3 mb-8">
                   <img
                     src={CLOUDINARY_ASSETS.iconDark}
                     alt="StudyAlone"
                     crossOrigin="anonymous"
                     referrerPolicy="no-referrer"
                     onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.iconDark; }}
-                    className="h-10 w-auto object-contain"
+                    className="h-9 w-auto object-contain"
                   />
-                  <span className="text-[15px] font-bold text-slate-900 tracking-tight">StudyAlone</span>
+                  <span className="text-xl font-bold text-slate-900 tracking-tight font-serif">StudyAlone</span>
                 </a>
 
                 {/* Nav links */}
@@ -123,10 +123,10 @@ const Header = () => {
                 </nav>
 
                 {/* Auth buttons */}
-                <div className="flex flex-col gap-3 pt-8 border-t border-slate-200">
+                <div className="flex flex-col gap-3 pt-6 border-t border-slate-200">
                   <a
                     href="/login"
-                    className="w-full text-center py-3 text-sm font-semibold text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 rounded-xl transition-all"
+                    className="w-full text-center py-3 text-sm font-semibold text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 rounded-xl transition-all bg-white"
                   >
                     Log in
                   </a>
@@ -137,7 +137,7 @@ const Header = () => {
                       background: 'linear-gradient(135deg, #6D5EF9 0%, #8B7CF6 100%)',
                     }}
                   >
-                    Sign Up
+                    Sign Up Free
                   </a>
                 </div>
               </div>

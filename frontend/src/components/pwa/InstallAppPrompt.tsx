@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Download, X, Smartphone, Share2, PlusSquare, Sparkles } from 'lucide-react';
+import { Download, X, Smartphone, Share2, PlusSquare } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -60,17 +60,14 @@ export const InstallAppPrompt: React.FC = () => {
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
 
-    // For iOS Safari (which does not trigger beforeinstallprompt), show after 3 seconds on mobile
-    let iosTimer: any;
-    if (isIOSDevice) {
-      iosTimer = setTimeout(() => {
-        setIsVisible(true);
-      }, 3000);
-    }
+    // Show prompt at top after a brief 1-second delay for mobile devices
+    const autoShowTimer = setTimeout(() => {
+      setIsVisible(true);
+    }, 1000);
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-      if (iosTimer) clearTimeout(iosTimer);
+      clearTimeout(autoShowTimer);
     };
   }, []);
 
@@ -78,22 +75,19 @@ export const InstallAppPrompt: React.FC = () => {
     if (deferredPrompt) {
       try {
         await deferredPrompt.prompt();
-        const choice = await deferredPrompt.userChoice;
-        if (choice.outcome === 'accepted') {
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
           toast.success('Thank you for installing StudyAlone!');
           setIsVisible(false);
-          setDeferredPrompt(null);
-        } else {
-          handleDismiss();
         }
+        setDeferredPrompt(null);
       } catch (err) {
-        console.error('Error invoking PWA install prompt:', err);
+        console.error('Install prompt failed:', err);
       }
     } else if (isIOS) {
-      // Toggle iOS step-by-step instructions
-      setShowIOSGuide(true);
+      setShowIOSGuide((prev) => !prev);
     } else {
-      toast.info("To install, tap your browser's menu (⋮) and select 'Install app' or 'Add to Home screen'.");
+      setShowIOSGuide((prev) => !prev);
     }
   };
 
@@ -111,25 +105,24 @@ export const InstallAppPrompt: React.FC = () => {
     <AnimatePresence>
       <motion.aside
         aria-label="Install StudyAlone Application"
-        initial={{ opacity: 0, y: 30, scale: 0.95 }}
+        initial={{ opacity: 0, y: -25, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 20, scale: 0.95 }}
+        exit={{ opacity: 0, y: -20, scale: 0.96 }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed bottom-20 md:bottom-6 left-3 right-3 sm:left-auto sm:right-6 sm:max-w-md z-50 select-none pointer-events-auto"
+        className="fixed top-3 sm:top-5 left-3 right-3 sm:left-auto sm:right-6 sm:max-w-md z-50 select-none pointer-events-auto"
       >
         <div className="relative rounded-2xl bg-[#0e1118]/95 border border-white/20 p-4 sm:p-5 shadow-[0_16px_48px_rgba(0,0,0,0.7)] backdrop-blur-2xl text-white">
-          {/* Subtle top amber highlight pill */}
+          {/* Top Row with Pill & Close Button */}
           <div className="flex items-center justify-between mb-3">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-[10px] font-bold tracking-wider text-indigo-300 uppercase">
-              <Sparkles className="w-3 h-3 text-indigo-400" />
-              <span>Mobile App Available</span>
-            </div>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-300 bg-indigo-500/20 px-2 py-0.5 rounded-full border border-indigo-500/30">
+              Install App
+            </span>
             <button
               onClick={handleDismiss}
               aria-label="Dismiss installation prompt"
-              className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/50 hover:text-white transition-colors cursor-pointer"
+              className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/60 hover:text-white transition-colors cursor-pointer"
             >
-              <X className="w-4 h-4" />
+              <X className="w-3.5 h-3.5" />
             </button>
           </div>
 

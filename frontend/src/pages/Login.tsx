@@ -67,7 +67,7 @@ export function Login() {
       <div className="min-h-screen flex flex-col justify-between">
         {/* Top Navigation Bar */}
       <header className="w-full px-6 sm:px-12 py-3 sm:py-4 flex items-center justify-between z-10 shrink-0">
-        <Link to="/" className="flex items-center gap-3 group">
+        <Link to="/?landing=true" className="flex items-center gap-3 group">
           <img
             src={CLOUDINARY_ASSETS.iconDark}
             alt="StudyAlone Logo"
@@ -79,8 +79,8 @@ export function Login() {
         </Link>
 
         <Link
-          to="/"
-          className="text-[#75736C] hover:text-[#191918] p-2 rounded-full hover:bg-[#EFECE6] transition-colors"
+          to="/?landing=true"
+          className="hidden sm:flex text-[#75736C] hover:text-[#191918] p-2 rounded-full hover:bg-[#EFECE6] transition-colors"
           title="Return to Home"
         >
           <X className="h-5 w-5" />

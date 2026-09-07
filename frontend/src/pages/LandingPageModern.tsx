@@ -20,6 +20,7 @@ const LoadingFallback = () => (
 );
 
 export function LandingPageModern() {
+
   return (
     <div
       className="light min-h-screen overflow-x-hidden selection:bg-indigo-600 selection:text-white relative bg-[#FAF9F5]"
