@@ -73,7 +73,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   };
 
   return (
-    <footer className="relative z-30 shrink-0 flex flex-col md:flex-row items-center justify-between px-3 sm:px-8 py-2 pointer-events-none gap-2 mb-16 lg:mb-0">
+    <footer className="relative z-30 shrink-0 flex flex-col md:flex-row items-center justify-between px-3 sm:px-8 py-1.5 sm:py-2 pointer-events-none gap-2 mb-2 sm:mb-4 lg:mb-2 pb-[env(safe-area-inset-bottom,0px)]">
       {/* Dock items container for mobile (unified pill) / desktop (left + right split) */}
       <div className="w-full md:w-1/3 flex items-center justify-center md:justify-start pointer-events-auto">
         {!isMinimalDisplayMode && (

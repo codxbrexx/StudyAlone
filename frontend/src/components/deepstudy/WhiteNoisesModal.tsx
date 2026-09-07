@@ -52,7 +52,7 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
   const activeSoundItems = WHITE_NOISE_SOUNDS.filter((s) => activeSoundIds.includes(s.id));
 
   return (
-    <div className="fixed bottom-24 left-8 z-50 animate-fade-in pointer-events-auto">
+    <div className="fixed bottom-16 sm:bottom-24 left-4 sm:left-8 z-50 animate-fade-in pointer-events-auto">
       {/* Modal Card - Floating in bottom-left corner above dock */}
       <div className="relative w-[380px] sm:w-[420px] max-w-[calc(100vw-2rem)] bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-6 shadow-2xl text-white select-none transition-all">
         {/* Header */}
