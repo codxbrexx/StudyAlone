@@ -205,6 +205,11 @@ const handleWebhook = asyncHandler(async (req, res) => {
   const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
 
   if (!webhookSecret) {
+    if (process.env.NODE_ENV === "production") {
+      logger.error("RAZORPAY_WEBHOOK_SECRET is not configured in production");
+      res.status(500);
+      throw new Error("Webhook service unconfigured.");
+    }
     logger.warn("RAZORPAY_WEBHOOK_SECRET not configured — skipping signature check");
   } else {
     const signature = req.headers["x-razorpay-signature"];
@@ -227,7 +232,13 @@ const handleWebhook = asyncHandler(async (req, res) => {
       .update(bodyString)
       .digest("hex");
 
-    if (expectedSignature !== signature) {
+    const expectedBuf = Buffer.from(expectedSignature, "utf-8");
+    const sigBuf = Buffer.from(signature, "utf-8");
+
+    if (
+      expectedBuf.length !== sigBuf.length ||
+      !crypto.timingSafeEqual(expectedBuf, sigBuf)
+    ) {
       logger.warn("Razorpay webhook signature mismatch");
       res.status(400);
       throw new Error("Webhook signature verification failed.");

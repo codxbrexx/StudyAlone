@@ -26,6 +26,7 @@ beforeEach(async () => {
     name: "Subscription Test User",
     email: "subtest@example.com",
     password: "password123",
+    emailVerified: true,
   });
   userId = user._id;
   token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {

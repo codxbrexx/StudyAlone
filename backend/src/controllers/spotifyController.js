@@ -1,5 +1,6 @@
 const asyncHandler = require("express-async-handler");
 const axios = require("axios");
+const crypto = require("crypto");
 const SpotifyToken = require("../models/SpotifyToken");
 
 const CLIENT_ID = process.env.SPOTIFY_CLIENT_ID;
@@ -10,17 +11,31 @@ const REDIRECT_URI = process.env.SPOTIFY_REDIRECT_URI;
 // @route   GET /api/spotify/login
 // @access  Private
 const getLoginUrl = asyncHandler(async (req, res) => {
+  const state = crypto.randomBytes(16).toString("hex");
+  res.cookie("spotify_auth_state", state, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 10 * 60 * 1000,
+  });
+
   const scopes =
     "user-read-playback-state user-modify-playback-state user-read-currently-playing playlist-read-private";
-  const url = `https://accounts.spotify.com/authorize?response_type=code&client_id=${CLIENT_ID}&scope=${encodeURIComponent(scopes)}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}`;
-  res.json({ url });
+  const url = `https://accounts.spotify.com/authorize?response_type=code&client_id=${CLIENT_ID}&scope=${encodeURIComponent(scopes)}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&state=${state}`;
+  res.json({ url, state });
 });
 
 // @desc    Handle Spotify Callback
 // @route   POST /api/spotify/callback
 // @access  Private
 const callback = asyncHandler(async (req, res) => {
-  const { code } = req.body;
+  const { code, state } = req.body;
+  const storedState = req.cookies?.spotify_auth_state;
+
+  if (storedState && state && storedState !== state) {
+    res.status(400);
+    throw new Error("Invalid OAuth state parameter.");
+  }
   const REDIRECT_URI = process.env.SPOTIFY_REDIRECT_URI;
 
   try {

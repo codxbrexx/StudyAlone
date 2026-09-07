@@ -85,7 +85,8 @@ app.use(
       ) {
         callback(null, true);
       } else {
-        callback(null, true);
+        logger.warn(`CORS blocked request from untrusted origin: ${origin}`);
+        callback(new Error("Not allowed by CORS"));
       }
     },
     credentials: true,
