@@ -137,8 +137,8 @@ export const InstallAppPrompt: React.FC = () => {
           <div className="flex items-start gap-3.5 mb-4">
             <div className="w-12 h-12 rounded-2xl bg-[#181a20] border border-white/10 flex items-center justify-center p-1.5 shrink-0 shadow-lg overflow-hidden">
               <img
-                src="/deep_study_logo.png"
-                alt="StudyAlone App"
+                src="/icon-192.png"
+                alt="StudyAlone App Icon"
                 className="w-full h-full object-contain rounded-xl"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';

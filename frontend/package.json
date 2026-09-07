@@ -10,7 +10,8 @@
     "format": "prettier --write .",
     "preview": "vite preview",
     "test": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "generate-icons": "python3 scripts/generate-pwa-icons.py"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
