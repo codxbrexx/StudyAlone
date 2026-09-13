@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import api from '../services/api';
 import { toast } from 'sonner';
+import { useBadgeStore } from './useBadgeStore';
 
 export interface PomodoroSession {
   id?: string;
@@ -146,6 +147,13 @@ export const useHistoryStore = create<HistoryState>((set) => ({
       set((state) => ({
         sessions: [newSession, ...state.sessions],
       }));
+
+      if (data?.newlyEarnedBadges && data.newlyEarnedBadges.length > 0) {
+        useBadgeStore.getState().setRecentUnlockedBadge(data.newlyEarnedBadges[0]);
+        useBadgeStore.getState().fetchXpSummary();
+        useBadgeStore.getState().fetchBadges();
+      }
+
       return newSession._id || newSession.id;
     } catch (error) {
       console.error(error);

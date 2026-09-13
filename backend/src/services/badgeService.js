@@ -6,6 +6,8 @@ const ALL_BADGES = [
     icon: "🎯",
     tier: "bronze",
     rarity: "common",
+    category: "sessions",
+    target: 1,
   },
   {
     id: "streak_7",
@@ -14,6 +16,8 @@ const ALL_BADGES = [
     icon: "🔥",
     tier: "silver",
     rarity: "uncommon",
+    category: "streaks",
+    target: 7,
   },
   {
     id: "streak_30",
@@ -22,6 +26,8 @@ const ALL_BADGES = [
     icon: "💎",
     tier: "gold",
     rarity: "rare",
+    category: "streaks",
+    target: 30,
   },
   {
     id: "streak_100",
@@ -30,6 +36,8 @@ const ALL_BADGES = [
     icon: "🌟",
     tier: "platinum",
     rarity: "legendary",
+    category: "streaks",
+    target: 100,
   },
   {
     id: "room_social",
@@ -38,6 +46,8 @@ const ALL_BADGES = [
     icon: "👥",
     tier: "bronze",
     rarity: "common",
+    category: "rooms",
+    target: 1,
   },
   {
     id: "room_host",
@@ -46,6 +56,8 @@ const ALL_BADGES = [
     icon: "👑",
     tier: "silver",
     rarity: "uncommon",
+    category: "rooms",
+    target: 5,
   },
   {
     id: "room_veteran",
@@ -54,6 +66,8 @@ const ALL_BADGES = [
     icon: "🏛️",
     tier: "gold",
     rarity: "rare",
+    category: "rooms",
+    target: 20,
   },
   {
     id: "xp_1000",
@@ -62,6 +76,8 @@ const ALL_BADGES = [
     icon: "⚡",
     tier: "silver",
     rarity: "uncommon",
+    category: "xp",
+    target: 1000,
   },
   {
     id: "xp_5000",
@@ -70,6 +86,8 @@ const ALL_BADGES = [
     icon: "💪",
     tier: "gold",
     rarity: "rare",
+    category: "xp",
+    target: 5000,
   },
   {
     id: "xp_10000",
@@ -78,6 +96,8 @@ const ALL_BADGES = [
     icon: "🏆",
     tier: "platinum",
     rarity: "legendary",
+    category: "xp",
+    target: 10000,
   },
   {
     id: "leaderboard_top3",
@@ -86,6 +106,8 @@ const ALL_BADGES = [
     icon: "🥇",
     tier: "gold",
     rarity: "rare",
+    category: "special",
+    target: 3,
   },
   {
     id: "night_owl",
@@ -94,6 +116,8 @@ const ALL_BADGES = [
     icon: "🦉",
     tier: "bronze",
     rarity: "common",
+    category: "special",
+    target: 1,
   },
   {
     id: "early_bird",
@@ -102,6 +126,8 @@ const ALL_BADGES = [
     icon: "🌅",
     tier: "bronze",
     rarity: "common",
+    category: "special",
+    target: 1,
   },
   {
     id: "marathon",
@@ -110,6 +136,8 @@ const ALL_BADGES = [
     icon: "🏃",
     tier: "gold",
     rarity: "rare",
+    category: "special",
+    target: 240,
   },
   {
     id: "sessions_10",
@@ -118,6 +146,8 @@ const ALL_BADGES = [
     icon: "🌱",
     tier: "bronze",
     rarity: "common",
+    category: "sessions",
+    target: 10,
   },
   {
     id: "sessions_50",
@@ -126,15 +156,18 @@ const ALL_BADGES = [
     icon: "⚡",
     tier: "silver",
     rarity: "uncommon",
+    category: "sessions",
+    target: 50,
   },
   {
     id: "centurion",
-    name: "Centurion",
     name: "Centurion (100 Sessions)",
     description: "Complete 100 Pomodoro sessions",
     icon: "💯",
     tier: "gold",
     rarity: "rare",
+    category: "sessions",
+    target: 100,
   },
   {
     id: "sessions_500",
@@ -143,6 +176,8 @@ const ALL_BADGES = [
     icon: "🏯",
     tier: "platinum",
     rarity: "epic",
+    category: "sessions",
+    target: 500,
   },
   {
     id: "level_5",
@@ -151,6 +186,8 @@ const ALL_BADGES = [
     icon: "🎓",
     tier: "silver",
     rarity: "uncommon",
+    category: "milestones",
+    target: 5,
   },
   {
     id: "level_10",
@@ -159,6 +196,8 @@ const ALL_BADGES = [
     icon: "👑",
     tier: "platinum",
     rarity: "legendary",
+    category: "milestones",
+    target: 10,
   },
   {
     id: "consistency_master",
@@ -167,6 +206,8 @@ const ALL_BADGES = [
     icon: "💎",
     tier: "platinum",
     rarity: "epic",
+    category: "milestones",
+    target: 30,
   },
 ];
 
@@ -254,6 +295,14 @@ function evaluateUserBadges(user, sessionContext = {}) {
   // Daily focus minutes
   if (sessionContext.dailyFocusMinutes >= 240) tryAward("marathon");
   if (sessionContext.totalPomodoroCount >= 100) tryAward("centurion");
+
+  // Leaderboard ranking
+  if (
+    (sessionContext.leaderboardRank && sessionContext.leaderboardRank <= 3) ||
+    (user.leaderboardRank && user.leaderboardRank <= 3)
+  ) {
+    tryAward("leaderboard_top3");
+  }
 
   return newlyEarnedBadges;
 }

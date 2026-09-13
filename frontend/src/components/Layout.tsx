@@ -17,6 +17,7 @@ import { ActiveRoomWidget } from '@/components/rooms/ActiveRoomWidget';
 import { NotesModal } from './deepstudy/NotesModal';
 import { BottomMobileNav } from './BottomMobileNav';
 import { EarlyBirdClaimBanner } from '@/components/billing/EarlyBirdClaimBanner';
+import { BadgeUnlockModal } from '@/components/gamification/BadgeUnlockModal';
 
 export const Layout = () => {
   const location = useLocation();
@@ -64,6 +65,7 @@ export const Layout = () => {
     return (
       <TooltipProvider>
         <Sonner />
+        <BadgeUnlockModal />
         {isRoomDetail ? (
           <Outlet />
         ) : (
@@ -81,6 +83,7 @@ export const Layout = () => {
   return (
     <TooltipProvider>
       <Sonner />
+      <BadgeUnlockModal />
       <div className="min-h-screen flex w-full font-sans bg-[#08080a] text-white relative">
         {sidebarOpen && (deviceType === 'mobile' || deviceType === 'tablet' || isScreenSmall) && (
           <div

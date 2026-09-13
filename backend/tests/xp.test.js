@@ -64,6 +64,9 @@ describe("XP & Gamification Endpoints", () => {
     expect(res.body.length).toBe(ALL_BADGES.length);
     expect(res.body[0].unlocked).toBe(false);
     expect(res.body[0].rarity).toBeDefined();
+    expect(res.body[0].category).toBeDefined();
+    expect(res.body[0].progress).toBeDefined();
+    expect(res.body[0].progress.target).toBeGreaterThan(0);
   });
 
   it("should award XP and first_focus badge when a session is completed", async () => {

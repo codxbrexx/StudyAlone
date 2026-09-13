@@ -28,6 +28,7 @@ import { cn } from '@/lib/utils';
 import { getLevelInfo, getProgressPercent } from '@/utils/levelUtils';
 import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 import { EmailVerificationModal } from '@/components/auth/EmailVerificationModal';
+import { ProfileFrame } from '@/components/gamification/ProfileFrame';
 import api from '@/services/api';
 import { toast } from 'sonner';
 
@@ -214,11 +215,13 @@ export function TopBar({ onMenuClick }: TopBarProps) {
         >
           {/* Avatar + online dot */}
           <div className="relative shrink-0">
-            <img
-              src={user?.picture || CLOUDINARY_ASSETS.profileLogo}
-              alt="Profile"
-              className="w-8 h-8 rounded-lg object-cover border border-border/50"
-            />
+            <ProfileFrame frameId={xpSummary?.equippedFrame || user?.equippedFrame || 'default'} className="w-8 h-8">
+              <img
+                src={user?.picture || CLOUDINARY_ASSETS.profileLogo}
+                alt="Profile"
+                className="w-full h-full rounded-full object-cover"
+              />
+            </ProfileFrame>
             <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-background rounded-full" />
           </div>
 
@@ -255,11 +258,13 @@ export function TopBar({ onMenuClick }: TopBarProps) {
               <div className="p-4 pb-3 border-b border-border/40">
                 <div className="flex items-center gap-3">
                   <div className="relative shrink-0">
-                    <img
-                      src={user?.picture || CLOUDINARY_ASSETS.profileLogo}
-                      alt="Profile"
-                      className="w-11 h-11 rounded-xl object-cover border border-border/50"
-                    />
+                    <ProfileFrame frameId={xpSummary?.equippedFrame || user?.equippedFrame || 'default'} className="w-11 h-11">
+                      <img
+                        src={user?.picture || CLOUDINARY_ASSETS.profileLogo}
+                        alt="Profile"
+                        className="w-full h-full rounded-full object-cover"
+                      />
+                    </ProfileFrame>
                     <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-card rounded-full" />
                   </div>
                   <div className="min-w-0 flex-1">

@@ -9,8 +9,14 @@ export interface Badge {
   icon: string;
   tier: 'bronze' | 'silver' | 'gold' | 'platinum';
   rarity?: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
+  category?: 'streaks' | 'sessions' | 'rooms' | 'xp' | 'milestones' | 'special';
   unlocked: boolean;
   earnedAt?: string | null;
+  progress?: {
+    current: number;
+    target: number;
+    percentage: number;
+  };
 }
 
 export interface ProfileFrame {
@@ -73,6 +79,7 @@ interface BadgeState {
   equipFrame: (frameId: string) => Promise<boolean>;
   activateShield: () => Promise<void>;
   clearRecentBadge: () => void;
+  setRecentUnlockedBadge: (badge: Badge | null) => void;
 }
 
 export const useBadgeStore = create<BadgeState>((set) => ({
@@ -104,15 +111,11 @@ export const useBadgeStore = create<BadgeState>((set) => ({
   },
 
   fetchBadges: async () => {
-    set({ isLoading: true, error: null });
     try {
       const response = await api.get('/xp/badges');
-      set({ badges: response.data, isLoading: false });
+      set({ badges: response.data });
     } catch (err: any) {
-      set({
-        error: err.response?.data?.message || 'Failed to fetch badges',
-        isLoading: false,
-      });
+      console.error('Failed to fetch badges', err);
     }
   },
 
@@ -174,4 +177,5 @@ export const useBadgeStore = create<BadgeState>((set) => ({
   },
 
   clearRecentBadge: () => set({ recentUnlockedBadge: null }),
+  setRecentUnlockedBadge: (badge: Badge | null) => set({ recentUnlockedBadge: badge }),
 }));
