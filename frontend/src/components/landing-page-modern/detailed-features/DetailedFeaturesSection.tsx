@@ -74,7 +74,7 @@ const detailedFeatures = [
     title: 'AI that actually helps you focus.',
     subtitle: 'StudyAlone AI',
     features: [
-      'Upload PDFs to chat with your study materials and generate pop quizzes',
+      'Upload PDFs to chat with your study materials and generate cognitive syntheses',
       'Auto-adjusting Pomodoro intervals based on your historical drop-off times',
       'Generates tailored, week-by-week study schedules for upcoming exams',
       'Receive daily actionable insights derived strictly from your focus data',

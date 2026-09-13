@@ -14,7 +14,7 @@ const { getRecommendations } = require("../services/ai/recommender");
 const { analyzeFocusDropoff } = require("../services/analytics/focusDropoff");
 const { processDocument } = require("../services/ai/documentProcessor");
 const { generateEmbedding } = require("../services/ai/vectorSearch");
-const { askQuestion, generateQuiz } = require("../services/ai/ragAssistant");
+const { askQuestion, generateStudySynthesis } = require("../services/ai/ragAssistant");
 const { handleStudyChat } = require("../services/ai/chatAssistant");
 const { generateWeeklyDigest } = require("../services/ai/weeklyDigestService");
 
@@ -392,16 +392,16 @@ const queryRag = asyncHandler(async (req, res) => {
   res.json(result);
 });
 
-// @desc    Generate a quiz based on uploaded documents
-// @route   POST /api/ai/rag/quiz
+// @desc    Generate a structured study synthesis based on uploaded documents
+// @route   POST /api/ai/rag/synthesize
 // @access  Private
-const getQuiz = asyncHandler(async (req, res) => {
+const getStudySynthesis = asyncHandler(async (req, res) => {
   const { topic } = req.body;
 
   // Fetch chunks from DB, then pass to pure AI function
-  const searchQuery = topic || "key concepts overview summary";
-  const chunks = await _searchSimilarChunks(searchQuery, req.user._id, 5);
-  const result = await generateQuiz(chunks);
+  const searchQuery = topic || "core principles key concepts theorems formulas definitions";
+  const chunks = await _searchSimilarChunks(searchQuery, req.user._id, 6);
+  const result = await generateStudySynthesis(chunks, topic);
   res.json(result);
 });
 
@@ -455,7 +455,7 @@ module.exports = {
   uploadDocument,
   getDocuments,
   queryRag,
-  getQuiz,
+  getStudySynthesis,
   studyChat,
   getWeeklyDigest,
 };

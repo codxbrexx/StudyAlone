@@ -13,7 +13,7 @@ const {
   uploadDocument,
   getDocuments,
   queryRag,
-  getQuiz,
+  getStudySynthesis,
   studyChat,
   getWeeklyDigest,
 } = require("../controllers/aiController");
@@ -37,7 +37,7 @@ router.get("/adaptive-timer", protect, apiLimiter, getAdaptiveTimer);
 router.post("/documents", protect, apiLimiter, upload.single("file"), uploadDocument);
 router.get("/documents", protect, apiLimiter, getDocuments);
 router.post("/rag/query", protect, apiLimiter, queryRag);
-router.post("/rag/quiz", protect, apiLimiter, requireEntitlement("ai.task_breakdown"), getQuiz);
+router.post("/rag/synthesize", protect, apiLimiter, requireEntitlement("ai.task_breakdown"), getStudySynthesis);
 router.post("/chat", protect, apiLimiter, requireEntitlement("ai.task_breakdown"), studyChat);
 
 module.exports = router;

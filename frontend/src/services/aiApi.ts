@@ -172,8 +172,33 @@ export async function queryRag(query: string) {
   return data;
 }
 
-export async function generateQuiz(topic?: string) {
-  const { data } = await api.post('/ai/rag/quiz', { topic });
+export interface StudySynthesisCoreConcept {
+  term: string;
+  explanation: string;
+}
+
+export interface StudySynthesisPomodoroBlock {
+  title: string;
+  durationMinutes: number;
+  focusGoal: string;
+}
+
+export interface StudySynthesisData {
+  title: string;
+  executiveSummary: string;
+  coreConcepts: StudySynthesisCoreConcept[];
+  keyFormulasOrRules: string[];
+  feynmanPrompts: string[];
+  pomodoroBreakdown: StudySynthesisPomodoroBlock[];
+}
+
+export interface StudySynthesisResponse {
+  synthesis?: StudySynthesisData;
+  error?: string;
+}
+
+export async function generateStudySynthesis(topic?: string): Promise<StudySynthesisResponse> {
+  const { data } = await api.post('/ai/rag/synthesize', { topic });
   return data;
 }
 

@@ -6,17 +6,17 @@ import {
   Loader2,
   BookOpen,
   MessageSquareText,
-  BrainCircuit,
+  Sparkles,
 } from 'lucide-react';
 import { uploadDocument, fetchDocuments } from '@/services/aiApi';
 import { StudyAssistant } from '@/components/study/StudyAssistant';
-import { QuizGenerator } from '@/components/study/QuizGenerator';
+import { StudySynthesizer } from '@/components/study/StudySynthesizer';
 import { AiInsightsPanel } from '@/components/dashboard/AiInsightsPanel';
 import { StudyPlanCard } from '@/components/dashboard/StudyPlanCard';
 import { RecommendationsCard } from '@/components/dashboard/RecommendationsCard';
 import { toast } from 'sonner';
 
-type TabType = 'plan' | 'qa' | 'quiz';
+type TabType = 'plan' | 'qa' | 'synthesizer';
 
 export function StudyPage() {
   const [activeTab, setActiveTab] = useState<TabType>('plan');
@@ -69,7 +69,7 @@ export function StudyPage() {
   const TABS = [
     { id: 'plan', label: 'Study Plan & Diagnostics', icon: BookOpen, count: null },
     { id: 'qa', label: 'Notes Q&A Assistant', icon: MessageSquareText, count: documents.length > 0 ? documents.length : null },
-    { id: 'quiz', label: 'AI Pop Quiz', icon: BrainCircuit, count: null },
+    { id: 'synthesizer', label: 'Study Synthesizer', icon: Sparkles, count: null },
   ] as const;
 
   return (
@@ -84,7 +84,7 @@ export function StudyPage() {
             AI Study Assistant & Adaptive Intelligence
           </h1>
           <p className="text-xs text-slate-500 font-medium max-w-2xl">
-            Switch between your stream study plan, context-aware PDF notes Q&A, and interactive AI knowledge quizzes.
+            Switch between your stream study plan, context-aware PDF notes Q&A, and cognitive AI study syntheses with Pomodoro task integration.
           </p>
         </div>
       </div>
@@ -221,16 +221,16 @@ export function StudyPage() {
           </motion.div>
         )}
 
-        {activeTab === 'quiz' && (
+        {activeTab === 'synthesizer' && (
           <motion.div
-            key="quiz"
+            key="synthesizer"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="max-w-3xl mx-auto min-h-[560px]"
+            className="max-w-4xl mx-auto min-h-[560px]"
           >
-            <QuizGenerator />
+            <StudySynthesizer documentCount={documents.length} />
           </motion.div>
         )}
       </AnimatePresence>

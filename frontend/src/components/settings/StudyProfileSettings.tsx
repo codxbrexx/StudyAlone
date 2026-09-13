@@ -360,7 +360,7 @@ export function StudyProfileSettings() {
           Study Profile
         </CardTitle>
         <p className="text-sm text-muted-foreground">
-          Set up your stream and subject preferences to personalize AI study plans, focus duration recommendations, and quiz questions.
+          Set up your stream and subject preferences to personalize AI study plans, focus duration recommendations, and cognitive study syntheses.
         </p>
       </CardHeader>
       <StudyProfileForm

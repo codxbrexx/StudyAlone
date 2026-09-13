@@ -17,7 +17,7 @@ const sideCards = [
   {
     icon: Brain,
     title: 'AI Study Copilot',
-    description: 'Adaptive focus patterns & automatic PDF quiz generator',
+    description: 'Adaptive focus patterns & cognitive PDF study synthesizer',
     bgColor: 'bg-purple-50 border-purple-100 text-purple-600',
   },
   {

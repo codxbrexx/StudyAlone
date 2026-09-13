@@ -188,8 +188,8 @@ describe("AI Subsystem Endpoints", () => {
     });
   });
 
-  describe("POST /api/ai/rag/quiz", () => {
-    it("should generate practice quiz with questions and option explanations", async () => {
+  describe("POST /api/ai/rag/synthesize", () => {
+    it("should generate structured cognitive study sheet with Feynman prompts and Pomodoro breakdown", async () => {
       const doc = await Document.create({
         user: userId,
         title: "CS Notes",
@@ -206,15 +206,20 @@ describe("AI Subsystem Endpoints", () => {
       });
 
       const res = await request(app)
-        .post("/api/ai/rag/quiz")
+        .post("/api/ai/rag/synthesize")
         .set("Authorization", `Bearer ${token}`)
         .send({ topic: "Data Structures" });
 
       expect(res.statusCode).toBe(200);
-      expect(res.body.quiz).toBeDefined();
-      expect(Array.isArray(res.body.quiz.questions)).toBe(true);
-      expect(res.body.quiz.questions.length).toBeGreaterThan(0);
-      expect(res.body.quiz.questions[0].explanation).toBeDefined();
+      expect(res.body.synthesis).toBeDefined();
+      expect(typeof res.body.synthesis.executiveSummary).toBe("string");
+      expect(Array.isArray(res.body.synthesis.coreConcepts)).toBe(true);
+      expect(res.body.synthesis.coreConcepts.length).toBeGreaterThan(0);
+      expect(Array.isArray(res.body.synthesis.feynmanPrompts)).toBe(true);
+      expect(res.body.synthesis.feynmanPrompts.length).toBeGreaterThan(0);
+      expect(Array.isArray(res.body.synthesis.pomodoroBreakdown)).toBe(true);
+      expect(res.body.synthesis.pomodoroBreakdown.length).toBeGreaterThan(0);
+      expect(res.body.synthesis.pomodoroBreakdown[0].durationMinutes).toBeDefined();
     });
   });
 

@@ -19,7 +19,7 @@ export const FAQSection = () => {
     {
       question: 'What is included in the Plus Scholar vs Pro AI membership?',
       answer:
-        'Plus Scholar ($1.99/mo) unlocks unlimited private focus rooms, advanced analytics, custom ambient audio mixing, and priority badge customization. Pro AI ($3.99/mo) includes everything in Plus, plus AI Exam Schedule Optimization, PDF document quizzing, and AI focus pattern insights.',
+        'Plus Scholar ($1.99/mo) unlocks unlimited private focus rooms, advanced analytics, custom ambient audio mixing, and priority badge customization. Pro AI ($3.99/mo) includes everything in Plus, plus AI Exam Schedule Optimization, cognitive PDF study synthesis, active recall, and AI focus pattern insights.',
     },
     {
       question: 'How do Multiplayer Focus Rooms work and are they private?',
