@@ -4,8 +4,10 @@
  * Uses chrome.alarms for timer ticks (survives SW termination).
  */
 
+import { API_BASE, APP_TAB_PATTERNS } from './config.js';
+import { EXT_TO_BACKEND } from './timerModes.js';
+
 // ─── Constants ────────────────────────────────────────────────────────────────
-const API_BASE     = 'http://localhost:5000/api'; // change to prod URL in CHROMEWEBSTORE.md
 const ALARM_TICK   = 'ds-timer-tick';
 const CTX_MENU_ADD = 'ds-add-task';
 
@@ -60,8 +62,10 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
     if (remaining <= 0) {
       // Timer finished
       await chrome.alarms.clear(ALARM_TICK);
-      await setTimerState({ ...state, running: false, remaining: 0 });
+      const finishedState = { ...state, running: false, remaining: 0 };
+      await setTimerState(finishedState);
       await updateBadge('');
+      await broadcastToWebApp(finishedState);
       showNotification(
         'ds-timer-done',
         'DeepStudy — Session Complete!',
@@ -70,12 +74,13 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
       // Auto-log the session to the backend
       const { ds_token } = await chrome.storage.local.get('ds_token');
       if (ds_token) {
+        const backendType = EXT_TO_BACKEND[state.mode] || 'focus';
         await fetch(`${API_BASE}/sessions`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${ds_token}` },
           body: JSON.stringify({
             duration: state.totalSeconds,
-            type: state.mode,
+            type: backendType,
             tag: state.tag || 'Extension',
           }),
         }).catch(() => {}); // non-critical — best effort
@@ -98,6 +103,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
         await chrome.alarms.clear(ALARM_TICK);
         chrome.alarms.create(ALARM_TICK, { periodInMinutes: 1 / 60 }); // every second
         await updateBadge(formatBadge(totalSeconds));
+        await broadcastToWebApp(state);
         sendResponse({ ok: true });
         break;
       }
@@ -106,25 +112,31 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
         if (!state.running) { sendResponse({ ok: false }); return; }
         await chrome.alarms.clear(ALARM_TICK);
         const elapsed = Math.floor((Date.now() - state.startedAt) / 1000);
-        await setTimerState({ ...state, running: false, remaining: state.totalSeconds - elapsed });
+        const pausedState = { ...state, running: false, remaining: Math.max(0, state.totalSeconds - elapsed) };
+        await setTimerState(pausedState);
         await updateBadge('❚❚');
+        await broadcastToWebApp(pausedState);
         sendResponse({ ok: true });
         break;
       }
       case 'TIMER_RESUME': {
         const state = await getTimerState();
         if (state.running) { sendResponse({ ok: false }); return; }
-        await setTimerState({ ...state, running: true, startedAt: Date.now(), totalSeconds: state.remaining });
+        const resumedState = { ...state, running: true, startedAt: Date.now(), totalSeconds: state.remaining };
+        await setTimerState(resumedState);
         await chrome.alarms.clear(ALARM_TICK);
         chrome.alarms.create(ALARM_TICK, { periodInMinutes: 1 / 60 });
         await updateBadge(formatBadge(state.remaining));
+        await broadcastToWebApp(resumedState);
         sendResponse({ ok: true });
         break;
       }
       case 'TIMER_RESET': {
         await chrome.alarms.clear(ALARM_TICK);
-        await setTimerState({ running: false, remaining: msg.totalSeconds, totalSeconds: msg.totalSeconds, mode: msg.mode });
+        const resetState = { running: false, remaining: msg.totalSeconds, totalSeconds: msg.totalSeconds, mode: msg.mode, tag: msg.tag || '' };
+        await setTimerState(resetState);
         await updateBadge('');
+        await broadcastToWebApp(resetState);
         sendResponse({ ok: true });
         break;
       }
@@ -173,6 +185,21 @@ async function getTimerState() {
 
 async function setTimerState(state) {
   await chrome.storage.local.set({ ds_timer: state });
+}
+
+async function broadcastToWebApp(state) {
+  try {
+    const tabs = await chrome.tabs.query({ url: APP_TAB_PATTERNS });
+    for (const tab of tabs) {
+      if (tab.id != null) {
+        chrome.tabs.sendMessage(tab.id, {
+          source: 'ds-ext',
+          type: 'TIMER_STATE',
+          state,
+        }).catch(() => {});
+      }
+    }
+  } catch {}
 }
 
 async function updateBadge(text) {

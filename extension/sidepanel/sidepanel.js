@@ -3,8 +3,7 @@
  * Aligned with DeepStudy Web Dashboard UI & Design Tokens.
  */
 
-const API_BASE = 'http://localhost:5000/api';
-const APP_URL  = 'http://localhost:5173';
+import { API_BASE, APP_URL } from '../config.js';
 
 // ── State ─────────────────────────────────────────────────────────────────────
 let currentMode    = 'focus';
@@ -400,7 +399,7 @@ async function loadTasks() {
       });
       if (res.ok) {
         const data = await res.json();
-        tasks = data.tasks || data || [];
+        tasks = Array.isArray(data) ? data : (data.tasks || []);
         renderTasks();
         return;
       }
@@ -421,17 +420,20 @@ function renderTasks() {
   if (!elTaskList) return;
   elTaskList.innerHTML = '';
 
+  const isTaskDone = (t) => Boolean(t.isCompleted ?? t.done ?? (t.status === 'done' || t.status === 'completed'));
+
   const filtered = tasks.filter(t => {
-    if (activeFilter === 'todo') return !t.done && t.status !== 'done';
-    if (activeFilter === 'done') return t.done || t.status === 'done';
+    const done = isTaskDone(t);
+    if (activeFilter === 'todo') return !done;
+    if (activeFilter === 'done') return done;
     return true;
   });
 
   document.getElementById('count-all').textContent = tasks.length;
-  const doneCount = tasks.filter(t => t.done || t.status === 'done').length;
+  const doneCount = tasks.filter(isTaskDone).length;
   if (elKpiTasksDone) elKpiTasksDone.textContent = `${doneCount} / ${tasks.length}`;
 
-  const topActive = tasks.find(t => !t.done && t.status !== 'done');
+  const topActive = tasks.find(t => !isTaskDone(t));
   if (elActiveTask) {
     elActiveTask.textContent = topActive ? topActive.title : 'General Focus Session';
   }
@@ -442,7 +444,8 @@ function renderTasks() {
   }
 
   filtered.forEach(task => {
-    const isDone = task.done || task.status === 'done';
+    const taskId = task._id || task.id;
+    const isDone = isTaskDone(task);
     const li = document.createElement('li');
     li.className = `task-item ${isDone ? 'completed' : ''}`;
 
@@ -460,27 +463,76 @@ function renderTasks() {
       </div>
     `;
 
-    li.querySelector('.task-chk').addEventListener('click', () => toggleTask(task.id));
-    li.querySelector('.task-title').addEventListener('click', () => toggleTask(task.id));
+    li.querySelector('.task-chk').addEventListener('click', () => toggleTask(taskId));
+    li.querySelector('.task-title').addEventListener('click', () => toggleTask(taskId));
 
     li.querySelector('.btn-del-task').addEventListener('click', (e) => {
       e.stopPropagation();
-      deleteTask(task.id);
+      deleteTask(taskId);
     });
 
     elTaskList.appendChild(li);
   });
 }
 
-function toggleTask(id) {
-  tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done, status: !t.done ? 'done' : 'todo' } : t);
+async function toggleTask(id) {
+  const targetTask = tasks.find(t => (t._id || t.id) === id);
+  if (!targetTask) return;
+
+  const currentDone = Boolean(targetTask.isCompleted ?? targetTask.done ?? (targetTask.status === 'done' || targetTask.status === 'completed'));
+  const nextDone = !currentDone;
+
+  const { ds_token } = await chrome.storage.local.get('ds_token');
+  if (ds_token && (targetTask._id || String(id).length === 24)) {
+    try {
+      await fetch(`${API_BASE}/tasks/${id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${ds_token}`,
+        },
+        body: JSON.stringify({ isCompleted: nextDone }),
+      });
+    } catch (err) {
+      console.warn('Backend task update failed:', err);
+    }
+  }
+
+  tasks = tasks.map(t => {
+    if ((t._id || t.id) === id) {
+      return {
+        ...t,
+        isCompleted: nextDone,
+        done: nextDone,
+        status: nextDone ? 'completed' : 'todo',
+      };
+    }
+    return t;
+  });
+
   chrome.storage.local.set({ ds_local_tasks: tasks });
   renderTasks();
   showToast('Task updated');
 }
 
-function deleteTask(id) {
-  tasks = tasks.filter(t => t.id !== id);
+async function deleteTask(id) {
+  const targetTask = tasks.find(t => (t._id || t.id) === id);
+
+  const { ds_token } = await chrome.storage.local.get('ds_token');
+  if (ds_token && targetTask && (targetTask._id || String(id).length === 24)) {
+    try {
+      await fetch(`${API_BASE}/tasks/${id}`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${ds_token}`,
+        },
+      });
+    } catch (err) {
+      console.warn('Backend task delete failed:', err);
+    }
+  }
+
+  tasks = tasks.filter(t => (t._id || t.id) !== id);
   chrome.storage.local.set({ ds_local_tasks: tasks });
   renderTasks();
   showToast('Task deleted');
@@ -506,16 +558,41 @@ function setupTaskEvents() {
     elTaskForm?.classList.add('hidden');
   });
 
-  elTaskForm?.addEventListener('submit', (e) => {
+  elTaskForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const title = elTaskInput?.value.trim();
     if (!title) return;
 
+    const priority = elTaskPriority?.value || 'medium';
+    const category = elTaskCategory?.value || 'Study';
+
+    const { ds_token } = await chrome.storage.local.get('ds_token');
+    if (ds_token) {
+      try {
+        const res = await fetch(`${API_BASE}/tasks`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${ds_token}` },
+          body: JSON.stringify({ title, priority, category }),
+        });
+        if (res.ok) {
+          const created = await res.json();
+          tasks.unshift(created);
+          elTaskInput.value = '';
+          elTaskForm.classList.add('hidden');
+          renderTasks();
+          showToast('Task added');
+          return;
+        }
+      } catch (err) {
+        console.warn('Backend task create failed:', err);
+      }
+    }
+
     const newTask = {
       id: Date.now(),
       title,
-      priority: elTaskPriority?.value || 'medium',
-      category: elTaskCategory?.value || 'Study',
+      priority,
+      category,
       done: false,
     };
 
@@ -531,19 +608,36 @@ function setupTaskEvents() {
 // ── Stats (KPIs) ──────────────────────────────────────────────────────────────
 async function loadStats() {
   const { ds_token } = await chrome.storage.local.get('ds_token');
-  if (ds_token) {
-    try {
-      const res = await fetch(`${API_BASE}/analytics/stats`, {
+  if (!ds_token) return;
+
+  try {
+    const [analyticsRes, xpRes] = await Promise.allSettled([
+      fetch(`${API_BASE}/analytics/today`, {
         headers: { Authorization: `Bearer ${ds_token}` },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (elStatSessions) elStatSessions.textContent = data.todaySessions ?? '3';
-        if (elStatStreak)   elStatStreak.textContent   = data.streak != null ? data.streak : '7';
-        if (elStatXp)       elStatXp.textContent       = data.todayXp ? data.todayXp : '240';
-        return;
+      }),
+      fetch(`${API_BASE}/xp/me`, {
+        headers: { Authorization: `Bearer ${ds_token}` },
+      }),
+    ]);
+
+    if (analyticsRes.status === 'fulfilled' && analyticsRes.value.ok) {
+      const analyticsData = await analyticsRes.value.json();
+      if (elStatSessions) {
+        elStatSessions.textContent = String(analyticsData.sessionCount ?? 0);
       }
-    } catch {}
+    }
+
+    if (xpRes.status === 'fulfilled' && xpRes.value.ok) {
+      const xpData = await xpRes.value.json();
+      if (elStatStreak) {
+        elStatStreak.textContent = String(xpData.currentStreak ?? 0);
+      }
+      if (elStatXp) {
+        elStatXp.textContent = String(xpData.dailyXP ?? 0);
+      }
+    }
+  } catch (err) {
+    console.warn('Failed to fetch stats:', err);
   }
 }
 

@@ -3,6 +3,14 @@ import { tagService, type TagItem } from '@/services/tagService';
 
 export type TimerMode = 'pomodoro' | 'short-break' | 'long-break' | 'stopwatch';
 
+export interface ExtensionTimerState {
+  running: boolean;
+  remaining: number;
+  totalSeconds: number;
+  mode: string;
+  tag?: string;
+}
+
 export interface TimerState {
   mode: TimerMode;
   timeLeft: number;
@@ -18,6 +26,9 @@ export interface TimerState {
   tick: () => void;
   setTotalDuration: (duration: number) => void;
   setCountdownDeadline: (deadline: number | null) => void;
+
+  syncFromExtension: (extState: ExtensionTimerState) => void;
+  subscribeToExtension: () => () => void;
 
   // Custom User Tags State
   selectedTag: string;
@@ -36,6 +47,23 @@ export interface TimerState {
   setActiveTaskTitle: (title: string) => void;
   setLastSessionId: (id: string | undefined) => void;
 }
+
+export const EXT_MODE_TO_STORE: Record<string, TimerMode> = {
+  focus: 'pomodoro',
+  short: 'short-break',
+  long: 'long-break',
+  pomodoro: 'pomodoro',
+  'short-break': 'short-break',
+  'long-break': 'long-break',
+  stopwatch: 'stopwatch',
+};
+
+export const STORE_MODE_TO_EXT: Record<TimerMode, string> = {
+  pomodoro: 'focus',
+  'short-break': 'short',
+  'long-break': 'long',
+  stopwatch: 'focus',
+};
 
 const DEFAULT_DURATIONS = {
   pomodoro: 25 * 60,
@@ -219,4 +247,109 @@ export const useTimerStore = create<TimerState>((set, get) => ({
       }
       return { timeLeft: state.timeLeft - 1 };
     }),
+
+  syncFromExtension: (extState) => {
+    const current = get();
+    const incomingDeadline = extState.running ? Date.now() + extState.remaining * 1000 : null;
+
+    // Anti-loop guard: ignore if web-app is already active with an earlier deadline
+    if (
+      current.isActive &&
+      current.countdownDeadline !== null &&
+      extState.running &&
+      incomingDeadline !== null &&
+      current.countdownDeadline <= incomingDeadline
+    ) {
+      return;
+    }
+
+    const mappedMode: TimerMode =
+      EXT_MODE_TO_STORE[extState.mode] || (extState.mode as TimerMode) || 'pomodoro';
+
+    set({
+      isActive: extState.running,
+      timeLeft: Math.max(0, extState.remaining),
+      totalDuration: extState.totalSeconds || extState.remaining || current.totalDuration,
+      mode: mappedMode,
+      selectedTag: extState.tag || current.selectedTag,
+      countdownDeadline: incomingDeadline,
+    });
+  },
+
+  subscribeToExtension: () => subscribeToExtension(),
 }));
+
+export const subscribeToExtension = () => {
+  if (typeof window === 'undefined') return () => {};
+
+  let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+
+  const unsubscribe = useTimerStore.subscribe((state, prevState) => {
+    const activeChanged = state.isActive !== prevState.isActive;
+    const modeChanged = state.mode !== prevState.mode;
+    const durationChanged = state.totalDuration !== prevState.totalDuration;
+    const tagChanged = state.selectedTag !== prevState.selectedTag;
+
+    if (!activeChanged && !modeChanged && !durationChanged && !tagChanged) {
+      return;
+    }
+
+    if (debounceTimer) {
+      clearTimeout(debounceTimer);
+    }
+
+    debounceTimer = setTimeout(() => {
+      const extMode = STORE_MODE_TO_EXT[state.mode] || 'focus';
+
+      if (state.isActive) {
+        window.postMessage(
+          {
+            source: 'ds-webapp',
+            type: 'TIMER_START',
+            totalSeconds: state.totalDuration,
+            mode: extMode,
+            tag: state.selectedTag,
+          },
+          '*'
+        );
+      } else if (!state.isActive && prevState.isActive) {
+        if (state.timeLeft <= 0) {
+          window.postMessage(
+            {
+              source: 'ds-webapp',
+              type: 'TIMER_RESET',
+              totalSeconds: state.totalDuration,
+              mode: extMode,
+              tag: state.selectedTag,
+            },
+            '*'
+          );
+        } else {
+          window.postMessage(
+            {
+              source: 'ds-webapp',
+              type: 'TIMER_PAUSE',
+            },
+            '*'
+          );
+        }
+      } else if (modeChanged || durationChanged) {
+        window.postMessage(
+          {
+            source: 'ds-webapp',
+            type: 'TIMER_RESET',
+            totalSeconds: state.totalDuration,
+            mode: extMode,
+            tag: state.selectedTag,
+          },
+          '*'
+        );
+      }
+    }, 500);
+  });
+
+  return () => {
+    if (debounceTimer) clearTimeout(debounceTimer);
+    unsubscribe();
+  };
+};

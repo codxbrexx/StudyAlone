@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "icons": "node scripts/generate-icons.js",
-    "package": "zip -r ../deepstudy-extension.zip manifest.json service-worker.js content-bridge.js popup/ sidepanel/ icons/ && echo 'Packaged: ../deepstudy-extension.zip'"
+    "package": "zip -r ../deepstudy-extension.zip manifest.json service-worker.js content-bridge.js config.js timerModes.js popup/ sidepanel/ icons/ && echo 'Packaged: ../deepstudy-extension.zip'"
   },
   "keywords": [],
   "author": "DeepStudy",
