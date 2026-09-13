@@ -32,7 +32,7 @@ export const ActiveRoomWidget: React.FC<ActiveRoomWidgetProps> = ({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 16, scale: 0.96 }}
         transition={{ duration: 0.2 }}
-        className={`fixed ${positionClassName} z-50 w-72 bg-[#0d0d0f]/95 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl p-3 text-white font-sans select-none`}
+        className={`fixed ${positionClassName} z-50 w-72 bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-xl p-3 text-white font-sans select-none`}
       >
         {/* Header Bar */}
         <div className="flex items-center justify-between gap-2 mb-2 px-1">

@@ -49,6 +49,8 @@ const userSchema = mongoose.Schema(
       total: { type: Number, default: 0, index: true },
       weekly: { type: Number, default: 0 },
       monthly: { type: Number, default: 0 },
+      daily: { type: Number, default: 0 },
+      lastDailyDate: { type: String, default: null },
       level: { type: Number, default: 1 },
     },
     badges: [{ type: String }],

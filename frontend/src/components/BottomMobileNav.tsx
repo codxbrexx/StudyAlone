@@ -16,7 +16,7 @@ export const BottomMobileNav = () => {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[#0a0a0c]/90 backdrop-blur-2xl border-t border-white/10 lg:hidden pb-safe shadow-[0_-8px_24px_rgba(0,0,0,0.6)]">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[#0B0E14] border-t border-[#1E2430] lg:hidden pb-safe shadow-[0_-8px_24px_rgba(0,0,0,0.6)]">
       <div className="grid grid-cols-6 h-[60px] w-full px-1">
         {NAV_ITEMS.map((item) => {
           const isActive = location.pathname === item.path;

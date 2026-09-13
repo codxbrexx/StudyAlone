@@ -25,7 +25,7 @@ export const LevelBadge: React.FC<LevelBadgeProps> = ({
 
   return (
     <span
-      className={`inline-flex items-center font-mono font-semibold backdrop-blur-md border ${def.borderClass} ${def.bgClass} ${sizeClasses} ${className}`}
+      className={`inline-flex items-center font-mono font-semibold border ${def.borderClass} ${def.bgClass} ${sizeClasses} ${className}`}
       style={{ color: def.accentHex }}
       aria-label={`Level ${def.level} ${def.title}`}
       title={`Level ${def.level} — ${def.title} (Requires ${def.minXP.toLocaleString()} XP)`}

@@ -213,11 +213,11 @@ export const NotesModal: React.FC = () => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 12 }}
           transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-          className="relative w-full max-w-3xl h-[600px] max-h-[92vh] sm:max-h-[88vh] bg-[#0c0e14]/35 backdrop-blur-2xl rounded-2xl sm:rounded-[24px] border border-white/20 shadow-2xl overflow-hidden flex font-sans my-auto"
+          className="relative w-full max-w-3xl h-[600px] max-h-[92vh] sm:max-h-[88vh] bg-[#0B0E14] rounded-2xl sm:rounded-[24px] border border-[#1E2430] shadow-2xl overflow-hidden flex font-sans my-auto"
           style={{ maxWidth: '48rem' }}
         >
           {/* ── LEFT PANEL (NOTES LIST) ────────────────────────────────────── */}
-          <aside className={`w-full sm:w-[260px] shrink-0 border-r border-white/10 bg-black/20 flex flex-col p-4 ${mobileView === 'editor' ? 'hidden sm:flex' : 'flex'}`}>
+          <aside className={`w-full sm:w-[260px] shrink-0 border-r border-[#1E2430] bg-[#0E121A] flex flex-col p-4 ${mobileView === 'editor' ? 'hidden sm:flex' : 'flex'}`}>
             {/* Header Title & Actions */}
             <div className="flex flex-col gap-3 mb-4 px-2">
               <div className="flex items-baseline justify-between">

@@ -59,8 +59,8 @@ export const ParticipantProfileModal: React.FC<ParticipantProfileModalProps> = (
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-transparent animate-fade-in">
-      <div className="w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-[#0c0e14]/35 backdrop-blur-2xl text-white p-5 space-y-4 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-fade-in">
+      <div className="w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl border border-[#1E2430] bg-[#0B0E14] text-white p-5 space-y-4 relative">
         {/* Close Button */}
         <button
           onClick={onClose}

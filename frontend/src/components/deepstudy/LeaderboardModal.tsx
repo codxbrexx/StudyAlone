@@ -107,7 +107,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={{ duration: 0.2 }}
-            className="relative w-full max-w-3xl bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-3.5 sm:p-6 shadow-2xl text-white font-sans select-none overflow-hidden space-y-3 sm:space-y-4 z-10"
+            className="relative w-full max-w-3xl bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-3.5 sm:p-6 shadow-2xl text-white font-sans select-none overflow-hidden space-y-3 sm:space-y-4 z-10"
             style={{ maxWidth: '48rem' }}
           >
             {/* Header Navigation Controls */}
@@ -367,7 +367,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                 className="fixed inset-0 z-50 flex items-center justify-center p-4"
               >
                 <div
-                  className="fixed inset-0 bg-black/25 backdrop-blur-[2px]"
+                  className="fixed inset-0 bg-black/70"
                   onClick={() => setIsRulesModalOpen(false)}
                 />
                 <div className="relative w-full max-w-sm bg-[#16181d] border border-white/10 rounded-2xl p-5 shadow-2xl text-white font-sans space-y-4 z-10">

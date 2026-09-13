@@ -198,7 +198,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-black/25 backdrop-blur-[2px]"
+          className="fixed inset-0 bg-black/80"
         />
 
         {/* Profile Card Container */}
@@ -207,7 +207,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.93, y: 15 }}
           transition={{ duration: 0.2 }}
-          className="relative w-full max-w-3xl bg-[#0b0c0e] border border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl text-white font-sans select-none overflow-y-auto max-h-[90vh] space-y-6 scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden z-10"
+          className="relative w-full max-w-3xl bg-[#0B0E14] border border-[#1E2430] rounded-3xl p-6 sm:p-7 shadow-2xl text-white font-sans select-none overflow-y-auto max-h-[90vh] space-y-6 scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden z-10"
         >
           {/* Header Row */}
           <div className="flex items-center justify-between">

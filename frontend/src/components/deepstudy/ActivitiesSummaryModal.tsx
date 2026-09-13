@@ -166,7 +166,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
               <div className="space-y-6">
             {/* Overview Metric UI Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <Card className="bg-white/4 backdrop-blur-md border-white/10 text-white rounded-2xl">
+              <Card className="bg-[#121620] border-[#1E2430] text-white rounded-2xl">
                 <CardContent className="p-4 space-y-2">
                   <div className="flex items-center justify-between text-white/50">
                     <span className="text-[11px] font-bold uppercase tracking-wider">Today's Focus</span>
@@ -180,7 +180,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                 </CardContent>
               </Card>
 
-              <Card className="bg-white/4 backdrop-blur-md border-white/10 text-white rounded-2xl">
+              <Card className="bg-[#121620] border-[#1E2430] text-white rounded-2xl">
                 <CardContent className="p-4 space-y-2">
                   <div className="flex items-center justify-between text-white/50">
                     <span className="text-[11px] font-bold uppercase tracking-wider">Time Focused</span>
@@ -194,7 +194,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                 </CardContent>
               </Card>
 
-              <Card className="bg-white/4 backdrop-blur-md border-white/10 text-white rounded-2xl">
+              <Card className="bg-[#121620] border-[#1E2430] text-white rounded-2xl">
                 <CardContent className="p-4 space-y-2">
                   <div className="flex items-center justify-between text-white/50">
                     <span className="text-[11px] font-bold uppercase tracking-wider">Current Streak</span>
@@ -208,7 +208,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                 </CardContent>
               </Card>
 
-              <Card className="bg-white/4 backdrop-blur-md border-white/10 text-white rounded-2xl">
+              <Card className="bg-[#121620] border-[#1E2430] text-white rounded-2xl">
                 <CardContent className="p-4 space-y-2">
                   <div className="flex items-center justify-between text-white/50">
                     <span className="text-[11px] font-bold uppercase tracking-wider">Tasks Completed</span>
@@ -227,7 +227,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
             <FocusHeatmap
               variant="dark"
               colorScheme="purple"
-              className="bg-white/4 backdrop-blur-md border-white/10 text-white rounded-2xl order-0"
+              className="bg-[#121620] border-[#1E2430] text-white rounded-2xl order-0"
             />
 
             {(() => {
@@ -248,7 +248,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
 
               return (
                 <>
-                  <Card className="bg-white/4 backdrop-blur-md border-white/10 text-white rounded-2xl">
+                  <Card className="bg-[#121620] border-[#1E2430] text-white rounded-2xl">
                     <CardContent className="p-5 space-y-4">
                       <div className="flex items-center justify-between text-xs text-white">
                         <div className="flex items-center gap-2">
@@ -319,7 +319,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                   </Card>
 
                   {/* Track Your Digital Habits Extension Promo Card */}
-                  <Card className="bg-white/4 backdrop-blur-md border-white/10 text-white rounded-2xl p-5">
+                  <Card className="bg-[#121620] border-[#1E2430] text-white rounded-2xl p-5">
                     <CardContent className="p-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="flex items-start sm:items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0">
@@ -383,7 +383,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                       <div className="absolute -left-7.75 top-4 w-2.5 h-2.5 rounded-full bg-white border-2 border-[#0b0b0d]" />
                       <span className="text-xs text-white/50 pt-3 font-mono shrink-0">{timeStr}</span>
 
-                      <Card className="flex-1 bg-white/4 backdrop-blur-md border-white/10 text-white rounded-2xl">
+                      <Card className="flex-1 bg-[#121620] border-[#1E2430] text-white rounded-2xl">
                         <CardContent className="p-4 space-y-2">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
@@ -459,7 +459,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
             {mainTab === 'clockin' && (
               <div className="space-y-6">
             {/* Top Date Bar */}
-            <div className="bg-white/4 backdrop-blur-md border border-white/10 rounded-2xl p-3 flex items-center justify-between">
+            <div className="bg-[#121620] border border-[#1E2430] rounded-2xl p-3 flex items-center justify-between">
               <button
                 onClick={handlePrevDay}
                 className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/70 transition-colors cursor-pointer"
@@ -490,7 +490,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
             {/* Main Grid Top Row */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
               {/* Left Box: Stopwatch & Controls (2 Cols) */}
-              <Card className="lg:col-span-2 bg-white/4 backdrop-blur-md border-white/10 text-white rounded-2xl p-6 flex flex-col justify-between space-y-6">
+              <Card className="lg:col-span-2 bg-[#121620] border-[#1E2430] text-white rounded-2xl p-6 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
                   <div className="flex items-center gap-2">
                     <span className={`w-2.5 h-2.5 rounded-full ${isClockedIn ? 'bg-emerald-400 animate-pulse' : 'bg-rose-500'}`} />
@@ -550,7 +550,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
               </Card>
 
               {/* Right Box: Daily Work Pulse (1 Col) */}
-              <Card className="bg-white/4 backdrop-blur-md border-white/10 text-white rounded-2xl p-6 flex flex-col justify-between space-y-6">
+              <Card className="bg-[#121620] border-[#1E2430] text-white rounded-2xl p-6 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 text-white/70">
                     <Clock className="w-4 h-4 text-purple-400" />
@@ -589,7 +589,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
             {/* Middle Grid Row */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Arrival / Departure / Productive Time */}
-              <Card className="bg-white/4 backdrop-blur-md border-white/10 text-white rounded-2xl p-6 space-y-5">
+              <Card className="bg-[#121620] border-[#1E2430] text-white rounded-2xl p-6 space-y-5">
                 <div className="space-y-1">
                   <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">
                     ARRIVAL TIME
@@ -621,7 +621,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
               </Card>
 
               {/* Working Hours Timeline */}
-              <Card className="bg-white/4 backdrop-blur-md border-white/10 text-white rounded-2xl p-6 space-y-4">
+              <Card className="bg-[#121620] border-[#1E2430] text-white rounded-2xl p-6 space-y-4">
                 <CardTitle className="text-xs font-bold text-white">
                   Working Hours Timeline
                 </CardTitle>
@@ -633,7 +633,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
 
             {/* Bottom 3 Metric Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Card className="bg-white/4 backdrop-blur-md border-white/10 text-white rounded-2xl p-5">
+              <Card className="bg-[#121620] border-[#1E2430] text-white rounded-2xl p-5">
                 <CardContent className="p-0 flex items-center justify-between">
                   <div className="space-y-1">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">
@@ -648,7 +648,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                 </CardContent>
               </Card>
 
-              <Card className="bg-white/4 backdrop-blur-md border-white/10 text-white rounded-2xl p-5">
+              <Card className="bg-[#121620] border-[#1E2430] text-white rounded-2xl p-5">
                 <CardContent className="p-0 flex items-center justify-between">
                   <div className="space-y-1">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">
@@ -665,7 +665,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
                 </CardContent>
               </Card>
 
-              <Card className="bg-white/4 backdrop-blur-md border-white/10 text-white rounded-2xl p-5">
+              <Card className="bg-[#121620] border-[#1E2430] text-white rounded-2xl p-5">
                 <CardContent className="p-0 flex items-center justify-between">
                   <div className="space-y-1">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">

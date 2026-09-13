@@ -55,7 +55,7 @@ export const RoomControlBar: React.FC<RoomControlBarProps> = ({
     <div className="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[96vw] flex flex-col items-center gap-2">
       {/* Mobile Overflow Popover Menu */}
       {isMoreOpen && (
-        <div className="sm:hidden bg-[#141417]/95 border border-white/15 backdrop-blur-2xl rounded-2xl p-3 shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2 text-white">
+        <div className="sm:hidden bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-3 shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2 text-white">
           <button
             type="button"
             onClick={() => {

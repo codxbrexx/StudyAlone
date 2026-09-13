@@ -194,7 +194,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({ isOpen, onClose }) => {
       <div className="space-y-5 select-none font-sans text-white">
         {/* Main Capsule Tab Switcher matching reference scene modal */}
         <div className="flex justify-center">
-          <div className="flex items-center bg-white/5 p-1 rounded-xl border border-white/10 shadow-inner">
+          <div className="flex items-center bg-[#161B26] p-1 rounded-xl border border-[#232B3E]">
             <button
               type="button"
               onClick={() => setActiveTab('tasks')}
@@ -400,7 +400,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({ isOpen, onClose }) => {
 
               {/* Mini Calendar Popover */}
               {showCalendarPicker && (
-                <div className="absolute top-full left-0 mt-2 z-50 w-72 bg-[#0c0e14]/95 backdrop-blur-2xl border border-white/20 rounded-2xl p-4 shadow-2xl space-y-3 animate-in fade-in zoom-in-95 duration-150">
+                <div className="absolute top-full left-0 mt-2 z-50 w-72 bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-4 shadow-2xl space-y-3 animate-in fade-in zoom-in-95 duration-150">
                   <div className="flex items-center justify-between font-bold text-xs text-white">
                     <span>September 2026</span>
                     <div className="flex gap-1">

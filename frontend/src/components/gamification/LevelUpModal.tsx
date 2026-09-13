@@ -21,8 +21,8 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
   const def = getLevelDef(newLevel);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md rounded-3xl bg-[#0c0e14]/90 border border-white/20 p-6 sm:p-8 text-center text-white shadow-2xl space-y-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-in fade-in duration-200">
+      <div className="relative w-full max-w-md rounded-3xl bg-[#0B0E14] border border-[#1E2430] p-6 sm:p-8 text-center text-white shadow-2xl space-y-6">
         {/* Close Button */}
         <button
           onClick={onClose}

@@ -142,7 +142,7 @@ export const SendGiftModal: React.FC<SendGiftModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-black/25 backdrop-blur-[2px]"
+          className="fixed inset-0 bg-black/80"
         />
 
         {/* Modal Window Card */}
@@ -151,7 +151,7 @@ export const SendGiftModal: React.FC<SendGiftModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 15 }}
           transition={{ duration: 0.2 }}
-          className="relative w-full max-w-lg bg-[#0b0c0e] border border-white/10 rounded-3xl p-6 shadow-2xl text-white font-sans select-none overflow-hidden space-y-4 z-10"
+          className="relative w-full max-w-lg bg-[#0B0E14] border border-[#1E2430] rounded-3xl p-6 shadow-2xl text-white font-sans select-none overflow-hidden space-y-4 z-10"
         >
           {/* Header */}
           <div className="text-center relative">

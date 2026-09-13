@@ -19,7 +19,7 @@ export function TaskStats({
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-sans text-white">
       {/* Active Tasks Card */}
-      <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-4 flex items-center justify-between shadow-xl">
+      <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-4 flex items-center justify-between shadow-xl">
         <div>
           <p className="text-[11px] font-semibold text-white/50 uppercase tracking-wider">Active Tasks</p>
           <div className="flex items-baseline gap-2 mt-0.5">
@@ -33,7 +33,7 @@ export function TaskStats({
       </div>
 
       {/* Completed Tasks Card */}
-      <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-4 flex items-center justify-between shadow-xl">
+      <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-4 flex items-center justify-between shadow-xl">
         <div>
           <p className="text-[11px] font-semibold text-white/50 uppercase tracking-wider">Completed</p>
           <div className="flex items-baseline gap-2 mt-0.5">
@@ -47,7 +47,7 @@ export function TaskStats({
       </div>
 
       {/* Sessions Progress Card */}
-      <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-4 flex flex-col justify-between space-y-2 shadow-xl">
+      <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-4 flex flex-col justify-between space-y-2 shadow-xl">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-white/50 text-[11px] font-semibold uppercase tracking-wider">
             <Trophy className="w-3.5 h-3.5 text-amber-400" />
