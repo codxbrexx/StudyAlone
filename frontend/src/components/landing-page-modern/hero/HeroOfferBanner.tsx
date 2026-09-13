@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 
 export const HeroOfferBanner: React.FC = () => {
   const navigate = useNavigate();
@@ -10,11 +10,11 @@ export const HeroOfferBanner: React.FC = () => {
       <div className="max-w-4xl mx-auto">
         <div
           onClick={() => navigate('/register')}
-          className="w-full bg-white border border-indigo-100/90 rounded-2xl p-4 sm:p-5 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-left shadow-lg cursor-pointer"
+          className="w-full bg-white border border-indigo-100/90 rounded-2xl p-4 sm:p-5 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-left shadow-lg cursor-pointer hover:border-indigo-200 transition-colors"
         >
           <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 flex-1">
-            <div className="w-16 h-16 sm:w-12 sm:h-12 border-l border-t border-indigo-700/80  rounded-2xl  text-indigo-700 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
-              🎉
+            <div className="w-16 h-16 sm:w-12 sm:h-12 border-l border-t border-indigo-700/80 rounded-2xl text-indigo-700 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+              <Sparkles className="w-6 h-6 text-indigo-700 stroke-[1.75]" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap mb-1.5">
@@ -29,7 +29,7 @@ export const HeroOfferBanner: React.FC = () => {
                 </span>
               </div>
               <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                StudyAlone Plus is completely free for{' '}
+                DeepStudy Plus is completely free for{' '}
                 <strong className="text-slate-900 font-semibold">1 full year</strong>{' '}
                 when you register! Offer is strictly valid for registrations on or before{' '}
                 <strong className="text-slate-900 font-semibold">December 25, 2026</strong>.{' '}

@@ -1,11 +1,15 @@
 {
-    "name": "StudyAlone-root",
+    "name": "deepstudy-root",
     "version": "1.0.0",
     "private": true,
     "scripts": {
         "start": "node backend/src/server.js",
         "dev": "npm run dev --prefix backend & npm run dev --prefix frontend",
-        "build": "npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend"
+        "build": "npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend",
+        "qa": "node qa/qa-runner.js",
+        "qa:security": "node qa/qa-runner.js --security",
+        "qa:tests": "node qa/qa-runner.js --tests",
+        "qa:build": "node qa/qa-runner.js --build"
     },
     "dependencies": {
         "axios": "^1.13.2",

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Send, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { Send, CheckCircle2, ShieldCheck, Chrome, Smartphone, Bot } from 'lucide-react';
 import { CLOUDINARY_ASSETS } from '../../../constants/cloudinaryAssets';
 
 export const FooterSection = () => {
@@ -18,94 +18,109 @@ export const FooterSection = () => {
     <footer className="relative z-10 border-t border-slate-200 bg-white pt-20 pb-12 overflow-hidden">
       <div className="mx-auto max-w-6xl px-4 md:px-8 lg:px-16 relative">
 
-        {/* Newsletter Signup Banner inside Footer */}
         <div className="bg-gradient-to-r from-indigo-900 via-slate-900 to-indigo-950 text-white rounded-3xl p-6 sm:p-10 mb-16 shadow-xl border border-indigo-500/30 flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="max-w-xl">
             <h3 className="font-serif text-2xl sm:text-3xl font-bold">
               Join 1000+ students & Deep Workers
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
-              Get the latest AI study hacks, productivity insights, product updates, and exclusive Founder Pass discounts directly to your inbox.
+            <p className="text-indigo-200 text-sm mt-2">
+              Get our weekly deep work guide, science-backed focus routines, and new study room updates.
             </p>
           </div>
-
-          {subscribed ? (
-            <div className="bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-6 py-3.5 rounded-2xl flex items-center gap-2 text-xs font-bold shrink-0">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              <span>You're subscribed! Welcome to the squad.</span>
-            </div>
-          ) : (
-            <form onSubmit={handleSubscribe} className="w-full lg:w-auto flex flex-col sm:flex-row items-center gap-2.5 shrink-0">
-              <input
-                type="email"
-                required
-                placeholder="Enter your email address..."
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full sm:w-72 px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white text-xs placeholder:text-slate-400 focus:outline-none focus:border-indigo-400 transition-colors"
-              />
-              <button
-                type="submit"
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 shrink-0"
-              >
-                <span>Subscribe</span>
-                <Send className="w-3.5 h-3.5" />
-              </button>
-            </form>
-          )}
+          <form onSubmit={handleSubscribe} className="w-full lg:w-auto flex flex-col sm:flex-row gap-3">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter your student or work email"
+              required
+              className="px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-hidden focus:ring-2 focus:ring-indigo-400 w-full sm:w-80"
+            />
+            <button
+              type="submit"
+              className="px-6 py-3 bg-indigo-500 hover:bg-indigo-600 text-white font-bold rounded-xl text-sm transition-colors flex items-center justify-center gap-2 shadow-lg shrink-0 cursor-pointer"
+            >
+              {subscribed ? (
+                <>
+                  <CheckCircle2 className="w-4 h-4 text-white" />
+                  Subscribed!
+                </>
+              ) : (
+                <>
+                  Subscribe Free
+                  <Send className="w-4 h-4" />
+                </>
+              )}
+            </button>
+          </form>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 mb-16">
-
-          {/* Brand & Mission */}
-          <div className="lg:col-span-2 flex flex-col gap-5">
-            <div className="flex items-center gap-3">
+        {/* Navigation Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
+          {/* Brand Info */}
+          <div className="col-span-2">
+            <div className="flex items-center gap-3 mb-4">
               <img
                 src={CLOUDINARY_ASSETS.iconDark}
-                alt="StudyAlone Logo"
-                className="h-9 w-auto object-contain"
+                alt="DeepStudy"
+                className="w-7 h-7 object-contain"
               />
-              <span className="font-serif text-2xl font-bold tracking-tight text-slate-900">
-                StudyAlone
+              <span className="font-serif text-xl font-bold text-slate-900 tracking-tight">
+                DeepStudy
               </span>
             </div>
-            <p className="text-slate-500 text-xs sm:text-sm leading-relaxed max-w-sm">
-              Elevate your productivity with our modern focus engine. Synchronized multiplayer rooms, AI schedule optimization, task management, and ambient soundscapes without context switching.
+            <p className="text-slate-500 text-xs sm:text-sm leading-relaxed max-w-sm mb-4">
+              The multiplayer deep work & focus operating system. Built with modern cognitive science to make focus inevitable.
             </p>
           </div>
 
           {/* Links - Product */}
           <div>
-            <h4 className="text-slate-900 font-bold mb-5 tracking-wide uppercase text-xs">Product</h4>
+            <h4 className="text-slate-900 font-bold mb-5 tracking-wide uppercase text-xs">Platform</h4>
             <ul className="space-y-3 text-xs sm:text-sm text-slate-500 font-medium">
-              <li><a href="#features" className="hover:text-indigo-600 transition-colors">Focus Engine</a></li>
-              <li><a href="#features" className="hover:text-indigo-600 transition-colors">Task Kanban</a></li>
-              <li><a href="#features" className="hover:text-indigo-600 transition-colors">AI Study Companion</a></li>
-              <li><a href="#compare" className="hover:text-indigo-600 transition-colors">Why StudyAlone</a></li>
-              <li><a href="#roadmap" className="hover:text-indigo-600 transition-colors">Roadmap</a></li>
+              <li><a href="/#features" className="hover:text-indigo-600 transition-colors">Pomodoro Timer</a></li>
+              <li><a href="/rooms" className="hover:text-indigo-600 transition-colors">Multiplayer Rooms</a></li>
+              <li><a href="/study" className="hover:text-indigo-600 transition-colors">AI Study Copilot</a></li>
+              <li><a href="/analytics" className="hover:text-indigo-600 transition-colors">Focus Analytics</a></li>
+              <li><a href="/pricing" className="hover:text-indigo-600 transition-colors">Pricing & Plans</a></li>
             </ul>
           </div>
 
-          {/* Links - Community & Apps */}
+          {/* Links - Company */}
           <div>
             <h4 className="text-slate-900 font-bold mb-5 tracking-wide uppercase text-xs">Community</h4>
             <ul className="space-y-3 text-xs sm:text-sm text-slate-500 font-medium">
-              <li><a href="/rooms" className="hover:text-indigo-600 transition-colors">Multiplayer Rooms</a></li>
-              <li><a href="/leaderboard" className="hover:text-indigo-600 transition-colors">XP Leaderboards</a></li>
-              <li><a href="/study" className="hover:text-indigo-600 transition-colors">AI Study Hub</a></li>
-              <li><a href="/plans" className="hover:text-indigo-600 transition-colors">Membership Tiers</a></li>
+              <li><a href="/leaderboard" className="hover:text-indigo-600 transition-colors">Leaderboards</a></li>
+              <li><a href="/#faq" className="hover:text-indigo-600 transition-colors">FAQ</a></li>
+              <li><a href="/privacy" className="hover:text-indigo-600 transition-colors">Privacy Policy</a></li>
+              <li><a href="/terms" className="hover:text-indigo-600 transition-colors">Terms of Service</a></li>
             </ul>
           </div>
 
-          {/* Links - Plans & Legal */}
+          {/* Links - Apps & Extensions */}
           <div>
-            <h4 className="text-slate-900 font-bold mb-5 tracking-wide uppercase text-xs">Plans & Legal</h4>
+            <h4 className="text-slate-900 font-bold mb-5 tracking-wide uppercase text-xs">Get the Apps</h4>
             <ul className="space-y-3 text-xs sm:text-sm text-slate-500 font-medium">
-              <li><a href="/plans" className="hover:text-indigo-600 transition-colors">Plus Scholar</a></li>
-              <li><a href="/plans" className="hover:text-indigo-600 transition-colors">Pro AI</a></li>
-              <li><a href="/plans" className="hover:text-indigo-600 transition-colors">Lifetime Pass</a></li>
-              <li><a href="/privacy-policy" className="hover:text-indigo-600 transition-colors">Privacy Policy</a></li>
-              <li><a href="/terms-of-service" className="hover:text-indigo-600 transition-colors">Terms of Service</a></li>
+              <li>
+                <a href="/#download" className="hover:text-indigo-600 transition-colors flex items-center gap-2">
+                  <Chrome className="w-4 h-4 text-slate-400 stroke-[1.75]" />
+                  <span>Chrome Extension</span>
+                </a>
+              </li>
+              <li>
+                <a href="/#download" className="hover:text-indigo-600 transition-colors flex items-center gap-2">
+                  <Smartphone className="w-4 h-4 text-slate-400 stroke-[1.75]" />
+                  <span>iOS App</span>
+                  <span className="text-[10px] text-amber-700 px-1.5 py-0.5 font-semibold ml-1">Soon</span>
+                </a>
+              </li>
+              <li>
+                <a href="/#download" className="hover:text-indigo-600 transition-colors flex items-center gap-2">
+                  <Bot className="w-4 h-4 text-slate-400 stroke-[1.75]" />
+                  <span>Android App</span>
+                  <span className="text-[10px] text-amber-700 px-1.5 py-0.5 font-semibold ml-1">Soon</span>
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -115,10 +130,10 @@ export const FooterSection = () => {
 
         {/* Bottom Section */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-medium">
-          <p>© {new Date().getFullYear()} StudyAlone Technologies Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} DeepStudy Inc. All rights reserved.</p>
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span>End-to-end encrypted focus analytics & secure payments</span>
+            <ShieldCheck className="w-4 h-4 text-emerald-600 stroke-[1.75]" />
+            <span>End-to-end encrypted focus analytics & secure cloud sync</span>
           </div>
           <p className="text-slate-400">
             Building the future of deep work & adaptive AI learning.

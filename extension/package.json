@@ -1,0 +1,16 @@
+{
+  "name": "deepstudy-extension",
+  "version": "1.0.0",
+  "description": "DeepStudy Chrome Extension — build tools only (not bundled into the extension)",
+  "private": true,
+  "scripts": {
+    "icons": "node scripts/generate-icons.js",
+    "package": "zip -r ../deepstudy-extension.zip manifest.json service-worker.js content-bridge.js popup/ sidepanel/ icons/ && echo 'Packaged: ../deepstudy-extension.zip'"
+  },
+  "keywords": [],
+  "author": "DeepStudy",
+  "license": "MIT",
+  "dependencies": {
+    "canvas": "^3.2.3"
+  }
+}

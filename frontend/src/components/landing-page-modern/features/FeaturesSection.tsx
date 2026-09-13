@@ -59,7 +59,7 @@ export const FeaturesSection = () => {
           Unlock Your Potential
         </h2>
         <p className="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto">
-          StudyAlone provides the tools you need to eliminate distractions and perform at your best.
+          DeepStudy provides the tools you need to eliminate distractions and perform at your best.
         </p>
       </motion.div>
 
@@ -83,8 +83,8 @@ export const FeaturesSection = () => {
               <div className="absolute -top-2 -right-2 w-24 h-24 bg-indigo-500/10 rounded-full blur-2xl group-hover:w-32 group-hover:h-32 transition-all duration-300"></div>
               {/* Icon */}
               <div className="mb-6 relative z-10">
-                <div className="w-14 h-14 rounded-lg bg-indigo-500/20 flex items-center justify-center border border-indigo-500/30">
-                  <Icon className="w-7 h-7 text-indigo-400" />
+                <div className="w-12 h-12 rounded-xl bg-indigo-500/15 flex items-center justify-center border border-indigo-500/25">
+                  <Icon className="w-6 h-6 text-indigo-400 stroke-[1.75]" />
                 </div>
               </div>
 

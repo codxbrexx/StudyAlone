@@ -8,6 +8,7 @@ import { RoadmapSection } from '../components/landing-page-modern/RoadmapSection
 import { FAQSection } from '../components/landing-page-modern/FAQSection';
 import { AuthPricingSection } from '../components/auth/AuthPricingSection';
 import { FinalCTASection } from '../components/landing-page-modern/cta/FinalCTASection';
+import { DownloadSection } from '../components/landing-page-modern/DownloadSection';
 import { FooterSection } from '../components/landing-page-modern/footer/FooterSection';
 import { Loader } from '../components/ui/Loader';
 import Header from '../components/landing-page-modern/header/Header';
@@ -30,9 +31,9 @@ export function LandingPageModern() {
         <div className="relative z-10 flex-grow flex flex-col pointer-events-auto w-full">
           <Header />
           <h1 className="sr-only">
-            StudyAlone — Free Pomodoro Timer, Task Manager &amp; Productivity Dashboard
+            DeepStudy — Free Pomodoro Timer, Task Manager &amp; Productivity Dashboard
           </h1>
-          <main aria-label="StudyAlone productivity app landing page">
+          <main aria-label="DeepStudy productivity app landing page">
             {/* Hero Section */}
             <ModernHero />
 
@@ -60,6 +61,9 @@ export function LandingPageModern() {
 
             {/* Interactive FAQ */}
             <FAQSection />
+
+            {/* Download — Extension & Mobile App */}
+            <DownloadSection />
 
             <FinalCTASection />
             <FooterSection />

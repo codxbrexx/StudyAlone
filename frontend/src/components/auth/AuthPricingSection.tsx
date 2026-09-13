@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Zap, ShieldCheck, ArrowRight, Star } from 'lucide-react';
+import { Check, Zap, ShieldCheck, ArrowRight, Star, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 
 interface AuthPricingSectionProps {
@@ -23,30 +23,32 @@ export function AuthPricingSection({ showPromotionalBanner = true }: AuthPricing
           Eliminate Noise. Amplify Results.
         </h2>
         <p className="font-serif italic text-base sm:text-lg text-[#666560] mt-3">
-          Supercharge your study workflow with AI exam planners, custom focus scenes & unlimited private rooms.
+          Free during beta. Upgrade for unlimited AI synthesis, private high-fidelity focus rooms, and deep behavioral analytics.
         </p>
 
-        {/* Monthly / Yearly Billing Switch */}
-        <div className="mt-8 inline-flex items-center gap-3 p-1.5 rounded-full bg-white border border-[#E6E4DF] shadow-sm">
+        {/* Billing Switcher */}
+        <div className="flex items-center justify-center gap-3 mt-8">
           <button
+            type="button"
             onClick={() => setBillingCycle('monthly')}
-            className={`px-5 py-2 rounded-full text-xs font-medium transition-all ${
+            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
               billingCycle === 'monthly'
                 ? 'bg-[#191918] text-white shadow-sm'
                 : 'text-[#666560] hover:text-[#191918]'
             }`}
           >
-            Monthly Billing
+            Monthly
           </button>
           <button
+            type="button"
             onClick={() => setBillingCycle('yearly')}
-            className={`px-5 py-2 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
               billingCycle === 'yearly'
                 ? 'bg-[#191918] text-white shadow-sm'
                 : 'text-[#666560] hover:text-[#191918]'
             }`}
           >
-            <span>Annual Billing</span>
+            Yearly
             <span className="text-[10px] font-semibold bg-emerald-500/20 text-emerald-700 px-2 py-0.5 rounded-full">
               Save 35%
             </span>
@@ -56,8 +58,8 @@ export function AuthPricingSection({ showPromotionalBanner = true }: AuthPricing
         {/* 1-Year Free Promotional Banner */}
         {showPromotionalBanner && (
           <div className="mt-8 max-w-2xl mx-auto bg-gradient-to-r from-amber-500/10 via-emerald-500/15 to-amber-500/10 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex items-center gap-4 text-left shadow-sm">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-700 flex items-center justify-center text-2xl shrink-0">
-              🎉
+            <div className="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-700 flex items-center justify-center shrink-0">
+              <Sparkles className="w-5 h-5 stroke-[1.75]" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
@@ -72,7 +74,7 @@ export function AuthPricingSection({ showPromotionalBanner = true }: AuthPricing
                 </span>
               </div>
               <p className="text-xs text-[#55534E] mt-1.5 leading-relaxed">
-                StudyAlone Plus is completely free for <strong>1 full year</strong> when you register! Offer is strictly valid for registrations on or before <strong>December 25, 2026</strong>. Zero credit card required!
+                DeepStudy Plus is completely free for <strong>1 full year</strong> when you register! Offer is strictly valid for registrations on or before <strong>December 25, 2026</strong>. Zero credit card required!
               </p>
             </div>
           </div>
