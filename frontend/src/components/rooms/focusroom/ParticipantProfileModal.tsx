@@ -72,11 +72,6 @@ export const ParticipantProfileModal: React.FC<ParticipantProfileModalProps> = (
         {/* Profile Header */}
         <div className="flex flex-col items-center text-center pt-2 space-y-2">
           <div className="relative">
-            <img
-              src={user?.picture || 'https://github.com/shadcn.png'}
-              alt={name}
-              className="w-20 h-20 rounded-full object-cover border-2 border-white/20 shadow-lg"
-            />
             <ProfileFrame frameId={frameId} className="w-20 h-20 shrink-0">
               <img
                 src={user?.picture || 'https://github.com/shadcn.png'}
@@ -96,16 +91,13 @@ export const ParticipantProfileModal: React.FC<ParticipantProfileModalProps> = (
           </div>
 
           <div>
-            <h3 className="text-base font-bold tracking-tight text-white">{name}</h3>
-            <p className="text-xs text-white/60 capitalize font-medium">
-              ● {status === 'focusing' ? 'Focusing now' : status}
-            </p>
-            <div className="flex items-center justify-center gap-1.5 flex-wrap">
+            <div className="flex items-center justify-center gap-2 flex-wrap">
               <h3 className="text-base font-bold tracking-tight" style={{ color: rankColor }}>
                 {name}
               </h3>
               <LevelBadge level={pLevel} size="xs" />
             </div>
+
             <div className="flex items-center justify-center gap-2 mt-1">
               <span
                 className="text-[10px] font-semibold px-2 py-0.5 rounded-full border"
@@ -117,7 +109,7 @@ export const ParticipantProfileModal: React.FC<ParticipantProfileModalProps> = (
               >
                 {tierInfo.name} · {saturation}% Sat
               </span>
-              <p className="text-xs text-white/60 capitalize font-medium">
+              <p className="text-xs text-neutral-400 capitalize font-medium">
                 ● {status === 'focusing' ? 'Focusing now' : status}
               </p>
             </div>
