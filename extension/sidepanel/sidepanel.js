@@ -1,0 +1,633 @@
+/**
+ * sidepanel.js — DeepStudy Extension Side Panel v2.4 (Dashboard Studio)
+ * Aligned with DeepStudy Web Dashboard UI & Design Tokens.
+ */
+
+const API_BASE = 'http://localhost:5000/api';
+const APP_URL  = 'http://localhost:5173';
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let currentMode    = 'focus';
+let totalSeconds   = 25 * 60;
+let currentSeconds = totalSeconds;
+let isRunning      = false;
+let activeTag      = '';
+let activeFilter   = 'all';
+let tasks          = [];
+
+const RING_RADIUS = 70;
+const RING_CIRC   = 2 * Math.PI * RING_RADIUS; // 439.82
+
+// ── Web Audio Ambient Sound Engine ────────────────────────────────────────────
+class AmbientSoundEngine {
+  constructor() {
+    this.ctx = null;
+    this.noiseNode = null;
+    this.gainNode = null;
+    this.filterNode = null;
+    this.isPlaying = false;
+    this.currentPreset = 'rain';
+    this.volume = 0.5;
+  }
+
+  init() {
+    if (!this.ctx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AudioContext();
+    }
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+  }
+
+  createNoiseBuffer() {
+    const bufferSize = this.ctx.sampleRate * 2;
+    const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    let lastOut = 0.0;
+
+    for (let i = 0; i < bufferSize; i++) {
+      const white = Math.random() * 2 - 1;
+      if (this.currentPreset === 'rain') {
+        lastOut = (lastOut + 0.02 * white) / 1.02;
+        const droplet = Math.random() > 0.992 ? (Math.random() * 0.4) : 0;
+        data[i] = (lastOut * 2.8 + droplet);
+      } else if (this.currentPreset === 'pink') {
+        lastOut = (lastOut + 0.05 * white) / 1.05;
+        data[i] = lastOut * 2.5;
+      } else {
+        lastOut = (lastOut + 0.08 * white) / 1.08;
+        data[i] = lastOut * 2.0;
+      }
+    }
+    return buffer;
+  }
+
+  play() {
+    this.init();
+    this.stop();
+
+    const buffer = this.createNoiseBuffer();
+    this.noiseNode = this.ctx.createBufferSource();
+    this.noiseNode.buffer = buffer;
+    this.noiseNode.loop = true;
+
+    this.filterNode = this.ctx.createBiquadFilter();
+    if (this.currentPreset === 'rain') {
+      this.filterNode.type = 'lowpass';
+      this.filterNode.frequency.value = 850;
+    } else if (this.currentPreset === 'pink') {
+      this.filterNode.type = 'lowpass';
+      this.filterNode.frequency.value = 600;
+    } else {
+      this.filterNode.type = 'bandpass';
+      this.filterNode.frequency.value = 1100;
+    }
+
+    this.gainNode = this.ctx.createGain();
+    this.gainNode.gain.setValueAtTime(this.volume * 0.35, this.ctx.currentTime);
+
+    this.noiseNode.connect(this.filterNode);
+    this.filterNode.connect(this.gainNode);
+    this.gainNode.connect(this.ctx.destination);
+
+    this.noiseNode.start(0);
+    this.isPlaying = true;
+  }
+
+  stop() {
+    if (this.noiseNode) {
+      try { this.noiseNode.stop(0); } catch {}
+      this.noiseNode.disconnect();
+      this.noiseNode = null;
+    }
+    this.isPlaying = false;
+  }
+
+  setVolume(val) {
+    this.volume = val;
+    if (this.gainNode && this.ctx) {
+      this.gainNode.gain.setValueAtTime(this.volume * 0.35, this.ctx.currentTime);
+    }
+  }
+
+  setPreset(preset) {
+    this.currentPreset = preset;
+    if (this.isPlaying) {
+      this.play();
+    }
+  }
+}
+
+const soundEngine = new AmbientSoundEngine();
+
+// ── DOM References ────────────────────────────────────────────────────────────
+const elToast        = document.getElementById('toast');
+const elAuthBanner   = document.getElementById('auth-banner');
+const elUserDisplay  = document.getElementById('user-display-name');
+const elDisplay      = document.getElementById('timer-display');
+const elStatusSub    = document.getElementById('timer-status-sub');
+const elRingFg       = document.getElementById('ring-fg');
+const elIconPlay     = document.getElementById('icon-play');
+const elIconPause    = document.getElementById('icon-pause');
+const elTagInput     = document.getElementById('tag-input');
+const elActiveTask   = document.getElementById('active-task-name');
+const elTaskList     = document.getElementById('task-list');
+const elTaskForm     = document.getElementById('task-form');
+const elTaskInput    = document.getElementById('task-input');
+const elTaskPriority = document.getElementById('task-priority');
+const elTaskCategory = document.getElementById('task-category');
+const elStatSessions = document.getElementById('stat-sessions');
+const elStatStreak   = document.getElementById('stat-streak');
+const elStatXp       = document.getElementById('stat-xp');
+const elKpiTasksDone = document.getElementById('kpi-tasks-done');
+const elNotesArea    = document.getElementById('notes-textarea');
+const elNotesStatus  = document.getElementById('notes-status');
+const elNotesChars   = document.getElementById('notes-char-count');
+const elSoundVolume  = document.getElementById('sound-volume');
+const elVolDisplay   = document.getElementById('vol-display');
+const elBtnToggleSnd = document.getElementById('btn-toggle-sound');
+const elSoundBtnText = document.getElementById('sound-btn-text');
+
+// ── Bootstrap ─────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', async () => {
+  setupTabs();
+  setupTimerControls();
+  setupTaskEvents();
+  setupNotes();
+  setupSounds();
+  setupHeaderButtons();
+
+  await checkAuthAndLoadProfile();
+  await Promise.all([syncTimerState(), loadTasks(), loadStats()]);
+
+  setInterval(tickLocalTimer, 1000);
+});
+
+// ── Toast Helper ──────────────────────────────────────────────────────────────
+function showToast(msg) {
+  if (!elToast) return;
+  elToast.textContent = msg;
+  elToast.classList.add('show');
+  setTimeout(() => elToast.classList.remove('show'), 2200);
+}
+
+// ── Tabs Switching ────────────────────────────────────────────────────────────
+function setupTabs() {
+  const tabButtons = document.querySelectorAll('.nav-tab');
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetTab = btn.dataset.tab;
+      tabButtons.forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.tab-pane').forEach(pane => {
+        pane.classList.toggle('active', pane.id === `tab-${targetTab}`);
+        pane.classList.toggle('hidden', pane.id !== `tab-${targetTab}`);
+      });
+    });
+  });
+}
+
+// ── Header Actions ────────────────────────────────────────────────────────────
+function setupHeaderButtons() {
+  document.getElementById('btn-open-app')?.addEventListener('click', () => {
+    chrome.tabs.create({ url: `${APP_URL}/dashboard` });
+  });
+
+  document.getElementById('btn-quick-sound')?.addEventListener('click', () => {
+    if (soundEngine.isPlaying) {
+      soundEngine.stop();
+      elSoundBtnText.textContent = '▶ Play Soundscape';
+      elBtnToggleSnd.classList.remove('playing');
+      showToast('Audio paused');
+    } else {
+      soundEngine.play();
+      elSoundBtnText.textContent = '❚❚ Pause Soundscape';
+      elBtnToggleSnd.classList.add('playing');
+      showToast('Rainfall soundscape active');
+    }
+  });
+
+  document.getElementById('btn-login-banner')?.addEventListener('click', () => {
+    chrome.tabs.create({ url: `${APP_URL}/login` });
+  });
+
+  document.getElementById('link-rooms')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    chrome.tabs.create({ url: `${APP_URL}/rooms` });
+  });
+  document.getElementById('link-ai')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    chrome.tabs.create({ url: `${APP_URL}/study` });
+  });
+  document.getElementById('link-analytics')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    chrome.tabs.create({ url: `${APP_URL}/analytics` });
+  });
+}
+
+// ── Auth & Profile ────────────────────────────────────────────────────────────
+async function checkAuthAndLoadProfile() {
+  const { ds_token } = await chrome.storage.local.get('ds_token');
+  if (!ds_token) {
+    if (elAuthBanner) elAuthBanner.classList.remove('hidden');
+    if (elUserDisplay) elUserDisplay.textContent = 'Guest Mode';
+    return;
+  }
+
+  try {
+    const res = await fetch(`${API_BASE}/auth/profile`, {
+      headers: { Authorization: `Bearer ${ds_token}` },
+    });
+    if (res.ok) {
+      const user = await res.json();
+      if (elUserDisplay) elUserDisplay.textContent = user.name || user.email || 'Connected';
+      if (elAuthBanner) elAuthBanner.classList.add('hidden');
+    } else {
+      if (elAuthBanner) elAuthBanner.classList.remove('hidden');
+    }
+  } catch {
+    if (elUserDisplay) elUserDisplay.textContent = 'Local Mode';
+  }
+}
+
+// ── Timer Sync & Local Tick ───────────────────────────────────────────────────
+async function syncTimerState() {
+  try {
+    const state = await chrome.runtime.sendMessage({ type: 'GET_TIMER' });
+    if (state) {
+      currentMode    = state.mode || 'focus';
+      totalSeconds   = state.totalSeconds || 25 * 60;
+      currentSeconds = state.remaining ?? totalSeconds;
+      isRunning      = state.running || false;
+      activeTag      = state.tag || '';
+      if (elTagInput) elTagInput.value = activeTag;
+    }
+  } catch {}
+
+  document.querySelectorAll('.mode-tab').forEach(tab => {
+    tab.classList.toggle('active', tab.dataset.mode === currentMode);
+  });
+
+  updateTimerDisplay();
+  updatePlayPauseUI();
+}
+
+function tickLocalTimer() {
+  if (!isRunning) return;
+  if (currentSeconds > 0) {
+    currentSeconds--;
+    updateTimerDisplay();
+  } else {
+    isRunning = false;
+    updatePlayPauseUI();
+    showToast(currentMode === 'focus' ? 'Focus session finished!' : 'Break complete!');
+  }
+}
+
+function updateTimerDisplay() {
+  const mins = Math.floor(currentSeconds / 60);
+  const secs = currentSeconds % 60;
+  if (elDisplay) {
+    elDisplay.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  }
+  if (elStatusSub) {
+    elStatusSub.textContent = isRunning ? 'In Progress' : 'Paused';
+  }
+
+  if (elRingFg) {
+    const offset = RING_CIRC - (currentSeconds / totalSeconds) * RING_CIRC;
+    elRingFg.style.strokeDashoffset = offset;
+  }
+}
+
+function updatePlayPauseUI() {
+  if (isRunning) {
+    elIconPlay.classList.add('hidden');
+    elIconPause.classList.remove('hidden');
+  } else {
+    elIconPlay.classList.remove('hidden');
+    elIconPause.classList.add('hidden');
+  }
+}
+
+function setupTimerControls() {
+  document.querySelectorAll('.mode-tab').forEach(tab => {
+    tab.addEventListener('click', async () => {
+      currentMode  = tab.dataset.mode;
+      totalSeconds = parseInt(tab.dataset.seconds, 10);
+      currentSeconds = totalSeconds;
+      isRunning = false;
+
+      document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t === tab));
+      updateTimerDisplay();
+      updatePlayPauseUI();
+
+      await chrome.runtime.sendMessage({
+        type: 'TIMER_RESET',
+        mode: currentMode,
+        totalSeconds,
+      }).catch(() => {});
+    });
+  });
+
+  document.getElementById('btn-play-pause')?.addEventListener('click', async () => {
+    isRunning = !isRunning;
+    updatePlayPauseUI();
+
+    if (isRunning) {
+      await chrome.runtime.sendMessage({
+        type: 'TIMER_START',
+        mode: currentMode,
+        totalSeconds: currentSeconds,
+        tag: elTagInput?.value || '',
+      }).catch(() => {});
+      showToast('⏱️ Timer started');
+    } else {
+      await chrome.runtime.sendMessage({ type: 'TIMER_PAUSE' }).catch(() => {});
+      showToast('⏸️ Timer paused');
+    }
+  });
+
+  document.getElementById('btn-reset')?.addEventListener('click', async () => {
+    isRunning = false;
+    currentSeconds = totalSeconds;
+    updateTimerDisplay();
+    updatePlayPauseUI();
+    await chrome.runtime.sendMessage({
+      type: 'TIMER_RESET',
+      mode: currentMode,
+      totalSeconds,
+    }).catch(() => {});
+    showToast('↺ Timer reset');
+  });
+
+  document.getElementById('btn-skip')?.addEventListener('click', () => {
+    const nextMode = currentMode === 'focus' ? 'short' : 'focus';
+    const nextSecs = nextMode === 'focus' ? 1500 : 300;
+    const targetTab = document.querySelector(`.mode-tab[data-mode="${nextMode}"]`);
+    if (targetTab) targetTab.click();
+    showToast(`Switched to ${nextMode === 'focus' ? 'Focus' : 'Break'}`);
+  });
+
+  document.getElementById('btn-add-time')?.addEventListener('click', () => {
+    currentSeconds += 300;
+    totalSeconds += 300;
+    updateTimerDisplay();
+    showToast('+5m added');
+  });
+
+  document.getElementById('btn-sub-time')?.addEventListener('click', () => {
+    if (currentSeconds > 300) {
+      currentSeconds -= 300;
+      totalSeconds = Math.max(300, totalSeconds - 300);
+      updateTimerDisplay();
+      showToast('-5m subtracted');
+    }
+  });
+
+  elTagInput?.addEventListener('input', () => {
+    chrome.storage.local.set({ ds_current_tag: elTagInput.value });
+  });
+}
+
+// ── Tasks Manager ─────────────────────────────────────────────────────────────
+async function loadTasks() {
+  const { ds_token } = await chrome.storage.local.get('ds_token');
+  if (ds_token) {
+    try {
+      const res = await fetch(`${API_BASE}/tasks`, {
+        headers: { Authorization: `Bearer ${ds_token}` },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        tasks = data.tasks || data || [];
+        renderTasks();
+        return;
+      }
+    } catch {}
+  }
+
+  const { ds_local_tasks } = await chrome.storage.local.get('ds_local_tasks');
+  tasks = ds_local_tasks || [
+    { id: 1, title: 'Read chapter 4 methodology', priority: 'high', category: 'Study', done: true },
+    { id: 2, title: 'Synthesize research paper findings', priority: 'high', category: 'Research', done: false },
+    { id: 3, title: 'Complete Calculus III assignment', priority: 'medium', category: 'Study', done: false },
+    { id: 4, title: '30-minute flashcard repetition', priority: 'low', category: 'Study', done: false },
+  ];
+  renderTasks();
+}
+
+function renderTasks() {
+  if (!elTaskList) return;
+  elTaskList.innerHTML = '';
+
+  const filtered = tasks.filter(t => {
+    if (activeFilter === 'todo') return !t.done && t.status !== 'done';
+    if (activeFilter === 'done') return t.done || t.status === 'done';
+    return true;
+  });
+
+  document.getElementById('count-all').textContent = tasks.length;
+  const doneCount = tasks.filter(t => t.done || t.status === 'done').length;
+  if (elKpiTasksDone) elKpiTasksDone.textContent = `${doneCount} / ${tasks.length}`;
+
+  const topActive = tasks.find(t => !t.done && t.status !== 'done');
+  if (elActiveTask) {
+    elActiveTask.textContent = topActive ? topActive.title : 'General Focus Session';
+  }
+
+  if (filtered.length === 0) {
+    elTaskList.innerHTML = '<li class="task-empty">No tasks found. Click + Add to create one!</li>';
+    return;
+  }
+
+  filtered.forEach(task => {
+    const isDone = task.done || task.status === 'done';
+    const li = document.createElement('li');
+    li.className = `task-item ${isDone ? 'completed' : ''}`;
+
+    li.innerHTML = `
+      <div class="task-left">
+        <div class="task-chk">
+          ${isDone ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+        </div>
+        <span class="task-title" title="${task.title}">${task.title}</span>
+      </div>
+      <div class="task-badges">
+        <span class="badge-cat">${task.category || 'Study'}</span>
+        <span class="badge-pri ${task.priority || 'medium'}">${task.priority || 'med'}</span>
+        <button class="btn-del-task" title="Delete">✕</button>
+      </div>
+    `;
+
+    li.querySelector('.task-chk').addEventListener('click', () => toggleTask(task.id));
+    li.querySelector('.task-title').addEventListener('click', () => toggleTask(task.id));
+
+    li.querySelector('.btn-del-task').addEventListener('click', (e) => {
+      e.stopPropagation();
+      deleteTask(task.id);
+    });
+
+    elTaskList.appendChild(li);
+  });
+}
+
+function toggleTask(id) {
+  tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done, status: !t.done ? 'done' : 'todo' } : t);
+  chrome.storage.local.set({ ds_local_tasks: tasks });
+  renderTasks();
+  showToast('Task updated');
+}
+
+function deleteTask(id) {
+  tasks = tasks.filter(t => t.id !== id);
+  chrome.storage.local.set({ ds_local_tasks: tasks });
+  renderTasks();
+  showToast('Task deleted');
+}
+
+function setupTaskEvents() {
+  document.querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      activeFilter = pill.dataset.filter;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p === pill));
+      renderTasks();
+    });
+  });
+
+  document.getElementById('btn-toggle-task-form')?.addEventListener('click', () => {
+    elTaskForm?.classList.toggle('hidden');
+    if (!elTaskForm?.classList.contains('hidden')) {
+      elTaskInput?.focus();
+    }
+  });
+
+  document.getElementById('btn-cancel-task')?.addEventListener('click', () => {
+    elTaskForm?.classList.add('hidden');
+  });
+
+  elTaskForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = elTaskInput?.value.trim();
+    if (!title) return;
+
+    const newTask = {
+      id: Date.now(),
+      title,
+      priority: elTaskPriority?.value || 'medium',
+      category: elTaskCategory?.value || 'Study',
+      done: false,
+    };
+
+    tasks.unshift(newTask);
+    chrome.storage.local.set({ ds_local_tasks: tasks });
+    elTaskInput.value = '';
+    elTaskForm.classList.add('hidden');
+    renderTasks();
+    showToast('Task added');
+  });
+}
+
+// ── Stats (KPIs) ──────────────────────────────────────────────────────────────
+async function loadStats() {
+  const { ds_token } = await chrome.storage.local.get('ds_token');
+  if (ds_token) {
+    try {
+      const res = await fetch(`${API_BASE}/analytics/stats`, {
+        headers: { Authorization: `Bearer ${ds_token}` },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (elStatSessions) elStatSessions.textContent = data.todaySessions ?? '3';
+        if (elStatStreak)   elStatStreak.textContent   = data.streak != null ? data.streak : '7';
+        if (elStatXp)       elStatXp.textContent       = data.todayXp ? data.todayXp : '240';
+        return;
+      }
+    } catch {}
+  }
+}
+
+// ── Notes (Scratchpad) ────────────────────────────────────────────────────────
+function setupNotes() {
+  if (!elNotesArea) return;
+
+  chrome.storage.local.get('ds_scratchpad', ({ ds_scratchpad }) => {
+    if (ds_scratchpad) {
+      elNotesArea.value = ds_scratchpad;
+      updateCharCount(ds_scratchpad.length);
+    } else {
+      const defaultNotes = "• Focus Block 1: Review chapter 4 methodology\n• Synthesize findings for tomorrow's seminar\n• Key formula: R = V / I";
+      elNotesArea.value = defaultNotes;
+      updateCharCount(defaultNotes.length);
+    }
+  });
+
+  let timeout = null;
+  elNotesArea.addEventListener('input', () => {
+    updateCharCount(elNotesArea.value.length);
+    if (elNotesStatus) elNotesStatus.textContent = 'Saving…';
+    clearTimeout(timeout);
+    timeout = setTimeout(() => {
+      chrome.storage.local.set({ ds_scratchpad: elNotesArea.value }, () => {
+        if (elNotesStatus) elNotesStatus.textContent = 'Auto-saved';
+      });
+    }, 400);
+  });
+
+  document.getElementById('btn-clear-notes')?.addEventListener('click', () => {
+    if (confirm('Clear scratchpad notes?')) {
+      elNotesArea.value = '';
+      chrome.storage.local.remove('ds_scratchpad');
+      updateCharCount(0);
+      showToast('Notes cleared');
+    }
+  });
+
+  document.getElementById('btn-copy-notes')?.addEventListener('click', () => {
+    navigator.clipboard.writeText(elNotesArea.value).then(() => {
+      showToast('Copied to clipboard');
+    });
+  });
+}
+
+function updateCharCount(n) {
+  if (elNotesChars) elNotesChars.textContent = `${n} characters`;
+}
+
+// ── Spatial Audio Sounds ──────────────────────────────────────────────────────
+function setupSounds() {
+  document.querySelectorAll('.sound-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.sound-card').forEach(c => {
+        c.classList.remove('active');
+        c.querySelector('.sound-state-pill').textContent = 'Ready';
+      });
+      card.classList.add('active');
+      card.querySelector('.sound-state-pill').textContent = 'Active';
+
+      const soundType = card.dataset.sound;
+      soundEngine.setPreset(soundType);
+      showToast(`Selected: ${card.querySelector('.sound-name').textContent}`);
+    });
+  });
+
+  elSoundVolume?.addEventListener('input', (e) => {
+    const val = parseInt(e.target.value, 10);
+    if (elVolDisplay) elVolDisplay.textContent = `${val}%`;
+    soundEngine.setVolume(val / 100);
+  });
+
+  elBtnToggleSnd?.addEventListener('click', () => {
+    if (soundEngine.isPlaying) {
+      soundEngine.stop();
+      elSoundBtnText.textContent = '▶ Play Soundscape';
+      elBtnToggleSnd.classList.remove('playing');
+      showToast('Audio paused');
+    } else {
+      soundEngine.play();
+      elSoundBtnText.textContent = '❚❚ Pause Soundscape';
+      elBtnToggleSnd.classList.add('playing');
+      showToast('Soundscape playing');
+    }
+  });
+}

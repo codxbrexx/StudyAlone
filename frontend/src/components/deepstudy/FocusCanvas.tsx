@@ -30,6 +30,7 @@ import { BottomDock } from './focuscanvas/BottomDock';
 import { useRoomStore } from '../../store/useRoomStore';
 import { FloatingParticipantsList } from '../rooms/focusroom/FloatingParticipantsList';
 import { RoomChat } from '../rooms/focusroom/RoomChat';
+import { EarlyBirdClaimBanner } from '@/components/billing/EarlyBirdClaimBanner';
 
 interface FocusCanvasProps {
   userName?: string;
@@ -166,14 +167,32 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
       if (interval) clearInterval(interval);
     };
   }, [isActive, tick]);
+  // Note: Timer tick mechanism is centrally managed by GlobalTimer (mounted at root in App.tsx)
+
 
   // Format Time Numerals
   const minutes = Math.floor(timeLeft / 60);
   const seconds = timeLeft % 60;
   const formattedTime = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 
+  const handleToggleClockIn = async () => {
+    if (!isClockedIn) {
+      try {
+        await addClockEntry({
+          clockIn: new Date(),
+          date: new Date().toLocaleDateString('en-CA'),
+          breakTime: 0,
+        });
+      } catch {}
+    } else if (activeClock) {
+      try {
+        await updateClockEntry(activeClock.id, { clockOut: new Date(), breakTime: 0 });
+      } catch {}
+    }
+  };
+
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-black font-sans text-white select-none">
+    <div className="relative w-full h-[100dvh] overflow-hidden bg-black font-sans text-white select-none flex flex-col justify-between">
       <BackgroundRenderer
         currentScene={activeScene}
         sceneBrightness={sceneBrightness}
@@ -181,25 +200,30 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         selectedWeather={selectedWeather}
       />
 
-      <TopUtilityBar
-        isMinimalDisplayMode={isMinimalDisplayMode}
-        isStreakPopoverOpen={isStreakPopoverOpen}
-        setIsStreakPopoverOpen={setIsStreakPopoverOpen}
-        isActivitiesModalOpen={isActivitiesModalOpen}
-        setIsActivitiesModalOpen={setIsActivitiesModalOpen}
-        isLeaderboardOpen={isLeaderboardOpen}
-        setIsLeaderboardOpen={setIsLeaderboardOpen}
-        isFocusRoomsModalOpen={isFocusRoomsModalOpen}
-        setIsFocusRoomsModalOpen={setIsFocusRoomsModalOpen}
-        userName={userName}
-        setIsProfilePanelOpen={setIsProfilePanelOpen}
-        isClockedIn={isClockedIn}
-        onOpenOwnProfile={() => setIsOwnProfileModalOpen(true)}
-        onOpenSettings={() => setIsSettingsModalOpen(true)}
-      />
+      {/* Top Header & Offer Section */}
+      <div className="relative z-30 shrink-0 w-full flex flex-col">
+        <EarlyBirdClaimBanner />
+        <TopUtilityBar
+          isMinimalDisplayMode={isMinimalDisplayMode}
+          isStreakPopoverOpen={isStreakPopoverOpen}
+          setIsStreakPopoverOpen={setIsStreakPopoverOpen}
+          isActivitiesModalOpen={isActivitiesModalOpen}
+          setIsActivitiesModalOpen={setIsActivitiesModalOpen}
+          isLeaderboardOpen={isLeaderboardOpen}
+          setIsLeaderboardOpen={setIsLeaderboardOpen}
+          isFocusRoomsModalOpen={isFocusRoomsModalOpen}
+          setIsFocusRoomsModalOpen={setIsFocusRoomsModalOpen}
+          userName={userName}
+          setIsProfilePanelOpen={setIsProfilePanelOpen}
+          isClockedIn={isClockedIn}
+          onToggleClockIn={handleToggleClockIn}
+          onOpenOwnProfile={() => setIsOwnProfileModalOpen(true)}
+          onOpenSettings={() => setIsSettingsModalOpen(true)}
+        />
+      </div>
 
       {/* Main Timer Display */}
-      <main className="relative z-20 flex flex-col items-center justify-center h-[calc(100vh-160px)] -mt-2">
+      <main className="relative z-20 flex-1 min-h-0 flex flex-col items-center justify-center">
         {isRealTimeMode ? (
           <div className="flex flex-col items-center justify-center animate-fade-in select-none">
             {/* Real-time Clock */}
@@ -343,27 +367,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         isOpen={isActivitiesModalOpen}
         onClose={() => setIsActivitiesModalOpen(false)}
         isClockedIn={isClockedIn}
-        onToggleClockIn={async () => {
-          if (!isClockedIn) {
-            // Clock In — call backend
-            try {
-              await addClockEntry({
-                clockIn: new Date(),
-                date: new Date().toLocaleDateString('en-CA'),
-                breakTime: 0,
-              });
-            } catch {
-              // toast already handled inside addClockEntry
-            }
-          } else if (activeClock) {
-            // Clock Out — call backend
-            try {
-              await updateClockEntry(activeClock.id, { clockOut: new Date(), breakTime: 0 });
-            } catch {
-              // toast already handled inside updateClockEntry
-            }
-          }
-        }}
+        onToggleClockIn={handleToggleClockIn}
       />
 
       <LeaderboardModal isOpen={isLeaderboardOpen} onClose={() => setIsLeaderboardOpen(false)} />

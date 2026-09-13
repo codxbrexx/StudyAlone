@@ -78,7 +78,7 @@ describe('Sidebar Integration', () => {
 
   it('renders correctly', () => {
     renderSidebar();
-    expect(screen.getByText('DeepStudy')).toBeInTheDocument();
+    expect(screen.getByText('StudyAlone')).toBeInTheDocument();
     expect(screen.getByText('Dashboard')).toBeInTheDocument();
     expect(screen.getByText('Tasks')).toBeInTheDocument();
     expect(screen.getByText('Focus Rooms')).toBeInTheDocument();

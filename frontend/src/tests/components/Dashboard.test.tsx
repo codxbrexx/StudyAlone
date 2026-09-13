@@ -59,6 +59,10 @@ vi.mock('@/components/dashboard/FocusRoomsDashboardSection', () => ({
   FocusRoomsDashboardSection: () => <div>FocusRoomsDashboardSection</div>,
 }));
 
+vi.mock('@/components/gamification/GamificationCard', () => ({
+  GamificationCard: () => <div>GamificationCard</div>,
+}));
+
 describe('Dashboard', () => {
   beforeEach(() => {
     vi.clearAllMocks();

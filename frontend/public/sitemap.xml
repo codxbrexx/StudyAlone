@@ -6,7 +6,7 @@
 
   <!-- Homepage / Landing Page — highest priority -->
   <url>
-    <loc>https://deepstudy.app/</loc>
+    <loc>https://StudyAlone.app/</loc>
     <lastmod>2026-08-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -14,14 +14,14 @@
 
   <!-- Auth pages -->
   <url>
-    <loc>https://deepstudy.app/login</loc>
+    <loc>https://StudyAlone.app/login</loc>
     <lastmod>2026-08-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://deepstudy.app/register</loc>
+    <loc>https://StudyAlone.app/register</loc>
     <lastmod>2026-08-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -29,14 +29,14 @@
 
   <!-- Legal / Policy pages -->
   <url>
-    <loc>https://deepstudy.app/privacy-policy</loc>
+    <loc>https://StudyAlone.app/privacy-policy</loc>
     <lastmod>2026-08-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
 
   <url>
-    <loc>https://deepstudy.app/terms-of-service</loc>
+    <loc>https://StudyAlone.app/terms-of-service</loc>
     <lastmod>2026-08-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>

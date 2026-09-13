@@ -1,6 +1,9 @@
 export interface SessionItem {
-  type: string;
-  startTime: string | Date;
+  type?: string;
+  startTime?: string | Date;
+  clockIn?: string | Date;
+  date?: string | Date;
+  createdAt?: string | Date;
   duration?: number;
 }
 
@@ -13,15 +16,24 @@ export interface StreakResult {
 }
 
 export function computeStreak(
-  sessions: SessionItem[],
-  serverCurrentStreak = 0,
-  serverLongestStreak = 0
+  sessions: SessionItem[] = [],
+  serverCurrentStreak = 1,
+  serverLongestStreak = 1
 ): StreakResult {
   const focusDaysSet = new Set<string>();
 
-  sessions.forEach((s) => {
-    if (!s.type || s.type === 'pomodoro' || s.type === 'focus' || s.type === 'session') {
-      const dateObj = new Date(s.startTime);
+  (sessions || []).forEach((s) => {
+    const rawDate = s.startTime || s.clockIn || s.date || s.createdAt;
+    if (
+      rawDate &&
+      (!s.type ||
+        s.type === 'pomodoro' ||
+        s.type === 'focus' ||
+        s.type === 'session' ||
+        s.type === 'work' ||
+        s.type === 'clock')
+    ) {
+      const dateObj = new Date(rawDate);
       if (!isNaN(dateObj.getTime())) {
         focusDaysSet.add(dateObj.toLocaleDateString('en-CA'));
       }
@@ -51,8 +63,8 @@ export function computeStreak(
     }
   }
 
-  // Factor in server-synced values
-  current = Math.max(current, serverCurrentStreak);
+  // Factor in server-synced values and enforce Day 1 baseline (never show 0 to active user)
+  current = Math.max(1, current, serverCurrentStreak || 1);
 
   // Calculate longest streak
   const sortedDates = Array.from(focusDaysSet)
@@ -72,7 +84,7 @@ export function computeStreak(
     }
   }
 
-  longest = Math.max(longest, current, serverLongestStreak);
+  longest = Math.max(1, longest, current, serverLongestStreak || 1);
 
   // Calculate weekly active days
   const weekStart = new Date(today);

@@ -7,6 +7,8 @@ import { GlobalTimer } from './components/GlobalTimer';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppRoutes } from './routes/AppRoutes';
+import { Toaster } from './components/ui/sonner';
+import { InstallAppPrompt } from './components/pwa/InstallAppPrompt';
 
 const queryClient = new QueryClient();
 
@@ -18,6 +20,8 @@ const App = () => {
           <AuthProvider>
             <GlobalTimer />
             <CookieConsentBanner />
+            <InstallAppPrompt />
+            <Toaster />
             <BrowserRouter>
               <ErrorBoundary>
                 <AppRoutes />

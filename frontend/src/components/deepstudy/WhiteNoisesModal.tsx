@@ -1,6 +1,7 @@
 import React from 'react';
 import { useSoundStore, WHITE_NOISE_SOUNDS, type SoundItem } from '@/store/useSoundStore';
 import { Lock, X } from 'lucide-react';
+import { useEntitlement } from '@/hooks/useEntitlement';
 
 interface WhiteNoisesModalProps {
   isOpen: boolean;
@@ -13,6 +14,7 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
   onClose,
   onOpenPlusModal,
 }) => {
+  const hasAllSounds = useEntitlement('sounds.all');
   const {
     isMasterOn,
     toggleMaster,
@@ -25,8 +27,10 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
 
   if (!isOpen) return null;
 
+  const isSoundLocked = (sound: SoundItem) => Boolean(sound.isPremium && !hasAllSounds);
+
   const handleTileClick = (sound: SoundItem) => {
-    if (sound.isPremium) {
+    if (isSoundLocked(sound)) {
       if (onOpenPlusModal) onOpenPlusModal();
       return;
     }
@@ -34,7 +38,7 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
   };
 
   const handleSliderChange = (sound: SoundItem, newVol: number) => {
-    if (sound.isPremium) {
+    if (isSoundLocked(sound)) {
       if (onOpenPlusModal) onOpenPlusModal();
       return;
     }
@@ -52,9 +56,9 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
   const activeSoundItems = WHITE_NOISE_SOUNDS.filter((s) => activeSoundIds.includes(s.id));
 
   return (
-    <div className="fixed bottom-24 left-8 z-50 animate-fade-in pointer-events-auto">
+    <div className="fixed bottom-16 sm:bottom-24 left-4 sm:left-8 z-50 animate-fade-in pointer-events-auto">
       {/* Modal Card - Floating in bottom-left corner above dock */}
-      <div className="relative w-[380px] sm:w-[420px] max-w-[calc(100vw-2rem)] bg-[#181a1e]/95 border border-white/10 rounded-3xl p-6 shadow-2xl text-white select-none backdrop-blur-2xl transition-all">
+      <div className="relative w-[380px] sm:w-[420px] max-w-[calc(100vw-2rem)] bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-6 shadow-2xl text-white select-none transition-all">
         {/* Header */}
         <div className="flex items-center justify-between mb-5 px-1">
           <h2 className="text-xl font-bold tracking-tight text-white">White Noises</h2>
@@ -65,7 +69,7 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
               type="button"
               onClick={toggleMaster}
               className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                isMasterOn ? 'bg-blue-500' : 'bg-white/20'
+                isMasterOn ? 'bg-blue-500' : 'bg-[#1E2430]'
               }`}
               title={isMasterOn ? 'Mute white noise' : 'Enable white noise'}
             >
@@ -99,8 +103,8 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
                 key={sound.id}
                 className={`relative flex flex-col items-center justify-between w-[64px] h-[72px] rounded-2xl p-2 transition-all select-none ${
                   isPlaying
-                    ? 'bg-white/15 border border-white/40 ring-1 ring-white/30 shadow-[0_0_15px_rgba(255,255,255,0.15)] scale-[1.02]'
-                    : 'bg-[#22262c] hover:bg-[#2a2f37] border border-white/5'
+                    ? 'bg-[#161B26] border border-[#232B3E] ring-1 ring-white/30 shadow-md scale-[1.02]'
+                    : 'bg-[#121620] hover:bg-[#161B26] border border-[#1E2430]'
                 }`}
               >
                 {/* Top Emoji Icon Area - Clickable */}
@@ -115,7 +119,7 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
                   </span>
 
                   {/* Locked Badge Pill */}
-                  {sound.isPremium && (
+                  {isSoundLocked(sound) && (
                     <div className="absolute top-1 right-1 bg-amber-400/90 text-slate-950 p-0.5 rounded-md shadow-xs">
                       <Lock className="w-2.5 h-2.5 stroke-[3]" />
                     </div>

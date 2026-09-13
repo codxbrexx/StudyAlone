@@ -25,6 +25,8 @@ const leaderboardRoutes = require("./routes/leaderboardRoutes");
 const timerPresetRoutes = require('./routes/timerPresetRoutes');
 const noteRoutes = require('./routes/noteRoutes');
 const tagRoutes = require('./routes/tagRoutes');
+const subscriptionRoutes = require('./routes/subscriptionRoutes');
+const paymentRoutes = require('./routes/paymentRoutes');
 
 const app = express();
 app.set("trust proxy", 1);
@@ -83,12 +85,27 @@ app.use(
       ) {
         callback(null, true);
       } else {
-        callback(null, true);
+        logger.warn(`CORS blocked request from untrusted origin: ${origin}`);
+        callback(new Error("Not allowed by CORS"));
       }
     },
     credentials: true,
   }),
 );
+// Capture raw body for Razorpay webhook signature verification
+// This MUST come before express.json() for the /api/payments/webhook path
+app.use("/api/payments/webhook", (req, _res, next) => {
+  let data = "";
+  req.setEncoding("utf8");
+  req.on("data", (chunk) => {
+    data += chunk;
+  });
+  req.on("end", () => {
+    req.rawBody = data;
+    next();
+  });
+});
+
 app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
@@ -116,6 +133,8 @@ app.use("/api/leaderboard", leaderboardRoutes);
 app.use('/api/presets', timerPresetRoutes);
 app.use('/api/notes', noteRoutes);
 app.use('/api/tags', tagRoutes);
+app.use('/api/subscription', subscriptionRoutes);
+app.use('/api/payments', paymentRoutes);
 
 app.get(["/favicon.ico", "/favicon.png"], (req, res) => res.status(204).end());
 
@@ -124,7 +143,7 @@ app.get("/api/health", (req, res) => {
   const dbStatus = mongoose.connection.readyState === 1 ? "connected" : "disconnected";
   res.status(200).json({
     status: "ok",
-    service: "DeepStudy Core Backend",
+    service: "StudyAlone Core Backend",
     environment: process.env.NODE_ENV || "development",
     database: dbStatus,
     uptimeSeconds: Math.floor(process.uptime()),
@@ -134,7 +153,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.get("/", (req, res) => {
-  res.send("DeepStudy API is running...");
+  res.send("StudyAlone API is running...");
 });
 
 //error handling

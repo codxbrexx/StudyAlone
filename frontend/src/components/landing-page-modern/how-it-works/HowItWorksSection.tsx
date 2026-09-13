@@ -23,7 +23,7 @@ const steps = [
     icon: Play,
     number: '03',
     title: 'Start Your Focus Session',
-    description: 'Begin a timed session and watch as DeepStudy tracks your productivity.',
+    description: 'Begin a timed session and watch as StudyAlone tracks your productivity.',
   },
   {
     icon: TrendingUp,

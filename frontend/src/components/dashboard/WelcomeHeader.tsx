@@ -89,7 +89,7 @@ export function WelcomeHeader({ user, settings, randomQuote, points }: WelcomeHe
 
         {/* Rank Card */}
         <motion.div
-          className={`hidden md:flex flex-col justify-between p-6 rounded-xl border min-w-[280px] h-full relative overflow-hidden transition-all duration-500 ${currentLevel.bg} ${currentLevel.border} shadow-lg`}
+          className={`flex flex-col justify-between p-4 sm:p-6 rounded-xl border w-full md:min-w-[280px] md:w-auto h-full relative overflow-hidden transition-all duration-500 ${currentLevel.bg} ${currentLevel.border} shadow-lg mt-2 md:mt-0`}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-[200%] transition-transform duration-1000 ease-in-out z-20" />
 

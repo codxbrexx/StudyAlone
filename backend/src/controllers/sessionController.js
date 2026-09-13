@@ -140,7 +140,7 @@ const updateSession = asyncHandler(async (req, res) => {
   }
 
   // Update allowed fields
-  const allowedUpdates = ["mood", "endTime", "duration", "task"];
+  const allowedUpdates = ["mood", "endTime", "duration", "task", "note"];
   Object.keys(req.body).forEach((key) => {
     if (allowedUpdates.includes(key)) {
       session[key] = req.body[key];

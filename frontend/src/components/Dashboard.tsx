@@ -11,7 +11,10 @@ import { PriorityTasks } from './dashboard/PriorityTasks';
 import { DailyOverviewChart } from './dashboard/DailyOverviewChart';
 import { WeeklyDigestCard } from './dashboard/WeeklyDigestCard';
 import { FocusRoomsDashboardSection } from './dashboard/FocusRoomsDashboardSection';
+import { GamificationCard } from './gamification/GamificationCard';
 import { useAiStore } from '@/store/useAiStore';
+import { useBadgeStore } from '@/store/useBadgeStore';
+import { computeStreak } from '@/utils/streakUtils';
 
 const MOTIVATIONAL_QUOTES = [
   'Focus is the gateway to thinking, learning, and memory.',
@@ -27,11 +30,13 @@ export function Dashboard() {
   const { tasks } = useTaskStore();
   const { settings } = useSettingsStore();
   const { sessions } = useHistoryStore();
+  const { xpSummary, fetchXpSummary } = useBadgeStore();
   const loadProfile = useAiStore((s) => s.fetchStudyProfile);
 
   useEffect(() => {
     loadProfile();
-  }, [loadProfile]);
+    fetchXpSummary();
+  }, [loadProfile, fetchXpSummary]);
 
   const safeTasks = Array.isArray(tasks) ? tasks : [];
   const safeSessions = Array.isArray(sessions) ? sessions : [];
@@ -82,25 +87,14 @@ export function Dashboard() {
   );
   const randomQuote = MOTIVATIONAL_QUOTES[randomQuoteIndex];
 
-  const yesterday = useMemo(() => {
-    const date = new Date();
-    date.setDate(date.getDate() - 1);
-    return date.toDateString();
-  }, []);
-
   const currentStreak = useMemo(() => {
-    if (sessions.length === 0) return 0;
-    const dates = [...new Set(sessions.map((s) => new Date(s.startTime).toDateString()))];
-    const sortedDates = dates.sort((a, b) => new Date(b).getTime() - new Date(a).getTime());
-
-    const lastFocus = sortedDates[0];
-    if (lastFocus !== today && lastFocus !== yesterday) {
-      return 0;
-    }
-
-    // Simple consecutive logic could be improved, but this matches original intent
-    return sortedDates.length > 0 ? 1 : 0;
-  }, [sessions, today, yesterday]);
+    const streakData = computeStreak(
+      sessions,
+      xpSummary?.currentStreak ?? user?.currentStreak ?? user?.streak ?? 1,
+      xpSummary?.longestStreak ?? user?.longestStreak ?? 1
+    );
+    return Math.max(1, xpSummary?.currentStreak ?? user?.currentStreak ?? user?.streak ?? streakData.current ?? 1);
+  }, [sessions, xpSummary, user]);
 
   const container: Variants = {
     hidden: { opacity: 0 },
@@ -150,6 +144,10 @@ export function Dashboard() {
 
         {/* Live Focus Rooms Grid Section */}
         <FocusRoomsDashboardSection />
+
+        <div className="block lg:col-span-3">
+          <GamificationCard />
+        </div>
 
         <div className="block lg:col-span-3">
           <WeeklyDigestCard />

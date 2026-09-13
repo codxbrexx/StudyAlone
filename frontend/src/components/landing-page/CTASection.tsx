@@ -15,7 +15,7 @@ export const CTASection = () => {
       <div className="container mx-auto px-4 sm:px-6">
         <h2 className="text-3xl sm:text-4xl font-bold mb-4 sm:mb-6 px-4">Ready to regain your focus?</h2>
         <p className="text-muted-foreground text-base sm:text-lg mb-8 sm:mb-10 max-w-xl mx-auto px-4">
-          Join thousands of users who have optimized their workflow with DeepStudy.
+          Join thousands of users who have optimized their workflow with StudyAlone.
         </p>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 px-4 sm:px-0">

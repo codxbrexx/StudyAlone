@@ -12,8 +12,12 @@ import { useDevice } from '@/context/DeviceContext';
 import { useAuth } from '@/context/AuthContext';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { FocusCanvas } from './deepstudy/FocusCanvas';
+import { useBadgeStore } from '@/store/useBadgeStore';
 import { ActiveRoomWidget } from '@/components/rooms/ActiveRoomWidget';
 import { NotesModal } from './deepstudy/NotesModal';
+import { BottomMobileNav } from './BottomMobileNav';
+import { EarlyBirdClaimBanner } from '@/components/billing/EarlyBirdClaimBanner';
+import { BadgeUnlockModal } from '@/components/gamification/BadgeUnlockModal';
 
 export const Layout = () => {
   const location = useLocation();
@@ -26,15 +30,17 @@ export const Layout = () => {
   const { fetchTasks } = useTaskStore();
   const { fetchHistory } = useHistoryStore();
   const { fetchSettings } = useSettingsStore();
+  const { fetchXpSummary } = useBadgeStore();
   const { activeRoom } = useRoomStore();
 
   useEffect(() => {
     fetchTasks();
     fetchHistory();
     fetchSettings();
+    fetchXpSummary();
   }, []);
 
-  // Is Main DeepStudy Focus Canvas View?
+  // Is Main StudyAlone Focus Canvas View?
   // Only /dashboard and /pomodoro show the immersive FocusCanvas workspace.
   // /study renders StudyPage (AI Hub) in the standard sidebar layout.
   //
@@ -59,6 +65,7 @@ export const Layout = () => {
     return (
       <TooltipProvider>
         <Sonner />
+        <BadgeUnlockModal />
         {isRoomDetail ? (
           <Outlet />
         ) : (
@@ -76,10 +83,11 @@ export const Layout = () => {
   return (
     <TooltipProvider>
       <Sonner />
+      <BadgeUnlockModal />
       <div className="min-h-screen flex w-full font-sans bg-[#08080a] text-white relative">
         {sidebarOpen && (deviceType === 'mobile' || deviceType === 'tablet' || isScreenSmall) && (
           <div
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-30 lg:hidden"
+            className="fixed inset-0 bg-black/80 z-30 lg:hidden"
             onClick={() => setSidebarOpen(false)}
           />
         )}
@@ -91,6 +99,9 @@ export const Layout = () => {
             sidebarOpen ? 'lg:ml-72' : 'lg:ml-20'
           }`}
         >
+          {/* Top Promotional Strip */}
+          <EarlyBirdClaimBanner />
+
           <div
             className={
               sidebarOpen && (deviceType === 'mobile' || deviceType === 'tablet' || isScreenSmall)
@@ -109,6 +120,9 @@ export const Layout = () => {
           </main>
         </div>
       </div>
+
+      {/* Bottom mobile navigation — visible on all non-FocusCanvas authenticated routes */}
+      <BottomMobileNav />
 
       <ActiveRoomWidget
         onOpenRoom={() => activeRoom && navigate(`/rooms/${activeRoom._id}`)}

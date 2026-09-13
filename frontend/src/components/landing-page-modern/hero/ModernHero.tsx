@@ -64,9 +64,12 @@ export const ModernHero = () => {
         className="relative w-full overflow-hidden selection:bg-indigo-500 selection:text-white"
         style={{ minHeight: '100vh', backgroundColor: '#f8f9fc' }}
       >
-
         {/* Hero Background Illustration with subtle, refined light blur overlay */}
-        <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          {/* Clean modern gradient on mobile & tablet to avoid visual clutter and text clashes */}
+          <div className="absolute inset-0 bg-gradient-to-b from-indigo-50/70 via-[#f8f9fc] to-[#f8f9fc] lg:hidden" />
+
+          {/* Desktop Illustration - visible only on large screens */}
           <img
             src={CLOUDINARY_ASSETS.heroLight}
             alt="DeepStudy Hero Illustration"
@@ -76,7 +79,7 @@ export const ModernHero = () => {
             onError={(e) => {
               (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.heroLight;
             }}
-            className="w-full h-full object-cover opacity-95"
+            className="hidden lg:block w-full h-full object-cover opacity-95"
             style={{ objectPosition: 'center center' }}
           />
           {/* Top edge blur & white fade (for navbar readability) */}
@@ -86,26 +89,19 @@ export const ModernHero = () => {
           <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#f8f9fc] via-[#f8f9fc]/70 to-transparent backdrop-blur-[2px] pointer-events-none z-1" />
         </div>
 
-        <div
-          className="relative z-10 w-full min-h-[100vh] flex flex-col"
-        >
+        <div className="relative z-10 w-full min-h-[100vh] flex flex-col">
           {/* Content row — fills the viewport */}
-          <div
-            className="flex-1 flex items-stretch w-full px-6 lg:px-16 xl:px-24"
-            style={{ paddingTop: '100px' }} /* clears fixed header */
-          >
+          <div className="flex-1 flex items-stretch w-full px-4 sm:px-8 lg:px-16 xl:px-24 pt-20 sm:pt-24 lg:pt-[100px]">
             {/* LEFT column — headline, sub, CTAs */}
-            <div
-              className="flex flex-col justify-center w-full lg:w-[46%] pb-12 lg:pb-20"
-            >
-              {/* Headline — Solid Indigo (No Gradient) */}
+            <div className="flex flex-col justify-center w-full lg:w-[46%] pb-8 sm:pb-12 lg:pb-20">
+              {/* Headline — Solid Indigo */}
               <motion.div
                 initial={{ opacity: 0, y: 32 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.05 }}
               >
                 <h2
-                  className="font-serif font-black tracking-tight text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]"
+                  className="font-serif font-black tracking-tight text-3xl xs:text-4xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]"
                   style={{ color: '#0f172a', lineHeight: 0.98 }}
                 >
                   Transform<br />
@@ -121,7 +117,7 @@ export const ModernHero = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.18 }}
-                className="mt-6 text-sm sm:text-base md:text-lg leading-relaxed text-slate-600 max-w-[360px] sm:max-w-[420px]"
+                className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg leading-relaxed text-slate-600 max-w-[360px] sm:max-w-[420px]"
               >
                 We engineer immersive focus experiences through real-time study rooms, spatial audio, and adaptive AI learning.
               </motion.p>
@@ -131,7 +127,7 @@ export const ModernHero = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.28 }}
-                className="mt-8 mb-8 flex flex-col sm:flex-row w-full sm:w-auto gap-3.5"
+                className="mt-6 sm:mt-8 mb-6 flex flex-col sm:flex-row w-full sm:w-auto gap-3.5"
               >
                 <InteractiveHoverButton
                   onClick={() => navigate('/register')}
@@ -139,9 +135,10 @@ export const ModernHero = () => {
                   className="bg-indigo-600 border-indigo-600 text-white font-bold text-xs sm:text-sm uppercase tracking-wider py-3.5 px-8 shadow-lg shadow-indigo-600/25"
                 />
                 <button
+                  type="button"
                   onClick={handleGuestLogin}
                   disabled={isLoading}
-                  className="inline-flex items-center justify-center px-7 py-3.5 bg-white/90 hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm uppercase tracking-wider border border-slate-300/80 rounded-full transition-all shadow-sm hover:scale-105 active:scale-95 text-center disabled:opacity-50"
+                  className="inline-flex items-center justify-center px-7 py-3.5 bg-white/90 hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm uppercase tracking-wider border border-slate-300/80 rounded-full transition-colors shadow-xs text-center disabled:opacity-50 cursor-pointer"
                 >
                   {isLoading ? (
                     <>
@@ -153,6 +150,27 @@ export const ModernHero = () => {
                   )}
                 </button>
               </motion.div>
+
+              {/* Mobile & Tablet Feature Strip (<1024px) */}
+              <div className="flex lg:hidden items-center gap-3 overflow-x-auto pb-4 pt-2 no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                {sideCards.map((card) => {
+                  const Icon = card.icon;
+                  return (
+                    <div
+                      key={card.title}
+                      className="shrink-0 w-60 sm:w-64 p-3 sm:p-3.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xs flex items-start gap-3"
+                    >
+                      <div className={`shrink-0 p-2 rounded-xl border ${card.bgColor}`}>
+                        <Icon className="w-4 h-4 stroke-[1.75]" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold text-slate-900 mb-0.5">{card.title}</p>
+                        <p className="text-[11px] text-slate-500 leading-snug line-clamp-2">{card.description}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
             {/* CENTER spacer — hero background shows through */}
@@ -171,11 +189,10 @@ export const ModernHero = () => {
                     initial={{ opacity: 0, x: 50 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.3 + i * 0.12 }}
-                    whileHover={{ y: -4, transition: { duration: 0.18 } }}
-                    className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.04)] hover:border-indigo-300 transition-all duration-300"
+                    className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.04)] hover:border-indigo-300 transition-colors duration-200"
                   >
                     <div className={`shrink-0 p-2.5 rounded-xl border ${card.bgColor}`}>
-                      <Icon className="w-4 h-4" />
+                      <Icon className="w-4 h-4 stroke-[1.75]" />
                     </div>
                     <div>
                       <p className="text-xs font-bold text-slate-900 mb-0.5">

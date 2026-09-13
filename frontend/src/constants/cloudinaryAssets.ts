@@ -1,5 +1,5 @@
 /**
- * Cloudinary Asset Registry for DeepStudy
+ * Cloudinary Asset Registry for StudyAlone
  * Centralized high-availability media assets CDN configuration.
  */
 export const CLOUDINARY_ASSETS = {

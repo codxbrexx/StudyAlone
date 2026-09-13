@@ -1,6 +1,8 @@
 const asyncHandler = require("express-async-handler");
+const mongoose = require("mongoose");
 const Session = require("../models/Session");
 const Task = require("../models/Task");
+const WorkLog = require("../models/WorkLog");
 const {
   startOfDay,
   endOfDay,
@@ -98,19 +100,38 @@ const getTaskDistribution = asyncHandler(async (req, res) => {
 // @route   GET /api/analytics/heatmap
 // @access  Private
 const getHeatmap = asyncHandler(async (req, res) => {
+  const targetUserId = req.query.userId && mongoose.Types.ObjectId.isValid(req.query.userId)
+    ? req.query.userId
+    : req.user._id;
+
   const yearStart = subDays(new Date(), 365);
 
-  const sessions = await Session.find({
-    user: req.user._id,
-    startTime: { $gte: yearStart },
-    type: "focus",
-  });
+  const [sessions, workLogs] = await Promise.all([
+    Session.find({
+      user: targetUserId,
+      startTime: { $gte: yearStart },
+      type: { $in: ["focus", "pomodoro", null] },
+    }).lean(),
+    WorkLog.find({
+      user: targetUserId,
+      startTime: { $gte: yearStart },
+    }).lean(),
+  ]);
 
   const map = {};
+
   sessions.forEach((s) => {
-    const date = format(s.startTime, "yyyy-MM-dd");
-    if (!map[date]) map[date] = 0;
-    map[date] += 1;
+    if (s.startTime) {
+      const date = format(new Date(s.startTime), "yyyy-MM-dd");
+      map[date] = (map[date] || 0) + 1;
+    }
+  });
+
+  workLogs.forEach((w) => {
+    if (w.startTime) {
+      const date = format(new Date(w.startTime), "yyyy-MM-dd");
+      map[date] = (map[date] || 0) + 1;
+    }
   });
 
   const data = Object.keys(map).map((date) => ({

@@ -11,7 +11,9 @@ import {
   Trophy,
   User,
   Settings as SettingsIcon,
-  StickyNote,
+  ListTodo,
+  FileText,
+  Award,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
@@ -29,9 +31,11 @@ interface SidebarProps {
 
 const MENU_ITEMS = [
   { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { path: '/tasks', label: 'Tasks', icon: StickyNote },
+  { path: '/tasks', label: 'Tasks', icon: ListTodo },
   { path: '/rooms', label: 'Focus Rooms', icon: Users },
   { path: '/leaderboard', label: 'Leaderboards', icon: Trophy },
+  { path: '/progression', label: 'Progression', icon: Award },
+  { path: '/notes', label: 'Notes', icon: FileText },
   { path: '/analytics', label: 'Analytics', icon: BarChart2 },
   { path: '/calendar', label: 'Calendar', icon: CalendarIcon },
   { path: '/study', label: 'Study AI', icon: BookOpen },
@@ -101,7 +105,7 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
           <div className="relative shrink-0 flex items-center justify-center">
             <img
               src={CLOUDINARY_ASSETS.iconLight}
-              alt="DeepStudy Logo"
+              alt="StudyAlone Logo"
               className="w-8 h-8 transition-transform duration-300 shrink-0 object-contain group-hover:scale-105"
             />
           </div>
@@ -116,7 +120,7 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
                 className="flex flex-col min-w-0"
               >
                 <h1 className="font-bold text-base tracking-tight text-slate-900 leading-tight">
-                  DeepStudy
+                  StudyAlone
                 </h1>
                 <span className="text-[9px] text-[#6E36E4] font-bold uppercase tracking-wider">
                   Deep Work Workspace

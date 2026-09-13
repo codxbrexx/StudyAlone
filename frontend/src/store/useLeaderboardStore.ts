@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import axios from 'axios';
+import api from '@/services/api';
 import { toast } from 'sonner';
 
 export type Trend = 'up' | 'down' | 'neutral';
@@ -194,9 +194,8 @@ export const useLeaderboardStore = create<LeaderboardState>((set, get) => ({
       const { scope, timeframe, stream, selectedDate } = get();
       const dateStr = selectedDate.toISOString().split('T')[0];
 
-      const res = await axios.get('/api/leaderboard', {
+      const res = await api.get('/leaderboard', {
         params: { scope, period: timeframe, stream, date: dateStr, limit: 50 },
-        withCredentials: true,
       });
 
       if (res.data?.success && Array.isArray(res.data?.data?.rankings) && res.data.data.rankings.length > 0) {
@@ -239,17 +238,13 @@ export const useLeaderboardStore = create<LeaderboardState>((set, get) => ({
     toast.success(`🎁 Sent ${giftPayload?.giftName || 'gift'} to ${targetUserName}!`);
 
     try {
-      await axios.post(
-        '/api/leaderboard/gift',
-        {
-          receiverId: targetUserId,
-          giftId: giftPayload?.giftId,
-          giftName: giftPayload?.giftName,
-          emoji: giftPayload?.emoji,
-          cost: giftPayload?.cost ?? 1,
-        },
-        { withCredentials: true }
-      );
+      await api.post('/leaderboard/gift', {
+        receiverId: targetUserId,
+        giftId: giftPayload?.giftId,
+        giftName: giftPayload?.giftName,
+        emoji: giftPayload?.emoji,
+        cost: giftPayload?.cost ?? 1,
+      });
     } catch (err: any) {
       // Optimistic update already applied — silently handle failure
       console.error('Gift API error:', err?.response?.data?.message || err.message);

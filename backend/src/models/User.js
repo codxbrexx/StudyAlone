@@ -20,6 +20,15 @@ const userSchema = mongoose.Schema(
       type: String,
       required: true,
     },
+    googleId: {
+      type: String,
+      default: null,
+      select: false,
+    },
+    emailVerified: {
+      type: Boolean,
+      default: false,
+    },
     settings: {
       theme: { type: String, default: "light" },
       autoStartSession: { type: Boolean, default: false },
@@ -40,6 +49,8 @@ const userSchema = mongoose.Schema(
       total: { type: Number, default: 0, index: true },
       weekly: { type: Number, default: 0 },
       monthly: { type: Number, default: 0 },
+      daily: { type: Number, default: 0 },
+      lastDailyDate: { type: String, default: null },
       level: { type: Number, default: 1 },
     },
     badges: [{ type: String }],
@@ -52,8 +63,8 @@ const userSchema = mongoose.Schema(
         tier: { type: String, enum: ["bronze", "silver", "gold", "platinum"], default: "bronze" },
       },
     ],
-    currentStreak: { type: Number, default: 0 },
-    longestStreak: { type: Number, default: 0 },
+    currentStreak: { type: Number, default: 1 },
+    longestStreak: { type: Number, default: 1 },
     lastFocusDate: { type: Date, default: null },
     bio: { type: String, maxlength: 160, default: "" },
     country: { type: String, default: "" },
@@ -80,6 +91,29 @@ const userSchema = mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    subscription: {
+      plan: {
+        type: String,
+        enum: ["free", "plus", "pro", "lifetime"],
+        default: "free",
+      },
+      status: {
+        type: String,
+        enum: ["active", "trialing", "past_due", "canceled", "expired"],
+        default: "active",
+      },
+      provider: { type: String, default: null },
+      providerCustomerId: { type: String, default: null },
+      providerSubId: { type: String, default: null },
+      currentPeriodStart: { type: Date, default: null },
+      currentPeriodEnd: { type: Date, default: null },
+      cancelAtPeriodEnd: { type: Boolean, default: false },
+    },
+    equippedFrame: {
+      type: String,
+      default: "default",
+    },
+    unlockedFrames: [{ type: String }],
     role: {
       type: String,
       enum: ["user", "admin"],
@@ -110,6 +144,10 @@ const userSchema = mongoose.Schema(
       select: false,
     },
     emailOTPAttemptWindowStartedAt: {
+      type: Date,
+      select: false,
+    },
+    emailOTPResendCooldown: {
       type: Date,
       select: false,
     },

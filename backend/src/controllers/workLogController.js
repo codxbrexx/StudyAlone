@@ -41,6 +41,15 @@ const stopClock = asyncHandler(async (req, res) => {
   activeLog.breakTime = req.body.breakTime || 0;
   await activeLog.save();
 
+  // Award XP and maintain focus streak for clock-in work
+  try {
+    const { awardXP } = require("../services/xpService");
+    const minutes = Math.max(1, Math.round(activeLog.duration / 60));
+    await awardXP(req.user._id, Math.min(minutes * 2, 100), "work_clock", { duration: activeLog.duration });
+  } catch (err) {
+    console.error("Error awarding XP on clock stop:", err);
+  }
+
   res.status(200).json(activeLog);
 });
 

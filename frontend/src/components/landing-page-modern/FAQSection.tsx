@@ -7,19 +7,19 @@ export const FAQSection = () => {
 
   const faqs = [
     {
-      question: 'How does DeepStudy compare to traditional Pomodoro timers?',
+      question: 'How does StudyAlone compare to traditional Pomodoro timers?',
       answer:
-        'Standard timers only track time offline. DeepStudy combines real-time multiplayer focus rooms, synchronized lofi soundscapes, AI PDF study companions, task Kanban boards, and XP leaderboards into one seamless, distraction-free environment.',
+        'Standard timers only track time offline. StudyAlone combines real-time multiplayer focus rooms, synchronized lofi soundscapes, AI PDF study companions, task Kanban boards, and XP leaderboards into one seamless, distraction-free environment.',
     },
     {
       question: 'Is the Free tier genuinely free forever?',
       answer:
-        'Yes! DeepStudy offers a robust permanent Free tier including full Pomodoro timer access, task Kanban management, custom lofi audio streams, and public focus room entry without any trial expiration.',
+        'Yes! StudyAlone offers a robust permanent Free tier including full Pomodoro timer access, task Kanban management, custom lofi audio streams, and public focus room entry without any trial expiration.',
     },
     {
-      question: 'What is included in the Plus Scholar vs Premium AI membership?',
+      question: 'What is included in the Plus Scholar vs Pro AI membership?',
       answer:
-        'Plus Scholar ($1.99/mo) unlocks unlimited private focus rooms, advanced analytics, custom ambient audio mixing, and priority badge customization. Premium AI ($3.99/mo) includes everything in Plus, plus AI Exam Schedule Optimization, PDF document quizzing, and AI focus pattern insights.',
+        'Plus Scholar ($1.99/mo) unlocks unlimited private focus rooms, advanced analytics, custom ambient audio mixing, and priority badge customization. Pro AI ($3.99/mo) includes everything in Plus, plus AI Exam Schedule Optimization, PDF document quizzing, and AI focus pattern insights.',
     },
     {
       question: 'How do Multiplayer Focus Rooms work and are they private?',
@@ -29,12 +29,12 @@ export const FAQSection = () => {
     {
       question: 'Can I cancel or change my plan subscription at any time?',
       answer:
-        'Absolutely. You can upgrade, downgrade, or cancel your subscription at any time with one click from your account settings. If you cancel, your premium benefits remain active until the end of your billing cycle.',
+        'Absolutely. You can upgrade, downgrade, or cancel your subscription at any time with one click from your account settings. If you cancel, your Pro benefits remain active until the end of your billing cycle.',
     },
     {
       question: 'What is the Lifetime Founder Deal?',
       answer:
-        'The Lifetime Founder Pass is a limited-edition $29.99 one-time payment that grants you permanent access to all current and future Premium AI features, exclusive Founder profile badges, and direct input into our product roadmap.',
+        'The Lifetime Founder Pass is a limited-edition $29.99 one-time payment that grants you permanent access to all current and future Pro AI features, exclusive Founder profile badges, and direct input into our product roadmap.',
     },
   ];
 
@@ -50,7 +50,7 @@ export const FAQSection = () => {
           Everything You Need to Know
         </h2>
         <p className="text-sm sm:text-base text-[#666560] mt-3 max-w-xl mx-auto font-normal">
-          Have questions about DeepStudy features, pricing, or multiplayer rooms? We've got answers.
+          Have questions about StudyAlone features, pricing, or multiplayer rooms? We've got answers.
         </p>
       </div>
 
@@ -110,7 +110,7 @@ export const FAQSection = () => {
                     transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="px-6 sm:px-8 pb-6 text-sm text-[#666560] leading-relaxed border-t border-[#E6E4DF]/60 pt-4 font-normal">
+                    <div className="px-6 sm:px-8 pb-6 text-sm text-[#666560] leading-relaxed border-t border-[#E6E4DF]/60 pt-4 font-normal break-words">
                       {faq.answer}
                     </div>
                   </motion.div>

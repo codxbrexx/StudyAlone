@@ -10,7 +10,7 @@ export const Footer = () => {
           <div className="flex items-center gap-0.5 opacity-90">
             <img src={CLOUDINARY_ASSETS.iconDark} alt="Logo" className="w-6 h-6 rounded-md shadow-sm object-contain" />
             <span className="font-serif text-2xl font-bold tracking-tight text-[#191918]">
-              DeepStudy
+              StudyAlone
             </span>          </div>
           <span className="hidden md:block text-muted-foreground/30">|</span>
           <p className="text-xs sm:text-sm text-muted-foreground">

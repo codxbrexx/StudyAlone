@@ -31,6 +31,10 @@ const sessionSchema = mongoose.Schema(
       type: String,
       enum: ["happy", "neutral", "sad", "focused", "distracted"],
     },
+    note: {
+      type: String,
+      default: '',
+    },
     completed: {
       type: Boolean,
       default: true,

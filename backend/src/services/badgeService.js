@@ -5,6 +5,9 @@ const ALL_BADGES = [
     description: "Complete your first Pomodoro focus session",
     icon: "🎯",
     tier: "bronze",
+    rarity: "common",
+    category: "sessions",
+    target: 1,
   },
   {
     id: "streak_7",
@@ -12,6 +15,9 @@ const ALL_BADGES = [
     description: "Maintain a 7-day focus streak",
     icon: "🔥",
     tier: "silver",
+    rarity: "uncommon",
+    category: "streaks",
+    target: 7,
   },
   {
     id: "streak_30",
@@ -19,6 +25,19 @@ const ALL_BADGES = [
     description: "Maintain a 30-day focus streak",
     icon: "💎",
     tier: "gold",
+    rarity: "rare",
+    category: "streaks",
+    target: 30,
+  },
+  {
+    id: "streak_100",
+    name: "Century Streak",
+    description: "Keep an unbroken 100-day focus streak alive",
+    icon: "🌟",
+    tier: "platinum",
+    rarity: "legendary",
+    category: "streaks",
+    target: 100,
   },
   {
     id: "room_social",
@@ -26,6 +45,9 @@ const ALL_BADGES = [
     description: "Join your first live co-working focus room",
     icon: "👥",
     tier: "bronze",
+    rarity: "common",
+    category: "rooms",
+    target: 1,
   },
   {
     id: "room_host",
@@ -33,6 +55,19 @@ const ALL_BADGES = [
     description: "Host 5 public co-working focus rooms",
     icon: "👑",
     tier: "silver",
+    rarity: "uncommon",
+    category: "rooms",
+    target: 5,
+  },
+  {
+    id: "room_veteran",
+    name: "Room Veteran",
+    description: "Participate in 20 co-working study rooms",
+    icon: "🏛️",
+    tier: "gold",
+    rarity: "rare",
+    category: "rooms",
+    target: 20,
   },
   {
     id: "xp_1000",
@@ -40,6 +75,19 @@ const ALL_BADGES = [
     description: "Earn a total of 1,000 XP",
     icon: "⚡",
     tier: "silver",
+    rarity: "uncommon",
+    category: "xp",
+    target: 1000,
+  },
+  {
+    id: "xp_5000",
+    name: "XP Grinder",
+    description: "Accumulate 5,000 verified study XP",
+    icon: "💪",
+    tier: "gold",
+    rarity: "rare",
+    category: "xp",
+    target: 5000,
   },
   {
     id: "xp_10000",
@@ -47,6 +95,9 @@ const ALL_BADGES = [
     description: "Earn a total of 10,000 XP",
     icon: "🏆",
     tier: "platinum",
+    rarity: "legendary",
+    category: "xp",
+    target: 10000,
   },
   {
     id: "leaderboard_top3",
@@ -54,6 +105,9 @@ const ALL_BADGES = [
     description: "Finish in the weekly top 3 on the leaderboard",
     icon: "🥇",
     tier: "gold",
+    rarity: "rare",
+    category: "special",
+    target: 3,
   },
   {
     id: "night_owl",
@@ -61,6 +115,9 @@ const ALL_BADGES = [
     description: "Complete a focus session after 10:00 PM",
     icon: "🦉",
     tier: "bronze",
+    rarity: "common",
+    category: "special",
+    target: 1,
   },
   {
     id: "early_bird",
@@ -68,6 +125,9 @@ const ALL_BADGES = [
     description: "Complete a focus session before 7:00 AM",
     icon: "🌅",
     tier: "bronze",
+    rarity: "common",
+    category: "special",
+    target: 1,
   },
   {
     id: "marathon",
@@ -75,13 +135,79 @@ const ALL_BADGES = [
     description: "Accumulate 4+ hours of focus time in a single day",
     icon: "🏃",
     tier: "gold",
+    rarity: "rare",
+    category: "special",
+    target: 240,
+  },
+  {
+    id: "sessions_10",
+    name: "Getting Started",
+    description: "Complete 10 focused Pomodoro sessions",
+    icon: "🌱",
+    tier: "bronze",
+    rarity: "common",
+    category: "sessions",
+    target: 10,
+  },
+  {
+    id: "sessions_50",
+    name: "Momentum Builder",
+    description: "Complete 50 focused Pomodoro sessions",
+    icon: "⚡",
+    tier: "silver",
+    rarity: "uncommon",
+    category: "sessions",
+    target: 50,
   },
   {
     id: "centurion",
-    name: "Centurion",
+    name: "Centurion (100 Sessions)",
     description: "Complete 100 Pomodoro sessions",
     icon: "💯",
+    tier: "gold",
+    rarity: "rare",
+    category: "sessions",
+    target: 100,
+  },
+  {
+    id: "sessions_500",
+    name: "Focus Sage",
+    description: "Complete 500 lifetime focus sessions",
+    icon: "🏯",
+    tier: "platinum",
+    rarity: "epic",
+    category: "sessions",
+    target: 500,
+  },
+  {
+    id: "level_5",
+    name: "Dedicated Scholar",
+    description: "Climb the ranks to reach Level 5 (Dedicated)",
+    icon: "🎓",
     tier: "silver",
+    rarity: "uncommon",
+    category: "milestones",
+    target: 5,
+  },
+  {
+    id: "level_10",
+    name: "Vanguard",
+    description: "Ascend to Level 10 — legendary dedication",
+    icon: "👑",
+    tier: "platinum",
+    rarity: "legendary",
+    category: "milestones",
+    target: 10,
+  },
+  {
+    id: "consistency_master",
+    name: "Consistency Master",
+    description: "Sustain streaks and hit high-level discipline",
+    icon: "💎",
+    tier: "platinum",
+    rarity: "epic",
+    category: "milestones",
+    target: 30,
   },
 ];
 
@@ -103,6 +229,7 @@ function evaluateUserBadges(user, sessionContext = {}) {
       name: badgeDef.name,
       icon: badgeDef.icon,
       tier: badgeDef.tier,
+      rarity: badgeDef.rarity,
       earnedAt: new Date(),
     };
 
@@ -119,20 +246,32 @@ function evaluateUserBadges(user, sessionContext = {}) {
   };
 
   const totalXP = user.xp?.total || 0;
+  const userLevel = user.xp?.level || 1;
   const streak = user.currentStreak || 0;
   const roomsJoined = user.roomsJoined || 0;
 
   // XP triggers
   if (totalXP >= 10) tryAward("first_focus");
   if (totalXP >= 1000) tryAward("xp_1000");
+  if (totalXP >= 5000) tryAward("xp_5000");
   if (totalXP >= 10000) tryAward("xp_10000");
 
   // Streak triggers
   if (streak >= 7) tryAward("streak_7");
   if (streak >= 30) tryAward("streak_30");
+  if (streak >= 100) tryAward("streak_100");
+  if (streak >= 60 || (streak >= 30 && user.longestStreak >= 60)) {
+    tryAward("consistency_master");
+  }
 
   // Social triggers
+  // Level triggers
+  if (userLevel >= 5) tryAward("level_5");
+  if (userLevel >= 10) tryAward("level_10");
+
+  // Social / Room triggers
   if (roomsJoined >= 1) tryAward("room_social");
+  if (roomsJoined >= 20) tryAward("room_veteran");
   if (sessionContext.roomsHosted >= 5) tryAward("room_host");
 
   // Session time triggers
@@ -146,8 +285,24 @@ function evaluateUserBadges(user, sessionContext = {}) {
   }
 
   // Session stats triggers
+  // Session count triggers
+  const totalSessions = sessionContext.totalPomodoroCount || 0;
+  if (totalSessions >= 10) tryAward("sessions_10");
+  if (totalSessions >= 50) tryAward("sessions_50");
+  if (totalSessions >= 100) tryAward("centurion");
+  if (totalSessions >= 500) tryAward("sessions_500");
+
+  // Daily focus minutes
   if (sessionContext.dailyFocusMinutes >= 240) tryAward("marathon");
   if (sessionContext.totalPomodoroCount >= 100) tryAward("centurion");
+
+  // Leaderboard ranking
+  if (
+    (sessionContext.leaderboardRank && sessionContext.leaderboardRank <= 3) ||
+    (user.leaderboardRank && user.leaderboardRank <= 3)
+  ) {
+    tryAward("leaderboard_top3");
+  }
 
   return newlyEarnedBadges;
 }

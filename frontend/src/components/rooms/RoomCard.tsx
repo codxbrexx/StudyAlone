@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Volume2, Crown, Users, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import type { FocusRoom } from '@/store/useRoomStore';
 import { useRoomStore } from '@/store/useRoomStore';
+import { ProfileFrame } from '@/components/gamification/ProfileFrame';
 
 interface RoomCardProps {
   room: FocusRoom;
@@ -31,10 +32,10 @@ export function RoomCard({ room, onJoin, variant = 'dark' }: RoomCardProps) {
           isActiveRoom
             ? isLight
               ? 'bg-white border-slate-900 ring-1 ring-slate-900 shadow-sm'
-              : 'bg-[#141416] border-white/40 ring-1 ring-white/20 shadow-md'
+              : 'bg-[#161B26] border-[#232B3E] shadow-md'
             : isLight
             ? 'bg-white border-slate-200 hover:border-slate-400 text-slate-900 shadow-2xs'
-            : 'bg-[#111113] border-white/10 hover:border-white/25 text-white'
+            : 'bg-[#0B0E14] border-[#1E2430] hover:border-[#2E384D] text-white'
         }`}
       >
         {/* Top Active Indicator Strip */}
@@ -132,21 +133,24 @@ export function RoomCard({ room, onJoin, variant = 'dark' }: RoomCardProps) {
             <div className="flex items-center gap-2">
               <div className="flex -space-x-1.5">
                 {avatars.map((p, idx) => (
-                  <img
+                  <ProfileFrame
                     key={idx}
-                    src={p.user?.picture || 'https://github.com/shadcn.png'}
-                    alt={p.user?.name || 'User'}
-                    className={`w-5 h-5 rounded-full object-cover border ${
-                      isLight ? 'border-white ring-1 ring-slate-100' : 'border-black ring-1 ring-white/10'
-                    }`}
-                  />
+                    frameId={(p.user as any)?.equippedFrame || 'default'}
+                    className="w-5 h-5 shrink-0"
+                  >
+                    <img
+                      src={p.user?.picture || 'https://github.com/shadcn.png'}
+                      alt={p.user?.name || 'User'}
+                      className="w-full h-full rounded-full object-cover"
+                    />
+                  </ProfileFrame>
                 ))}
               </div>
 
               {remainingCount > 0 && (
                 <span
                   className={`text-[9px] font-semibold px-1.5 py-0.5 rounded-full ${
-                    isLight ? 'bg-slate-100 text-slate-600' : 'bg-white/10 text-neutral-300'
+                    isLight ? 'bg-slate-100 text-slate-600' : 'bg-[#161B26] border border-[#1E2430] text-neutral-300'
                   }`}
                 >
                   +{remainingCount}

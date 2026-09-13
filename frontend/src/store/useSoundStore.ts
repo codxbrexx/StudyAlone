@@ -16,28 +16,28 @@ export const WHITE_NOISE_SOUNDS: SoundItem[] = [
   { id: 'farm', name: 'Farm', emoji: '🐓', isPremium: false },
   { id: 'campfire', name: 'Campfire', emoji: '🔥', isPremium: false },
 
-  // Locked / Premium Sounds (Row 2)
+  // Locked / Pro Sounds (Row 2)
   { id: 'night', name: 'Night', emoji: '🌙', isPremium: true },
   { id: 'thunder', name: 'Thunder', emoji: '⚡', isPremium: true },
   { id: 'tractor', name: 'Tractor', emoji: '🚜', isPremium: true },
   { id: 'water', name: 'Water', emoji: '💦', isPremium: true },
   { id: 'ocean', name: 'Ocean', emoji: '🌊', isPremium: true },
 
-  // Locked / Premium Sounds (Row 3)
+  // Locked / Pro Sounds (Row 3)
   { id: 'brown-noise', name: 'Brown Noise', emoji: '🤎', isPremium: true },
   { id: 'pink-noise', name: 'Pink Noise', emoji: '🩷', isPremium: true },
   { id: 'white-noise', name: 'White Noise', emoji: '🤍', isPremium: true },
   { id: 'pencil', name: 'Pencil', emoji: '✏️', isPremium: true },
   { id: 'mouse', name: 'Mouse', emoji: '🖱️', isPremium: true },
 
-  // Locked / Premium Sounds (Row 4)
+  // Locked / Pro Sounds (Row 4)
   { id: 'keyboard', name: 'Keyboard', emoji: '⌨️', isPremium: true },
   { id: 'paper', name: 'Paper', emoji: '📝', isPremium: true },
   { id: 'airplane', name: 'Airplane', emoji: '✈️', isPremium: true },
   { id: 'city', name: 'City', emoji: '🏙️', isPremium: true },
   { id: 'cafe', name: 'Cafe', emoji: '☕', isPremium: true },
 
-  // Locked / Premium Sounds (Row 5)
+  // Locked / Pro Sounds (Row 5)
   { id: 'train', name: 'Train', emoji: '🚆', isPremium: true },
   { id: 'wind', name: 'Wind', emoji: '💨', isPremium: true },
 ];

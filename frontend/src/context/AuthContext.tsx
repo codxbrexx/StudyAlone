@@ -6,6 +6,13 @@ import { useSettingsStore } from '../store/useSettingsStore';
 import { useTaskStore } from '../store/useTaskStore';
 import { useHistoryStore } from '../store/useHistoryStore';
 
+interface Subscription {
+  plan: 'free' | 'plus' | 'pro' | 'lifetime';
+  status: 'active' | 'trialing' | 'past_due' | 'canceled' | 'expired';
+  currentPeriodEnd?: string | null;
+  cancelAtPeriodEnd?: boolean;
+}
+
 interface User {
   _id: string;
   name: string;
@@ -19,6 +26,15 @@ interface User {
   points?: number;
   badges?: string[];
   streak?: number;
+  currentStreak?: number;
+  longestStreak?: number;
+  emailVerified?: boolean;
+  subscription?: Subscription;
+  equippedFrame?: string;
+  xp?: {
+    total: number;
+    level: number;
+  };
 }
 
 interface AuthContextType {
@@ -92,7 +108,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           let fallbackUser: User = {
             _id: savedId,
             name: 'Guest Scholar',
-            email: 'guest@deepstudy.app',
+            email: 'guest@StudyAlone.app',
             isGuest: true,
           };
           if (savedUserRaw) {
@@ -246,7 +262,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const guestUser: User = {
         _id: guestId,
         name: 'Guest Scholar',
-        email: 'guest@deepstudy.app',
+        email: 'guest@StudyAlone.app',
         isGuest: true,
       };
       localStorage.setItem('guest_id', guestUser._id);

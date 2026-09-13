@@ -1,5 +1,15 @@
-const CACHE_NAME = 'focusmaster-v1';
-const ASSETS_TO_CACHE = ['/', '/index.html', '/manifest.json', '/fmasterlogo.png'];
+const CACHE_NAME = 'studyalone-v2';
+const ASSETS_TO_CACHE = [
+  '/',
+  '/index.html',
+  '/manifest.json',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/icon-maskable-192.png',
+  '/icon-maskable-512.png',
+  '/apple-touch-icon.png',
+  '/favicon.png',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

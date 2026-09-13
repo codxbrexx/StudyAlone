@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
-import { X, Check, ShieldCheck } from 'lucide-react';
+import { X, Check, ShieldCheck, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/context/AuthContext';
+import api from '@/services/api';
 
 interface PlusModalProps {
   isOpen: boolean;
@@ -12,21 +15,35 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('yearly');
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
   const [isSubscribing, setIsSubscribing] = useState<string | null>(null);
+  const { isAuthenticated, refreshUser } = useAuth();
+  const navigate = useNavigate();
 
   if (!isOpen) return null;
 
-  const handleSubscribe = async (plan: 'plus' | 'premium') => {
-    setIsSubscribing(plan);
-    // Payment not yet integrated — show clear messaging and contact option
-    await new Promise((r) => setTimeout(r, 600));
-    const price = plan === 'plus'
-      ? (billingCycle === 'yearly' ? '$9.99/yr' : '$1.99/mo')
-      : (billingCycle === 'yearly' ? '$19.99/yr' : '$3.99/mo');
-    toast.info(
-      `🚀 ${plan === 'plus' ? 'Plus' : 'Premium'} (${price}) — Payment coming soon! Email us at support@deepstudy.app to get early access.`,
-      { duration: 6000 }
-    );
-    setIsSubscribing(null);
+  const handleSubscribe = async (plan: 'plus' | 'pro' | 'Pro' | 'lifetime') => {
+    if (!isAuthenticated) {
+      toast.success('Early Access Celebration: 1-Year Free Access!', {
+        description: 'Please sign in or create an account to activate your subscription.',
+      });
+      onClose();
+      navigate('/register');
+      return;
+    }
+
+    try {
+      setIsSubscribing(plan);
+      const planKey = plan.toLowerCase();
+      const res = await api.post('/subscription/upgrade', { plan: planKey });
+      await refreshUser();
+      toast.success(res.data.message || `🎉 1-Year Free ${plan} Activated!`, {
+        description: 'All features unlocked through mid-2027. Enjoy your supercharged study session!',
+      });
+      onClose();
+    } catch (err: any) {
+      toast.error(err.response?.data?.message || 'Failed to activate subscription');
+    } finally {
+      setIsSubscribing(null);
+    }
   };
 
   const faqs = [
@@ -40,7 +57,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
     },
     {
       question: 'How do I cancel?',
-      answer: 'Email support@deepstudy.app and we will process your cancellation within 24 hours.',
+      answer: 'Email support@StudyAlone.app and we will process your cancellation within 24 hours.',
     },
     {
       question: 'Can I switch between plans?',
@@ -52,27 +69,28 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
     },
     {
       question: 'What is included in the AI Analysis?',
-      answer: 'Premium users get personalized study insights, task breakdowns, and schedule optimization powered by our advanced AI to maximize productivity.',
+      answer: 'Pro users get personalized study insights, task breakdowns, and schedule optimization powered by our advanced AI to maximize productivity.',
     },
     {
-      question: 'Is there a free trial for Premium?',
-      answer: 'Yes! We offer a 7-day free trial on the Premium yearly plan so you can experience the power of AI-driven studying risk-free.',
+      question: 'Is there a free trial for Pro?',
+      answer: 'Yes! We offer a 7-day free trial on the Pro yearly plan so you can experience the power of AI-driven studying risk-free.',
     },
     {
       question: 'Do you offer student discounts?',
-      answer: 'Yes, we offer a 50% discount for students. Contact support@deepstudy.app with your .edu email to claim it.',
+      answer: 'Yes, we offer a 50% discount for students. Contact support@StudyAlone.app with your .edu email to claim it.',
     },
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 py-8 sm:py-12 overflow-y-auto">
       {/* Backdrop */}
+      {/* Backdrop (clean transparent, no dark shade or dimming) */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+                className="fixed inset-0 bg-transparent" 
       />
 
       {/* Modal */}
@@ -80,7 +98,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
-        className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-[#0c0d0e] border border-white/10 rounded-3xl shadow-2xl font-sans"
+        className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-[#0B0E14] border border-[#1E2430] rounded-2xl sm:rounded-3xl shadow-2xl font-sans my-auto" 
       >
         <button
           onClick={onClose}
@@ -91,9 +109,16 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
 
         <div className="p-10 flex flex-col items-center">
           <h2 className="text-3xl font-bold text-white mb-2 flex items-center gap-2">
-            DeepStudy <span className="text-[#FFB800] italic">Plus</span>
+            StudyAlone <span className="text-[#FFB800] italic">Plus</span>
           </h2>
-          <p className="text-white/60 text-lg mb-8">Eliminate Noise. Amplify Results.</p>
+          <p className="text-white/60 text-lg mb-4">Eliminate Noise. Amplify Results.</p>
+
+          {/* 1-Year Free Promo Banner */}
+          <div className="mb-8 px-4 py-2 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold tracking-wide flex items-center gap-2 shadow-sm flex-wrap justify-center">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400" />
+            <span>Early Bird Offer: 100% Free for 1 Year • Valid Till Dec 25, 2026 Only</span>
+            <span>Early Bird Offer: 100% Free Plus for 1 Year • Valid Till Dec 25, 2026 Only</span>
+          </div>
 
           {/* Toggle */}
           <div className="flex items-center gap-4 mb-10 text-sm font-semibold">
@@ -112,24 +137,28 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
             </span>
           </div>
 
-          {/* Pricing Cards (Stacked Sticky) */}
+          {/* Pricing Cards */}
           <div className="flex flex-col gap-6 w-full max-w-2xl mb-12 relative pb-8">
             {/* Free Plan */}
-            <div className="sticky top-0 p-8 rounded-2xl border border-white/10 bg-[#121417] shadow-xl z-10">
+            <div className="p-7 sm:p-8 rounded-3xl border border-white/15 bg-[#12141c] shadow-2xl relative overflow-hidden text-white">
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-2xl font-bold text-white">Free</h3>
-                <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded-full text-white/70">Current plan</span>
+                <h3 className="text-2xl font-black text-white tracking-tight">Free</h3>
+                <span className="text-[11px] font-bold bg-white/10 px-3 py-1 rounded-full text-white/80 border border-white/10">
+                  Current plan
+                </span>
               </div>
-              <div className="text-xl font-bold text-white/50 mb-6">$0 <span className="text-sm">/forever</span></div>
-              <ul className="space-y-4">
+              <div className="text-2xl font-black text-white/70 mb-6">
+                $0 <span className="text-sm font-medium text-white/40">/forever</span>
+              </div>
+              <ul className="space-y-3.5">
                 {[
                   'Limited tags',
                   'Limited tasks',
                   'Limited analytics',
                   'Limited notes',
-                  'Ambient sounds'
+                  'Ambient sounds',
                 ].map((feature, i) => (
-                  <li key={i} className="flex items-center gap-3 text-white/60 text-sm font-medium">
+                  <li key={i} className="flex items-center gap-3 text-white/70 text-sm font-medium">
                     <div className="p-1 rounded-full bg-white/10 text-white/60">
                       <Check className="w-3.5 h-3.5" />
                     </div>
@@ -139,25 +168,54 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
               </ul>
             </div>
 
-            {/* Plus Plan (Yellow Theme) */}
-            <div className="sticky top-6 p-8 rounded-2xl border border-[#FFB800]/40 bg-[#1c1a16] shadow-[0_-10px_30px_rgba(0,0,0,0.6),0_0_50px_rgba(255,184,0,0.15)] z-20 overflow-hidden">
-              <h3 className="text-2xl font-bold text-[#FFB800] italic mb-2">Plus</h3>
-              <div className="text-3xl font-bold text-white mb-6">
-                ${billingCycle === 'yearly' ? '9.99' : '1.99'} <span className="text-sm font-medium text-white/50">/{billingCycle === 'yearly' ? 'year' : 'month'}</span>
+            {/* Plus Plan (Gold / Yellow Theme) */}
+            <div className="p-7 sm:p-8 rounded-3xl border-2 border-[#FFB800]/60 bg-[#161510] shadow-[0_12px_40px_rgba(0,0,0,0.8),0_0_35px_rgba(255,184,0,0.12)] relative overflow-hidden text-white">
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-2">
+                  <h3 className="text-2xl font-black text-[#FFB800] tracking-tight">Plus</h3>
+                  <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-[#FFB800]/20 text-[#FFB800] border border-[#FFB800]/40">
+                    Most Popular
+                  </span>
+                </div>
               </div>
-              <ul className="space-y-4">
+              <div className="mb-6">
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="text-xl font-black text-white/40 line-through">
+                    ${billingCycle === 'yearly' ? '9.99' : '1.99'}
+                  </span>
+                  <span className="text-3xl font-black text-white">
+                    $0
+                  </span>
+                  <span className="text-[11px] font-bold text-[#FFB800] bg-[#FFB800]/20 border border-[#FFB800]/40 px-2 py-0.5 rounded-full">
+                    FREE FOR 1 YEAR
+                  </span>
+                </div>
+                <span className="text-xs text-white/60 block mt-1">
+                  Full Plus access for 1 full year from registration • 0 payment required
+                </span>
+              </div>
+              <ul className="space-y-3.5">
                 {[
-                  { text: 'Unlimited tags', iconColor: 'text-white' },
-                  { text: 'Unlimited tasks', iconColor: 'text-white' },
-                  { text: 'Unlimited notes', iconColor: 'text-white' },
-                  { text: 'All ambient sounds', iconColor: 'text-white' },
+                  { text: 'Unlimited tags', highlight: false },
+                  { text: 'Unlimited tasks', highlight: false },
+                  { text: 'Unlimited notes', highlight: false },
+                  { text: 'All ambient sounds', highlight: false },
                   { text: 'Personalized study scenes', highlight: true },
-                  { text: 'Unlimited history', iconColor: 'text-white' },
-                  { text: 'No ads', iconColor: 'text-white' },
-                  { text: 'Plus user badge', iconColor: 'text-white' },
+                  { text: 'Unlimited history', highlight: false },
+                  { text: 'No ads', highlight: false },
+                  { text: 'Plus user badge', highlight: true },
                 ].map((item, i) => (
-                  <li key={i} className={`flex items-center gap-3 text-sm font-semibold ${item.highlight ? 'text-[#FFB800]' : 'text-white/90'}`}>
-                    <div className={`p-1 rounded-full ${item.highlight ? 'bg-[#FFB800]/20 text-[#FFB800]' : 'bg-white/10 text-white/80'}`}>
+                  <li
+                    key={i}
+                    className={`flex items-center gap-3 text-sm font-semibold ${
+                      item.highlight ? 'text-[#FFB800]' : 'text-white/90'
+                    }`}
+                  >
+                    <div
+                      className={`p-1 rounded-full ${
+                        item.highlight ? 'bg-[#FFB800]/20 text-[#FFB800]' : 'bg-white/10 text-white/80'
+                      }`}
+                    >
                       <Check className="w-3.5 h-3.5" />
                     </div>
                     {item.text}
@@ -167,58 +225,84 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
               <button
                 onClick={() => handleSubscribe('plus')}
                 disabled={isSubscribing === 'plus'}
-                className="mt-6 w-full py-3 rounded-xl bg-[#FFB800] hover:bg-[#e6a600] text-black font-extrabold text-sm transition-all shadow-[0_0_20px_rgba(255,184,0,0.3)] hover:scale-[1.02] disabled:opacity-60 disabled:cursor-not-allowed"
+                className="mt-7 w-full py-3.5 rounded-2xl bg-[#FFB800] hover:bg-[#e6a600] text-black font-extrabold text-sm transition-all shadow-[0_0_25px_rgba(255,184,0,0.35)] hover:scale-[1.01] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
               >
-                {isSubscribing === 'plus' ? 'Processing…' : `Get Plus — ${billingCycle === 'yearly' ? '$9.99/yr' : '$1.99/mo'}`}
+                {isSubscribing === 'plus'
+                  ? 'Activating…'
+                  : 'Claim Free Plus (1 Year Free)'}
               </button>
             </div>
 
-            {/* Premium Plan (Pink Theme) */}
-            <div className="sticky top-12 p-8 rounded-2xl border border-pink-500/40 bg-[#1a1416] shadow-[0_-10px_30px_rgba(0,0,0,0.6),0_0_50px_rgba(236,72,153,0.15)] z-30 overflow-hidden">
-              <h3 className="text-2xl font-bold text-pink-500 italic mb-2">Premium</h3>
-              <div className="text-3xl font-bold text-white mb-6">
-                ${billingCycle === 'yearly' ? '19.99' : '3.99'} <span className="text-sm font-medium text-white/50">/{billingCycle === 'yearly' ? 'year' : 'month'}</span>
+            {/* Pro Plan (Pink / Rose Theme) */}
+            <div className="p-7 sm:p-8 rounded-3xl border-2 border-pink-500/60 bg-[#19111c] shadow-[0_12px_40px_rgba(0,0,0,0.8),0_0_35px_rgba(236,72,153,0.15)] relative overflow-hidden text-white">
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-2">
+                  <h3 className="text-2xl font-black text-pink-400 tracking-tight">Pro</h3>
+                  <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/40">
+                    Pro AI Suite
+                  </span>
+                </div>
               </div>
-              <ul className="space-y-4">
+              <div className="mb-6">
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="text-3xl font-black text-white">
+                    ${billingCycle === 'yearly' ? '19.99' : '3.99'}
+                  </span>
+                  <span className="text-xs text-white/50">
+                    /{billingCycle === 'yearly' ? 'year' : 'month'}
+                  </span>
+                </div>
+                <span className="text-xs text-white/60 block mt-1">
+                  Complete Pro AI suite with advanced analytics &amp; schedule optimization
+                </span>
+              </div>
+              <ul className="space-y-3.5">
                 {[
-                  { text: 'Everything in Plus', iconColor: 'text-pink-500' },
-                  { text: 'Advanced AI Study Analytics', highlight: true },
-                  { text: 'AI-driven schedule optimization', highlight: true },
-                  { text: 'AI Task breakdown & insights', highlight: true },
-                  { text: 'Priority Support', iconColor: 'text-pink-500' },
+                  { text: 'Everything in Plus', highlight: false },
+                  { text: 'Advanced AI Study Analytics', highlight: true, badge: 'Building Next' },
+                  { text: 'AI-driven schedule optimization', highlight: true, badge: 'Building Next' },
+                  { text: 'AI Task breakdown & insights', highlight: true, badge: 'Building Next' },
+                  { text: 'Priority Support', highlight: false },
                 ].map((item, i) => (
-                  <li key={i} className={`flex items-center gap-3 text-sm font-semibold ${item.highlight ? 'text-pink-400' : 'text-white/90'}`}>
-                    <div className={`p-1 rounded-full ${item.highlight ? 'bg-pink-400/20 text-pink-400' : 'bg-pink-500/20 text-pink-500'}`}>
-                      <Check className="w-3.5 h-3.5" />
+                  <li
+                    key={i}
+                    className={`flex items-center justify-between gap-3 text-sm font-semibold ${
+                      item.highlight ? 'text-pink-300' : 'text-white/90'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`p-1 rounded-full ${
+                          item.highlight ? 'bg-pink-400/20 text-pink-400' : 'bg-pink-500/20 text-pink-500'
+                        }`}
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                      </div>
+                      <span>{item.text}</span>
                     </div>
-                    {item.text}
+                    {item.badge && (
+                      <span className="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
+                        {item.badge}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
+
+              <div className="mt-4 pt-3 border-t border-white/10 text-[11px] text-white/50 italic">
+                * Note: AI Analysis & Schedule features are actively being built for our next release. All other Plus & Pro room/timer features are 100% live now.
+              </div>
+
               <button
-                onClick={() => handleSubscribe('premium')}
-                disabled={isSubscribing === 'premium'}
-                className="mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white font-extrabold text-sm transition-all shadow-[0_0_20px_rgba(236,72,153,0.3)] hover:scale-[1.02] disabled:opacity-60 disabled:cursor-not-allowed"
+                onClick={() => handleSubscribe('pro')}
+                disabled={isSubscribing === 'pro'}
+                className="mt-7 w-full py-3.5 rounded-2xl bg-pink-500 hover:bg-pink-400 text-white font-extrabold text-sm transition-all shadow-[0_0_25px_rgba(236,72,153,0.35)] hover:scale-[1.01] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
               >
-                {isSubscribing === 'premium' ? 'Processing…' : `Get Premium — ${billingCycle === 'yearly' ? '$19.99/yr' : '$3.99/mo'}`}
+                {isSubscribing === 'pro'
+                  ? 'Activating…'
+                  : 'Upgrade to Pro AI'}
               </button>
             </div>
-          </div>
-
-          {/* Banner */}
-          <div className="w-full max-w-2xl bg-gradient-to-r from-white/10 to-white/5 rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 border border-white/10 mb-6 shadow-lg backdrop-blur-md relative overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-            <div className="flex items-center gap-3 text-sm font-medium text-white/90 z-10">
-              <span className="text-xl">👉</span> 
-              <span>Lifetime access just <span className="font-bold text-white px-1 bg-white/10 rounded-sm">$19.99</span>. Offer ends on <span className="font-bold text-[#FFB800]">Aug 31</span>.</span>
-            </div>
-            <button
-              onClick={() => handleSubscribe('plus')}
-              disabled={!!isSubscribing}
-              className="bg-white text-black font-bold px-6 py-2 rounded-lg text-sm hover:bg-white/90 hover:scale-105 transition-all shadow-[0_0_20px_rgba(255,255,255,0.3)] whitespace-nowrap z-10 disabled:opacity-60 disabled:cursor-not-allowed"
-            >
-              {isSubscribing ? 'Processing…' : 'Get now'}
-            </button>
           </div>
 
           {/* Guarantee Section */}

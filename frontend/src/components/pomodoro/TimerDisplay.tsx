@@ -90,9 +90,11 @@ export const TimerDisplay = ({
       ? 'READY'
       : status === 'paused'
         ? 'PAUSED'
-        : mode === 'pomodoro'
-          ? 'FOCUSING'
-          : 'RESTING';
+        : mode === 'stopwatch'
+          ? 'COUNTING'
+          : mode === 'pomodoro'
+            ? 'FOCUSING'
+            : 'RESTING';
 
   return (
     <div className="flex flex-col items-center w-full font-sans">
@@ -149,6 +151,7 @@ export const TimerDisplay = ({
 
           {/* Estimated Finish Time */}
           {status === 'running' && <FinishTimeDisplay timeLeft={timeLeft} />}
+          {status === 'running' && mode !== 'stopwatch' && <FinishTimeDisplay timeLeft={timeLeft} />}
         </div>
       </div>
 

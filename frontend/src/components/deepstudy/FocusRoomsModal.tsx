@@ -45,16 +45,19 @@ export const FocusRoomsModal: React.FC<FocusRoomsModalProps> = ({ isOpen, onClos
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md font-sans text-white select-none animate-in fade-in duration-200">
-        <FocusTogetherTable
-          rooms={rooms}
-          onJoin={handlePromptJoin}
-          onCreateClick={() => setIsCreateModalOpen(true)}
-          onClose={onClose}
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          isLoading={isLoading}
-        />
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 py-8 sm:py-12 overflow-y-auto font-sans text-white select-none animate-in fade-in duration-200">
+        <div onClick={onClose} className="fixed inset-0 bg-transparent" />
+        <div className="relative z-10 w-full max-w-5xl my-auto">
+          <FocusTogetherTable
+            rooms={rooms}
+            onJoin={handlePromptJoin}
+            onCreateClick={() => setIsCreateModalOpen(true)}
+            onClose={onClose}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            isLoading={isLoading}
+          />
+        </div>
       </div>
 
       {/* Pre-Join Invitation Modal Overlay matching Screenshot #1 */}

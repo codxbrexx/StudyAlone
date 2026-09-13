@@ -84,7 +84,7 @@ export function ReportBugDialog() {
               Report an Issue
             </DialogTitle>
             <DialogDescription className="text-sm text-white/50">
-              Help us improve DeepStudy by sharing your feedback or reporting bugs.
+              Help us improve StudyAlone by sharing your feedback or reporting bugs.
             </DialogDescription>
           </div>
         </DialogHeader>

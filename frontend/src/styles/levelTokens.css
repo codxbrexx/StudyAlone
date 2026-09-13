@@ -1,0 +1,47 @@
+/* Level Color Tokens & Aesthetic Rings: Gray -> Green -> Blue -> Purple -> Yellow -> Red */
+:root {
+  /* Tier 1: Gray (Starter / Newcomer) */
+  --level-newcomer: #9CA3AF;     /* Level 1: Cool Gray (15% sat) */
+  --level-starter: #CBD5E1;      /* Level 2: Slate Silver (30% sat) */
+
+  /* Tier 2: Green (Beginning / Focused) */
+  --level-focused: #6EE7B7;      /* Level 3: Mint Emerald (55% sat) */
+  --level-consistent: #22C55E;   /* Level 4: Deep Green (80% sat) */
+
+  /* Tier 3: Blue (Dedicated / Disciplined) */
+  --level-dedicated: #60A5FA;    /* Level 5: Sky Blue (65% sat) */
+  --level-disciplined: #3B82F6;  /* Level 6: Cobalt Blue (90% sat) */
+
+  /* Tier 4: Purple (Deep Worker / Focus Master / Elite) */
+  --level-deepworker: #C084FC;   /* Level 7: Lavender Purple (60% sat) */
+  --level-focusmaster: #A855F7;  /* Level 8: Royal Purple (80% sat) */
+  --level-elite: #9333EA;        /* Level 9: Deep Violet (95% sat) */
+
+  /* Tier 5: Yellow (Vanguard / Prestige I / Prestige II) */
+  --level-vanguard: #FDE047;     /* Level 10: Canary Gold (75% sat) */
+  --level-prestige1: #FACC15;    /* Level 11: Radiant Gold (90% sat) */
+  --level-prestige2: #EAB308;    /* Level 12: Amber Gold (100% sat) */
+
+  /* Tier 6: Red (Prestige III / Prestige IV / Prestige V) */
+  --level-prestige3: #FB7185;    /* Level 13: Crimson Red (75% sat) */
+  --level-prestige4: #F43F5E;    /* Level 14: Scarlet Red (90% sat) */
+  --level-prestige5: #EF4444;    /* Level 15: Pure Champion Red (100% sat) */
+}
+
+/* Shimmer animation for prestige / legendary items */
+@keyframes legendaryShimmer {
+  0% {
+    filter: drop-shadow(0 0 4px rgba(244, 114, 182, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(129, 140, 248, 0.75));
+  }
+  100% {
+    filter: drop-shadow(0 0 4px rgba(244, 114, 182, 0.5));
+  }
+}
+
+.animate-legendary-shimmer {
+  animation: legendaryShimmer 3s ease-in-out infinite;
+}
+

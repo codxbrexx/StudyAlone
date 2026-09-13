@@ -30,6 +30,11 @@ beforeEach(async () => {
     name: "AI Test User",
     email: "aitest@example.com",
     password: "password123",
+    subscription: {
+      plan: "pro",
+      status: "active",
+      provider: "razorpay",
+    },
     studyProfile: {
       stream: "engineering",
       subjects: [{ name: "Computer Science", difficulty: "hard" }],

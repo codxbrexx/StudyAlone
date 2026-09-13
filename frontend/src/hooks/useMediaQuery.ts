@@ -1,27 +1,37 @@
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore, useCallback } from 'react';
 
+/**
+ * Custom hook to track responsive media queries in real time.
+ * @param query CSS media query string (e.g. '(max-width: 640px)')
+ * @returns boolean indicating whether the query currently matches
+ */
 export function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(() => {
+  const subscribe = useCallback(
+    (callback: () => void) => {
+      if (typeof window === 'undefined') return () => {};
+      const mediaQuery = window.matchMedia(query);
+      mediaQuery.addEventListener('change', callback);
+      return () => mediaQuery.removeEventListener('change', callback);
+    },
+    [query]
+  );
+
+  const getSnapshot = useCallback(() => {
     if (typeof window !== 'undefined') {
       return window.matchMedia(query).matches;
     }
     return false;
-  });
-
-  useEffect(() => {
-    const media = window.matchMedia(query);
-    const listener = () => setMatches(media.matches);
-
-    // Update state to match current query immediately
-    if (media.matches !== matches) {
-      setMatches(media.matches);
-    }
-
-    media.addEventListener('change', listener);
-
-    return () => media.removeEventListener('change', listener);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query]);
 
-  return matches;
+  const getServerSnapshot = useCallback(() => false, []);
+
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+}
+
+export function useIsMobile(): boolean {
+  return useMediaQuery('(max-width: 640px)');
+}
+
+export function useIsTablet(): boolean {
+  return useMediaQuery('(max-width: 1024px)');
 }
