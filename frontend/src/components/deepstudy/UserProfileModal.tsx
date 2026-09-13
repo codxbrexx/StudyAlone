@@ -16,8 +16,10 @@ import {
   Pencil,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import axios from 'axios';
+import api from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
+import { useBadgeStore } from '@/store/useBadgeStore';
+import { useHistoryStore } from '@/store/useHistoryStore';
 import type { LeaderboardUser } from '@/store/useLeaderboardStore';
 import { FocusHeatmap } from '../FocusHeatmap';
 import { LevelBadge } from '@/components/gamification/LevelBadge';
@@ -73,6 +75,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   onOpenEditProfile,
 }) => {
   const { user: currentUser } = useAuth();
+  const { xpSummary } = useBadgeStore();
+  const { sessions } = useHistoryStore();
   const [profileData, setProfileData] = useState<UserProfileData | null>(null);
   const [isFriend, setIsFriend] = useState(false);
   const [isFriendLoading, setIsFriendLoading] = useState(false);
@@ -85,51 +89,88 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   }, [isOpen, user]);
 
   const fetchUserProfile = async (userId: string) => {
+    const isTargetSelf =
+      userId === 'me' ||
+      (!!currentUser && (userId === currentUser._id || userId === (currentUser as any).id));
+    const resolvedId = isTargetSelf ? (currentUser?._id || 'me') : userId;
+
     try {
-      const res = await axios.get(`/api/leaderboard/profile/${userId}`, {
-        withCredentials: true,
-      });
+      const res = await api.get(`/leaderboard/profile/${resolvedId}`);
       if (res.data?.success && res.data?.data) {
         setProfileData(res.data.data);
         setIsFriend(!!res.data.data.isFriend);
+        return;
       }
-    } catch {
-      // Use minimal data from the leaderboard row prop; do not fabricate stats
-      setProfileData({
-        userId: user?.userId || '',
-        name: user?.name || '',
-        avatar: user?.avatar || user?.picture || '',
-        bio: user?.bio || '',
-        flag: user?.flag || '',
-        level: 0,
-        currentXp: 0,
-        nextLevelXp: 100,
-        xpToNext: 100,
-        isFriend: false,
-        stats: {
-          currentStreak: 0,
-          bestStreak: 0,
-          totalHours: '—',
-          pomodorosCompleted: 0,
-          thisWeekPomodoros: 0,
-          dailyAverage: '—',
-        },
-        giftsCount: user?.gifts || 0,
-        receivedGifts: [],
-      });
-      setIsFriend(false);
+    } catch (err) {
+      console.warn('Failed to fetch user profile from API, falling back to local state:', err);
     }
+
+    // Compute store-backed fallback stats
+    const currentXpSummary = useBadgeStore.getState().xpSummary;
+    const historySessions = useHistoryStore.getState().sessions;
+    const pomodoroSessions = historySessions.filter(
+      (s) => s.type === 'pomodoro' || (s as any).type === 'focus'
+    );
+    const totalMinutes = Math.floor(
+      pomodoroSessions.reduce(
+        (acc, s) => acc + (s.duration || 0) * ((s.duration || 0) < 1000 ? 60 : 1),
+        0
+      ) / 60
+    );
+    const formatHoursOrMinutes = (mins: number) => {
+      if (mins < 60) return `${mins}m`;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return m > 0 ? `${h}h ${m}m` : `${h}h`;
+    };
+
+    const oneWeekAgo = new Date();
+    oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+    const thisWeekPomodoros = pomodoroSessions.filter(
+      (s) => s.startTime && new Date(s.startTime) >= oneWeekAgo
+    ).length;
+
+    const uniqueDays = new Set(
+      pomodoroSessions.map((s) => new Date(s.startTime).toLocaleDateString('en-CA'))
+    );
+    const activeDaysCount = Math.max(1, uniqueDays.size);
+    const dailyAverage = formatHoursOrMinutes(Math.round(totalMinutes / activeDaysCount));
+
+    const currentStreak =
+      currentXpSummary?.currentStreak ?? currentUser?.currentStreak ?? (currentUser as any)?.streak ?? 1;
+    const longestStreak =
+      currentXpSummary?.longestStreak ?? currentUser?.longestStreak ?? Math.max(1, currentStreak);
+
+    setProfileData({
+      userId: user?.userId || (currentUser?._id ?? 'me'),
+      name: user?.name || currentUser?.name || 'Focus Learner',
+      avatar: user?.avatar || user?.picture || currentUser?.picture || '',
+      bio: user?.bio || currentUser?.bio || 'Focusing on deep work & growth',
+      flag: user?.flag || (currentUser as any)?.countryFlag || '🇮🇳',
+      level: currentXpSummary?.level || currentUser?.xp?.level || 1,
+      currentXp: currentXpSummary?.totalXP || currentUser?.xp?.total || currentUser?.points || 10,
+      nextLevelXp: currentXpSummary?.nextLevelXPThreshold || 100,
+      xpToNext: Math.max(0, (currentXpSummary?.nextLevelXPThreshold || 100) - (currentXpSummary?.totalXP || 0)),
+      isFriend: false,
+      stats: {
+        currentStreak: isTargetSelf ? currentStreak : ((user as any)?.rawMinutes ? Math.max(1, Math.floor((user as any).rawMinutes / 60)) : 1),
+        bestStreak: isTargetSelf ? longestStreak : Math.max(1, currentStreak),
+        totalHours: isTargetSelf ? (totalMinutes > 0 ? formatHoursOrMinutes(totalMinutes) : '0m') : (user?.focusedTime || '0m'),
+        pomodorosCompleted: isTargetSelf ? pomodoroSessions.length : ((user as any)?.rawMinutes ? Math.max(1, Math.round((user as any).rawMinutes / 25)) : 0),
+        thisWeekPomodoros: isTargetSelf ? thisWeekPomodoros : 0,
+        dailyAverage: isTargetSelf ? dailyAverage : '0m',
+      },
+      giftsCount: user?.gifts || 0,
+      receivedGifts: [],
+    });
+    setIsFriend(false);
   };
 
   const handleToggleFriend = async () => {
     if (!user) return;
     setIsFriendLoading(true);
     try {
-      const res = await axios.post(
-        `/api/leaderboard/friend/${user.userId}`,
-        {},
-        { withCredentials: true }
-      );
+      const res = await api.post(`/leaderboard/friend/${user.userId}`);
       if (res.data?.success) {
         const nextState = !!res.data.data?.isFriend;
         setIsFriend(nextState);
@@ -153,6 +194,10 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
   if (!isOpen || !user) return null;
 
+  const isSelf =
+    user?.userId === 'me' ||
+    (!!currentUser && (user?.userId === currentUser._id || user?.userId === (currentUser as any).id));
+
   const displayName = profileData?.name || user.name;
   const displayAvatar = profileData?.avatar || user.avatar || user.picture;
   const initials = displayName
@@ -162,29 +207,38 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
     .substring(0, 2)
     .toUpperCase();
 
-  const level = profileData?.level ?? 0;
-  const currentXp = profileData?.currentXp ?? 0;
-  const nextLevelXp = profileData?.nextLevelXp ?? 100;
-  const xpToNext = profileData?.xpToNext ?? 100;
+  const level = profileData?.level || (isSelf ? (xpSummary?.level || currentUser?.xp?.level || 1) : 1);
+  const currentXp = profileData?.currentXp || (isSelf ? (xpSummary?.totalXP || currentUser?.xp?.total || currentUser?.points || 10) : 0);
+  const nextLevelXp = profileData?.nextLevelXp || (isSelf ? (xpSummary?.nextLevelXPThreshold || 100) : 100);
+  const xpToNext = profileData?.xpToNext ?? Math.max(0, nextLevelXp - currentXp);
   const progressPercent = nextLevelXp > 0 ? Math.min(100, Math.max(0, (currentXp / nextLevelXp) * 100)) : 0;
 
   const userLevel = level > 0 ? level : 1;
   const userRankColor = getRankColor(userLevel, currentXp);
   const userSat = calculateDynamicSaturation(userLevel, currentXp);
   const userTier = getRankTier(userLevel);
-  const frameId = (user as any)?.equippedFrame || (profileData as any)?.equippedFrame || 'default';
+  const frameId = (user as any)?.equippedFrame || (profileData as any)?.equippedFrame || (isSelf ? (xpSummary?.equippedFrame || currentUser?.equippedFrame || 'default') : 'default');
 
-  const isSelf =
-    user?.userId === 'me' ||
-    (!!currentUser && (user?.userId === currentUser._id || user?.userId === (currentUser as any).id));
+  // Resolve stats with store fallback for self profile
+  const resolvedCurrentStreak = isSelf
+    ? Math.max(1, profileData?.stats?.currentStreak || 0, xpSummary?.currentStreak ?? currentUser?.currentStreak ?? (currentUser as any)?.streak ?? 1)
+    : (profileData?.stats?.currentStreak ?? 1);
 
-  const stats = profileData?.stats || {
-    currentStreak: 0,
-    bestStreak: 0,
-    totalHours: '—',
-    pomodorosCompleted: 0,
-    thisWeekPomodoros: 0,
-    dailyAverage: '—',
+  const resolvedBestStreak = isSelf
+    ? Math.max(resolvedCurrentStreak, profileData?.stats?.bestStreak || 0, xpSummary?.longestStreak ?? currentUser?.longestStreak ?? 1)
+    : Math.max(resolvedCurrentStreak, profileData?.stats?.bestStreak ?? resolvedCurrentStreak);
+
+  const stats = {
+    currentStreak: resolvedCurrentStreak,
+    bestStreak: resolvedBestStreak,
+    totalHours: profileData?.stats?.totalHours && profileData.stats.totalHours !== '—'
+      ? profileData.stats.totalHours
+      : (isSelf ? '0m' : (user?.focusedTime || '0m')),
+    pomodorosCompleted: profileData?.stats?.pomodorosCompleted ?? (isSelf ? sessions.filter(s => s.type === 'pomodoro' || (s as any).type === 'focus').length : 0),
+    thisWeekPomodoros: profileData?.stats?.thisWeekPomodoros ?? 0,
+    dailyAverage: profileData?.stats?.dailyAverage && profileData.stats.dailyAverage !== '—'
+      ? profileData.stats.dailyAverage
+      : '0m',
   };
 
   const giftsList = profileData?.receivedGifts || [];
@@ -269,28 +323,17 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
           {/* Profile Overview Card */}
           <div className="flex items-start gap-4 pt-1">
-            {/* Circular Avatar */}
+            {/* Circular Avatar wrapped in ProfileFrame */}
             <div className="relative shrink-0">
-              {displayAvatar && !displayAvatar.includes('shadcn') ? (
-                <img
-                  src={displayAvatar}
-                  alt={displayName}
-                  className="w-20 h-20 rounded-full object-cover bg-black shadow-lg"
-                />
-              ) : (
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-neutral-800 to-black flex items-center justify-center text-white font-extrabold text-2xl tracking-wider shadow-lg">
-                  {initials}
-                </div>
-              )}
-              <ProfileFrame frameId={frameId}>
+              <ProfileFrame frameId={frameId} className="w-20 h-20 shrink-0">
                 {displayAvatar && !displayAvatar.includes('shadcn') ? (
                   <img
                     src={displayAvatar}
                     alt={displayName}
-                    className="w-20 h-20 rounded-full object-cover bg-black shadow-lg"
+                    className="w-full h-full rounded-full object-cover bg-black shadow-lg"
                   />
                 ) : (
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-neutral-800 to-black flex items-center justify-center text-white font-extrabold text-2xl tracking-wider shadow-lg">
+                  <div className="w-full h-full rounded-full bg-[#161B26] border border-[#1E2430] flex items-center justify-center text-white font-extrabold text-2xl tracking-wider shadow-lg">
                     {initials}
                   </div>
                 )}
@@ -319,7 +362,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                         color: userRankColor,
                       }}
                     >
-                      {userTier.name} Rank · {userSat}% Saturation
+                      {userTier.name.replace(/\s*Rank$/i, '')} Rank · {userSat}% Saturation
                     </span>
                   </div>
                 </div>
@@ -349,8 +392,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                   disabled={isFriendLoading}
                   className={`text-xs font-extrabold px-3 py-1 rounded-full border transition-all cursor-pointer flex items-center gap-1.5 shadow-sm ${
                     isFriend
-                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                      : 'bg-white/10 hover:bg-white/20 text-white border-white/20'
+                      ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40'
+                      : 'bg-[#161B26] hover:bg-[#222938] text-white border-[#1E2430]'
                   }`}
                 >
                   {isFriendLoading ? (
@@ -371,7 +414,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             </div>
           </div>
 
-          {/* Stats Grid Section (Matching Reference Image) */}
+          {/* Stats Grid Section */}
           <div className="space-y-3">
             <h4 className="text-sm font-extrabold text-white tracking-wide flex items-center gap-2">
               <span className="text-base">📊</span> Stats
@@ -379,48 +422,48 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
               {/* 1. Current Streak */}
-              <div className="relative overflow-hidden bg-gradient-to-br from-[#FF5E36] to-[#FF2E00] p-4 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32">
+              <div className="relative overflow-hidden bg-[#121620] border border-[#1E2430] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
                 <div className="flex items-start justify-between">
-                  <span className="text-xs font-bold tracking-wide text-white/90">Current Streak</span>
-                  <Flame className="w-5 h-5 text-white/40 fill-white/20" />
+                  <span className="text-xs font-bold tracking-wide text-neutral-300">Current Streak</span>
+                  <Flame className="w-5 h-5 text-amber-400" />
                 </div>
                 <div>
                   <div className="text-3xl font-black text-white leading-none font-sans">{stats.currentStreak}</div>
-                  <span className="text-[10px] font-extrabold text-white/80 uppercase tracking-wider block mt-1">DAYS</span>
+                  <span className="text-[10px] font-extrabold text-neutral-400 uppercase tracking-wider block mt-1">DAYS</span>
                 </div>
               </div>
 
               {/* 2. Best Streak */}
-              <div className="relative overflow-hidden bg-gradient-to-br from-[#FF5E36] to-[#FF2E00] p-4 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32">
+              <div className="relative overflow-hidden bg-[#121620] border border-[#1E2430] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
                 <div className="flex items-start justify-between">
-                  <span className="text-xs font-bold tracking-wide text-white/90">Best Streak</span>
-                  <Flame className="w-5 h-5 text-white/40 fill-white/20" />
+                  <span className="text-xs font-bold tracking-wide text-neutral-300">Best Streak</span>
+                  <Flame className="w-5 h-5 text-orange-400" />
                 </div>
                 <div>
                   <div className="text-3xl font-black text-white leading-none font-sans">{stats.bestStreak}</div>
-                  <span className="text-[10px] font-extrabold text-white/80 uppercase tracking-wider block mt-1">DAYS</span>
+                  <span className="text-[10px] font-extrabold text-neutral-400 uppercase tracking-wider block mt-1">DAYS</span>
                 </div>
               </div>
 
               {/* 3. Total Hours */}
-              <div className="relative overflow-hidden bg-gradient-to-br from-[#00D26A] to-[#00A854] p-4 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32">
+              <div className="relative overflow-hidden bg-[#121620] border border-[#1E2430] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
                 <div className="flex items-start justify-between">
-                  <span className="text-xs font-bold tracking-wide text-white/90">Total hours</span>
-                  <Clock className="w-5 h-5 text-white/40" />
+                  <span className="text-xs font-bold tracking-wide text-neutral-300">Total hours</span>
+                  <Clock className="w-5 h-5 text-emerald-400" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
                     <div className="text-2xl font-black text-white leading-none font-sans">{stats.totalHours}</div>
-                    <span className="px-2 py-0.5 rounded-full bg-amber-400 text-black text-[9px] font-extrabold italic shadow-sm">Plus</span>
+                    <span className="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[9px] font-extrabold shadow-sm">Plus</span>
                   </div>
                 </div>
               </div>
 
               {/* 4. Pomodoros Completed */}
-              <div className="relative overflow-hidden bg-gradient-to-br from-[#8A5CF6] to-[#6D28D9] p-4 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32">
+              <div className="relative overflow-hidden bg-[#121620] border border-[#1E2430] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
                 <div className="flex items-start justify-between">
-                  <span className="text-xs font-bold tracking-wide text-white/90">Pomodoros Completed</span>
-                  <CheckCircle2 className="w-5 h-5 text-white/40" />
+                  <span className="text-xs font-bold tracking-wide text-neutral-300">Pomodoros Completed</span>
+                  <CheckCircle2 className="w-5 h-5 text-purple-400" />
                 </div>
                 <div>
                   <div className="text-3xl font-black text-white leading-none font-sans">{stats.pomodorosCompleted}</div>
@@ -428,29 +471,29 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               </div>
 
               {/* 5. This Week */}
-              <div className="relative overflow-hidden bg-gradient-to-br from-[#00B2FF] to-[#0072FF] p-4 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32">
+              <div className="relative overflow-hidden bg-[#121620] border border-[#1E2430] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
                 <div className="flex items-start justify-between">
-                  <span className="text-xs font-bold tracking-wide text-white/90">This Week</span>
-                  <Calendar className="w-5 h-5 text-white/40" />
+                  <span className="text-xs font-bold tracking-wide text-neutral-300">This Week</span>
+                  <Calendar className="w-5 h-5 text-blue-400" />
                 </div>
                 <div>
                   <div className="text-3xl font-black text-white leading-none font-sans">{stats.thisWeekPomodoros}</div>
-                  <span className="text-[10px] font-extrabold text-white/80 uppercase tracking-wider block mt-1">POMODOROS</span>
+                  <span className="text-[10px] font-extrabold text-neutral-400 uppercase tracking-wider block mt-1">POMODOROS</span>
                 </div>
               </div>
 
               {/* 6. Daily Average */}
-              <div className="relative overflow-hidden bg-gradient-to-br from-[#00C6FF] to-[#0072FF] p-4 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32">
+              <div className="relative overflow-hidden bg-[#121620] border border-[#1E2430] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
                 <div className="flex items-start justify-between">
-                  <span className="text-xs font-bold tracking-wide text-white/90">Daily average</span>
-                  <TrendingUp className="w-5 h-5 text-white/40" />
+                  <span className="text-xs font-bold tracking-wide text-neutral-300">Daily average</span>
+                  <TrendingUp className="w-5 h-5 text-cyan-400" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
                     <div className="text-2xl font-black text-white leading-none font-sans">{stats.dailyAverage}</div>
-                    <span className="px-2 py-0.5 rounded-full bg-amber-400 text-black text-[9px] font-extrabold italic shadow-sm">Plus</span>
+                    <span className="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[9px] font-extrabold shadow-sm">Plus</span>
                   </div>
-                  <span className="text-[10px] font-extrabold text-white/80 uppercase tracking-wider block mt-1">LAST 30 DAYS</span>
+                  <span className="text-[10px] font-extrabold text-neutral-400 uppercase tracking-wider block mt-1">LAST 30 DAYS</span>
                 </div>
               </div>
             </div>

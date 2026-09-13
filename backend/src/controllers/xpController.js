@@ -76,7 +76,9 @@ const getXpSummary = asyncHandler(async (req, res) => {
 // @route   GET /api/xp/badges
 // @access  Private
 const getBadges = asyncHandler(async (req, res) => {
-  const user = await User.findById(req.user._id).select("earnedBadges badges");
+  const user = await User.findById(req.user._id).select(
+    "earnedBadges badges currentStreak longestStreak xp roomsJoined"
+  );
   const earnedMap = new Map();
 
   if (user && user.earnedBadges) {
@@ -87,10 +89,38 @@ const getBadges = asyncHandler(async (req, res) => {
 
   const badgeShelf = ALL_BADGES.map((badge) => {
     const earned = earnedMap.get(badge.id);
+    let currentProgress = 0;
+    const target = badge.target || 1;
+
+    if (earned) {
+      currentProgress = target;
+    } else {
+      if (badge.category === "streaks") {
+        currentProgress = user?.currentStreak || 0;
+      } else if (badge.category === "xp") {
+        currentProgress = user?.xp?.total || 0;
+      } else if (badge.category === "rooms") {
+        currentProgress = user?.roomsJoined || 0;
+      } else if (badge.category === "milestones") {
+        if (badge.id === "consistency_master") {
+          currentProgress = Math.max(user?.longestStreak || 0, user?.currentStreak || 0);
+        } else {
+          currentProgress = user?.xp?.level || 1;
+        }
+      } else {
+        currentProgress = 0;
+      }
+    }
+
     return {
       ...badge,
       unlocked: !!earned,
       earnedAt: earned ? earned.earnedAt : null,
+      progress: {
+        current: Math.min(currentProgress, target),
+        target,
+        percentage: Math.min(100, Math.round((currentProgress / target) * 100)),
+      },
     };
   });
 

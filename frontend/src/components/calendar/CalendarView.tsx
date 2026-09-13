@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import axios from 'axios';
+import api from '@/services/api';
 import {
   ChevronLeft,
   ChevronRight,
@@ -23,8 +23,6 @@ import {
 } from 'date-fns';
 import { CalendarEventDialog } from './CalendarEventDialog';
 import { toast } from 'sonner';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 interface CalendarViewProps {
   isCompact?: boolean;
@@ -83,7 +81,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
     const queryResult = useQuery({
       queryKey: ['tasks'],
       queryFn: async () => {
-        const res = await axios.get(`${API_URL}/tasks`, { withCredentials: true });
+        const res = await api.get('/tasks');
         return res.data;
       },
     });
@@ -101,7 +99,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
     // Create Mutation
     createMutation = useMutation({
       mutationFn: async (newEvent: any) => {
-        const res = await axios.post(`${API_URL}/tasks`, newEvent, { withCredentials: true });
+        const res = await api.post('/tasks', newEvent);
         return res.data;
       },
       onSuccess: () => {
@@ -118,9 +116,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
     // Update Mutation
     updateMutation = useMutation({
       mutationFn: async (updatedEvent: any) => {
-        const res = await axios.put(`${API_URL}/tasks/${updatedEvent._id}`, updatedEvent, {
-          withCredentials: true,
-        });
+        const res = await api.put(`/tasks/${updatedEvent._id}`, updatedEvent);
         return res.data;
       },
       onSuccess: () => {
@@ -137,7 +133,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
     // Delete Mutation
     deleteMutation = useMutation({
       mutationFn: async (id: string) => {
-        await axios.delete(`${API_URL}/tasks/${id}`, { withCredentials: true });
+        await api.delete(`/tasks/${id}`);
       },
       onSuccess: () => {
         queryClient?.invalidateQueries({ queryKey: ['tasks'] });
