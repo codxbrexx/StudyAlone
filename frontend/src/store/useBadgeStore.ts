@@ -27,12 +27,15 @@ export interface ProfileFrame {
 
 export interface XpSummary {
   totalXP: number;
+  dailyXP?: number;
+  dailyXPCap?: number;
   weeklyXP: number;
   monthlyXP: number;
   level: number;
   levelTitle?: string;
   colorToken?: string;
   accentHex?: string;
+  rankTier?: string;
   currentLevelXPThreshold: number;
   nextLevelXPThreshold: number;
   progressPercent: number;

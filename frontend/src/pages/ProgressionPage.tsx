@@ -98,6 +98,14 @@ export function ProgressionPage() {
           {/* Quick Metrics Badges */}
           <div className="flex items-center gap-3 shrink-0 flex-wrap justify-center">
             <div className="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-center">
+              <p className="text-[10px] text-white/40 uppercase font-bold tracking-wider">Today's XP</p>
+              <p className="text-xl font-extrabold font-mono text-cyan-300 flex items-center justify-center gap-1">
+                <span>{xpSummary?.dailyXP || 0}</span>
+                <span className="text-xs text-white/40 font-normal">/ {xpSummary?.dailyXPCap || 500}</span>
+              </p>
+            </div>
+
+            <div className="px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-center">
               <p className="text-[10px] text-white/40 uppercase font-bold tracking-wider">Current Streak</p>
               <p className="text-xl font-extrabold font-mono text-amber-300 flex items-center justify-center gap-1">
                 <Flame className="w-4 h-4 fill-amber-400 text-amber-400" />

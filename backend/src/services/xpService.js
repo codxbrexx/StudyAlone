@@ -19,15 +19,28 @@ async function awardXP(userId, amount, reason = "focus_session", sessionContext 
   if (!user) return null;
 
   if (!user.xp) {
-    user.xp = { total: 0, weekly: 0, monthly: 0, level: 1 };
+    user.xp = { total: 0, weekly: 0, monthly: 0, daily: 0, lastDailyDate: null, level: 1 };
   }
 
   const previousLevel = user.xp.level || calculateLevel(user.xp.total);
-  let totalAwarded = Math.max(0, Number(amount) || 0);
+  let rawAmount = Math.max(0, Number(amount) || 0);
 
   // Anti-abuse daily XP protection (cap per day)
   const now = new Date();
   const todayStr = now.toISOString().split("T")[0];
+
+  // Reset daily counter if a new calendar day
+  if (user.xp.lastDailyDate !== todayStr) {
+    user.xp.daily = 0;
+    user.xp.lastDailyDate = todayStr;
+  }
+
+  const remainingDailyAllowance = Math.max(
+    0,
+    ANTI_ABUSE_CONFIG.MAX_DAILY_XP - (user.xp.daily || 0)
+  );
+  let totalAwarded = Math.min(rawAmount, remainingDailyAllowance);
+
   const lastFocusStr = user.lastFocusDate
     ? new Date(user.lastFocusDate).toISOString().split("T")[0]
     : null;
@@ -39,30 +52,42 @@ async function awardXP(userId, amount, reason = "focus_session", sessionContext 
     const yesterdayStr = yesterday.toISOString().split("T")[0];
 
     if (lastFocusStr === yesterdayStr) {
-      user.currentStreak += 1;
-      user.currentStreak = Math.max(1, user.currentStreak || 1) + 1;
+      user.currentStreak = (user.currentStreak || 0) + 1;
     } else if (!lastFocusStr) {
       user.currentStreak = 1;
     } else {
       // Streak broken — check if active shield is valid
-      if (user.streakShield && user.streakShield.active && user.streakShield.expiresAt > now) {
+      const shieldValid =
+        user.streakShield &&
+        user.streakShield.active &&
+        new Date(user.streakShield.expiresAt) > now;
+
+      if (shieldValid) {
         user.streakShield.active = false; // consume shield to save streak
+        user.currentStreak = (user.currentStreak || 1) + 1;
       } else {
         user.currentStreak = 1; // streak reset
       }
     }
 
     user.lastFocusDate = now;
-    if (user.currentStreak > user.longestStreak) {
-      user.longestStreak = user.currentStreak;
-    }
-    user.longestStreak = Math.max(user.longestStreak || 1, user.currentStreak);
+    user.longestStreak = Math.max(user.longestStreak || 0, user.currentStreak);
 
-    // Milestone streak XP bonuses
-    if (user.currentStreak === 7) totalAwarded += 50;
-    if (user.currentStreak === 30) totalAwarded += 200;
+    // Milestone streak XP bonuses (subject to daily cap)
+    let milestoneBonus = 0;
+    if (user.currentStreak === 7) milestoneBonus = 50;
+    if (user.currentStreak === 30) milestoneBonus = 200;
+
+    if (milestoneBonus > 0) {
+      const remainingForBonus = Math.max(
+        0,
+        ANTI_ABUSE_CONFIG.MAX_DAILY_XP - ((user.xp.daily || 0) + totalAwarded)
+      );
+      totalAwarded += Math.min(milestoneBonus, remainingForBonus);
+    }
   }
 
+  user.xp.daily = (user.xp.daily || 0) + totalAwarded;
   user.xp.total += totalAwarded;
   user.xp.weekly += totalAwarded;
   user.xp.monthly += totalAwarded;
