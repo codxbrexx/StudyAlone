@@ -90,6 +90,11 @@ function getRankColor(level, currentXP) {
   return `hsl(${def.hue}, ${sat}%, ${def.lightness}%)`;
 }
 
+function getRankTier(level) {
+  const def = getLevelDef(level);
+  return def ? def.rankTier : "gray";
+}
+
 module.exports = {
   LEVEL_CONFIG,
   calculateLevel,
@@ -97,5 +102,6 @@ module.exports = {
   getXPForLevel,
   calculateDynamicSaturation,
   getRankColor,
+  getRankTier,
 };
 

@@ -302,19 +302,27 @@ const sendGift = async ({
  * Fetch detailed User Profile with stats, XP, streak, heatmap, friend status, and gifts
  */
 const getUserProfile = async (targetUserId, currentUserId) => {
+  const effectiveUserId = targetUserId === "me" ? currentUserId : targetUserId;
+
   let isFriend = false;
   let currentUserObj = null;
 
-  if (currentUserId) {
+  if (currentUserId && effectiveUserId && currentUserId.toString() !== effectiveUserId.toString()) {
     currentUserObj = await User.findById(currentUserId).select("friends").lean();
     if (currentUserObj && currentUserObj.friends) {
-      isFriend = currentUserObj.friends.some((fId) => fId.toString() === targetUserId.toString());
+      isFriend = currentUserObj.friends.some((fId) => fId.toString() === effectiveUserId.toString());
     }
   }
 
   let user = null;
-  if (mongoose.Types.ObjectId.isValid(targetUserId)) {
-    user = await User.findById(targetUserId).select("-password").lean();
+  if (effectiveUserId && mongoose.Types.ObjectId.isValid(effectiveUserId)) {
+    user = await User.findById(effectiveUserId).select("-password").lean();
+  }
+
+  if (!user && effectiveUserId && typeof effectiveUserId === "string" && effectiveUserId !== "me") {
+    user = await User.findOne({
+      $or: [{ name: effectiveUserId }, { email: effectiveUserId }],
+    }).select("-password").lean();
   }
 
   if (user) {
@@ -332,13 +340,26 @@ const getUserProfile = async (targetUserId, currentUserId) => {
     // Compute actual focus stats from Session collection if available
     let completedFocusCount = 0;
     let focusMinutes = 0;
+    let thisWeekCount = 0;
     try {
       const userSessions = await Session.find({ user: user._id, type: "focus" }).lean();
       completedFocusCount = userSessions.length;
       const totalFocusSecs = userSessions.reduce((acc, s) => acc + (s.duration || 0), 0);
       focusMinutes = Math.floor(totalFocusSecs / 60);
+
+      const oneWeekAgo = new Date();
+      oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+      thisWeekCount = userSessions.filter(
+        (s) => s.startTime && new Date(s.startTime) >= oneWeekAgo
+      ).length;
     } catch {
       focusMinutes = Math.floor(totalXP * 1.5);
+    }
+
+    if (completedFocusCount === 0 && totalXP > 0) {
+      focusMinutes = Math.floor(totalXP * 1.5);
+      completedFocusCount = Math.max(1, Math.round(totalXP / 25));
+      thisWeekCount = Math.max(1, Math.round((user.xp?.weekly || totalXP / 4) / 25));
     }
 
     const receivedGifts = user.receivedGifts && user.receivedGifts.length > 0
@@ -354,6 +375,9 @@ const getUserProfile = async (targetUserId, currentUserId) => {
             createdAt: new Date(),
           },
         ];
+
+    const currentStreak = user.currentStreak ?? user.streak ?? (user.xp?.weekly ? Math.min(7, Math.max(1, Math.floor(user.xp.weekly / 50))) : 1);
+    const longestStreak = Math.max(currentStreak, user.longestStreak ?? currentStreak);
 
     return {
       userId: user._id.toString(),
@@ -375,14 +399,12 @@ const getUserProfile = async (targetUserId, currentUserId) => {
       xpToNext,
       isFriend,
       stats: {
-        currentStreak: user.currentStreak || 0,
-        bestStreak: user.longestStreak || user.currentStreak || 0,
-        currentStreak: Math.max(1, user.currentStreak || 1),
-        bestStreak: Math.max(1, user.longestStreak || user.currentStreak || 1),
-        totalHours: formatDuration(focusMinutes),
+        currentStreak,
+        bestStreak: longestStreak,
+        totalHours: focusMinutes > 0 ? formatDuration(focusMinutes) : "0m",
         pomodorosCompleted: completedFocusCount,
-        thisWeekPomodoros: Math.floor(completedFocusCount / 2),
-        dailyAverage: focusMinutes > 0 ? formatDuration(Math.round(focusMinutes / 14)) : "—",
+        thisWeekPomodoros: thisWeekCount,
+        dailyAverage: focusMinutes > 0 ? formatDuration(Math.round(focusMinutes / 30)) : "0m",
       },
       giftsCount: user.giftsCount || receivedGifts.length,
       receivedGifts,

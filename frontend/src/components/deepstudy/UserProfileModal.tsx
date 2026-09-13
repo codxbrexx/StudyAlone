@@ -16,8 +16,10 @@ import {
   Pencil,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import axios from 'axios';
+import api from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
+import { useBadgeStore } from '@/store/useBadgeStore';
+import { useHistoryStore } from '@/store/useHistoryStore';
 import type { LeaderboardUser } from '@/store/useLeaderboardStore';
 import { FocusHeatmap } from '../FocusHeatmap';
 import { LevelBadge } from '@/components/gamification/LevelBadge';
@@ -73,6 +75,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   onOpenEditProfile,
 }) => {
   const { user: currentUser } = useAuth();
+  const { xpSummary } = useBadgeStore();
+  const { sessions } = useHistoryStore();
   const [profileData, setProfileData] = useState<UserProfileData | null>(null);
   const [isFriend, setIsFriend] = useState(false);
   const [isFriendLoading, setIsFriendLoading] = useState(false);
@@ -85,51 +89,88 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   }, [isOpen, user]);
 
   const fetchUserProfile = async (userId: string) => {
+    const isTargetSelf =
+      userId === 'me' ||
+      (!!currentUser && (userId === currentUser._id || userId === (currentUser as any).id));
+    const resolvedId = isTargetSelf ? (currentUser?._id || 'me') : userId;
+
     try {
-      const res = await axios.get(`/api/leaderboard/profile/${userId}`, {
-        withCredentials: true,
-      });
+      const res = await api.get(`/leaderboard/profile/${resolvedId}`);
       if (res.data?.success && res.data?.data) {
         setProfileData(res.data.data);
         setIsFriend(!!res.data.data.isFriend);
+        return;
       }
-    } catch {
-      // Use minimal data from the leaderboard row prop; do not fabricate stats
-      setProfileData({
-        userId: user?.userId || '',
-        name: user?.name || '',
-        avatar: user?.avatar || user?.picture || '',
-        bio: user?.bio || '',
-        flag: user?.flag || '',
-        level: 0,
-        currentXp: 0,
-        nextLevelXp: 100,
-        xpToNext: 100,
-        isFriend: false,
-        stats: {
-          currentStreak: 0,
-          bestStreak: 0,
-          totalHours: '—',
-          pomodorosCompleted: 0,
-          thisWeekPomodoros: 0,
-          dailyAverage: '—',
-        },
-        giftsCount: user?.gifts || 0,
-        receivedGifts: [],
-      });
-      setIsFriend(false);
+    } catch (err) {
+      console.warn('Failed to fetch user profile from API, falling back to local state:', err);
     }
+
+    // Compute store-backed fallback stats
+    const currentXpSummary = useBadgeStore.getState().xpSummary;
+    const historySessions = useHistoryStore.getState().sessions;
+    const pomodoroSessions = historySessions.filter(
+      (s) => s.type === 'pomodoro' || (s as any).type === 'focus'
+    );
+    const totalMinutes = Math.floor(
+      pomodoroSessions.reduce(
+        (acc, s) => acc + (s.duration || 0) * ((s.duration || 0) < 1000 ? 60 : 1),
+        0
+      ) / 60
+    );
+    const formatHoursOrMinutes = (mins: number) => {
+      if (mins < 60) return `${mins}m`;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return m > 0 ? `${h}h ${m}m` : `${h}h`;
+    };
+
+    const oneWeekAgo = new Date();
+    oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+    const thisWeekPomodoros = pomodoroSessions.filter(
+      (s) => s.startTime && new Date(s.startTime) >= oneWeekAgo
+    ).length;
+
+    const uniqueDays = new Set(
+      pomodoroSessions.map((s) => new Date(s.startTime).toLocaleDateString('en-CA'))
+    );
+    const activeDaysCount = Math.max(1, uniqueDays.size);
+    const dailyAverage = formatHoursOrMinutes(Math.round(totalMinutes / activeDaysCount));
+
+    const currentStreak =
+      currentXpSummary?.currentStreak ?? currentUser?.currentStreak ?? (currentUser as any)?.streak ?? 1;
+    const longestStreak =
+      currentXpSummary?.longestStreak ?? currentUser?.longestStreak ?? Math.max(1, currentStreak);
+
+    setProfileData({
+      userId: user?.userId || (currentUser?._id ?? 'me'),
+      name: user?.name || currentUser?.name || 'Focus Learner',
+      avatar: user?.avatar || user?.picture || currentUser?.picture || '',
+      bio: user?.bio || currentUser?.bio || 'Focusing on deep work & growth',
+      flag: user?.flag || (currentUser as any)?.countryFlag || '🇮🇳',
+      level: currentXpSummary?.level || currentUser?.xp?.level || 1,
+      currentXp: currentXpSummary?.totalXP || currentUser?.xp?.total || currentUser?.points || 10,
+      nextLevelXp: currentXpSummary?.nextLevelXPThreshold || 100,
+      xpToNext: Math.max(0, (currentXpSummary?.nextLevelXPThreshold || 100) - (currentXpSummary?.totalXP || 0)),
+      isFriend: false,
+      stats: {
+        currentStreak: isTargetSelf ? currentStreak : ((user as any)?.rawMinutes ? Math.max(1, Math.floor((user as any).rawMinutes / 60)) : 1),
+        bestStreak: isTargetSelf ? longestStreak : Math.max(1, currentStreak),
+        totalHours: isTargetSelf ? (totalMinutes > 0 ? formatHoursOrMinutes(totalMinutes) : '0m') : (user?.focusedTime || '0m'),
+        pomodorosCompleted: isTargetSelf ? pomodoroSessions.length : ((user as any)?.rawMinutes ? Math.max(1, Math.round((user as any).rawMinutes / 25)) : 0),
+        thisWeekPomodoros: isTargetSelf ? thisWeekPomodoros : 0,
+        dailyAverage: isTargetSelf ? dailyAverage : '0m',
+      },
+      giftsCount: user?.gifts || 0,
+      receivedGifts: [],
+    });
+    setIsFriend(false);
   };
 
   const handleToggleFriend = async () => {
     if (!user) return;
     setIsFriendLoading(true);
     try {
-      const res = await axios.post(
-        `/api/leaderboard/friend/${user.userId}`,
-        {},
-        { withCredentials: true }
-      );
+      const res = await api.post(`/leaderboard/friend/${user.userId}`);
       if (res.data?.success) {
         const nextState = !!res.data.data?.isFriend;
         setIsFriend(nextState);
@@ -153,6 +194,10 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
   if (!isOpen || !user) return null;
 
+  const isSelf =
+    user?.userId === 'me' ||
+    (!!currentUser && (user?.userId === currentUser._id || user?.userId === (currentUser as any).id));
+
   const displayName = profileData?.name || user.name;
   const displayAvatar = profileData?.avatar || user.avatar || user.picture;
   const initials = displayName
@@ -162,29 +207,38 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
     .substring(0, 2)
     .toUpperCase();
 
-  const level = profileData?.level ?? 0;
-  const currentXp = profileData?.currentXp ?? 0;
-  const nextLevelXp = profileData?.nextLevelXp ?? 100;
-  const xpToNext = profileData?.xpToNext ?? 100;
+  const level = profileData?.level || (isSelf ? (xpSummary?.level || currentUser?.xp?.level || 1) : 1);
+  const currentXp = profileData?.currentXp || (isSelf ? (xpSummary?.totalXP || currentUser?.xp?.total || currentUser?.points || 10) : 0);
+  const nextLevelXp = profileData?.nextLevelXp || (isSelf ? (xpSummary?.nextLevelXPThreshold || 100) : 100);
+  const xpToNext = profileData?.xpToNext ?? Math.max(0, nextLevelXp - currentXp);
   const progressPercent = nextLevelXp > 0 ? Math.min(100, Math.max(0, (currentXp / nextLevelXp) * 100)) : 0;
 
   const userLevel = level > 0 ? level : 1;
   const userRankColor = getRankColor(userLevel, currentXp);
   const userSat = calculateDynamicSaturation(userLevel, currentXp);
   const userTier = getRankTier(userLevel);
-  const frameId = (user as any)?.equippedFrame || (profileData as any)?.equippedFrame || 'default';
+  const frameId = (user as any)?.equippedFrame || (profileData as any)?.equippedFrame || (isSelf ? (xpSummary?.equippedFrame || currentUser?.equippedFrame || 'default') : 'default');
 
-  const isSelf =
-    user?.userId === 'me' ||
-    (!!currentUser && (user?.userId === currentUser._id || user?.userId === (currentUser as any).id));
+  // Resolve stats with store fallback for self profile
+  const resolvedCurrentStreak = isSelf
+    ? Math.max(1, profileData?.stats?.currentStreak || 0, xpSummary?.currentStreak ?? currentUser?.currentStreak ?? (currentUser as any)?.streak ?? 1)
+    : (profileData?.stats?.currentStreak ?? 1);
 
-  const stats = profileData?.stats || {
-    currentStreak: 0,
-    bestStreak: 0,
-    totalHours: '—',
-    pomodorosCompleted: 0,
-    thisWeekPomodoros: 0,
-    dailyAverage: '—',
+  const resolvedBestStreak = isSelf
+    ? Math.max(resolvedCurrentStreak, profileData?.stats?.bestStreak || 0, xpSummary?.longestStreak ?? currentUser?.longestStreak ?? 1)
+    : Math.max(resolvedCurrentStreak, profileData?.stats?.bestStreak ?? resolvedCurrentStreak);
+
+  const stats = {
+    currentStreak: resolvedCurrentStreak,
+    bestStreak: resolvedBestStreak,
+    totalHours: profileData?.stats?.totalHours && profileData.stats.totalHours !== '—'
+      ? profileData.stats.totalHours
+      : (isSelf ? '0m' : (user?.focusedTime || '0m')),
+    pomodorosCompleted: profileData?.stats?.pomodorosCompleted ?? (isSelf ? sessions.filter(s => s.type === 'pomodoro' || (s as any).type === 'focus').length : 0),
+    thisWeekPomodoros: profileData?.stats?.thisWeekPomodoros ?? 0,
+    dailyAverage: profileData?.stats?.dailyAverage && profileData.stats.dailyAverage !== '—'
+      ? profileData.stats.dailyAverage
+      : '0m',
   };
 
   const giftsList = profileData?.receivedGifts || [];

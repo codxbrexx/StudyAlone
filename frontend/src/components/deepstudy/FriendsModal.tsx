@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { toast } from 'sonner';
-import axios from 'axios';
+import api from '@/services/api';
 import { ModalShell } from './ModalShell';
 import { SegmentedTabs } from './SegmentedTabs';
 import { Copy, Share2, UserPlus, Users, UserCheck, Loader2 } from 'lucide-react';
@@ -42,7 +42,7 @@ export const FriendsModal: React.FC<FriendsModalProps> = ({ isOpen, onClose }) =
   const fetchFriends = async () => {
     setLoading(true);
     try {
-      const res = await axios.get('/api/leaderboard?scope=friends', { withCredentials: true });
+      const res = await api.get('/leaderboard?scope=friends');
       if (res.data?.success && res.data?.data?.rankings) {
         // Filter out self if returned in rankings list
         const list = res.data.data.rankings.filter((f: FriendUser) => f.userId !== user?._id);
@@ -69,11 +69,7 @@ export const FriendsModal: React.FC<FriendsModalProps> = ({ isOpen, onClose }) =
 
     setActionLoading('add');
     try {
-      const res = await axios.post(
-        `/api/leaderboard/friend/${query}`,
-        {},
-        { withCredentials: true }
-      );
+      const res = await api.post(`/leaderboard/friend/${query}`);
       if (res.data?.success) {
         toast.success(res.data.message || 'Friend status updated!');
         setFriendCodeInput('');
@@ -89,11 +85,7 @@ export const FriendsModal: React.FC<FriendsModalProps> = ({ isOpen, onClose }) =
   const handleRemoveFriend = async (friendId: string, friendName: string) => {
     setActionLoading(friendId);
     try {
-      const res = await axios.post(
-        `/api/leaderboard/friend/${friendId}`,
-        {},
-        { withCredentials: true }
-      );
+      const res = await api.post(`/leaderboard/friend/${friendId}`);
       if (res.data?.success) {
         toast.info(`Removed ${friendName} from friends`);
         fetchFriends();

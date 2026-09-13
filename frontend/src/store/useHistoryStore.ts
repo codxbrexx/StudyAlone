@@ -150,9 +150,10 @@ export const useHistoryStore = create<HistoryState>((set) => ({
 
       if (data?.newlyEarnedBadges && data.newlyEarnedBadges.length > 0) {
         useBadgeStore.getState().setRecentUnlockedBadge(data.newlyEarnedBadges[0]);
-        useBadgeStore.getState().fetchXpSummary();
         useBadgeStore.getState().fetchBadges();
       }
+      // Always refresh XP summary so streak, XP, and rank level immediately update
+      useBadgeStore.getState().fetchXpSummary();
 
       return newSession._id || newSession.id;
     } catch (error) {
