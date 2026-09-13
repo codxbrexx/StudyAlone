@@ -25,13 +25,9 @@ interface FocusHeatmapProps {
 }
 
 export function FocusHeatmap({
-  variant = 'dark',
   userId,
-  colorScheme = 'emerald',
   className = 'order-last lg:col-span-3',
 }: FocusHeatmapProps) {
-  const isLight = variant === 'light';
-  const isPurple = colorScheme === 'purple';
   const [data, setData] = useState<HeatmapData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const { sessions, clockEntries } = useHistoryStore();
@@ -143,67 +139,42 @@ export function FocusHeatmap({
     return { weeks: weeksArr, monthLabels: labels };
   }, []);
 
-  // 3. Styling Logic - Theme-aware tiles
+  // 3. Styling Logic - GitHub-Style Solid Green Color Scale
   const getIntensityClass = (count: number) => {
-    if (isPurple) {
-      if (count === 0) return 'bg-white/5 border border-white/5';
-      if (count === 1) return 'bg-purple-900/60 border border-purple-800/40';
-      if (count <= 3) return 'bg-purple-700 border border-purple-600/50 shadow-[0_0_8px_rgba(168,85,247,0.3)]';
-      return 'bg-purple-500 border border-purple-400 shadow-[0_0_12px_rgba(192,132,252,0.6)]';
-    }
-    if (count === 0) return 'bg-white/5 border border-white/5';
-    if (count === 1) return 'bg-emerald-500/20 border border-emerald-500/30';
-    if (count <= 3) return 'bg-emerald-500/50 border border-emerald-500/60 shadow-[0_0_8px_rgba(16,185,129,0.3)]';
-    return 'bg-emerald-400 border border-emerald-300 shadow-[0_0_12px_rgba(52,211,153,0.6)]';
+    if (count === 0) return 'bg-[#161B22] border border-[#21262D]';
+    if (count === 1) return 'bg-[#0E4429] border border-[#006D32]';
+    if (count <= 3) return 'bg-[#006D32] border border-[#26A641]';
+    if (count <= 6) return 'bg-[#26A641] border border-[#39D353]';
+    return 'bg-[#39D353] border border-[#56F070]';
   };
 
   if (isLoading) {
     return (
       <Card
-        className={`${
-          isLight
-            ? 'bg-white border border-slate-200/80 shadow-2xs'
-            : 'bg-[#0c0e14]/90 backdrop-blur-2xl border border-white/10 shadow-2xl'
-        } ${className}`}
+        className={`bg-[#0B0E14] border border-[#1E2430] shadow-sm ${className}`}
       >
         <CardContent className="h-48 flex items-center justify-center">
           <div className="flex flex-col gap-2 w-full max-w-md animate-pulse">
-            <div className={`h-4 w-32 rounded mb-4 ${isLight ? 'bg-slate-200' : 'bg-white/10'}`} />
-            <div className={`h-28 w-full rounded-lg ${isLight ? 'bg-slate-100' : 'bg-white/5'}`} />
+            <div className="h-4 w-32 rounded mb-4 bg-[#161B26]" />
+            <div className="h-28 w-full rounded-lg bg-[#161B26]" />
           </div>
         </CardContent>
       </Card>
     );
   }
 
-  const flameColorClass = isPurple
-    ? 'text-purple-400 fill-purple-400/20'
-    : isLight
-      ? 'text-emerald-600 fill-emerald-500/20'
-      : 'text-emerald-400 fill-emerald-400/20';
-
-  const activeBadgeClass = isPurple
-    ? 'bg-purple-500/10 text-purple-300 border-purple-500/25'
-    : isLight
-      ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-      : 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25';
-
   return (
     <Card
-      className={`${
-        isLight
-          ? 'bg-white border border-slate-200/80 shadow-2xs font-sans text-slate-900'
-          : 'bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 shadow-2xl font-sans text-white'
-      } ${className}`}
+      className={`bg-[#0B0E14] border border-[#1E2430] shadow-sm font-sans text-white ${className}`}
     >
-      <CardHeader className={`p-4 sm:p-6 pb-4 border-b ${isLight ? 'border-slate-100' : 'border-white/10'}`}>
-        <div className="flex items-center justify-between">
+      <CardHeader className="p-4 sm:p-6 pb-4 border-b border-[#1E2430]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <CardTitle className={`flex items-center gap-2 text-base font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
-              <Flame className={`h-5 w-5 ${flameColorClass}`} />
+            <CardTitle className="flex items-center gap-2 text-base font-bold text-white">
+              <Flame className="h-5 w-5 text-[#39D353] fill-[#39D353]/20" />
               Consistency
             </CardTitle>
-            <p className={`text-xs font-normal mt-1 pl-7 ${isLight ? 'text-slate-500 font-medium' : 'text-white/50'}`}>
+            <p className="text-xs font-normal mt-1 pl-7 text-neutral-400">
               Your focus history over the last year
             </p>
           </div>
@@ -211,21 +182,22 @@ export function FocusHeatmap({
           {/* Stats & Modern Legend */}
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center gap-3 text-xs font-semibold">
-              <span className={`px-2.5 py-1 rounded-full border ${activeBadgeClass}`}>
-                <strong>{totalActiveDays}</strong> Active Days
+              <span className="px-2.5 py-1 rounded-full border bg-[#161B26] text-neutral-300 border-[#232B3E]">
+                <strong className="text-white">{totalActiveDays}</strong> Active Days
               </span>
-              <span className={`px-2.5 py-1 rounded-full border ${isLight ? 'bg-slate-100 text-slate-700 border-slate-200' : 'bg-white/5 text-white/80 border-white/10'}`}>
-                <strong>{totalFocusCount}</strong> Sessions Logged
+              <span className="px-2.5 py-1 rounded-full border bg-[#161B26] text-neutral-300 border-[#232B3E]">
+                <strong className="text-white">{totalFocusCount}</strong> Sessions Logged
               </span>
             </div>
 
             {/* Modern Legend */}
-            <div className={`flex items-center gap-2 text-[10px] px-3 py-1.5 rounded-full border ${isLight ? 'text-slate-500 bg-slate-50 border-slate-200' : 'text-white/60 bg-white/5 border-white/10'}`}>
+            <div className="flex items-center gap-2 text-[10px] px-3 py-1.5 rounded-full border bg-[#161B26] text-neutral-400 border-[#232B3E]">
               <span>Less</span>
               <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(0)}`} />
               <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(1)}`} />
-              <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(3)}`} />
-              <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(10)}`} />
+              <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(2)}`} />
+              <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(4)}`} />
+              <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(7)}`} />
               <span>More</span>
             </div>
           </div>
@@ -235,7 +207,7 @@ export function FocusHeatmap({
       <CardContent className="p-4 sm:p-6 pt-6 overflow-hidden">
         <div className="flex gap-4">
           {/* Fixed Day Labels */}
-          <div className={`flex flex-col justify-between pt-[23px] pb-[6px] text-[10px] font-medium h-[126px] ${isLight ? 'text-slate-400' : 'text-white/40'}`}>
+          <div className="flex flex-col justify-between pt-[23px] pb-[6px] text-[10px] font-medium h-[126px] text-neutral-500">
             <span>Mon</span>
             <span>Wed</span>
             <span>Fri</span>
@@ -245,7 +217,7 @@ export function FocusHeatmap({
           <div className="flex-1 overflow-x-auto pb-2 scrollbar-hide">
             <div className="flex flex-col gap-1 min-w-max">
               {/* Month Labels Layer */}
-              <div className={`relative h-6 w-full text-[11px] font-medium ${isLight ? 'text-slate-400' : 'text-white/50'}`}>
+              <div className="relative h-6 w-full text-[11px] font-medium text-neutral-400">
                 {monthLabels.map((m, i) => (
                   <span
                     key={i}
@@ -273,17 +245,17 @@ export function FocusHeatmap({
                             <TooltipTrigger asChild>
                               <div
                                 style={{ width: CELL_SIZE, height: CELL_SIZE }}
-                                className={`rounded-[3px] transition-all duration-300 hover:scale-125 hover:z-10 ${getIntensityClass(count)}`}
+                                className={`rounded-[3px] transition-all duration-200 hover:scale-125 hover:z-10 ${getIntensityClass(count)}`}
                               />
                             </TooltipTrigger>
                             <TooltipContent
                               side="top"
-                              className="bg-[#141417] border-white/10 text-white text-xs py-1 px-2 shadow-xl"
+                              className="bg-[#161B26] border-[#232B3E] text-white text-xs py-1 px-2.5 shadow-xl font-sans"
                             >
-                              <span className={`font-bold ${isPurple ? 'text-purple-400' : 'text-emerald-400'}`}>
+                              <span className="font-bold text-[#39D353]">
                                 {count} sessions
                               </span>
-                              <span className="text-white/60">
+                              <span className="text-neutral-400">
                                 {' '}
                                 on {format(day, 'MMM do')}
                               </span>

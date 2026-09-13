@@ -144,7 +144,7 @@ export function Analytics() {
   const longestStreak = getLongestStreak();
 
   const fallback = (
-    <div className="h-[300px] flex items-center justify-center bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl">
+    <div className="h-[300px] flex items-center justify-center bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-sm">
       <LoadingSpinner />
     </div>
   );
@@ -157,29 +157,29 @@ export function Analytics() {
       className="max-w-7xl mx-auto space-y-6 pt-4 sm:pt-6 p-4 md:p-6 pb-24 font-sans text-white"
     >
       {/* Hero Banner */}
-      <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-semibold">
-            <TrendingUp className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#161B26] text-neutral-300 border border-[#232B3E] text-xs font-semibold">
+            <TrendingUp className="w-3.5 h-3.5 text-neutral-300" />
             <span>Productivity Intelligence</span>
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-white">
             Analytics & Performance Insights
           </h1>
-          <p className="text-xs text-neutral-300 font-medium max-w-xl">
+          <p className="text-xs text-neutral-400 font-medium max-w-xl">
             Track daily goal completion, focus time volume, streaks, and category distribution across your study sessions.
           </p>
         </div>
 
-        <div className="bg-white/5 p-1.5 rounded-xl border border-white/10 flex items-center gap-1 shrink-0">
+        <div className="bg-[#161B26] p-1.5 rounded-xl border border-[#232B3E] flex items-center gap-1 shrink-0">
           {(['Week', 'Month', 'Year'] as const).map((period) => (
             <button
               key={period}
               onClick={() => setSelectedPeriod(period)}
               className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                 selectedPeriod === period
-                  ? 'bg-white text-black shadow-md border border-white/20'
-                  : 'text-neutral-300 hover:text-white hover:bg-white/10'
+                  ? 'bg-white text-black shadow-sm'
+                  : 'text-neutral-400 hover:text-white hover:bg-[#202736]'
               }`}
             >
               {period}

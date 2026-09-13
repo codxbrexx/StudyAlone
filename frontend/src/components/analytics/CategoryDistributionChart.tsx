@@ -20,22 +20,24 @@ export function CategoryDistributionChart({ data, colors }: CategoryDistribution
     show: { opacity: 1, y: 0 },
   };
 
-  const DEFAULT_COLORS = ['#6E36E4', '#3b82f6', '#10b981', '#f59e0b', '#ec4899'];
+  const DEFAULT_COLORS = ['#39D353', '#26A641', '#10b981', '#64748B', '#475569'];
 
   return (
-    <motion.div variants={item} className="h-full font-sans text-slate-900">
-      <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-2xs h-full flex flex-col justify-between space-y-4">
-        <div className="border-b border-slate-100 pb-3">
-          <h3 className="text-base font-bold text-slate-900">Category Breakdown</h3>
-          <p className="text-xs text-slate-500 font-medium">Distribution of tagged focus time</p>
+    <motion.div variants={item} className="h-full font-sans text-white">
+      <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-6 shadow-sm h-full flex flex-col justify-between space-y-4">
+        <div className="border-b border-[#1E2430] pb-3">
+          <h3 className="text-base font-bold text-white">Category Breakdown</h3>
+          <p className="text-xs text-neutral-400 font-medium">Distribution of tagged focus time</p>
         </div>
 
         <div className="h-full flex items-center justify-center pb-4">
           {data.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-[230px] text-slate-400">
-              <Target className="h-10 w-10 mb-2 text-slate-300" />
-              <p className="font-bold text-xs text-slate-600">No Category Data Yet</p>
-              <p className="text-[11px] text-slate-400 font-medium">Start tagged sessions to view breakdown</p>
+            <div className="flex flex-col items-center justify-center h-[230px] text-neutral-400">
+              <div className="p-3 rounded-xl bg-[#161B26] border border-[#232B3E] mb-2 text-neutral-300">
+                <Target className="h-6 w-6" />
+              </div>
+              <p className="font-semibold text-xs text-neutral-200">No Category Data Yet</p>
+              <p className="text-[11px] text-neutral-400 font-medium">Start tagged sessions to view breakdown</p>
             </div>
           ) : (
             <div className="h-[230px] w-full min-w-0 relative">
@@ -49,7 +51,8 @@ export function CategoryDistributionChart({ data, colors }: CategoryDistribution
                     outerRadius={85}
                     paddingAngle={4}
                     dataKey="value"
-                    stroke="none"
+                    stroke="#0B0E14"
+                    strokeWidth={2}
                   >
                     {data.map((_entry, index) => (
                       <Cell
@@ -63,8 +66,8 @@ export function CategoryDistributionChart({ data, colors }: CategoryDistribution
               </ResponsiveContainer>
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <div className="text-center">
-                  <span className="text-2xl font-bold font-mono text-slate-900">{data.length}</span>
-                  <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Categories</p>
+                  <span className="text-2xl font-bold font-mono text-white">{data.length}</span>
+                  <p className="text-[10px] text-neutral-400 font-bold uppercase tracking-wider">Categories</p>
                 </div>
               </div>
             </div>

@@ -71,7 +71,7 @@ const Header: React.FC = () => {
               className="w-6 h-6 md:w-8 md:h-8 object-contain"
             />
             <span className="font-serif text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-[#191918]">
-              DeepStudy
+              Study Alone
             </span>
           </a>
 
