@@ -52,12 +52,12 @@ export const ModalShell: React.FC<ModalShellProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className={`relative w-full ${maxWidth} my-auto bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl z-10 text-white font-sans ${className}`}
+            className={`relative w-full ${maxWidth} my-auto bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl z-10 text-white font-sans ${className}`}
             style={{ maxWidth: maxWidth === 'max-w-3xl' ? '48rem' : undefined }}
           >
             {/* Header */}
             {(title || headerRight) && (
-              <div className="flex items-center justify-between px-3.5 sm:px-6 py-3 sm:py-4 border-b border-white/10">
+              <div className="flex items-center justify-between px-3.5 sm:px-6 py-3 sm:py-4 border-b border-[#1E2430]">
                 <div className="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2 sm:gap-3 truncate">
                   {title}
                 </div>

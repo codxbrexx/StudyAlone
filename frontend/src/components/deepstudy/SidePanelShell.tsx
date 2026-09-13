@@ -51,11 +51,11 @@ export const SidePanelShell: React.FC<SidePanelShellProps> = ({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 220 }}
-            className={`relative h-full ${width} max-w-full bg-[#0c0e14]/35 backdrop-blur-2xl border-l border-white/20 shadow-2xl z-10 text-white font-sans flex flex-col ${className}`}
+            className={`relative h-full ${width} max-w-full bg-[#0B0E14] border-l border-[#1E2430] shadow-2xl z-10 text-white font-sans flex flex-col ${className}`}
           >
             {/* Header */}
             {title && (
-              <div className="flex items-center justify-between px-6 py-5 border-b border-white/10">
+              <div className="flex items-center justify-between px-6 py-5 border-b border-[#1E2430]">
                 <div className="text-base font-bold tracking-tight text-white flex items-center gap-3">
                   {title}
                 </div>

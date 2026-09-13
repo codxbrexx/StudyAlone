@@ -131,7 +131,7 @@ export const ProfileMenu = ({ isOpen }: ProfileMenuProps) => {
               exit={{ opacity: 0, y: 10, scale: 0.95 }}
               transition={{ type: 'spring', stiffness: 300, damping: 24, duration: 0.2 }}
               className={cn(
-                'bg-black/45 backdrop-blur-[50px] border border-border/50 p-2 rounded-xl shadow-2xl max-h-[calc(100vh-5rem)] overflow-y-auto transition-all duration-300 text-popover-foreground',
+                'bg-[#0B0E14] border border-[#1E2430] p-2 rounded-xl shadow-2xl max-h-[calc(100vh-5rem)] overflow-y-auto transition-all duration-300 text-popover-foreground',
                 isOpen ? 'w-full' : 'w-64'
               )}
             >

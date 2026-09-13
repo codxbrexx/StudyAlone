@@ -58,7 +58,7 @@ export function MoodSelectionModal({ show, onSelect }: MoodSelectionModalProps) 
             transition={{ type: 'spring', stiffness: 300, damping: 25 }}
             className="w-full max-w-lg"
           >
-            <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-[#0c0e14]/35 backdrop-blur-2xl shadow-2xl">
+            <div className="relative overflow-hidden rounded-3xl border border-[#1E2430] bg-[#0B0E14] shadow-2xl">
               {/* Ambient background glow */}
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-32 bg-primary/20 blur-[80px] rounded-full pointer-events-none" />
 

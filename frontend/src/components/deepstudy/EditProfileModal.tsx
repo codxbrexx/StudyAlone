@@ -127,7 +127,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
         {/* Backdrop click */}
         <div
           onClick={onClose}
-          className="fixed inset-0 bg-black/25 backdrop-blur-[2px]"
+          className="fixed inset-0 bg-black/80"
         />
 
         <motion.div
@@ -135,7 +135,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.94, y: 15 }}
           transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="relative w-full max-w-3xl bg-[#0b0c0e] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl text-white font-sans select-none space-y-6 overflow-y-auto max-h-[90vh] scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden z-10"
+          className="relative w-full max-w-3xl bg-[#0B0E14] border border-[#1E2430] rounded-3xl p-6 sm:p-8 shadow-2xl text-white font-sans select-none space-y-6 overflow-y-auto max-h-[90vh] scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden z-10"
         >
           {/* Header Row */}
           <div className="flex items-center justify-between pb-2 border-b border-white/10">

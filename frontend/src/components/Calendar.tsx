@@ -10,7 +10,7 @@ export function Calendar() {
       className="max-w-7xl mx-auto space-y-6 pt-4 sm:pt-6 p-4 md:p-6 pb-24 font-sans text-white"
     >
       {/* Hero Header Card */}
-      <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
             <CalendarIcon className="w-3.5 h-3.5" />
@@ -24,7 +24,7 @@ export function Calendar() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-xl text-xs font-bold text-white/80">
+        <div className="flex items-center gap-2 bg-[#161B26] border border-[#232B3E] px-4 py-2 rounded-xl text-xs font-bold text-white/80">
           <span>Gamified Deep Work Planner</span>
         </div>
       </div>

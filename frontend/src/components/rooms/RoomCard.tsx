@@ -31,10 +31,10 @@ export function RoomCard({ room, onJoin, variant = 'dark' }: RoomCardProps) {
           isActiveRoom
             ? isLight
               ? 'bg-white border-slate-900 ring-1 ring-slate-900 shadow-sm'
-              : 'bg-[#141416] border-white/40 ring-1 ring-white/20 shadow-md'
+              : 'bg-[#161B26] border-[#232B3E] shadow-md'
             : isLight
             ? 'bg-white border-slate-200 hover:border-slate-400 text-slate-900 shadow-2xs'
-            : 'bg-[#111113] border-white/10 hover:border-white/25 text-white'
+            : 'bg-[#0B0E14] border-[#1E2430] hover:border-[#2E384D] text-white'
         }`}
       >
         {/* Top Active Indicator Strip */}

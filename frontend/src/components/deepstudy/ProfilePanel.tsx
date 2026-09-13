@@ -86,7 +86,7 @@ export const ProfilePanel: React.FC<ProfilePanelProps> = ({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -10, scale: 0.96 }}
           transition={{ duration: 0.15, ease: 'easeOut' }}
-          className="fixed top-16 right-6 z-50 w-[330px] bg-[#32383c]/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl p-5 text-white font-sans select-none space-y-4"
+          className="fixed top-16 right-6 z-50 w-[330px] bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl p-5 text-white font-sans select-none space-y-4"
         >
           {/* Header Row */}
           <div className="flex items-center justify-between gap-2 pb-1">

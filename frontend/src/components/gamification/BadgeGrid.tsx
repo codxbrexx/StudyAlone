@@ -113,10 +113,10 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
           return (
             <div
               key={badge.id}
-              className={`relative rounded-2xl border p-4 sm:p-5 backdrop-blur-xl transition-all duration-300 ${
+              className={`relative rounded-2xl border p-4 sm:p-5 transition-all duration-300 ${
                 badge.unlocked
                   ? `${rarityStyle.badge} ${rarityStyle.border} ${rarityStyle.glow}`
-                  : 'bg-white/[0.02] border-white/5 opacity-60 hover:opacity-80'
+                  : 'bg-[#0E121A] border-[#1E2430] opacity-60 hover:opacity-80'
               }`}
             >
               <div className="flex items-start gap-3.5">

@@ -129,7 +129,7 @@ export const NotesPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto space-y-6 pt-4 sm:pt-6 p-4 md:p-6 pb-24 font-sans text-white">
       {/* Hero Banner Header Card */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 p-6 sm:p-8 shadow-2xl">
+      <div className="relative overflow-hidden rounded-2xl bg-[#0B0E14] border border-[#1E2430] p-6 sm:p-8 shadow-2xl">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-semibold">
@@ -155,9 +155,9 @@ export const NotesPage: React.FC = () => {
       </div>
 
       {/* Main Notes Hub Card */}
-      <div className="w-full h-[calc(100dvh-18rem)] min-h-130 bg-[#0c0e14]/35 backdrop-blur-2xl text-white flex font-sans overflow-hidden border border-white/20 rounded-2xl shadow-2xl">
+      <div className="w-full h-[calc(100dvh-18rem)] min-h-130 bg-[#0B0E14] text-white flex font-sans overflow-hidden border border-[#1E2430] rounded-2xl shadow-2xl">
         {/* Left Pane — Folder & Notes Browser */}
-        <div className="w-80 border-r border-white/10 bg-black/20 flex flex-col shrink-0">
+        <div className="w-80 border-r border-[#1E2430] bg-[#0E121A] flex flex-col shrink-0">
           {/* Header */}
           <div className="p-4 border-b border-white/10 space-y-3">
             <div className="flex items-center justify-between">

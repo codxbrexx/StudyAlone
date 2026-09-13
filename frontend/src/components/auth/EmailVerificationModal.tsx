@@ -187,7 +187,7 @@ export function EmailVerificationModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80"
           onClick={(e) => {
             if (e.target === e.currentTarget) handleClose();
           }}
@@ -197,7 +197,7 @@ export function EmailVerificationModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-            className="relative w-full max-w-sm bg-[#0f1117] border border-white/[0.08] rounded-2xl p-7 shadow-2xl text-white font-sans text-center overflow-hidden"
+            className="relative w-full max-w-sm bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-7 shadow-2xl text-white font-sans text-center overflow-hidden"
           >
             {/* Close Button */}
             {!isVerified && (

@@ -84,7 +84,7 @@ export const Layout = () => {
       <div className="min-h-screen flex w-full font-sans bg-[#08080a] text-white relative">
         {sidebarOpen && (deviceType === 'mobile' || deviceType === 'tablet' || isScreenSmall) && (
           <div
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-30 lg:hidden"
+            className="fixed inset-0 bg-black/80 z-30 lg:hidden"
             onClick={() => setSidebarOpen(false)}
           />
         )}

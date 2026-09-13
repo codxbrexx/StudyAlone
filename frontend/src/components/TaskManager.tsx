@@ -133,7 +133,7 @@ export function TaskManager() {
   return (
     <div className="min-h-[85vh] flex flex-col justify-start max-w-3xl mx-auto p-4 sm:p-6 pt-6 sm:pt-10 pb-24 font-sans text-white">
       {/* Unified Main Card Container */}
-      <div className="w-full bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl p-6 sm:p-8 space-y-6">
+      <div className="w-full bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl p-6 sm:p-8 space-y-6">
         {/* Header Row */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/10 pb-5">
           <div className="space-y-1">

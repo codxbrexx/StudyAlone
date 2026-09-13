@@ -119,7 +119,7 @@ export const FriendsModal: React.FC<FriendsModalProps> = ({ isOpen, onClose }) =
               placeholder="User ID or Friends code"
               value={friendCodeInput}
               onChange={(e) => setFriendCodeInput(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white placeholder-white/40 focus:outline-none focus:border-white/30"
+              className="w-full bg-[#161B26] border border-[#232B3E] rounded-lg px-3 py-1.5 text-xs text-white placeholder-white/40 focus:outline-none focus:border-white/30"
             />
           </form>
         </div>
@@ -147,7 +147,7 @@ export const FriendsModal: React.FC<FriendsModalProps> = ({ isOpen, onClose }) =
               {friends.map((friend) => (
                 <div
                   key={friend.userId}
-                  className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+                  className="flex items-center justify-between p-3 rounded-xl bg-[#121620] border border-[#1E2430] hover:bg-[#161B26] transition-colors"
                 >
                   <div className="flex items-center gap-3">
                     <img
@@ -232,7 +232,7 @@ export const FriendsModal: React.FC<FriendsModalProps> = ({ isOpen, onClose }) =
                     .map((friend) => (
                       <div
                         key={friend.userId}
-                        className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10"
+                        className="flex items-center justify-between p-3 rounded-xl bg-[#121620] border border-[#1E2430]"
                       >
                         <div className="flex items-center gap-3">
                           <img
@@ -256,7 +256,7 @@ export const FriendsModal: React.FC<FriendsModalProps> = ({ isOpen, onClose }) =
                           <button
                             type="button"
                             onClick={() => handleRemoveFriend(friend.userId, friend.name)}
-                            className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white/70 hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-[#161B26] hover:bg-[#1E2430] border border-[#232B3E] text-white/70 hover:text-white text-xs font-semibold transition-colors cursor-pointer"
                           >
                             Decline
                           </button>
@@ -265,20 +265,20 @@ export const FriendsModal: React.FC<FriendsModalProps> = ({ isOpen, onClose }) =
                     ))}
                 </div>
               ) : (
-                <div className="py-6 text-center text-xs text-white/40 bg-black/20 rounded-xl border border-white/5">
+                <div className="py-6 text-center text-xs text-white/40 bg-[#121620] rounded-xl border border-[#1E2430]">
                   No pending friend requests.
                 </div>
               )}
             </div>
 
-            <div className="bg-white/5 border border-white/10 rounded-xl p-4 space-y-3">
+            <div className="bg-[#121620] border border-[#1E2430] rounded-xl p-4 space-y-3">
               <h4 className="text-xs font-bold text-white uppercase tracking-wider">Your Friend Invite Code</h4>
-              <div className="flex items-center justify-between bg-black/40 border border-white/10 rounded-lg p-3">
+              <div className="flex items-center justify-between bg-[#0B0E14] border border-[#1E2430] rounded-lg p-3">
                 <span className="font-mono text-sm font-bold text-indigo-400">{userFriendCode}</span>
                 <button
                   type="button"
                   onClick={handleCopyCode}
-                  className="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-1.5 rounded-md bg-[#161B26] hover:bg-[#1E2430] border border-[#232B3E] text-xs font-semibold text-white transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>{copied ? 'Copied' : 'Copy'}</span>

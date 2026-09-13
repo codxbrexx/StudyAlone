@@ -248,7 +248,7 @@ export function TopBar({ onMenuClick }: TopBarProps) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -6, scale: 0.97 }}
               transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-              className="absolute right-0 top-[calc(100%+8px)] w-64 max-h-[calc(100vh-5rem)] overflow-y-auto rounded-2xl border border-border/50 bg-background/80 backdrop-blur-2xl shadow-2xl z-50"
+              className="absolute right-0 top-[calc(100%+8px)] w-64 max-h-[calc(100vh-5rem)] overflow-y-auto rounded-2xl border border-[#1E2430] bg-[#0B0E14] shadow-2xl z-50"
               onClick={(e) => e.stopPropagation()}
             >
               {/* User card header */}

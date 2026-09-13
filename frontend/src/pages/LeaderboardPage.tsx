@@ -131,7 +131,7 @@ export function LeaderboardPage() {
   return (
     <div className="max-w-7xl mx-auto space-y-6 pt-4 sm:pt-6 p-4 md:p-6 pb-24 font-sans text-white">
       {/* Hero Banner Header Card */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 p-6 sm:p-8 shadow-2xl">
+      <div className="relative overflow-hidden rounded-2xl bg-[#0B0E14] border border-[#1E2430] p-6 sm:p-8 shadow-2xl">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
           {/* Left Text Header */}
           <div className="space-y-3 max-w-xl text-center lg:text-left">
@@ -160,7 +160,7 @@ export function LeaderboardPage() {
           </div>
 
           {/* Right Quick Stats Box */}
-          <div className="flex items-center gap-4 bg-white/5 border border-white/10 p-4 rounded-2xl shrink-0">
+          <div className="flex items-center gap-4 bg-[#161B26] border border-[#232B3E] p-4 rounded-2xl shrink-0">
             <div className="w-10 h-10 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center border border-amber-400/30">
               <Award className="w-5 h-5 text-amber-400" />
             </div>
@@ -178,7 +178,7 @@ export function LeaderboardPage() {
       {/* Filter Controls Row */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         {/* Left Timeframe Selector */}
-        <div className="inline-flex p-1 bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl gap-1 overflow-x-auto max-w-full scrollbar-none shrink-0">
+        <div className="inline-flex p-1 bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl gap-1 overflow-x-auto max-w-full scrollbar-none shrink-0">
           {[
             { id: 'weekly', label: 'Weekly XP' },
             { id: 'monthly', label: 'Monthly XP' },
@@ -190,7 +190,7 @@ export function LeaderboardPage() {
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                 period === tab.id
                   ? 'bg-white text-black font-bold shadow-md'
-                  : 'text-white/60 hover:text-white hover:bg-white/5'
+                  : 'text-white/60 hover:text-white hover:bg-[#161B26]'
               }`}
             >
               {tab.label}
@@ -210,7 +210,7 @@ export function LeaderboardPage() {
                 className={`px-3.5 py-2 rounded-xl text-xs font-medium transition-all border shrink-0 flex items-center gap-1.5 cursor-pointer ${
                   isSelected
                     ? 'bg-white text-black border-white font-bold shadow-md'
-                    : 'bg-[#0c0e14]/35 backdrop-blur-xl border-white/20 text-white/60 hover:bg-white/10 hover:text-white'
+                    : 'bg-[#121620] border-[#1E2430] text-white/60 hover:bg-[#161B26] hover:text-white'
                 }`}
               >
                 <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-black' : 'text-white/60'}`} />
@@ -222,7 +222,7 @@ export function LeaderboardPage() {
       </div>
 
       {/* Leaderboard Table Card */}
-      <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl overflow-hidden">
+      <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl overflow-hidden">
         {/* Table Header Row */}
         <div className="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -401,7 +401,7 @@ export function LeaderboardPage() {
       {/* Bottom 4 Dashboard User Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Your Rank */}
-        <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-5 shadow-2xl flex items-center gap-4">
+        <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-5 shadow-2xl flex items-center gap-4">
           <div className="w-11 h-11 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0 border border-amber-400/30">
             <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
           </div>
@@ -413,7 +413,7 @@ export function LeaderboardPage() {
         </div>
 
         {/* Card 2: XP This Week */}
-        <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-5 shadow-2xl flex items-center gap-4">
+        <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-5 shadow-2xl flex items-center gap-4">
           <div className="w-11 h-11 rounded-2xl bg-white/10 text-white flex items-center justify-center shrink-0 border border-white/10">
             <Lock className="w-5 h-5 text-white" />
           </div>
@@ -425,7 +425,7 @@ export function LeaderboardPage() {
         </div>
 
         {/* Card 3: Focus Time */}
-        <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-5 shadow-2xl flex items-center gap-4">
+        <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-5 shadow-2xl flex items-center gap-4">
           <div className="w-11 h-11 rounded-2xl bg-blue-500/20 text-blue-300 flex items-center justify-center shrink-0 border border-blue-500/30">
             <Clock className="w-5 h-5 text-blue-400" />
           </div>
@@ -437,7 +437,7 @@ export function LeaderboardPage() {
         </div>
 
         {/* Card 4: Current Streak */}
-        <div className="bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl p-5 shadow-2xl flex items-center gap-4">
+        <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-5 shadow-2xl flex items-center gap-4">
           <div className="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/30">
             <Flame className="w-5 h-5 fill-emerald-400 text-emerald-400" />
           </div>

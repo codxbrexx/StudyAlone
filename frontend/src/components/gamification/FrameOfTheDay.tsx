@@ -20,7 +20,7 @@ export const FrameOfTheDay: React.FC = () => {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-purple-950/40 via-[#0c0e14]/60 to-indigo-950/40 border border-purple-500/30 p-5 sm:p-6 backdrop-blur-2xl shadow-2xl">
+    <div className="relative overflow-hidden rounded-2xl bg-[#0B0E14] border border-[#1E2430] p-5 sm:p-6 shadow-2xl">
       <div className="flex flex-col sm:flex-row items-center justify-between gap-6 relative z-10">
         {/* Left Info */}
         <div className="flex items-center gap-4 sm:gap-5 text-center sm:text-left">

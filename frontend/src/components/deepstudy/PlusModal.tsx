@@ -98,7 +98,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
-                className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl sm:rounded-3xl shadow-2xl font-sans my-auto" 
+        className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-[#0B0E14] border border-[#1E2430] rounded-2xl sm:rounded-3xl shadow-2xl font-sans my-auto" 
       >
         <button
           onClick={onClose}

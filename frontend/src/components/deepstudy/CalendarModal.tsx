@@ -13,7 +13,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({ isOpen, onClose })
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 py-8 sm:py-12 overflow-y-auto font-sans text-white select-none animate-in fade-in duration-200">
       <div onClick={onClose} className="fixed inset-0 bg-transparent" />
-      <div className="relative w-full max-w-4xl my-auto bg-[#0c0e14]/35 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] z-10">
+      <div className="relative w-full max-w-4xl my-auto bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] z-10">
         {/* Header */}
         <div className="relative flex items-center justify-between px-6 py-5 border-b border-white/10 bg-white/[0.02]">
           <div className="flex items-center gap-3">
