@@ -7,6 +7,7 @@ const {
   updateSession,
   deleteSession,
   getSessionStats,
+  getJournal,
 } = require("../controllers/sessionController");
 const { protect } = require("../middleware/authMiddleware");
 const { apiLimiter } = require("../middleware/rateLimitMiddleware");
@@ -23,6 +24,7 @@ router
   .get(protect, apiLimiter, validate({ query: sessionQuerySchema }), getSessions)
   .post(protect, apiLimiter, validate({ body: sessionBodySchema }), createSession);
 router.get("/stats", protect, apiLimiter, getSessionStats);
+router.get("/journal", protect, apiLimiter, getJournal);
 router
   .route("/:id")
   .get(protect, apiLimiter, validate({ params: idParamSchema }), getSession)

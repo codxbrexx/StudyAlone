@@ -61,6 +61,9 @@ const NotesPage = lazy(() =>
 const ProgressionPage = lazy(() =>
   import('@/pages/ProgressionPage').then((m) => ({ default: m.ProgressionPage }))
 );
+const JournalPage = lazy(() =>
+  import('@/pages/JournalPage').then((m) => ({ default: m.JournalPage }))
+);
 const Profile = lazy(() =>
   import('@/components/Profile').then((m) => ({ default: m.Profile }))
 );
@@ -133,6 +136,7 @@ export const AppRoutes: React.FC = () => {
             <Route path="/calendar" element={<Calendar />} />
             <Route path="/study" element={<StudyPage />} />
             <Route path="/notes" element={<NotesPage />} />
+            <Route path="/journal" element={<JournalPage />} />
             <Route path="/progression" element={<ProgressionPage />} />
             <Route path="/achievements" element={<ProgressionPage />} />
             <Route path="/callback" element={<SpotifyCallback />} />

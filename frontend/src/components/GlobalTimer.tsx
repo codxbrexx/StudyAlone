@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useTimerStore } from '@/store/useTimerStore';
 import { useSettingsStore } from '@/store/useSettingsStore';
 import { useHistoryStore } from '@/store/useHistoryStore';
+import { RetrospectiveModal } from '@/components/session/RetrospectiveModal';
 import { toast } from 'sonner';
 
 export function GlobalTimer() {
@@ -192,5 +193,5 @@ export function GlobalTimer() {
     setTotalDuration,
   ]);
 
-  return null;
+  return <RetrospectiveModal />;
 }

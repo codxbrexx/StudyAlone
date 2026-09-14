@@ -139,8 +139,11 @@ const updateSession = asyncHandler(async (req, res) => {
     throw new Error("Not authorized to update this session");
   }
 
-  // Update allowed fields
-  const allowedUpdates = ["mood", "endTime", "duration", "task", "note"];
+  // Update allowed fields (includes Learning Journal fields)
+  const allowedUpdates = [
+    "mood", "endTime", "duration", "task", "note",
+    "reflection", "energyRating", "focusQuality", "linkedDocumentId", "milestone",
+  ];
   Object.keys(req.body).forEach((key) => {
     if (allowedUpdates.includes(key)) {
       session[key] = req.body[key];
@@ -172,6 +175,36 @@ const deleteSession = asyncHandler(async (req, res) => {
   res.status(200).json({ message: "Session deleted successfully" });
 });
 
+// @desc    Get Learning Journal entries (sessions with reflection or milestone)
+// @route   GET /api/sessions/journal
+// @access  Private
+const getJournal = asyncHandler(async (req, res) => {
+  const page = Math.max(1, parseInt(req.query.page) || 1);
+  const limit = 30;
+  const skip = (page - 1) * limit;
+
+  const filter = req.query.milestones === 'true'
+    ? { user: req.user._id, type: 'focus', milestone: true }
+    : { user: req.user._id, type: 'focus', $or: [{ reflection: { $ne: '' } }, { milestone: true }] };
+
+  const [entries, total] = await Promise.all([
+    Session.find(filter)
+      .populate('task', 'title')
+      .populate('linkedDocumentId', 'title')
+      .sort({ startTime: -1 })
+      .skip(skip)
+      .limit(limit),
+    Session.countDocuments(filter),
+  ]);
+
+  res.status(200).json({
+    entries,
+    page,
+    totalPages: Math.ceil(total / limit),
+    total,
+  });
+});
+
 module.exports = {
   createSession,
   getSessions,
@@ -179,4 +212,5 @@ module.exports = {
   updateSession,
   deleteSession,
   getSessionStats,
+  getJournal,
 };

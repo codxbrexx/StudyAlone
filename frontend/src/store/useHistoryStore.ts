@@ -27,11 +27,21 @@ interface HistoryState {
   sessions: PomodoroSession[];
   clockEntries: ClockEntry[];
   isLoading: boolean;
+  pendingDebriefSessionId: string | null;
 
   fetchHistory: () => Promise<void>;
   addSession: (session: PomodoroSession) => Promise<string | undefined>;
   updateSession: (id: string, updates: Partial<PomodoroSession>) => Promise<void>;
   deleteSession: (id: string) => Promise<void>;
+  setPendingDebrief: (id: string | null) => void;
+  clearPendingDebrief: () => void;
+  submitJournalDebrief: (sessionId: string, fields: {
+    reflection?: string;
+    energyRating?: number;
+    focusQuality?: number;
+    linkedDocumentId?: string | null;
+    milestone?: boolean;
+  }) => Promise<void>;
 
   // Clock In/Out
   clockIn: () => Promise<void>;
@@ -45,6 +55,21 @@ export const useHistoryStore = create<HistoryState>((set) => ({
   sessions: [],
   clockEntries: [],
   isLoading: false,
+  pendingDebriefSessionId: null,
+
+  setPendingDebrief: (id) => set({ pendingDebriefSessionId: id }),
+  clearPendingDebrief: () => set({ pendingDebriefSessionId: null }),
+
+  submitJournalDebrief: async (sessionId, fields) => {
+    const isGuest = localStorage.getItem('isGuest') === 'true';
+    if (isGuest) return;
+    try {
+      await api.patch(`/sessions/${sessionId}`, fields);
+    } catch (error) {
+      console.error('Failed to save journal debrief', error);
+      toast.error('Could not save your reflection');
+    }
+  },
 
   fetchHistory: async () => {
     set({ isLoading: true });
@@ -155,7 +180,12 @@ export const useHistoryStore = create<HistoryState>((set) => ({
       // Always refresh XP summary so streak, XP, and rank level immediately update
       useBadgeStore.getState().fetchXpSummary();
 
-      return newSession._id || newSession.id;
+      const sessionId = newSession._id || newSession.id;
+      // Trigger post-session retrospective debrief (focus sessions only)
+      if (newSession.type === 'focus' && sessionId) {
+        set({ pendingDebriefSessionId: sessionId });
+      }
+      return sessionId;
     } catch (error) {
       console.error(error);
       toast.error('Failed to save session');

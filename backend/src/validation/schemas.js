@@ -61,6 +61,12 @@ const sessionUpdateBodySchema = z
     endTime: isoDate.optional(),
     duration: z.coerce.number().min(0).max(86400).optional(),
     mood: z.enum(["happy", "neutral", "sad", "focused", "distracted"]).optional(),
+    // Learning Journal fields
+    reflection: z.string().max(280).optional(),
+    energyRating: z.coerce.number().int().min(1).max(5).optional(),
+    focusQuality: z.coerce.number().int().min(1).max(5).optional(),
+    linkedDocumentId: objectId.optional().nullable(),
+    milestone: z.boolean().optional(),
   })
   .strict()
   .refine((value) => Object.keys(value).length > 0, {
