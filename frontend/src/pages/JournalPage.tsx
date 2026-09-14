@@ -45,13 +45,13 @@ const FILTER_OPTIONS: { id: FilterMode; label: string }[] = [
   { id: 'month', label: 'This Month' },
 ];
 
-function StarRow({ value, color }: { value: number; color: string }) {
+function StarRow({ value }: { value: number; color?: string }) {
   return (
     <div className="flex gap-0.5">
       {[1, 2, 3, 4, 5].map((n) => (
         <Star
           key={n}
-          className={`h-3 w-3 ${n <= value ? `${color} fill-current` : 'text-slate-700'}`}
+          className={`h-3 w-3 ${n <= value ? 'text-white/90 fill-current' : 'text-white/20'}`}
         />
       ))}
     </div>
@@ -68,16 +68,12 @@ function JournalCard({ entry }: { entry: JournalEntry }) {
       layout
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`relative bg-[#0F1319] border rounded-2xl p-5 transition-all ${
-        entry.milestone
-          ? 'border-amber-500/30 shadow-[0_0_20px_rgba(245,158,11,0.07)]'
-          : 'border-[#1E2430]'
-      }`}
+      className="relative bg-[#0B0E14] border border-white/10 hover:border-white/20 rounded-2xl p-5 transition-all shadow-sm"
     >
       {/* Milestone ribbon */}
       {entry.milestone && (
-        <div className="absolute -top-2.5 left-4 inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-[10px] font-bold uppercase tracking-wider">
-          <Flame className="h-2.5 w-2.5" />
+        <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-white text-[10px] font-semibold uppercase tracking-wider mb-2">
+          <Flame className="h-3 w-3 text-white/80" />
           Breakthrough
         </div>
       )}
@@ -86,25 +82,25 @@ function JournalCard({ entry }: { entry: JournalEntry }) {
         <div className="flex-1 space-y-3">
           {/* Meta row */}
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-bold text-slate-300">
-              {date.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}
+            <span className="text-xs font-semibold text-white">
+              {date.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' })}
             </span>
-            <span className="text-[10px] text-slate-500 font-mono">
-              {date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
+            <span className="text-[10px] text-white/40 font-mono">
+              {date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
             </span>
-            <span className="inline-flex items-center gap-1 text-[10px] text-slate-500 font-medium">
-              <Clock className="h-3 w-3" />
+            <span className="inline-flex items-center gap-1 text-[10px] text-white/50 bg-white/5 px-2 py-0.5 rounded-md">
+              <Clock className="h-2.5 w-2.5 text-white/40" />
               {durationMins}m
             </span>
             {entry.task && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-400 text-[10px] font-medium">
-                <ListTodo className="h-2.5 w-2.5" />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-white/70 text-[10px] font-medium">
+                <ListTodo className="h-2.5 w-2.5 text-white/40" />
                 {entry.task.title}
               </span>
             )}
             {entry.linkedDocumentId && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-medium">
-                <FileText className="h-2.5 w-2.5" />
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-white/70 text-[10px] font-medium">
+                <FileText className="h-2.5 w-2.5 text-white/40" />
                 {entry.linkedDocumentId.title}
               </span>
             )}
@@ -115,14 +111,14 @@ function JournalCard({ entry }: { entry: JournalEntry }) {
             <div className="flex gap-4">
               {entry.energyRating && (
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] text-slate-500 font-medium">Energy</span>
-                  <StarRow value={entry.energyRating} color="text-amber-400" />
+                  <span className="text-[10px] text-white/40 font-medium">Energy</span>
+                  <StarRow value={entry.energyRating} />
                 </div>
               )}
               {entry.focusQuality && (
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] text-slate-500 font-medium">Focus</span>
-                  <StarRow value={entry.focusQuality} color="text-violet-400" />
+                  <span className="text-[10px] text-white/40 font-medium">Focus</span>
+                  <StarRow value={entry.focusQuality} />
                 </div>
               )}
             </div>
@@ -131,13 +127,13 @@ function JournalCard({ entry }: { entry: JournalEntry }) {
           {/* Reflection */}
           {entry.reflection && (
             <div className="space-y-1">
-              <p className={`text-sm text-slate-300 leading-relaxed ${!expanded ? 'line-clamp-2' : ''}`}>
+              <p className={`text-sm text-white/80 leading-relaxed ${!expanded ? 'line-clamp-2' : ''}`}>
                 {entry.reflection}
               </p>
               {entry.reflection.length > 100 && (
                 <button
                   onClick={() => setExpanded(!expanded)}
-                  className="inline-flex items-center gap-0.5 text-[10px] text-violet-400 hover:text-violet-300 font-semibold transition-colors"
+                  className="inline-flex items-center gap-0.5 text-[10px] text-white/70 hover:text-white font-medium transition-colors cursor-pointer"
                 >
                   {expanded ? (
                     <><ChevronUp className="h-3 w-3" />Show less</>
@@ -210,15 +206,15 @@ export function JournalPage() {
   return (
     <div className="animate-fade-in max-w-3xl mx-auto p-4 md:p-6 pb-24 space-y-6 font-sans">
       {/* Hero Header */}
-      <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-6 sm:p-8 shadow-2xl">
+      <div className="bg-[#0B0E14] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-sm">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20 text-xs font-bold uppercase tracking-wider">
-              <BookMarked className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-white/80 border border-white/15 text-xs font-semibold uppercase tracking-wider">
+              <BookMarked className="h-3.5 w-3.5 text-white/70" />
               Learning Journal
             </div>
             <h1 className="text-2xl font-bold text-white">Your Study Memoir</h1>
-            <p className="text-xs text-slate-400 font-medium max-w-md">
+            <p className="text-xs text-white/50 font-medium max-w-md">
               Every session you reflect on builds a personal archive of your intellectual growth.
             </p>
           </div>
@@ -227,19 +223,19 @@ export function JournalPage() {
           <div className="flex items-center gap-4 flex-shrink-0">
             <div className="text-center">
               <p className="text-2xl font-bold text-white">{totalEntries}</p>
-              <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wider">Entries</p>
+              <p className="text-[10px] text-white/40 font-medium uppercase tracking-wider">Entries</p>
             </div>
-            <div className="w-px h-10 bg-[#1E2430]" />
+            <div className="w-px h-10 bg-white/10" />
             <div className="text-center">
-              <p className="text-2xl font-bold text-amber-400">{milestoneCount}</p>
-              <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wider">Breakthroughs</p>
+              <p className="text-2xl font-bold text-white">{milestoneCount}</p>
+              <p className="text-[10px] text-white/40 font-medium uppercase tracking-wider">Breakthroughs</p>
             </div>
             {avgFocus && (
               <>
-                <div className="w-px h-10 bg-[#1E2430]" />
+                <div className="w-px h-10 bg-white/10" />
                 <div className="text-center">
-                  <p className="text-2xl font-bold text-violet-400">{avgFocus}<span className="text-base">/5</span></p>
-                  <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wider">Avg Focus</p>
+                  <p className="text-2xl font-bold text-white">{avgFocus}<span className="text-base text-white/50">/5</span></p>
+                  <p className="text-[10px] text-white/40 font-medium uppercase tracking-wider">Avg Focus</p>
                 </div>
               </>
             )}
@@ -248,22 +244,22 @@ export function JournalPage() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="bg-[#0B0E14]/80 p-1.5 rounded-2xl border border-[#1E2430] flex items-center gap-1 overflow-x-auto">
+      <div className="bg-[#0B0E14] p-1.5 rounded-2xl border border-white/10 flex items-center gap-1 overflow-x-auto">
         {FILTER_OPTIONS.map((opt) => (
           <button
             key={opt.id}
             onClick={() => handleFilterChange(opt.id)}
-            className={`flex-shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`flex-shrink-0 px-4 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer ${
               filter === opt.id
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                ? 'bg-white text-black font-semibold shadow-sm'
+                : 'text-white/60 hover:text-white hover:bg-white/5'
             }`}
           >
-            {opt.id === 'milestones' && <Flame className="inline h-3 w-3 mr-1" />}
+            {opt.id === 'milestones' && <Flame className="inline h-3 w-3 mr-1 text-white/70" />}
             {opt.label}
           </button>
         ))}
-        <span className="ml-auto text-[10px] text-slate-600 font-medium flex items-center gap-1 pr-2 flex-shrink-0">
+        <span className="ml-auto text-[10px] text-white/40 font-medium flex items-center gap-1 pr-2 flex-shrink-0">
           <Filter className="h-3 w-3" />
           {totalEntries} results
         </span>
@@ -272,7 +268,7 @@ export function JournalPage() {
       {/* Entries */}
       {loading ? (
         <div className="flex justify-center py-16">
-          <Loader2 className="h-6 w-6 animate-spin text-violet-400" />
+          <Loader2 className="h-6 w-6 animate-spin text-white/60" />
         </div>
       ) : (data?.entries ?? []).length === 0 ? (
         <motion.div
@@ -280,8 +276,8 @@ export function JournalPage() {
           animate={{ opacity: 1, y: 0 }}
           className="flex flex-col items-center justify-center py-20 text-center space-y-4"
         >
-          <div className="w-16 h-16 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center">
-            <Sparkles className="h-7 w-7 text-violet-400" />
+          <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
+            <Sparkles className="h-6 w-6 text-white/50" />
           </div>
           <div>
             <h3 className="text-base font-bold text-slate-200">Your journal is empty</h3>

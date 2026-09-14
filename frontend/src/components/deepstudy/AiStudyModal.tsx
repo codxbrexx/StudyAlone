@@ -100,15 +100,15 @@ export const AiStudyModal: React.FC<AiStudyModalProps> = ({ isOpen, onClose }) =
       maxWidth="max-w-4xl"
       title={
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center shrink-0 shadow-sm">
-            <Sparkles className="w-4 h-4 text-purple-400" />
+          <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 shadow-sm text-white">
+            <Sparkles className="w-4 h-4 text-white" />
           </div>
           <div>
             <h3 className="text-sm sm:text-base font-bold text-white tracking-tight">
-              AI Study Companion
+              AI Study Assistant
             </h3>
             <p className="text-[11px] text-white/50">
-              Cognitive study syntheses, Feynman recall, and context-aware notes assistant
+              Cognitive study syntheses, Feynman recall, and context-aware notes
             </p>
           </div>
         </div>
@@ -116,7 +116,7 @@ export const AiStudyModal: React.FC<AiStudyModalProps> = ({ isOpen, onClose }) =
     >
       <div className="p-4 sm:p-6 space-y-4 max-h-[78vh] overflow-y-auto font-sans scrollbar-hide">
         {/* Navigation Tabs Pill Bar */}
-        <div className="bg-[#131822] p-1.5 rounded-2xl border border-white/10 flex items-center gap-1 overflow-x-auto">
+        <div className="bg-white/[0.03] p-1.5 rounded-2xl border border-white/10 flex items-center gap-1.5 overflow-x-auto">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -124,16 +124,20 @@ export const AiStudyModal: React.FC<AiStudyModalProps> = ({ isOpen, onClose }) =
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as TabType)}
-                className={`flex-1 min-w-[140px] sm:min-w-[170px] py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                className={`flex-1 min-w-[140px] sm:min-w-[170px] py-2 px-3.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                   isActive
-                    ? 'bg-purple-500/20 text-purple-300 border border-purple-500/40 shadow-sm'
+                    ? 'bg-white text-black shadow-md font-bold'
                     : 'text-white/60 hover:text-white hover:bg-white/5'
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-purple-400' : 'text-white/40'}`} />
+                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-black' : 'text-white/50'}`} />
                 <span>{tab.label}</span>
                 {tab.badge !== undefined && tab.badge !== null && (
-                  <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-purple-500/30 text-purple-200 border border-purple-400/30 font-mono">
+                  <span
+                    className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
+                      isActive ? 'bg-black/15 text-black' : 'bg-white/10 text-white/70'
+                    }`}
+                  >
                     {tab.badge}
                   </span>
                 )}
@@ -168,10 +172,10 @@ export const AiStudyModal: React.FC<AiStudyModalProps> = ({ isOpen, onClose }) =
             >
               {/* Documents Upload Section */}
               <div className="lg:col-span-1 space-y-4">
-                <div className="bg-[#0F1319] border border-white/10 rounded-2xl p-4 space-y-3 shadow-md">
+                <div className="bg-[#0B0E14] border border-white/10 rounded-2xl p-4 space-y-3.5 shadow-sm">
                   <div className="flex items-center gap-2 border-b border-white/5 pb-2.5">
-                    <FileText className="h-4 w-4 text-purple-400" />
-                    <h4 className="text-xs font-bold text-white">Study Notes & PDFs</h4>
+                    <FileText className="h-4 w-4 text-white/70" />
+                    <h4 className="text-xs font-semibold text-white">Study Notes & PDFs</h4>
                   </div>
 
                   <div className="relative">
@@ -185,46 +189,46 @@ export const AiStudyModal: React.FC<AiStudyModalProps> = ({ isOpen, onClose }) =
                     />
                     <label
                       htmlFor="modal-pdf-upload"
-                      className={`flex flex-col items-center justify-center w-full h-28 border-2 border-dashed rounded-xl cursor-pointer bg-black/20 border-white/15 hover:bg-black/40 hover:border-purple-500/50 transition-all ${
+                      className={`flex flex-col items-center justify-center w-full h-28 border border-dashed rounded-xl cursor-pointer bg-white/[0.02] border-white/15 hover:bg-white/[0.05] hover:border-white/30 transition-all ${
                         uploading ? 'opacity-50 pointer-events-none' : ''
                       }`}
                     >
                       <div className="flex flex-col items-center justify-center p-3 text-center">
                         {uploading ? (
-                          <Loader2 className="w-6 h-6 mb-1 text-purple-400 animate-spin" />
+                          <Loader2 className="w-5 h-5 mb-1.5 text-white/70 animate-spin" />
                         ) : (
-                          <UploadCloud className="w-6 h-6 mb-1 text-purple-400" />
+                          <UploadCloud className="w-5 h-5 mb-1.5 text-white/70" />
                         )}
-                        <p className="text-[11px] text-white/80 font-medium">
-                          <span className="font-bold text-purple-400">Click to upload</span> or drag PDF
+                        <p className="text-[11px] text-white font-medium">
+                          <span className="font-semibold underline underline-offset-2">Click to upload</span> or drag PDF
                         </p>
-                        <p className="text-[10px] text-white/40 font-mono">Max 5MB PDF</p>
+                        <p className="text-[10px] text-white/40 font-mono mt-0.5">Max 5MB PDF</p>
                       </div>
                     </label>
                   </div>
 
                   <div className="space-y-2 pt-1">
-                    <h5 className="text-[10px] font-bold uppercase tracking-wider text-white/40">
+                    <h5 className="text-[10px] font-semibold uppercase tracking-wider text-white/40">
                       Uploaded Files ({documents.length})
                     </h5>
                     {loadingDocs ? (
                       <div className="flex justify-center py-4">
-                        <Loader2 className="h-4 w-4 animate-spin text-purple-400" />
+                        <Loader2 className="h-4 w-4 animate-spin text-white/60" />
                       </div>
                     ) : documents.length === 0 ? (
-                      <p className="text-[11px] text-white/40 text-center py-4 bg-black/20 rounded-xl border border-white/5">
-                        No documents yet. Upload a PDF to chat with your study notes!
+                      <p className="text-[11px] text-white/40 text-center py-4 bg-white/[0.02] rounded-xl border border-white/5">
+                        No documents yet. Upload a PDF to chat with your study notes.
                       </p>
                     ) : (
                       <div className="space-y-1.5 max-h-[220px] overflow-y-auto pr-1">
                         {documents.map((doc) => (
                           <div
                             key={doc._id}
-                            className="flex items-center gap-2 p-2 bg-black/20 rounded-xl border border-white/5"
+                            className="flex items-center gap-2.5 p-2.5 bg-white/[0.02] hover:bg-white/[0.04] rounded-xl border border-white/5 transition-colors"
                           >
-                            <FileText className="h-3.5 w-3.5 text-purple-400 shrink-0" />
+                            <FileText className="h-3.5 w-3.5 text-white/50 shrink-0" />
                             <div className="min-w-0 flex-1">
-                              <p className="text-xs font-semibold truncate text-white">{doc.title}</p>
+                              <p className="text-xs font-medium truncate text-white">{doc.title}</p>
                               <p className="text-[10px] text-white/40 font-mono">
                                 {(doc.size / 1024 / 1024).toFixed(2)} MB
                               </p>

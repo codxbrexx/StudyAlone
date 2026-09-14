@@ -54,8 +54,8 @@ export function StudyAssistant() {
               <div className="whitespace-pre-wrap">{msg.text}</div>
               {msg.context && msg.context.length > 0 && (
                 <div className="mt-3 pt-2.5 border-t border-white/10 text-[11px] text-white/60 space-y-1.5">
-                  <p className="font-bold flex items-center gap-1 text-emerald-400">
-                    <BookOpen className="h-3 w-3" /> Retrieved Context:
+                  <p className="font-semibold flex items-center gap-1 text-white/80">
+                    <BookOpen className="h-3 w-3 text-white/60" /> Retrieved Context:
                   </p>
                   {msg.context.map((c, j) => (
                     <div key={j} className="flex gap-2 items-start bg-black/40 p-2 rounded-xl border border-white/10">

@@ -77,11 +77,11 @@ export function StudyPage() {
       {/* Hero Header Banner */}
       <div className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-2xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 text-[#6E36E4] border border-purple-100 text-xs font-semibold">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold">
             <span>AI Study Hub</span>
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            AI Study Assistant & Adaptive Intelligence
+            AI Study Assistant &amp; Adaptive Intelligence
           </h1>
           <p className="text-xs text-slate-500 font-medium max-w-2xl">
             Switch between your stream study plan, context-aware PDF notes Q&A, and cognitive AI study syntheses with Pomodoro task integration.
@@ -98,18 +98,18 @@ export function StudyPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as TabType)}
-              className={`flex-1 min-w-[180px] py-3 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+              className={`flex-1 min-w-[180px] py-3 px-4 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                 isActive
-                  ? 'bg-white text-[#6E36E4] shadow-2xs border border-slate-200/60'
+                  ? 'bg-white text-slate-900 shadow-sm border border-slate-200/60 font-bold'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
               }`}
             >
-              <Icon className={`w-4 h-4 ${isActive ? 'text-[#6E36E4]' : 'text-slate-400'}`} />
+              <Icon className={`w-4 h-4 ${isActive ? 'text-slate-900' : 'text-slate-400'}`} />
               <span>{tab.label}</span>
               {tab.count !== null && (
                 <span
                   className={`px-2 py-0.5 rounded-full text-[10px] ${
-                    isActive ? 'bg-purple-50 text-[#6E36E4]' : 'bg-slate-200 text-slate-600'
+                    isActive ? 'bg-slate-100 text-slate-800 font-medium' : 'bg-slate-200 text-slate-600'
                   }`}
                 >
                   {tab.count}
@@ -150,8 +150,8 @@ export function StudyPage() {
             <div className="lg:col-span-1 space-y-6">
               <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-2xs space-y-4">
                 <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-                  <FileText className="h-4 w-4 text-[#6E36E4]" />
-                  <h3 className="text-base font-bold text-slate-900">Study Notes & Index</h3>
+                  <FileText className="h-4 w-4 text-slate-700" />
+                  <h3 className="text-base font-bold text-slate-900">Study Notes &amp; Index</h3>
                 </div>
 
                 <div className="relative">
@@ -165,18 +165,18 @@ export function StudyPage() {
                   />
                   <label
                     htmlFor="pdf-upload"
-                    className={`flex flex-col items-center justify-center w-full h-36 border-2 border-dashed rounded-xl cursor-pointer bg-slate-50 border-slate-200/80 hover:bg-slate-100 hover:border-[#6E36E4]/40 transition-all ${
+                    className={`flex flex-col items-center justify-center w-full h-36 border-2 border-dashed rounded-xl cursor-pointer bg-slate-50 border-slate-200/80 hover:bg-slate-100 hover:border-slate-400 transition-all ${
                       uploading ? 'opacity-50 pointer-events-none' : ''
                     }`}
                   >
                     <div className="flex flex-col items-center justify-center pt-5 pb-6">
                       {uploading ? (
-                        <Loader2 className="w-8 h-8 mb-2 text-[#6E36E4] animate-spin" />
+                        <Loader2 className="w-8 h-8 mb-2 text-slate-700 animate-spin" />
                       ) : (
-                        <UploadCloud className="w-8 h-8 mb-2 text-[#6E36E4]" />
+                        <UploadCloud className="w-8 h-8 mb-2 text-slate-700" />
                       )}
                       <p className="mb-1 text-xs text-slate-600 font-medium">
-                        <span className="font-bold text-[#6E36E4]">Click to upload</span> or drag PDF
+                        <span className="font-bold text-slate-900">Click to upload</span> or drag PDF
                       </p>
                       <p className="text-[10px] text-slate-400 font-semibold">PDF Document (Max 5MB)</p>
                     </div>
@@ -189,7 +189,7 @@ export function StudyPage() {
                   </h4>
                   {loadingDocs ? (
                     <div className="flex justify-center py-4">
-                      <Loader2 className="h-4 w-4 animate-spin text-[#6E36E4]" />
+                      <Loader2 className="h-4 w-4 animate-spin text-slate-700" />
                     </div>
                   ) : documents.length === 0 ? (
                     <p className="text-xs text-slate-400 text-center py-6 bg-slate-50 rounded-xl border border-slate-200/80 font-medium">
@@ -199,7 +199,7 @@ export function StudyPage() {
                     <div className="space-y-2 max-h-[300px] overflow-y-auto pr-1">
                       {documents.map((doc) => (
                         <div key={doc._id} className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200/80">
-                          <FileText className="h-4 w-4 text-[#6E36E4] shrink-0" />
+                          <FileText className="h-4 w-4 text-slate-700 shrink-0" />
                           <div className="min-w-0 flex-1">
                             <p className="text-xs font-bold truncate text-slate-900">{doc.title}</p>
                             <p className="text-[10px] text-slate-500 font-mono">

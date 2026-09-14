@@ -116,7 +116,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               placeholder={`Message ${activeRoom.name}...`}
-              className="w-full h-8 pl-3 pr-8 rounded-full bg-[#1b232a]/85 hover:bg-[#1b232a] border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-white/20 transition-all backdrop-blur-md shadow-lg"
+              className="w-full h-8 pl-3 pr-8 rounded-full bg-black/25 hover:bg-black/35 border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-white/20 transition-all backdrop-blur-md shadow-sm"
             />
             <button
               type="submit"
@@ -132,7 +132,7 @@ export const BottomDock: React.FC<BottomDockProps> = ({
       {/* Unified Bottom Center Dock: All dashboard icons centered, sorted by workflow/use-case */}
       {!isMinimalDisplayMode && (
         <div className="pointer-events-auto flex items-center justify-center w-full">
-          <div className="flex items-center gap-1.5 sm:gap-2 bg-black/60 backdrop-blur-2xl border border-white/10 px-2.5 sm:px-4 py-2 rounded-full shadow-[0_12px_40px_rgba(0,0,0,0.6)] overflow-x-auto max-w-[96vw] scrollbar-hide no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex items-center gap-1.5 sm:gap-2 bg-black/25 hover:bg-black/30 backdrop-blur-md border border-white/10 px-2.5 sm:px-4 py-2 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.37)] transition-all overflow-x-auto max-w-[96vw] scrollbar-hide no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {/* === CATEGORY 1: Atmosphere & Ambience Setup === */}
             {/* Focus Scene Picker */}
             <IconButton
