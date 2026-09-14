@@ -16,6 +16,7 @@ import {
   History,
   Send,
 } from 'lucide-react';
+import { UniversalBottomNav } from '@/components/navigation/UniversalBottomNav';
 
 interface BottomDockProps {
   isMinimalDisplayMode: boolean;
@@ -168,26 +169,27 @@ export const BottomDock: React.FC<BottomDockProps> = ({
         )}
       </div>
 
-      {/* Bottom-Center Chat Input (Only shown if in a room) */}
-      <div className="w-full md:w-1/3 flex justify-center pointer-events-auto">
+      {/* Bottom-Center: Universal Bottom Navigation Bar & Room Chat Input */}
+      <div className="w-full md:w-auto flex flex-col items-center justify-center pointer-events-auto gap-1.5 order-first md:order-none">
         {activeRoom && (
-          <form onSubmit={handleSend} className="w-full max-w-sm relative group">
+          <form onSubmit={handleSend} className="w-full max-w-xs relative group mb-1">
             <input
               type="text"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               placeholder={`Message ${activeRoom.name}...`}
-              className="w-full h-9 sm:h-10 pl-4 pr-10 rounded-full bg-[#1b232a]/80 hover:bg-[#1b232a] border border-white/5 text-xs sm:text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white/20 transition-all backdrop-blur-md shadow-lg"
+              className="w-full h-8 pl-3 pr-8 rounded-full bg-[#1b232a]/85 hover:bg-[#1b232a] border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-white/20 transition-all backdrop-blur-md shadow-lg"
             />
             <button
               type="submit"
               disabled={!draft.trim()}
-              className="absolute right-1 top-0.5 sm:top-1 w-8 h-8 flex items-center justify-center text-white/50 hover:text-white transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed bg-black/20 hover:bg-black/40 rounded-full"
+              className="absolute right-1 top-1 w-6 h-6 flex items-center justify-center text-white/50 hover:text-white transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed bg-black/20 hover:bg-black/40 rounded-full"
             >
-              <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <Send className="w-3 h-3" />
             </button>
           </form>
         )}
+        <UniversalBottomNav />
       </div>
 
       {/* Bottom-Right Utility Dock (Desktop / Large screen) */}

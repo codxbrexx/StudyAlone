@@ -17,6 +17,7 @@ import {
 import { useRoomStore } from '@/store/useRoomStore';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import { UniversalBottomNav } from '@/components/navigation/UniversalBottomNav';
 
 interface RoomControlBarProps {
   onOpenScenePicker?: () => void;
@@ -26,7 +27,7 @@ interface RoomControlBarProps {
 /**
  * Floating bottom-center control bar (FOCUSROOM_JOIN_UI.md §18).
  * Translucent glass toolbar containing live media controls (Mic, Camera, Screen Share),
- * ambient sound/scene triggers, and audio playback status.
+ * ambient sound/scene triggers, and audio playback status, unified with UniversalBottomNav.
  */
 export const RoomControlBar: React.FC<RoomControlBarProps> = ({
   onOpenScenePicker,
@@ -56,7 +57,9 @@ export const RoomControlBar: React.FC<RoomControlBarProps> = ({
   };
 
   return (
-    <div className="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[96vw] flex flex-col items-center gap-2">
+    <div className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[96vw] flex flex-col items-center gap-2">
+      {/* Universal Navigation Dock: same as the dashboard */}
+      <UniversalBottomNav isInRoom={true} />
       {/* Mobile Overflow Popover Menu */}
       {isMoreOpen && (
         <div className="sm:hidden bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-3 shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2 text-white">
