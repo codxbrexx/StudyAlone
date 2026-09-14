@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Timer, ListTodo, Calendar, Settings, BarChart2 } from 'lucide-react';
+import { LayoutDashboard, ListTodo, Users, BookMarked, BookOpen, BarChart2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 
@@ -7,12 +7,12 @@ export const BottomMobileNav = () => {
   const location = useLocation();
 
   const NAV_ITEMS = [
-    { path: '/dashboard', label: 'Home', icon: LayoutDashboard },
+    { path: '/dashboard', label: 'Focus', icon: LayoutDashboard },
     { path: '/tasks', label: 'Tasks', icon: ListTodo },
-    { path: '/pomodoro', label: 'Focus', icon: Timer },
-    { path: '/analytics', label: 'Analysis', icon: BarChart2 },
-    { path: '/calendar', label: 'Calendar', icon: Calendar },
-    { path: '/settings', label: 'Settings', icon: Settings },
+    { path: '/rooms', label: 'Rooms', icon: Users },
+    { path: '/journal', label: 'Journal', icon: BookMarked },
+    { path: '/study', label: 'Study AI', icon: BookOpen },
+    { path: '/analytics', label: 'Analytics', icon: BarChart2 },
   ];
 
   return (
