@@ -39,6 +39,30 @@ const sessionSchema = mongoose.Schema(
       type: Boolean,
       default: true,
     },
+    // Learning Journal fields
+    reflection: {
+      type: String,
+      default: '',
+      maxlength: 280,
+    },
+    energyRating: {
+      type: Number,
+      min: 1,
+      max: 5,
+    },
+    focusQuality: {
+      type: Number,
+      min: 1,
+      max: 5,
+    },
+    linkedDocumentId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Document',
+    },
+    milestone: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,
