@@ -1,9 +1,10 @@
 /**
  * content-bridge.js — Content Script
- * Runs on the DeepStudy web app pages.
+ * Runs on the StudyAlone web app pages.
  * 1. Copies auth_token from localStorage -> chrome.storage.local so the extension
  *    can make authenticated API calls without the user logging in twice.
  * 2. Bridges bi-directional timer state between Web App and Extension Service Worker.
+ * 3. Feature 18: Forwards GUARDIAN_TOGGLE events from the web app to the service worker.
  */
 
 (function initContentBridge() {
@@ -49,6 +50,18 @@
       } catch (err) {
         // Context invalidated or extension reloading
       }
+    }
+    // Feature 18: Forward Focus Guardian toggle from web app settings
+    if (event.data && event.data.source === 'sa-webapp' && event.data.type === 'GUARDIAN_TOGGLE') {
+      try {
+        chrome.runtime.sendMessage({
+          type:    'GUARDIAN_TOGGLE',
+          enabled: event.data.enabled,
+          mode:    event.data.mode,
+        }, () => {
+          if (chrome.runtime.lastError) { /* Service worker waking */ }
+        });
+      } catch (_) {}
     }
   });
 

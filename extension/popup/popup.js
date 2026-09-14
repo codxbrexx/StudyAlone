@@ -160,6 +160,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupNotes();
   setupSounds();
   setupHeaderButtons();
+  setupGuardian();
 
   // Load user and sync state
   await checkAuthAndLoadProfile();
@@ -740,14 +741,84 @@ function setupSounds() {
   elBtnToggleSnd?.addEventListener('click', () => {
     if (soundEngine.isPlaying) {
       soundEngine.stop();
-      elSoundBtnText.textContent = '▶ Play Soundscape';
+      elSoundBtnText.textContent = '\u25b6 Play Soundscape';
       elBtnToggleSnd.classList.remove('playing');
       showToast('Audio paused');
     } else {
       soundEngine.play();
-      elSoundBtnText.textContent = '❚❚ Pause Soundscape';
+      elSoundBtnText.textContent = '\u275a\u275a Pause Soundscape';
       elBtnToggleSnd.classList.add('playing');
       showToast('Soundscape playing');
     }
   });
+}
+
+// ── Feature 18: Focus Guardian Tab ────────────────────────────────────────────
+function setupGuardian() {
+  const masterToggle     = document.getElementById('guardian-master-toggle');
+  const disabledNotice   = document.getElementById('guardian-disabled-notice');
+  const guardianConfig   = document.getElementById('guardian-config');
+  const modeInputs       = document.querySelectorAll('input[name="guardian-mode"]');
+  const statusText       = document.getElementById('guardian-status-text');
+
+  if (!masterToggle) return;
+
+  // Load persisted state from storage
+  chrome.storage.local.get(['ds_guardian_enabled', 'ds_block_mode'], (result) => {
+    const enabled = result.ds_guardian_enabled ?? false;
+    const mode    = result.ds_block_mode ?? 'soft';
+
+    masterToggle.checked = enabled;
+    applyGuardianUI(enabled, mode);
+
+    // Set the correct radio
+    modeInputs.forEach(input => {
+      input.checked = input.value === mode;
+    });
+  });
+
+  // Master toggle handler
+  masterToggle.addEventListener('change', () => {
+    const enabled = masterToggle.checked;
+    const mode = document.querySelector('input[name="guardian-mode"]:checked')?.value ?? 'soft';
+    persistGuardian(enabled, mode);
+    applyGuardianUI(enabled, mode);
+    showToast(enabled ? 'Focus Guardian enabled' : 'Focus Guardian disabled');
+  });
+
+  // Mode radio handlers
+  modeInputs.forEach(input => {
+    input.addEventListener('change', () => {
+      if (!masterToggle.checked) return;
+      const mode = input.value;
+      persistGuardian(true, mode);
+      updateStatusText(mode, statusText);
+      showToast(`Block mode: ${mode === 'hard' ? 'Hard Block' : 'Soft Block'}`);
+    });
+  });
+
+  function applyGuardianUI(enabled, mode) {
+    if (enabled) {
+      disabledNotice?.classList.add('hidden');
+      guardianConfig?.classList.remove('hidden');
+    } else {
+      disabledNotice?.classList.remove('hidden');
+      guardianConfig?.classList.add('hidden');
+    }
+    updateStatusText(mode, statusText);
+  }
+
+  function updateStatusText(mode, el) {
+    if (!el) return;
+    el.textContent = `Guardian active \u2014 ${mode === 'hard' ? 'Hard Block' : 'Soft Block'}`;
+  }
+
+  function persistGuardian(enabled, mode) {
+    // Persist to storage
+    chrome.storage.local.set({ ds_guardian_enabled: enabled, ds_block_mode: mode });
+    // Notify service worker (which will broadcast to content scripts)
+    chrome.runtime.sendMessage({ type: 'GUARDIAN_TOGGLE', enabled, mode }, () => {
+      if (chrome.runtime.lastError) { /* SW waking */ }
+    });
+  }
 }
