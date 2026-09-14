@@ -5,7 +5,7 @@
  * window.postMessage → content-bridge.js → service worker.
  */
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Shield, ShieldOff, AlertTriangle } from 'lucide-react';
 
 type BlockMode = 'soft' | 'hard';

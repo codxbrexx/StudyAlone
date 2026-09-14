@@ -50,7 +50,7 @@ chrome.contextMenus.onClicked.addListener(async (info) => {
       body: JSON.stringify({ title, priority: 'medium', status: 'todo' }),
     });
     if (res.ok) {
-      showNotification('ds-task-added', 'Task Added ✅', `"${title.slice(0, 60)}" added to DeepStudy.`);
+      showNotification('ds-task-added', 'Task Added', `"${title.slice(0, 60)}" added to DeepStudy.`);
     } else {
       showNotification('ds-task-err', 'DeepStudy Error', 'Could not add task. Please try again.');
     }
