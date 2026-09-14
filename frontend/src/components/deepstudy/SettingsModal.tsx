@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Search, Plus, Info } from 'lucide-react';
 import { useSettingsStore } from '@/store/useSettingsStore';
+import { FocusGuardianSettings } from '@/components/settings/FocusGuardianSettings';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -51,7 +52,7 @@ const FONTS = [
 export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose }) => {
   const { settings, updateSettings } = useSettingsStore();
 
-  const [activeTab, setActiveTab] = useState<'timer' | 'audio' | 'theme' | 'other'>('timer');
+  const [activeTab, setActiveTab] = useState<'timer' | 'audio' | 'theme' | 'other' | 'guardian'>('timer');
   const [fontSearch, setFontSearch] = useState('');
   const [newSite, setNewSite] = useState('');
   const [newQuote, setNewQuote] = useState('');
@@ -108,7 +109,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
 
           {/* Navigation Tabs */}
           <div className="flex items-center gap-6 border-b border-white/10 text-sm font-semibold">
-            {(['timer', 'audio', 'theme', 'other'] as const).map((tab) => (
+            {(['timer', 'audio', 'theme', 'other', 'guardian'] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
@@ -501,6 +502,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                   </div>
                 </div>
               </div>
+            </div>
+          )}
+
+          {/* TAB CONTENT: FOCUS GUARDIAN */}
+          {activeTab === 'guardian' && (
+            <div className="space-y-4 pt-1">
+              <FocusGuardianSettings />
             </div>
           )}
         </motion.div>

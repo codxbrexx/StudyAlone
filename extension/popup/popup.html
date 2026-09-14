@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DeepStudy — Focus &amp; Pomodoro</title>
+  <title>StudyAlone — Focus &amp; Pomodoro</title>
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
@@ -24,8 +24,8 @@
       </div>
       <div>
         <div class="logo-title">
-          <span class="logo-text">DeepStudy</span>
-          <span class="badge-v">v2.4</span>
+          <span class="logo-text">StudyAlone</span>
+          <span class="badge-v">v1.1</span>
         </div>
         <div class="user-status">
           <span id="sync-dot" class="sync-dot"></span>
@@ -101,6 +101,12 @@
         <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
       </svg>
       <span>Audio</span>
+    </button>
+    <button class="nav-tab" data-tab="guardian" role="tab">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <span>Guardian</span>
     </button>
   </nav>
 
@@ -404,6 +410,108 @@
           <span id="sound-btn-text">Play Audio</span>
         </button>
       </div>
+    </section>
+
+    <!-- ═══════════ TAB 6: FOCUS GUARDIAN ═══════════ -->
+    <section id="tab-guardian" class="tab-pane hidden">
+
+      <!-- Header card -->
+      <div class="guardian-header">
+        <div class="guardian-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="guardian-title">Focus Guardian</div>
+          <div class="guardian-subtitle">Block reels &amp; feeds during sessions</div>
+        </div>
+        <!-- Master enable toggle -->
+        <label class="sa-toggle" aria-label="Enable Focus Guardian">
+          <input type="checkbox" id="guardian-master-toggle" />
+          <span class="sa-toggle-slider"></span>
+        </label>
+      </div>
+
+      <!-- Blocked when off banner -->
+      <div id="guardian-disabled-notice" class="guardian-notice">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span>Enable Focus Guardian to block distractions during focus sessions.</span>
+      </div>
+
+      <!-- Config (shown when enabled) -->
+      <div id="guardian-config" class="hidden">
+
+        <!-- Block mode selector -->
+        <div class="guardian-section-label">Block Mode</div>
+        <div class="guardian-mode-group" role="radiogroup" aria-label="Block mode">
+          <label class="guardian-mode-option" id="mode-soft-label">
+            <input type="radio" name="guardian-mode" id="mode-soft" value="soft" checked />
+            <div class="guardian-mode-card">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/>
+              </svg>
+              <div>
+                <div class="guardian-mode-name">Soft Block</div>
+                <div class="guardian-mode-desc">Hides feed with overlay</div>
+              </div>
+            </div>
+          </label>
+          <label class="guardian-mode-option" id="mode-hard-label">
+            <input type="radio" name="guardian-mode" id="mode-hard" value="hard" />
+            <div class="guardian-mode-card">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <div>
+                <div class="guardian-mode-name">Hard Block</div>
+                <div class="guardian-mode-desc">Full page takeover</div>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <!-- Blocked sites list -->
+        <div class="guardian-section-label">Blocked Sites</div>
+        <div class="guardian-sites">
+          <span class="site-chip">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            instagram.com
+          </span>
+          <span class="site-chip">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            youtube.com/shorts
+          </span>
+          <span class="site-chip">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            tiktok.com
+          </span>
+          <span class="site-chip">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            x.com / twitter
+          </span>
+          <span class="site-chip">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            reddit.com
+          </span>
+          <span class="site-chip">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            facebook.com
+          </span>
+        </div>
+
+        <!-- Status strip -->
+        <div class="guardian-status-strip" id="guardian-status-strip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span id="guardian-status-text">Guardian active — Soft Block</span>
+        </div>
+
+      </div>
+
     </section>
 
   </main>

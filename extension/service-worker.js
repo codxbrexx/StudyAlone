@@ -1,7 +1,8 @@
 /**
- * service-worker.js — DeepStudy Extension Background Service Worker
+ * service-worker.js — StudyAlone Extension Background Service Worker v1.1.0
  * MV3 compliant. All state persisted to chrome.storage (never global variables).
  * Uses chrome.alarms for timer ticks (survives SW termination).
+ * Feature 18: Includes Focus Guardian (Smart Reel Restrictor) message handlers.
  */
 
 import { API_BASE, APP_TAB_PATTERNS } from './config.js';
@@ -15,11 +16,19 @@ const CTX_MENU_ADD = 'ds-add-task';
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
     id: CTX_MENU_ADD,
-    title: 'Add to DeepStudy Tasks',
+    title: 'Add to StudyAlone Tasks',
     contexts: ['selection'],
   });
 
   chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: false });
+
+  // Feature 18: Default Focus Guardian config (off by default)
+  chrome.storage.local.get(['ds_guardian_enabled', 'ds_block_mode'], (result) => {
+    const defaults = {};
+    if (result.ds_guardian_enabled === undefined) defaults.ds_guardian_enabled = false;
+    if (result.ds_block_mode === undefined)       defaults.ds_block_mode = 'soft';
+    if (Object.keys(defaults).length) chrome.storage.local.set(defaults);
+  });
 });
 
 // ─── Context menu handler ─────────────────────────────────────────────────────
@@ -41,7 +50,7 @@ chrome.contextMenus.onClicked.addListener(async (info) => {
       body: JSON.stringify({ title, priority: 'medium', status: 'todo' }),
     });
     if (res.ok) {
-      showNotification('ds-task-added', 'Task Added ✅', `"${title.slice(0, 60)}" added to DeepStudy.`);
+      showNotification('ds-task-added', 'Task Added', `"${title.slice(0, 60)}" added to DeepStudy.`);
     } else {
       showNotification('ds-task-err', 'DeepStudy Error', 'Could not add task. Please try again.');
     }
@@ -66,9 +75,11 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
       await setTimerState(finishedState);
       await updateBadge('');
       await broadcastToWebApp(finishedState);
+      // Feature 18: lift any Focus Guardian overlays on session end
+      await broadcastGuardianSessionEnd();
       showNotification(
         'ds-timer-done',
-        'DeepStudy — Session Complete!',
+        'StudyAlone — Session Complete!',
         `Great focus session! Take a ${state.mode === 'focus' ? '5-minute' : 'short'} break.`
       );
       // Auto-log the session to the backend
@@ -155,6 +166,37 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
         sendResponse({ ok: true });
         break;
       }
+
+      // ── Feature 18: Focus Guardian ────────────────────────────────────────
+      case 'GUARDIAN_TOGGLE': {
+        // msg = { enabled: boolean, mode: 'soft' | 'hard' }
+        const { enabled, mode } = msg;
+        await chrome.storage.local.set({
+          ds_guardian_enabled: enabled ?? false,
+          ds_block_mode:       mode    ?? 'soft',
+        });
+        // Notify all content scripts of the change
+        await broadcastToAllTabs({
+          source: 'ds-ext',
+          type:   'GUARDIAN_STATE',
+          enabled,
+          mode,
+        });
+        sendResponse({ ok: true });
+        break;
+      }
+
+      case 'GUARDIAN_STATUS': {
+        const stored = await chrome.storage.local.get(['ds_guardian_enabled', 'ds_block_mode']);
+        sendResponse({
+          ok:      true,
+          enabled: stored.ds_guardian_enabled ?? false,
+          mode:    stored.ds_block_mode       ?? 'soft',
+        });
+        break;
+      }
+      // ─────────────────────────────────────────────────────────────────────
+
       default:
         sendResponse({ ok: false, error: 'Unknown message type' });
     }
@@ -165,7 +207,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 // ─── Token sync: listens for token written by content-bridge.js ──────────────
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'local' && changes.ds_token) {
-    console.log('[DeepStudy] Auth token updated from web app.');
+    console.log('[StudyAlone] Auth token updated from web app.');
   }
 });
 
@@ -200,6 +242,22 @@ async function broadcastToWebApp(state) {
       }
     }
   } catch {}
+}
+
+// Feature 18: broadcast to ALL tabs (including distraction-site content scripts)
+async function broadcastToAllTabs(msg) {
+  try {
+    const tabs = await chrome.tabs.query({});
+    for (const tab of tabs) {
+      if (tab.id != null) {
+        chrome.tabs.sendMessage(tab.id, msg).catch(() => {});
+      }
+    }
+  } catch {}
+}
+
+async function broadcastGuardianSessionEnd() {
+  await broadcastToAllTabs({ source: 'ds-ext', type: 'GUARDIAN_SESSION_END' });
 }
 
 async function updateBadge(text) {
