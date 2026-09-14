@@ -641,6 +641,10 @@ export function Plans() {
                   <span>Priority 24/7 dedicated support</span>
                 </li>
               </ul>
+
+              <div className="mt-4 pt-3 border-t border-[#262624] text-[11px] text-[#A1A09A]/80 italic">
+                * Note: AI Analysis & Schedule features are actively being built for our next release. All other Plus & Pro room/timer features are 100% live now.
+              </div>
             </div>
 
             <button
