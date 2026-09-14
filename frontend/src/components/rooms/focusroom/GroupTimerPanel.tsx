@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Play, Pause, Square, Settings, Lock } from 'lucide-react';
+import { Play, Pause, Square, Settings, Lock, Zap } from 'lucide-react';
 import { GlassPanel, PanelHeaderButton } from './GlassPanel';
 import { useRoomStore } from '@/store/useRoomStore';
 import { formatTime } from '@/utils/formatTime';
@@ -42,9 +42,13 @@ export const GroupTimerPanel: React.FC<GroupTimerPanelProps> = ({
 }) => {
   // Narrow selectors: the per-second timer broadcast must not rerender tasks or chat.
   const timer = useRoomStore((s) => s.timer);
+  const activeRoom = useRoomStore((s) => s.activeRoom);
   const startRoomTimer = useRoomStore((s) => s.startRoomTimer);
   const pauseRoomTimer = useRoomStore((s) => s.pauseRoomTimer);
   const resetRoomTimer = useRoomStore((s) => s.resetRoomTimer);
+
+  const focusingCount = (activeRoom?.participants || []).filter((p) => p.status === 'focusing').length;
+  const synergyMultiplier = focusingCount >= 5 ? '1.5x' : focusingCount >= 3 ? '1.35x' : focusingCount >= 2 ? '1.2x' : null;
 
   const modes: ModeOption[] = useMemo(
     () => [
@@ -137,6 +141,14 @@ export const GroupTimerPanel: React.FC<GroupTimerPanelProps> = ({
         >
           {statusLine}
         </p>
+
+        {synergyMultiplier && (
+          <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-500/20 border border-violet-500/40 text-[11px] font-semibold text-violet-300 shadow-[0_0_12px_rgba(139,92,246,0.25)] animate-fade-in">
+            <Zap className="w-3 h-3 text-amber-400 fill-amber-400 animate-pulse" />
+            <span>⚡ {synergyMultiplier} Synergy Active</span>
+            <span className="text-[10px] text-white/50 font-normal">({focusingCount} focusing)</span>
+          </div>
+        )}
 
         {canControl ? (
           <div className="mt-4 flex items-center gap-2.5">

@@ -46,6 +46,17 @@ function registerRoomHandlers(io, socket) {
         });
       }
 
+      // Sync ambient state
+      socket.emit("room:ambient-sync", {
+        preset: room.ambientPreset || "none",
+        isPlaying: room.ambientPlaying || false,
+      });
+
+      // Sync focus goal state
+      if (room.focusGoal) {
+        socket.emit("room:goal-updated", { goal: room.focusGoal });
+      }
+
       // Broadcast user-joined to room
       io.to(roomId).emit("room:user-joined", {
         user: {
@@ -77,11 +88,71 @@ function registerRoomHandlers(io, socket) {
 
   // Handle participant status/mute toggle
   socket.on("room:status-update", async ({ roomId, status, isMuted }) => {
+    try {
+      const room = await FocusRoom.findById(roomId);
+      if (room) {
+        const p = room.participants.find(
+          (part) => part.user && part.user.toString() === user._id.toString()
+        );
+        if (p) {
+          if (status) p.status = status;
+          if (typeof isMuted === "boolean") p.isMuted = isMuted;
+          await room.save();
+        }
+      }
+    } catch (err) {
+      console.error("room:status-update persistence error:", err);
+    }
+
     io.to(roomId).emit("room:participant-status", {
       userId: user._id,
       status,
       isMuted,
     });
+  });
+
+  // Handle room focus goal update (host or participants)
+  socket.on("room:update-goal", async ({ roomId, targetMinutes, title }) => {
+    try {
+      const room = await FocusRoom.findById(roomId);
+      if (!room) return;
+      if (!room.focusGoal) room.focusGoal = {};
+
+      if (targetMinutes && targetMinutes >= 10 && targetMinutes <= 1440) {
+        room.focusGoal.targetMinutes = targetMinutes;
+      }
+      if (typeof title === "string" && title.trim()) {
+        room.focusGoal.title = title.trim().substring(0, 80);
+      }
+      if (room.focusGoal.currentMinutes < room.focusGoal.targetMinutes) {
+        room.focusGoal.achieved = false;
+      }
+
+      await room.save();
+      io.to(roomId).emit("room:goal-updated", { goal: room.focusGoal });
+    } catch (err) {
+      console.error("room:update-goal error:", err);
+    }
+  });
+
+  // Handle synchronized room ambient audio
+  socket.on("room:set-ambient", async ({ roomId, preset, isPlaying }) => {
+    try {
+      const room = await FocusRoom.findById(roomId);
+      if (!room) return;
+
+      if (preset) room.ambientPreset = preset;
+      if (typeof isPlaying === "boolean") room.ambientPlaying = isPlaying;
+
+      await room.save();
+      io.to(roomId).emit("room:ambient-sync", {
+        preset: room.ambientPreset,
+        isPlaying: room.ambientPlaying,
+        updatedBy: user.name,
+      });
+    } catch (err) {
+      console.error("room:set-ambient error:", err);
+    }
   });
 
   // Opt-in shared task. Only the title the user explicitly chose to share is relayed;

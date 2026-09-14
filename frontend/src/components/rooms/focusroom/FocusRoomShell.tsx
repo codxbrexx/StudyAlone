@@ -7,7 +7,7 @@ import { RoomControlBar } from './RoomControlBar';
 import { ParticipantProfileModal } from './ParticipantProfileModal';
 import { resolveRoomScene } from './roomScenes';
 import { DEFAULT_FOCUS_SCENES, type FocusScene } from '@/styles/DeepStudyTokens';
-import type { FocusRoom, Participant } from '@/store/useRoomStore';
+import { useRoomStore, type FocusRoom, type Participant } from '@/store/useRoomStore';
 import { WhiteNoisesModal } from '../../deepstudy/WhiteNoisesModal';
 import { X, Check } from 'lucide-react';
 import { toast } from 'sonner';
@@ -28,9 +28,10 @@ export const FocusRoomShell: React.FC<FocusRoomShellProps> = ({
   const [isScenePickerOpen, setIsScenePickerOpen] = useState(false);
   const [isWhiteNoisesOpen, setIsWhiteNoisesOpen] = useState(false);
   const [customScene, setCustomScene] = useState<FocusScene | null>(null);
+  const syncWithRoomAudio = useRoomStore((s) => s.syncWithRoomAudio);
 
   const defaultScene = useMemo(() => resolveRoomScene(room.ambientPreset), [room.ambientPreset]);
-  const activeScene = customScene || defaultScene;
+  const activeScene = syncWithRoomAudio || !customScene ? defaultScene : customScene;
 
   const hostId = room.host?._id;
   const isOwner = Boolean(currentUserId && hostId && currentUserId === hostId);

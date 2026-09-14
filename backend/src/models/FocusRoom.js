@@ -57,6 +57,16 @@ const focusRoomSchema = mongoose.Schema(
       enum: ["none", "lofi", "rain", "binaural", "cafe", "fireplace", "forest"],
       default: "none",
     },
+    ambientPlaying: {
+      type: Boolean,
+      default: false,
+    },
+    focusGoal: {
+      targetMinutes: { type: Number, default: 120, min: 10, max: 1440 },
+      currentMinutes: { type: Number, default: 0, min: 0 },
+      title: { type: String, default: "Collective Focus Target", maxlength: 80 },
+      achieved: { type: Boolean, default: false },
+    },
     status: {
       type: String,
       enum: ["waiting", "focusing", "break", "closed"],
@@ -83,6 +93,10 @@ const focusRoomSchema = mongoose.Schema(
           default: false,
         },
         xpEarned: {
+          type: Number,
+          default: 0,
+        },
+        focusMinutes: {
           type: Number,
           default: 0,
         },

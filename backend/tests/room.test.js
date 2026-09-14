@@ -93,4 +93,90 @@ describe("Focus Room Endpoints", () => {
     expect(res.statusCode).toBe(200);
     expect(res.body.message).toBe("Room closed successfully");
   });
+
+  it("should update room focus goal", async () => {
+    const roomRes = await request(app)
+      .post("/api/rooms")
+      .set("Authorization", `Bearer ${token}`)
+      .send({
+        name: "Goal Test Room",
+      });
+
+    const roomId = roomRes.body._id;
+
+    const res = await request(app)
+      .patch(`/api/rooms/${roomId}/goal`)
+      .set("Authorization", `Bearer ${token}`)
+      .send({
+        targetMinutes: 180,
+        title: "Sprint to Exam",
+      });
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body.targetMinutes).toBe(180);
+    expect(res.body.title).toBe("Sprint to Exam");
+    expect(res.body.achieved).toBe(false);
+  });
+
+  it("should reject invalid targetMinutes in room goal", async () => {
+    const roomRes = await request(app)
+      .post("/api/rooms")
+      .set("Authorization", `Bearer ${token}`)
+      .send({
+        name: "Invalid Goal Room",
+      });
+
+    const roomId = roomRes.body._id;
+
+    const res = await request(app)
+      .patch(`/api/rooms/${roomId}/goal`)
+      .set("Authorization", `Bearer ${token}`)
+      .send({
+        targetMinutes: 5, // minimum is 10
+      });
+
+    expect(res.statusCode).toBe(400);
+  });
+
+  it("should return room leaderboard with ranked participants", async () => {
+    const roomRes = await request(app)
+      .post("/api/rooms")
+      .set("Authorization", `Bearer ${token}`)
+      .send({
+        name: "Leaderboard Room",
+      });
+
+    const roomId = roomRes.body._id;
+
+    // Add a second user to room
+    const user2 = await User.create({
+      name: "Co-Worker",
+      email: "coworker@example.com",
+      password: "password123",
+    });
+
+    await FocusRoom.findByIdAndUpdate(roomId, {
+      $push: {
+        participants: {
+          user: user2._id,
+          status: "focusing",
+          focusMinutes: 50,
+          xpEarned: 35,
+        },
+      },
+    });
+
+    const res = await request(app)
+      .get(`/api/rooms/${roomId}/leaderboard`)
+      .set("Authorization", `Bearer ${token}`);
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body.roomId).toBe(roomId);
+    expect(Array.isArray(res.body.leaderboard)).toBe(true);
+    expect(res.body.leaderboard.length).toBe(2);
+    // user2 has 50 focusMinutes vs host 0, so user2 should be rank 1
+    expect(res.body.leaderboard[0].user.name).toBe("Co-Worker");
+    expect(res.body.leaderboard[0].rank).toBe(1);
+    expect(res.body.leaderboard[0].focusMinutes).toBe(50);
+  });
 });
