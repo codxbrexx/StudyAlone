@@ -4,9 +4,10 @@ import { CheckCircle2, Flame, Smile, Frown, Coffee } from 'lucide-react';
 interface MoodSelectionModalProps {
   show: boolean;
   onSelect: (m: string) => void;
+  onClose?: () => void;
 }
 
-export function MoodSelectionModal({ show, onSelect }: MoodSelectionModalProps) {
+export function MoodSelectionModal({ show, onSelect, onClose }: MoodSelectionModalProps) {
   const moods = [
     {
       id: 'great',
@@ -50,8 +51,10 @@ export function MoodSelectionModal({ show, onSelect }: MoodSelectionModalProps) 
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-[100] bg-transparent flex items-center justify-center p-4"
+          onClick={() => (onClose ? onClose() : onSelect('good'))}
         >
           <motion.div
+            onClick={(e) => e.stopPropagation()}
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}

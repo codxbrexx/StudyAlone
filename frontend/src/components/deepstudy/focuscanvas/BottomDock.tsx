@@ -1,22 +1,28 @@
 import React, { useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { toast } from 'sonner';
 import { useNoteStore } from '@/store/useNoteStore';
 import { useRoomStore, type FocusRoom } from '@/store/useRoomStore';
 import { IconButton } from '../IconButton';
 import {
-  ListTodo,
+  ImageIcon,
   CloudRain,
   Music,
-  ImageIcon,
+  ListTodo,
   StickyNote,
+  BookMarked,
+  Sparkles,
   Users,
+  UsersRound,
+  Trophy,
   MessageSquare,
-  X,
+  Clock,
+  Activity,
   Zap,
   History,
+  X,
   Send,
 } from 'lucide-react';
-import { UniversalBottomNav } from '@/components/navigation/UniversalBottomNav';
 
 interface BottomDockProps {
   isMinimalDisplayMode: boolean;
@@ -39,6 +45,18 @@ interface BottomDockProps {
   isRealTimeMode: boolean;
   setIsRealTimeMode: (val: boolean) => void;
   activeRoom?: FocusRoom | null;
+  isActivitiesModalOpen?: boolean;
+  setIsActivitiesModalOpen?: (val: boolean) => void;
+  isLeaderboardOpen?: boolean;
+  setIsLeaderboardOpen?: (val: boolean) => void;
+  isFocusRoomsModalOpen?: boolean;
+  setIsFocusRoomsModalOpen?: (val: boolean) => void;
+  isJournalModalOpen?: boolean;
+  setIsJournalModalOpen?: (val: boolean) => void;
+  isAiStudyModalOpen?: boolean;
+  setIsAiStudyModalOpen?: (val: boolean) => void;
+  isClockedIn?: boolean;
+  onToggleClockIn?: () => void;
 }
 
 export const BottomDock: React.FC<BottomDockProps> = ({
@@ -60,7 +78,21 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   isRealTimeMode,
   setIsRealTimeMode,
   activeRoom,
+  isActivitiesModalOpen = false,
+  setIsActivitiesModalOpen,
+  isLeaderboardOpen = false,
+  setIsLeaderboardOpen,
+  isFocusRoomsModalOpen = false,
+  setIsFocusRoomsModalOpen,
+  isJournalModalOpen = false,
+  setIsJournalModalOpen,
+  isAiStudyModalOpen = false,
+  setIsAiStudyModalOpen,
+  isClockedIn = false,
+  onToggleClockIn,
 }) => {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [draft, setDraft] = useState('');
   const sendChatMessage = useRoomStore((s) => s.sendChatMessage);
   const isNotesModalOpen = useNoteStore((s) => s.isNotesModalOpen);
@@ -74,105 +106,11 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   };
 
   return (
-    <footer className="relative z-30 shrink-0 flex flex-col md:flex-row items-center justify-between px-3 sm:px-8 py-1.5 sm:py-2 pointer-events-none gap-2 mb-2 sm:mb-4 lg:mb-2 pb-[env(safe-area-inset-bottom,0px)]">
-      {/* Dock items container for mobile (unified pill) / desktop (left + right split) */}
-      <div className="w-full md:w-1/3 flex items-center justify-center md:justify-start pointer-events-auto">
-        {!isMinimalDisplayMode && (
-          <div className="flex items-center gap-1.5 sm:gap-2 bg-black/50 md:bg-transparent backdrop-blur-xl md:backdrop-blur-none border border-white/10 md:border-none px-2.5 py-1.5 md:p-0 rounded-full shadow-2xl md:shadow-none overflow-x-auto max-w-[95vw] scrollbar-hide no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-            <IconButton
-              icon={<CloudRain className="w-4 h-4 sm:w-5 sm:h-5" />}
-              label="White Noises"
-              isActive={!!isWhiteNoisesOpen}
-              className="w-8 h-8 sm:w-10 sm:h-10 p-1.5 sm:p-2 shrink-0"
-              onClick={() => setIsWhiteNoisesOpen && setIsWhiteNoisesOpen(!isWhiteNoisesOpen)}
-            />
-            <IconButton
-              icon={isMediaPanelOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Music className="w-4 h-4 sm:w-5 sm:h-5" />}
-              label="Media Player"
-              isActive={!!isMediaPanelOpen}
-              className="w-8 h-8 sm:w-10 sm:h-10 p-1.5 sm:p-2 shrink-0"
-              onClick={() => setIsMediaPanelOpen && setIsMediaPanelOpen(!isMediaPanelOpen)}
-            />
-            <IconButton
-              icon={<ImageIcon className="w-4 h-4 sm:w-5 sm:h-5" />}
-              label="Focus Scene Picker"
-              isActive={isScenePickerOpen}
-              className="w-8 h-8 sm:w-10 sm:h-10 p-1.5 sm:p-2 shrink-0"
-              onClick={() => setIsScenePickerOpen(true)}
-            />
-            <IconButton
-              icon={<ListTodo className="w-4 h-4 sm:w-5 sm:h-5" />}
-              label="Focus Tasks"
-              isActive={isTaskModalOpen}
-              className="w-8 h-8 sm:w-10 sm:h-10 p-1.5 sm:p-2 shrink-0"
-              onClick={() => setIsTaskModalOpen(true)}
-            />
-            <IconButton
-              icon={isNotesModalOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <StickyNote className="w-4 h-4 sm:w-5 sm:h-5" />}
-              label="Notes Workspace"
-              isActive={isNotesModalOpen}
-              className="w-8 h-8 sm:w-10 sm:h-10 p-1.5 sm:p-2 shrink-0"
-              onClick={() => setIsNotesModalOpen(!isNotesModalOpen)}
-            />
-
-            <div className="w-px h-4 bg-white/20 mx-0.5 md:hidden shrink-0" />
-
-            {/* Right dock icons included in mobile unified bar */}
-            <IconButton
-              icon={<Users className="w-4 h-4 sm:w-5 sm:h-5" />}
-              label="Focus Friends"
-              isActive={isFriendsModalOpen}
-              className="w-8 h-8 sm:w-10 sm:h-10 p-1.5 sm:p-2 shrink-0 md:hidden"
-              onClick={() => setIsFriendsModalOpen(true)}
-            />
-            <IconButton
-              icon={<MessageSquare className="w-4 h-4 sm:w-5 sm:h-5" />}
-              label="Global Chat"
-              isActive={isChatPanelOpen}
-              className="w-8 h-8 sm:w-10 sm:h-10 p-1.5 sm:p-2 shrink-0 md:hidden"
-              onClick={() => setIsChatPanelOpen(true)}
-            />
-            <IconButton
-              icon={<Zap className="w-4 h-4 sm:w-5 sm:h-5" />}
-              label="Deep Focus Mode"
-              isActive={isDeepFocus}
-              className="w-8 h-8 sm:w-10 sm:h-10 p-1.5 sm:p-2 shrink-0 md:hidden"
-              activeClassName="bg-[#f2d5e5] text-slate-900 font-bold shadow-lg"
-              onClick={() => {
-                const nextState = !isDeepFocus;
-                setIsDeepFocus(nextState);
-                if (nextState) {
-                  toast.success('Deep Focus Mode enabled', {
-                    description: 'Distractions minimized for maximum flow.',
-                  });
-                } else {
-                  toast.info('Deep Focus Mode disabled');
-                }
-              }}
-            />
-            <IconButton
-              icon={<History className="w-4 h-4 sm:w-5 sm:h-5" />}
-              label={isRealTimeMode ? "Focus Timer View" : "Real-Time Clock View"}
-              isActive={isRealTimeMode}
-              className="w-8 h-8 sm:w-10 sm:h-10 p-1.5 sm:p-2 shrink-0 md:hidden"
-              activeClassName="bg-white text-slate-900 font-bold shadow-lg"
-              onClick={() => {
-                setIsRealTimeMode(!isRealTimeMode);
-                if (!isRealTimeMode) {
-                  toast.info('Switched to Real-Time Clock Mode');
-                } else {
-                  toast.info('Returned to Focus Timer View');
-                }
-              }}
-            />
-          </div>
-        )}
-      </div>
-
-      {/* Bottom-Center: Universal Bottom Navigation Bar & Room Chat Input */}
-      <div className="w-full md:w-auto flex flex-col items-center justify-center pointer-events-auto gap-1.5 order-first md:order-none">
-        {activeRoom && (
-          <form onSubmit={handleSend} className="w-full max-w-xs relative group mb-1">
+    <footer className="relative z-30 shrink-0 flex flex-col items-center justify-center px-3 sm:px-8 py-1.5 sm:py-2 pointer-events-none gap-2 mb-2 sm:mb-4 lg:mb-3 pb-[env(safe-area-inset-bottom,0px)]">
+      {/* Active Room Chat Bar (if in active room) */}
+      {activeRoom && (
+        <div className="pointer-events-auto mb-1">
+          <form onSubmit={handleSend} className="w-full max-w-xs relative group">
             <input
               type="text"
               value={draft}
@@ -188,58 +126,205 @@ export const BottomDock: React.FC<BottomDockProps> = ({
               <Send className="w-3 h-3" />
             </button>
           </form>
-        )}
-        <UniversalBottomNav />
-      </div>
-
-      {/* Bottom-Right Utility Dock (Desktop / Large screen) */}
-      <div className="hidden md:flex w-1/3 justify-end pointer-events-auto">
-        <div className="flex items-center gap-2.5">
-          <IconButton
-            icon={<Users className="w-5 h-5" />}
-            label="Focus Friends"
-            isActive={isFriendsModalOpen}
-            onClick={() => setIsFriendsModalOpen(true)}
-          />
-          <IconButton
-            icon={<MessageSquare className="w-5 h-5" />}
-            label="Global Chat"
-            isActive={isChatPanelOpen}
-            onClick={() => setIsChatPanelOpen(true)}
-          />
-          <IconButton
-            icon={<Zap className="w-5 h-5" />}
-            label="Deep Focus Mode"
-            isActive={isDeepFocus}
-            activeClassName="bg-[#f2d5e5] text-slate-900 font-bold shadow-lg"
-            onClick={() => {
-              const nextState = !isDeepFocus;
-              setIsDeepFocus(nextState);
-              if (nextState) {
-                toast.success('Deep Focus Mode enabled', {
-                  description: 'Distractions minimized for maximum flow.',
-                });
-              } else {
-                toast.info('Deep Focus Mode disabled');
-              }
-            }}
-          />
-          <IconButton
-            icon={<History className="w-5 h-5" />}
-            label={isRealTimeMode ? "Focus Timer View" : "Real-Time Clock View"}
-            isActive={isRealTimeMode}
-            activeClassName="bg-white text-slate-900 font-bold shadow-lg"
-            onClick={() => {
-              setIsRealTimeMode(!isRealTimeMode);
-              if (!isRealTimeMode) {
-                toast.info('Switched to Real-Time Clock Mode');
-              } else {
-                toast.info('Returned to Focus Timer View');
-              }
-            }}
-          />
         </div>
-      </div>
+      )}
+
+      {/* Unified Bottom Center Dock: All dashboard icons centered, sorted by workflow/use-case */}
+      {!isMinimalDisplayMode && (
+        <div className="pointer-events-auto flex items-center justify-center w-full">
+          <div className="flex items-center gap-1.5 sm:gap-2 bg-black/60 backdrop-blur-2xl border border-white/10 px-2.5 sm:px-4 py-2 rounded-full shadow-[0_12px_40px_rgba(0,0,0,0.6)] overflow-x-auto max-w-[96vw] scrollbar-hide no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            {/* === CATEGORY 1: Atmosphere & Ambience Setup === */}
+            {/* Focus Scene Picker */}
+            <IconButton
+              icon={<ImageIcon className="w-5 h-5 sm:w-6 sm:h-6" />}
+              label="Focus Scene Picker"
+              isActive={isScenePickerOpen}
+              className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
+              onClick={() => setIsScenePickerOpen(!isScenePickerOpen)}
+            />
+
+            {/* White Noises / Ambient Sound */}
+            <IconButton
+              icon={<CloudRain className="w-5 h-5 sm:w-6 sm:h-6" />}
+              label="White Noises"
+              isActive={!!isWhiteNoisesOpen}
+              className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
+              onClick={() => setIsWhiteNoisesOpen && setIsWhiteNoisesOpen(!isWhiteNoisesOpen)}
+            />
+
+            {/* Media Player */}
+            <IconButton
+              icon={isMediaPanelOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Music className="w-5 h-5 sm:w-6 sm:h-6" />}
+              label="Media Player"
+              isActive={!!isMediaPanelOpen}
+              className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
+              onClick={() => setIsMediaPanelOpen && setIsMediaPanelOpen(!isMediaPanelOpen)}
+            />
+
+            {/* Divider between Atmosphere and Core Study */}
+            <div className="w-px h-5 bg-white/20 mx-1 shrink-0" />
+
+            {/* === CATEGORY 2: Core Deep Work & Cognitive Study === */}
+            {/* Focus Tasks */}
+            <IconButton
+              icon={<ListTodo className="w-5 h-5 sm:w-6 sm:h-6" />}
+              label="Focus Tasks"
+              isActive={isTaskModalOpen}
+              className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
+              onClick={() => setIsTaskModalOpen(!isTaskModalOpen)}
+            />
+
+            {/* Notes Workspace */}
+            <IconButton
+              icon={isNotesModalOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <StickyNote className="w-5 h-5 sm:w-6 sm:h-6" />}
+              label="Notes Workspace"
+              isActive={isNotesModalOpen}
+              className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
+              onClick={() => setIsNotesModalOpen(!isNotesModalOpen)}
+            />
+
+            {/* Learning Journal Card */}
+            <IconButton
+              icon={<BookMarked className="w-5 h-5 sm:w-6 sm:h-6" />}
+              label="Learning Journal"
+              isActive={!!isJournalModalOpen || location.pathname.startsWith('/journal')}
+              className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
+              activeClassName="bg-amber-500/30 text-amber-300 font-bold border border-amber-500/50 shadow-lg"
+              onClick={() => {
+                if (setIsJournalModalOpen) {
+                  setIsJournalModalOpen(!isJournalModalOpen);
+                } else {
+                  navigate('/journal');
+                }
+              }}
+            />
+
+            {/* AI Study Companion Card */}
+            <IconButton
+              icon={<Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />}
+              label="AI Study"
+              isActive={!!isAiStudyModalOpen || location.pathname.startsWith('/study')}
+              className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
+              activeClassName="bg-purple-500/30 text-purple-300 font-bold border border-purple-500/50 shadow-lg"
+              onClick={() => {
+                if (setIsAiStudyModalOpen) {
+                  setIsAiStudyModalOpen(!isAiStudyModalOpen);
+                } else {
+                  navigate('/study');
+                }
+              }}
+            />
+
+            {/* Divider between Core Study and Social */}
+            <div className="w-px h-5 bg-white/20 mx-1 shrink-0" />
+
+            {/* === CATEGORY 3: Multiplayer & Community === */}
+            {/* Focus Rooms */}
+            {setIsFocusRoomsModalOpen && (
+              <IconButton
+                icon={<Users className="w-5 h-5 sm:w-6 sm:h-6" />}
+                label="Focus Rooms"
+                isActive={isFocusRoomsModalOpen}
+                className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
+                onClick={() => setIsFocusRoomsModalOpen(!isFocusRoomsModalOpen)}
+              />
+            )}
+
+            {/* Focus Friends */}
+            <IconButton
+              icon={<UsersRound className="w-5 h-5 sm:w-6 sm:h-6" />}
+              label="Focus Friends"
+              isActive={isFriendsModalOpen}
+              className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
+              onClick={() => setIsFriendsModalOpen(!isFriendsModalOpen)}
+            />
+
+            {/* Leaderboard */}
+            {setIsLeaderboardOpen && (
+              <IconButton
+                icon={<Trophy className="w-5 h-5 sm:w-6 sm:h-6" />}
+                label="Leaderboard"
+                isActive={isLeaderboardOpen}
+                className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
+                onClick={() => setIsLeaderboardOpen(!isLeaderboardOpen)}
+              />
+            )}
+
+            {/* Global Chat */}
+            <IconButton
+              icon={<MessageSquare className="w-5 h-5 sm:w-6 sm:h-6" />}
+              label="Global Chat"
+              isActive={isChatPanelOpen}
+              className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
+              onClick={() => setIsChatPanelOpen(!isChatPanelOpen)}
+            />
+
+            {/* Divider between Social and Session Control */}
+            <div className="w-px h-5 bg-white/20 mx-1 shrink-0" />
+
+            {/* === CATEGORY 4: Focus Control, Tracking & View Modes === */}
+            {/* Clock In / Out */}
+            {onToggleClockIn && (
+              <IconButton
+                icon={<Clock className="w-5 h-5 sm:w-6 sm:h-6" />}
+                label={isClockedIn ? "Clocked In (Click to Clock Out)" : "Clock In"}
+                isActive={isClockedIn}
+                className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
+                activeClassName="bg-emerald-500/30 text-emerald-300 font-bold border border-emerald-500/50 shadow-lg"
+                onClick={onToggleClockIn}
+              />
+            )}
+
+            {/* Activities / Analytics */}
+            {setIsActivitiesModalOpen && (
+              <IconButton
+                icon={<Activity className="w-5 h-5 sm:w-6 sm:h-6" />}
+                label="Activities"
+                isActive={isActivitiesModalOpen}
+                className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
+                onClick={() => setIsActivitiesModalOpen(!isActivitiesModalOpen)}
+              />
+            )}
+
+            {/* Deep Focus Mode */}
+            <IconButton
+              icon={<Zap className="w-5 h-5 sm:w-6 sm:h-6" />}
+              label="Deep Focus Mode"
+              isActive={isDeepFocus}
+              className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
+              activeClassName="bg-[#f2d5e5] text-slate-900 font-bold shadow-lg"
+              onClick={() => {
+                const nextState = !isDeepFocus;
+                setIsDeepFocus(nextState);
+                if (nextState) {
+                  toast.success('Deep Focus Mode enabled', {
+                    description: 'Distractions minimized for maximum flow.',
+                  });
+                } else {
+                  toast.info('Deep Focus Mode disabled');
+                }
+              }}
+            />
+
+            {/* Real-Time Clock / Focus Timer View */}
+            <IconButton
+              icon={<History className="w-5 h-5 sm:w-6 sm:h-6" />}
+              label={isRealTimeMode ? "Focus Timer View" : "Real-Time Clock View"}
+              isActive={isRealTimeMode}
+              className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
+              activeClassName="bg-white text-slate-900 font-bold shadow-lg"
+              onClick={() => {
+                setIsRealTimeMode(!isRealTimeMode);
+                if (!isRealTimeMode) {
+                  toast.info('Switched to Real-Time Clock Mode');
+                } else {
+                  toast.info('Returned to Focus Timer View');
+                }
+              }}
+            />
+          </div>
+        </div>
+      )}
     </footer>
   );
 };

@@ -46,7 +46,14 @@ export const MediaPanel: React.FC<MediaPanelProps> = ({ isOpen, onClose }) => {
   };
 
   return (
-    <div className={`absolute bottom-16 sm:bottom-[88px] left-3 sm:left-6 z-40 w-80 max-w-[calc(100vw-1.5rem)] bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-4 shadow-2xl text-white font-sans space-y-3 transition-opacity duration-200 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+    <>
+      {isOpen && (
+        <div
+          onClick={onClose}
+          className="fixed inset-0 z-30 bg-transparent pointer-events-auto"
+        />
+      )}
+      <div className={`absolute bottom-16 sm:bottom-[88px] left-3 sm:left-6 z-40 w-80 max-w-[calc(100vw-1.5rem)] bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-4 shadow-2xl text-white font-sans space-y-3 transition-opacity duration-200 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
       {/* Header */}
       <div className="flex items-center justify-between">
         <h4 className="text-sm font-bold text-white tracking-wide">Media Player</h4>
@@ -124,6 +131,7 @@ export const MediaPanel: React.FC<MediaPanelProps> = ({ isOpen, onClose }) => {
           Sync music with room
         </label>
       </div>
-    </div>
+      </div>
+    </>
   );
 };

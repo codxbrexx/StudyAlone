@@ -34,8 +34,10 @@ export const ModalShell: React.FC<ModalShellProps> = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 py-8 sm:py-12 overflow-y-auto">
-          {/* Backdrop */}
+        <div
+          onClick={onClose}
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 py-8 sm:py-12 overflow-y-auto"
+        >
           {/* Backdrop (clean transparent, no dark shade or dimming) */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -46,12 +48,13 @@ export const ModalShell: React.FC<ModalShellProps> = ({
             className="fixed inset-0 bg-transparent"
           />
 
-          {/* Modal Content */}
+          {/* Modal Content - stopPropagation ensures clicking inside card does not close modal */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
+            onClick={(e) => e.stopPropagation()}
             className={`relative w-full ${maxWidth} my-auto bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl z-10 text-white font-sans ${className}`}
             style={{ maxWidth: maxWidth === 'max-w-3xl' ? '48rem' : undefined }}
           >

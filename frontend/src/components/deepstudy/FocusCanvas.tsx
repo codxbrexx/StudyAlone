@@ -20,6 +20,8 @@ import { EditProfileModal } from './EditProfileModal';
 import { SettingsModal } from './SettingsModal';
 import { PlusModal } from './PlusModal';
 import { WhiteNoisesModal } from './WhiteNoisesModal';
+import { JournalModal } from './JournalModal';
+import { AiStudyModal } from './AiStudyModal';
 import { toast } from 'sonner';
 import { useAuth } from '@/context/AuthContext';
 
@@ -119,6 +121,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const [isFocusRoomsModalOpen, setIsFocusRoomsModalOpen] = useState<boolean>(false);
   const [isRainSoundPlaying, setIsRainSoundPlaying] = useState<boolean>(false);
   const [isWhiteNoisesOpen, setIsWhiteNoisesOpen] = useState<boolean>(false);
+  const [isJournalModalOpen, setIsJournalModalOpen] = useState<boolean>(false);
+  const [isAiStudyModalOpen, setIsAiStudyModalOpen] = useState<boolean>(false);
   const [isStreakPopoverOpen, setIsStreakPopoverOpen] = useState<boolean>(false);
   const isClockedIn = clockEntries.some((e) => !e.clockOut);
   const activeClock = clockEntries.find((e) => !e.clockOut);
@@ -207,11 +211,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
           isMinimalDisplayMode={isMinimalDisplayMode}
           isStreakPopoverOpen={isStreakPopoverOpen}
           setIsStreakPopoverOpen={setIsStreakPopoverOpen}
-          isActivitiesModalOpen={isActivitiesModalOpen}
           setIsActivitiesModalOpen={setIsActivitiesModalOpen}
-          isLeaderboardOpen={isLeaderboardOpen}
           setIsLeaderboardOpen={setIsLeaderboardOpen}
-          isFocusRoomsModalOpen={isFocusRoomsModalOpen}
           setIsFocusRoomsModalOpen={setIsFocusRoomsModalOpen}
           userName={userName}
           setIsProfilePanelOpen={setIsProfilePanelOpen}
@@ -290,6 +291,18 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         isRealTimeMode={isRealTimeMode}
         setIsRealTimeMode={setIsRealTimeMode}
         activeRoom={activeRoom}
+        isActivitiesModalOpen={isActivitiesModalOpen}
+        setIsActivitiesModalOpen={setIsActivitiesModalOpen}
+        isLeaderboardOpen={isLeaderboardOpen}
+        setIsLeaderboardOpen={setIsLeaderboardOpen}
+        isFocusRoomsModalOpen={isFocusRoomsModalOpen}
+        setIsFocusRoomsModalOpen={setIsFocusRoomsModalOpen}
+        isJournalModalOpen={isJournalModalOpen}
+        setIsJournalModalOpen={setIsJournalModalOpen}
+        isAiStudyModalOpen={isAiStudyModalOpen}
+        setIsAiStudyModalOpen={setIsAiStudyModalOpen}
+        isClockedIn={isClockedIn}
+        onToggleClockIn={handleToggleClockIn}
       />
 
       <WhiteNoisesModal
@@ -371,6 +384,16 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
       />
 
       <LeaderboardModal isOpen={isLeaderboardOpen} onClose={() => setIsLeaderboardOpen(false)} />
+
+      <JournalModal
+        isOpen={isJournalModalOpen}
+        onClose={() => setIsJournalModalOpen(false)}
+      />
+
+      <AiStudyModal
+        isOpen={isAiStudyModalOpen}
+        onClose={() => setIsAiStudyModalOpen(false)}
+      />
 
       <UserProfileModal
         isOpen={isOwnProfileModalOpen}

@@ -82,7 +82,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 py-8 sm:py-12 overflow-y-auto">
+    <div onClick={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 py-8 sm:py-12 overflow-y-auto">
       {/* Backdrop */}
       {/* Backdrop (clean transparent, no dark shade or dimming) */}
       <motion.div
@@ -90,11 +90,12 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-                className="fixed inset-0 bg-transparent" 
+        className="fixed inset-0 bg-transparent" 
       />
 
       {/* Modal */}
       <motion.div
+        onClick={(e) => e.stopPropagation()}
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 10 }}

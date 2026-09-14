@@ -20,7 +20,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({ isOpen, on
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div onClick={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-4">
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -32,6 +32,7 @@ export const RoomSettingsModal: React.FC<RoomSettingsModalProps> = ({ isOpen, on
 
         {/* Modal Content */}
         <motion.div
+          onClick={(e) => e.stopPropagation()}
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}

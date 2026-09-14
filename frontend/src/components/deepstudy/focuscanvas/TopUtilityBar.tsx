@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Flame, Trophy, Activity, BarChart2, ChevronDown, LogOut, Users, Clock, Edit3, Menu, X, Settings, Crown } from 'lucide-react';
-import { IconButton } from '../IconButton';
 import { toast } from 'sonner';
 import { useAuth } from '@/context/AuthContext';
 import { EmailVerificationModal } from '@/components/auth/EmailVerificationModal';
@@ -22,17 +21,13 @@ interface TopUtilityBarProps {
   isMinimalDisplayMode: boolean;
   isStreakPopoverOpen: boolean;
   setIsStreakPopoverOpen: (val: boolean) => void;
-  isActivitiesModalOpen: boolean;
   setIsActivitiesModalOpen: (val: boolean) => void;
-  isLeaderboardOpen: boolean;
   setIsLeaderboardOpen: (val: boolean) => void;
-  isFocusRoomsModalOpen: boolean;
   setIsFocusRoomsModalOpen: (val: boolean) => void;
   userName: string;
   setIsProfilePanelOpen: (val: boolean) => void;
   isClockedIn?: boolean;
   onToggleClockIn?: () => void;
-  setIsClockedIn?: (val: boolean) => void;
   onOpenOwnProfile?: () => void;
   onOpenSettings?: () => void;
 }
@@ -41,16 +36,12 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   isMinimalDisplayMode,
   isStreakPopoverOpen,
   setIsStreakPopoverOpen,
-  isActivitiesModalOpen,
   setIsActivitiesModalOpen,
-  isLeaderboardOpen,
   setIsLeaderboardOpen,
-  isFocusRoomsModalOpen,
   setIsFocusRoomsModalOpen,
   userName,
   isClockedIn = false,
   onToggleClockIn,
-  setIsClockedIn,
   onOpenOwnProfile,
   onOpenSettings,
 }) => {
@@ -221,54 +212,6 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
           )}
         </AnimatePresence>
 
-        <IconButton
-          icon={<Activity className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
-          label="Activities"
-          isActive={isActivitiesModalOpen}
-          onClick={() => setIsActivitiesModalOpen(true)}
-          className="w-9 h-9 sm:w-10 sm:h-10"
-        />
-
-        <IconButton
-          icon={<BarChart2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
-          label="Leaderboard"
-          isActive={isLeaderboardOpen}
-          onClick={() => setIsLeaderboardOpen(true)}
-          className="w-9 h-9 sm:w-10 sm:h-10"
-        />
-
-        <IconButton
-          icon={<Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
-          label="Focus Rooms"
-          isActive={isFocusRoomsModalOpen}
-          onClick={() => setIsFocusRoomsModalOpen(true)}
-          className="w-9 h-9 sm:w-10 sm:h-10"
-        />
-
-        {/* Clock In / Clock Out Navigation Pill */}
-        <button
-          onClick={() => {
-            if (onToggleClockIn) {
-              onToggleClockIn();
-            } else if (setIsClockedIn) {
-              const nextState = !isClockedIn;
-              setIsClockedIn(nextState);
-              if (nextState) {
-                toast.success('Clocked in! Focus session logged.');
-              } else {
-                toast.info('Clocked out. Session saved!');
-              }
-            }
-          }}
-          className={`h-9 px-2.5 sm:px-3 flex items-center gap-1.5 rounded-xl text-xs font-semibold backdrop-blur-md transition-all cursor-pointer shadow-sm ${isClockedIn
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30'
-              : 'bg-black/25 hover:bg-black/35 text-white/80 hover:text-white border border-white/5'
-            }`}
-          title={isClockedIn ? 'Click to Clock Out' : 'Click to Clock In'}
-        >
-          <Clock className="w-3.5 h-3.5 text-emerald-400" />
-          <span className="hidden sm:inline">{isClockedIn ? 'Clocked In' : 'Clock In'}</span>
-        </button>
 
         {/* Profile & Room Utility cluster */}
         <div className="relative flex items-center gap-1.5 ml-0.5 sm:ml-1">
@@ -415,14 +358,6 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                   onClick={() => {
                     if (onToggleClockIn) {
                       onToggleClockIn();
-                    } else if (setIsClockedIn) {
-                      const nextState = !isClockedIn;
-                      setIsClockedIn(nextState);
-                      if (nextState) {
-                        toast.success('Clocked in! Focus session logged.');
-                      } else {
-                        toast.info('Clocked out. Session saved!');
-                      }
                     }
                   }}
                   className={`w-full py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-between transition-all cursor-pointer border group ${

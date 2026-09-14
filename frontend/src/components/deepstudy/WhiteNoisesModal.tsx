@@ -56,9 +56,12 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
   const activeSoundItems = WHITE_NOISE_SOUNDS.filter((s) => activeSoundIds.includes(s.id));
 
   return (
-    <div className="fixed bottom-16 sm:bottom-24 left-4 sm:left-8 z-50 animate-fade-in pointer-events-auto">
-      {/* Modal Card - Floating in bottom-left corner above dock */}
-      <div className="relative w-[380px] sm:w-[420px] max-w-[calc(100vw-2rem)] bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-6 shadow-2xl text-white select-none transition-all">
+    <>
+      {/* Click outside backdrop */}
+      <div onClick={onClose} className="fixed inset-0 z-40 bg-transparent pointer-events-auto" />
+      <div className="fixed bottom-16 sm:bottom-24 left-4 sm:left-8 z-50 animate-fade-in pointer-events-auto">
+        {/* Modal Card - Floating in bottom-left corner above dock */}
+        <div className="relative w-[380px] sm:w-[420px] max-w-[calc(100vw-2rem)] bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-6 shadow-2xl text-white select-none transition-all">
         {/* Header */}
         <div className="flex items-center justify-between mb-5 px-1">
           <h2 className="text-xl font-bold tracking-tight text-white">White Noises</h2>
@@ -158,7 +161,8 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
             </button>
           </div>
         )}
+        </div>
       </div>
-    </div>
+    </>
   );
 };

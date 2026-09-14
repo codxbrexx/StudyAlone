@@ -197,7 +197,10 @@ export const NotesModal: React.FC = () => {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div
+        onClick={() => setIsNotesModalOpen(false)}
+        className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      >
         {/* Backdrop (clean transparent, no dark shade) */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -207,12 +210,13 @@ export const NotesModal: React.FC = () => {
           className="absolute inset-0 bg-transparent"
         />
 
-        {/* Center Popup Card Window */}
+        {/* Center Popup Card Window - stopPropagation keeps clicks inside */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 12 }}
           transition={{ type: 'spring', stiffness: 350, damping: 28 }}
+          onClick={(e) => e.stopPropagation()}
           className="relative w-full max-w-3xl h-[600px] max-h-[92vh] sm:max-h-[88vh] bg-[#0B0E14] rounded-2xl sm:rounded-[24px] border border-[#1E2430] shadow-2xl overflow-hidden flex font-sans my-auto"
           style={{ maxWidth: '48rem' }}
         >

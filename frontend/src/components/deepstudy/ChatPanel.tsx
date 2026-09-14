@@ -51,8 +51,13 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ isOpen, onClose }) => {
   };
 
   return (
-    /* Right-edge full-height panel — matches reference screenshot 6 */
-    <div className="absolute top-0 right-0 z-40 w-80 h-full bg-[#0B0E14] border-l border-[#1E2430] text-white font-sans flex flex-col overflow-hidden">
+    <>
+      <div
+        onClick={onClose}
+        className="fixed inset-0 z-30 bg-transparent pointer-events-auto"
+      />
+      {/* Right-edge full-height panel — matches reference screenshot 6 */}
+      <div className="absolute top-0 right-0 z-40 w-80 h-full bg-[#0B0E14] border-l border-[#1E2430] text-white font-sans flex flex-col overflow-hidden">
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-4 border-b border-[#1E2430] shrink-0">
         <h4 className="text-sm font-bold text-white tracking-wide">Chat</h4>
@@ -124,6 +129,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ isOpen, onClose }) => {
           <Send className="w-4 h-4" />
         </button>
       </form>
-    </div>
+      </div>
+    </>
   );
 };

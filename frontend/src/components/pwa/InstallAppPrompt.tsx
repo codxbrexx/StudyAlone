@@ -44,22 +44,37 @@ export const InstallAppPrompt: React.FC = () => {
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     setIsIOS(isIOSDevice);
 
-    // 5. Handle native PWA install prompt event (Android / Chromium / Desktop Chrome)
+    // Only display on tablet or mobile screens (< 1024px), never on large devices
+    const isMobileOrTablet = () => window.innerWidth < 1024;
+
+    // 5. Handle native PWA install prompt event (Android / Mobile Chromium)
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
-      setIsVisible(true);
+      if (isMobileOrTablet()) {
+        setIsVisible(true);
+      }
     };
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
 
-    // Show prompt promptly for both small and large devices
+    // Show prompt only for tablet or mobile devices
     const autoShowTimer = setTimeout(() => {
-      setIsVisible(true);
+      if (isMobileOrTablet()) {
+        setIsVisible(true);
+      }
     }, 300);
+
+    const handleResize = () => {
+      if (!isMobileOrTablet()) {
+        setIsVisible(false);
+      }
+    };
+    window.addEventListener('resize', handleResize);
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      window.removeEventListener('resize', handleResize);
       clearTimeout(autoShowTimer);
     };
   }, []);
@@ -102,7 +117,7 @@ export const InstallAppPrompt: React.FC = () => {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: -20, scale: 0.98 }}
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed top-3 sm:top-4 left-3 right-3 sm:left-auto sm:right-6 sm:max-w-sm z-50 select-none pointer-events-auto"
+        className="fixed top-3 sm:top-4 left-3 right-3 sm:left-auto sm:right-6 sm:max-w-sm z-50 select-none pointer-events-auto lg:hidden"
       >
         <div className="relative rounded-2xl bg-[#0B0E14] border border-[#1E2430] p-2 sm:p-2.5 shadow-[0_12px_36px_rgba(0,0,0,0.6)] text-white">
           <div className="flex items-center gap-2.5 sm:gap-3">

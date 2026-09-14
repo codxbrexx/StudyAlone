@@ -55,6 +55,11 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
   return (
     <>
       <AnimatePresence>
+        {/* Click outside backdrop */}
+        <div
+          onClick={onClose}
+          className="fixed inset-0 z-40 bg-transparent"
+        />
         <motion.div
           initial={{ opacity: 0, y: 8, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
