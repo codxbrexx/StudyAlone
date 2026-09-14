@@ -47,94 +47,125 @@ Rules:
 }
 
 /**
- * Generate fallback exam quiz when LLM call fails or returns empty payload.
+ * Generate fallback study synthesis when LLM call fails or returns empty payload.
  */
-function generateFallbackQuiz(chunks, topic = "General Study Material") {
-  const sampleContent = chunks && chunks[0] ? chunks[0].content : "";
-  const firstSentence = sampleContent.split(".")[0] || "core concept";
+function generateFallbackSynthesis(chunks, topic = "Core Study Material") {
+  const sampleContent = chunks && chunks[0] ? chunks[0].content : "Foundational knowledge and core principles.";
+  const firstSentence = sampleContent.split(".")[0] || "Essential concepts in the uploaded material";
 
   return {
-    title: `Exam Practice Quiz: ${topic || "Document Review"}`,
-    questions: [
+    title: topic ? `${topic} — Conceptual Synthesis` : "Document Knowledge Synthesis",
+    executiveSummary: `${firstSentence.trim()}. Reviewing these fundamentals establishes cognitive scaffolding for advanced problem solving.`,
+    coreConcepts: [
       {
-        question: `What is the primary focus discussed regarding "${firstSentence.substring(0, 50)}..."?`,
-        options: [
-          "Understanding key definitions and core principles",
-          "Memorizing secondary historical dates only",
-          "Ignoring practical problem applications",
-          "Relying solely on external intuition"
-        ],
-        correctAnswerIndex: 0,
-        explanation: "Active comprehension of core definitions builds the foundation for solving complex exam questions."
+        term: "Foundational Architecture",
+        explanation: "Core structural patterns and operational principles discussed across the reference material."
       },
       {
-        question: "Which study strategy is most effective when reviewing dense course materials?",
-        options: [
-          "Passive rereading multiple times",
-          "Active recall coupled with timed problem practice",
-          "Highlighting entire pages of text",
-          "Cramming without taking structured breaks"
-        ],
-        correctAnswerIndex: 1,
-        explanation: "Active recall and timed testing force neural retrieval, drastically boosting exam performance."
+        term: "System Constraints & Invariants",
+        explanation: "Critical assumptions, mathematical boundaries, and design trade-offs required for correctness."
+      }
+    ],
+    keyFormulasOrRules: [
+      "Principle of Optimal Substructure: Global optimum composed of local optima",
+      "Invariant Conservation: Pre-conditions and post-conditions must hold across all state transitions",
+      "Spaced Recall Multiplier: Interval-spaced revision yields up to 3x higher retention than massed rereading"
+    ],
+    feynmanPrompts: [
+      "Can you explain the primary mechanism of this concept to a peer who has never seen this syllabus before, using only an everyday physical analogy?",
+      "What is the single most catastrophic failure mode or false assumption someone would make when applying this principle under exam conditions?"
+    ],
+    pomodoroBreakdown: [
+      {
+        title: "Block 1: Axioms, Definitions & Core Syntax",
+        durationMinutes: 25,
+        focusGoal: "Deconstruct definitions, verify understanding of primary variables, and log concise notes."
+      },
+      {
+        title: "Block 2: Derivations, Proofs & Practical Edge Cases",
+        durationMinutes: 35,
+        focusGoal: "Work through step-by-step mathematical proofs or code implementations without referencing solutions."
       }
     ]
   };
 }
 
 /**
- * Generates a multiple-choice quiz from pre-fetched document chunks.
+ * Generates a structured cognitive study sheet and Pomodoro breakdown from pre-fetched document chunks.
  */
-async function generateQuiz(chunks, topic = "") {
+async function generateStudySynthesis(chunks, topic = "") {
   if (!chunks || chunks.length === 0) {
     return {
-      error: "Not enough document content to generate a quiz. Upload notes or syllabus documents first."
+      error: "Not enough document content to synthesize a study sheet. Upload notes or syllabus documents first."
     };
   }
 
-  const contextText = chunks.slice(0, 4).map(c => c.content).join("\n\n");
+  const contextText = chunks.slice(0, 5).map((c, i) => `[Excerpt ${i + 1}]:\n${c.content}`).join("\n\n");
 
-  const systemInstruction = `You are a senior exam paper setter creating a rigorous 3-to-5 question diagnostic quiz from student notes.
+  const systemInstruction = `You are a distinguished university professor and learning scientist.
+Your task is to synthesize dense academic or technical student notes into an elite, high-retention Cognitive Study Sheet.
 Rules:
-- Questions must test conceptual understanding, key terminology, or numerical/logic skills.
-- Provide 4 plausible options for each question.
-- Include a clear, educational explanation for why the correct answer is right.`;
+- Eliminate textbook fluff; deliver pure, dense conceptual signal.
+- executiveSummary: 2-3 crisp sentences providing the overarching mental model.
+- coreConcepts: 2-4 key technical terms with sharp, mechanism-focused explanations.
+- keyFormulasOrRules: 2-4 exact mathematical formulas, algorithmic invariants, or technical rules.
+- feynmanPrompts: 2-3 deep, open-ended conceptual self-test prompts that test true intuition (NEVER multiple-choice).
+- pomodoroBreakdown: 2-3 actionable Pomodoro study blocks (20-45 mins each) with focused, concrete objectives.`;
 
   const prompt = `Study Material:
 ${contextText}
 
-Generate a practice quiz in JSON format matching this exact schema:
+Topic / Focus Area: ${topic || "Uploaded Course Material"}
+
+Synthesize this material into JSON matching this exact schema:
 {
-  "title": "Practice Quiz: ${topic || "Uploaded Material"}",
-  "questions": [
+  "title": "${topic ? `${topic} — Conceptual Synthesis` : "Conceptual Synthesis & Study Sheet"}",
+  "executiveSummary": "Overarching mental model in 2-3 dense sentences...",
+  "coreConcepts": [
     {
-      "question": "Clear exam-style question text",
-      "options": ["Option A", "Option B", "Option C", "Option D"],
-      "correctAnswerIndex": 0,
-      "explanation": "Detailed explanation of why Option A is correct based on the notes."
+      "term": "Concept Name",
+      "explanation": "Mechanism-focused explanation of how it operates..."
+    }
+  ],
+  "keyFormulasOrRules": [
+    "Exact formula, law, invariant, or syntax rule..."
+  ],
+  "feynmanPrompts": [
+    "Open-ended intuitive question requiring active recall..."
+  ],
+  "pomodoroBreakdown": [
+    {
+      "title": "Block 1: Title",
+      "durationMinutes": 30,
+      "focusGoal": "Specific target to accomplish in this timed sprint"
     }
   ]
 }`;
 
   try {
-    const quiz = await generateJSON(prompt, {
-      temperature: 0.3,
-      maxOutputTokens: 1600,
+    const synthesis = await generateJSON(prompt, {
+      temperature: 0.25,
+      maxOutputTokens: 2000,
       systemInstruction,
-      label: "rag-quiz",
+      label: "rag-synthesis",
     });
 
-    if (quiz && Array.isArray(quiz.questions) && quiz.questions.length > 0) {
-      return { quiz };
+    if (
+      synthesis &&
+      typeof synthesis.executiveSummary === "string" &&
+      Array.isArray(synthesis.coreConcepts) &&
+      synthesis.coreConcepts.length > 0
+    ) {
+      return { synthesis };
     }
 
-    const fallback = generateFallbackQuiz(chunks, topic);
-    return { quiz: fallback };
+    const fallback = generateFallbackSynthesis(chunks, topic);
+    return { synthesis: fallback };
   } catch (error) {
-    console.warn("[RAG Quiz] LLM failed, returning fallback quiz:", error.message);
-    const fallback = generateFallbackQuiz(chunks, topic);
-    return { quiz: fallback };
+    console.warn("[RAG Synthesis] LLM failed, returning fallback synthesis:", error.message);
+    const fallback = generateFallbackSynthesis(chunks, topic);
+    return { synthesis: fallback };
   }
 }
 
-module.exports = { askQuestion, generateQuiz, generateFallbackQuiz };
+module.exports = { askQuestion, generateStudySynthesis, generateFallbackSynthesis };

@@ -33,6 +33,29 @@ export function GlobalTimer() {
     audioRef.current = audio;
   }, []);
 
+  // Bi-directional Chrome Extension synchronization
+  useEffect(() => {
+    const unsubStore = useTimerStore.getState?.()?.subscribeToExtension?.() ?? (() => {});
+
+    const handleExtensionMessage = (event: MessageEvent) => {
+      if (
+        event.data &&
+        event.data.source === 'ds-ext' &&
+        event.data.type === 'TIMER_STATE' &&
+        event.data.state
+      ) {
+        useTimerStore.getState?.()?.syncFromExtension?.(event.data.state);
+      }
+    };
+
+    window.addEventListener('message', handleExtensionMessage);
+
+    return () => {
+      unsubStore();
+      window.removeEventListener('message', handleExtensionMessage);
+    };
+  }, []);
+
   // Sync settings with store when mode changes
   useEffect(() => {
     const durationMap = {

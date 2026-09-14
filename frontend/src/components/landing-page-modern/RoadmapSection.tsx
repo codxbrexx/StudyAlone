@@ -28,7 +28,7 @@ export const RoadmapSection = () => {
       tag: "Pro Plan • Q4 2026",
       title: "AI Study Copilot & Voice Companion",
       description:
-        "Interactive AI study partner that quizzes you verbally, summarizes complex lecture notes, and generates instant flashcard decks from your uploaded PDFs.",
+        "Interactive AI study partner that guides active recall verbally, summarizes complex lecture notes, and generates cognitive study syntheses from your uploaded PDFs.",
       bgColor: "bg-[#F0F9FF]",
     },
     {

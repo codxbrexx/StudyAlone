@@ -43,3 +43,95 @@ describe('useTimerStore manual countdown adjustments', () => {
     expect(useTimerStore.getState().totalDuration).toBe(2700);
   });
 });
+
+describe('useTimerStore chrome extension deep sync', () => {
+  beforeEach(() => {
+    useTimerStore.setState({
+      mode: 'pomodoro',
+      timeLeft: 1500,
+      totalDuration: 1500,
+      isActive: false,
+      countdownDeadline: null,
+      selectedTag: 'Study',
+    } as any);
+  });
+
+  it('syncFromExtension sets all store fields correctly from extension state', () => {
+    const extState = {
+      running: true,
+      remaining: 1200,
+      totalSeconds: 1500,
+      mode: 'short',
+      tag: 'Research',
+    };
+
+    useTimerStore.getState().syncFromExtension(extState);
+
+    const state = useTimerStore.getState();
+    expect(state.isActive).toBe(true);
+    expect(state.timeLeft).toBe(1200);
+    expect(state.totalDuration).toBe(1500);
+    expect(state.mode).toBe('short-break');
+    expect(state.selectedTag).toBe('Research');
+    expect(state.countdownDeadline).toBeGreaterThan(Date.now());
+  });
+
+  it('syncFromExtension no-ops when web-app timer deadline is earlier (anti-loop guard)', () => {
+    const now = Date.now();
+    const earlierDeadline = now + 500_000;
+
+    useTimerStore.setState({
+      isActive: true,
+      timeLeft: 500,
+      totalDuration: 1500,
+      countdownDeadline: earlierDeadline,
+      mode: 'pomodoro',
+      selectedTag: 'Deep Work',
+    } as any);
+
+    // Incoming from extension has 700s remaining -> deadline is now + 700s (later)
+    const extState = {
+      running: true,
+      remaining: 700,
+      totalSeconds: 1500,
+      mode: 'focus',
+      tag: 'Other Tag',
+    };
+
+    useTimerStore.getState().syncFromExtension(extState);
+
+    const state = useTimerStore.getState();
+    expect(state.timeLeft).toBe(500);
+    expect(state.countdownDeadline).toBe(earlierDeadline);
+    expect(state.selectedTag).toBe('Deep Work');
+  });
+
+  it('syncFromExtension updates store when extension timer started first', () => {
+    const now = Date.now();
+    const laterDeadline = now + 900_000;
+
+    useTimerStore.setState({
+      isActive: true,
+      timeLeft: 900,
+      totalDuration: 1500,
+      countdownDeadline: laterDeadline,
+      mode: 'pomodoro',
+      selectedTag: 'Deep Work',
+    } as any);
+
+    // Extension started first: only 400s remaining -> deadline is now + 400s (earlier)
+    const extState = {
+      running: true,
+      remaining: 400,
+      totalSeconds: 1500,
+      mode: 'focus',
+      tag: 'Study',
+    };
+
+    useTimerStore.getState().syncFromExtension(extState);
+
+    const state = useTimerStore.getState();
+    expect(state.timeLeft).toBe(400);
+    expect(state.countdownDeadline).toBeLessThan(laterDeadline);
+  });
+});

@@ -51,9 +51,15 @@ describe('GlobalTimer', () => {
       setTimeLeft: mockSetTimeLeft,
     });
 
+    const mockUnsubscribe = vi.fn();
+    const mockSubscribeToExtension = vi.fn(() => mockUnsubscribe);
+    const mockSyncFromExtension = vi.fn();
+
     // Mock getState return value for non-hook usage
     (useTimerStore.getState as any).mockReturnValue({
       setTimeLeft: mockSetTimeLeft,
+      subscribeToExtension: mockSubscribeToExtension,
+      syncFromExtension: mockSyncFromExtension,
     });
 
     (useSettingsStore as any).mockReturnValue({
@@ -150,5 +156,37 @@ describe('GlobalTimer', () => {
     rerender(<GlobalTimer />);
 
     expect(mockSetTotalDuration).not.toHaveBeenCalled();
+  });
+
+  it('receives chrome extension TIMER_STATE message and syncs to timer store', () => {
+    const mockSync = vi.fn();
+    (useTimerStore.getState as any).mockReturnValue({
+      setTimeLeft: mockSetTimeLeft,
+      subscribeToExtension: vi.fn(() => vi.fn()),
+      syncFromExtension: mockSync,
+    });
+
+    render(<GlobalTimer />);
+
+    const extState = {
+      running: true,
+      remaining: 900,
+      totalSeconds: 1500,
+      mode: 'focus',
+    };
+
+    act(() => {
+      window.dispatchEvent(
+        new MessageEvent('message', {
+          data: {
+            source: 'ds-ext',
+            type: 'TIMER_STATE',
+            state: extState,
+          },
+        })
+      );
+    });
+
+    expect(mockSync).toHaveBeenCalledWith(extState);
   });
 });
