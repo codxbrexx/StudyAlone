@@ -40,6 +40,10 @@ export const RoomControlBar: React.FC<RoomControlBarProps> = ({
   const toggleCamera = useRoomStore((s) => s.toggleCamera);
   const toggleScreenShare = useRoomStore((s) => s.toggleScreenShare);
   const leaveRoom = useRoomStore((s) => s.leaveRoom);
+  const activeRoom = useRoomStore((s) => s.activeRoom);
+  const syncWithRoomAudio = useRoomStore((s) => s.syncWithRoomAudio);
+  const toggleSyncWithRoomAudio = useRoomStore((s) => s.toggleSyncWithRoomAudio);
+  const setRoomAmbient = useRoomStore((s) => s.setRoomAmbient);
 
   const [isAudioPlaying, setIsAudioPlaying] = useState(true);
   const [isVolumeMuted, setIsVolumeMuted] = useState(false);
@@ -101,13 +105,19 @@ export const RoomControlBar: React.FC<RoomControlBarProps> = ({
       )}
 
       <div className="focusroom-glass px-2.5 sm:px-3.5 py-2 rounded-full flex items-center gap-1.5 sm:gap-2.5 shadow-2xl backdrop-blur-xl border border-white/10 text-white">
-        {/* Track / Music pill */}
-        <div className="hidden sm:flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-white/5 border border-white/10 text-[12px] text-white/80 max-w-[200px] truncate">
+        {/* Track / Room Ambience Pill */}
+        <div className="hidden sm:flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-white/80 max-w-[220px]">
           <button
             type="button"
-            onClick={() => setIsAudioPlaying(!isAudioPlaying)}
+            onClick={() => {
+              const nextState = !isAudioPlaying;
+              setIsAudioPlaying(nextState);
+              if (activeRoom) {
+                setRoomAmbient(activeRoom.ambientPreset || 'lofi', nextState);
+              }
+            }}
             className="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer shrink-0"
-            title={isAudioPlaying ? 'Pause audio track' : 'Play audio track'}
+            title={isAudioPlaying ? 'Pause ambient audio' : 'Play ambient audio'}
           >
             {isAudioPlaying ? (
               <Pause className="w-3 h-3 text-emerald-400" />
@@ -115,9 +125,24 @@ export const RoomControlBar: React.FC<RoomControlBarProps> = ({
               <Play className="w-3 h-3 text-white" />
             )}
           </button>
-          <span className="truncate font-medium text-[11px]">
-            60 MIN Deep Flow // Spa...
+          <span className="capitalize font-medium text-[11px] truncate">
+            {activeRoom?.ambientPreset && activeRoom.ambientPreset !== 'none' ? activeRoom.ambientPreset : 'Lo-Fi'}
           </span>
+          <button
+            type="button"
+            onClick={() => {
+              toggleSyncWithRoomAudio();
+              toast.success(syncWithRoomAudio ? 'Switched to local audio' : 'Synced with Room Ambience');
+            }}
+            title={syncWithRoomAudio ? 'Room audio synced (click to unlink)' : 'Local audio (click to sync with room)'}
+            className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full border transition-all ${
+              syncWithRoomAudio
+                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                : 'bg-white/5 text-white/40 border-white/10 hover:text-white/70'
+            }`}
+          >
+            {syncWithRoomAudio ? 'SYNCED' : 'SOLO'}
+          </button>
         </div>
 
         {/* Volume toggle */}

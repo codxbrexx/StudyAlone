@@ -18,6 +18,7 @@ export interface Participant {
   /** Present only when the participant explicitly opted to share their current task. */
   sharedTask?: string | null;
   joinedAt?: string;
+  focusMinutes?: number;
 }
 
 export interface FocusRoom {
@@ -34,6 +35,13 @@ export interface FocusRoom {
   visibility: 'public' | 'private' | 'stream';
   stream?: string | null;
   ambientPreset: 'none' | 'lofi' | 'rain' | 'binaural' | 'cafe' | 'fireplace' | 'forest';
+  ambientPlaying?: boolean;
+  focusGoal?: {
+    targetMinutes: number;
+    currentMinutes: number;
+    title: string;
+    achieved: boolean;
+  };
   status: 'focusing' | 'break' | 'waiting' | 'closed';
   /** Timer durations in minutes, set at room creation. Absent on older rooms. */
   settings?: {
@@ -45,6 +53,23 @@ export interface FocusRoom {
   participants: Participant[];
   totalFocusMinutes: number;
   totalSessions: number;
+}
+
+export interface RoomLeaderboardEntry {
+  rank: number;
+  user: {
+    _id: string;
+    name: string;
+    picture?: string;
+    level?: number;
+    streak?: number;
+    badges?: any[];
+    avatarFrame?: string;
+  };
+  status: 'focusing' | 'break' | 'idle' | 'away' | 'reconnecting';
+  focusMinutes: number;
+  xpEarned: number;
+  joinedAt?: string;
 }
 
 export interface ChatMessage {
@@ -75,6 +100,18 @@ interface RoomState {
     isActive: boolean;
   };
   messages: ChatMessage[];
+  roomLeaderboard: RoomLeaderboardEntry[];
+  syncWithRoomAudio: boolean;
+  synergy: {
+    focusingCount: number;
+    multiplier: number;
+    label: string;
+    xpAwarded?: number;
+  } | null;
+  goalCelebration: {
+    title: string;
+    bonusXP: number;
+  } | null;
 
   // Actions
   fetchRooms: (stream?: string) => Promise<void>;
@@ -91,6 +128,11 @@ interface RoomState {
   /** Shares one task title with the room, or clears it with `null`. */
   shareCurrentTask: (title: string | null) => void;
   sendChatMessage: (text: string) => void;
+  updateRoomGoal: (targetMinutes: number, title?: string) => Promise<void>;
+  setRoomAmbient: (preset: string, isPlaying?: boolean) => void;
+  toggleSyncWithRoomAudio: () => void;
+  fetchRoomLeaderboard: (roomId?: string) => Promise<void>;
+  clearGoalCelebration: () => void;
 }
 
 /**
@@ -230,6 +272,10 @@ export const useRoomStore = create<RoomState>((set, get) => ({
     isActive: false,
   },
   messages: [],
+  roomLeaderboard: [],
+  syncWithRoomAudio: true,
+  synergy: null,
+  goalCelebration: null,
 
   fetchRooms: async (stream) => {
     set({ isLoading: true, error: null });
@@ -433,17 +479,88 @@ export const useRoomStore = create<RoomState>((set, get) => ({
           });
         });
 
+        // Goal updates
+        socket.off('room:goal-updated');
+        socket.on('room:goal-updated', (data) => {
+          set((state) => {
+            if (!state.activeRoom) return state;
+            const updatedActive = {
+              ...state.activeRoom,
+              focusGoal: data.goal,
+            };
+            return {
+              activeRoom: updatedActive,
+              rooms: state.rooms.map((r) => (r._id === updatedActive._id ? updatedActive : r)),
+            };
+          });
+        });
+
+        socket.off('room:goal-progress');
+        socket.on('room:goal-progress', (data) => {
+          set((state) => {
+            if (!state.activeRoom) return state;
+            const updatedActive = {
+              ...state.activeRoom,
+              focusGoal: data.goal,
+            };
+            return {
+              activeRoom: updatedActive,
+              rooms: state.rooms.map((r) => (r._id === updatedActive._id ? updatedActive : r)),
+            };
+          });
+        });
+
+        socket.off('room:goal-achieved');
+        socket.on('room:goal-achieved', (data) => {
+          set((state) => ({
+            goalCelebration: {
+              title: data.goal?.title || 'Shared Room Goal',
+              bonusXP: data.bonusXP || 50,
+            },
+            messages: [
+              ...state.messages,
+              buildSystemMessage(`🎉 ${data.message || 'Room goal achieved! +50 XP bonus!'}`),
+            ],
+          }));
+        });
+
+        // Ambient sound sync
+        socket.off('room:ambient-sync');
+        socket.on('room:ambient-sync', (data) => {
+          set((state) => {
+            if (!state.activeRoom) return state;
+            const updatedActive = {
+              ...state.activeRoom,
+              ambientPreset: data.preset || state.activeRoom.ambientPreset,
+              ambientPlaying: typeof data.isPlaying === 'boolean' ? data.isPlaying : state.activeRoom.ambientPlaying,
+            };
+            return {
+              activeRoom: updatedActive,
+              rooms: state.rooms.map((r) => (r._id === updatedActive._id ? updatedActive : r)),
+              messages: data.updatedBy
+                ? [...state.messages, buildSystemMessage(`🎵 Room ambience updated to ${data.preset} by ${data.updatedBy}`)]
+                : state.messages,
+            };
+          });
+        });
+
         // The server stops sending timer-sync once a session ends, so settle the
         // display here rather than leaving the last tick frozen on screen.
         socket.off('room:timer-complete');
         socket.on('room:timer-complete', (data) => {
           set((state) => ({
             timer: { ...state.timer, timeLeft: 0, isActive: false },
+            synergy: data?.synergy || null,
             messages: [
               ...state.messages,
-              buildSystemMessage(data?.message || 'Session complete'),
+              buildSystemMessage(
+                data?.synergy && data.synergy.multiplier > 1
+                  ? `${data.message || 'Session complete'} · ⚡ ${data.synergy.multiplier}x Synergy (+${data.synergy.xpAwarded} XP)`
+                  : data?.message || 'Session complete'
+              ),
             ],
           }));
+          get().fetchRoomLeaderboard();
         });
 
         socket.off('room:chat-message');
@@ -535,11 +652,15 @@ export const useRoomStore = create<RoomState>((set, get) => ({
         socket.off('room:participant-status');
         socket.off('room:participant-task');
         socket.off('room:timer-complete');
+        socket.off('room:goal-updated');
+        socket.off('room:goal-progress');
+        socket.off('room:goal-achieved');
+        socket.off('room:ambient-sync');
       } catch (e) {
         // Socket offline
       }
     }
-    set({ activeRoom: null, messages: [] });
+    set({ activeRoom: null, messages: [], roomLeaderboard: [], synergy: null, goalCelebration: null });
   },
 
   startRoomTimer: (durationMinutes = 25) => {
@@ -643,5 +764,110 @@ export const useRoomStore = create<RoomState>((set, get) => ({
         messages: [...state.messages, newMsg],
       }));
     }
+  },
+
+  updateRoomGoal: async (targetMinutes: number, title?: string) => {
+    const { activeRoom } = get();
+    if (!activeRoom) return;
+    try {
+      const res = await api.patch(`/rooms/${activeRoom._id}/goal`, { targetMinutes, title });
+      const updatedGoal = res.data;
+      set((state) => {
+        if (!state.activeRoom) return state;
+        const updated = { ...state.activeRoom, focusGoal: updatedGoal };
+        return {
+          activeRoom: updated,
+          rooms: state.rooms.map((r) => (r._id === updated._id ? updated : r)),
+        };
+      });
+      try {
+        const socket = getSocket();
+        socket.emit('room:update-goal', { roomId: activeRoom._id, targetMinutes, title });
+      } catch (e) {}
+    } catch (err: any) {
+      console.warn('API update goal failed, updating locally');
+      const updatedGoal = {
+        targetMinutes,
+        currentMinutes: activeRoom.focusGoal?.currentMinutes || 0,
+        title: title || activeRoom.focusGoal?.title || 'Shared Room Target',
+        achieved: false,
+      };
+      set((state) => {
+        if (!state.activeRoom) return state;
+        const updated = { ...state.activeRoom, focusGoal: updatedGoal };
+        return {
+          activeRoom: updated,
+          rooms: state.rooms.map((r) => (r._id === updated._id ? updated : r)),
+        };
+      });
+    }
+  },
+
+  setRoomAmbient: (preset: string, isPlaying = true) => {
+    const { activeRoom } = get();
+    if (!activeRoom) return;
+    set((state) => {
+      if (!state.activeRoom) return state;
+      const updated = {
+        ...state.activeRoom,
+        ambientPreset: preset as any,
+        ambientPlaying: isPlaying,
+      };
+      return {
+        activeRoom: updated,
+        rooms: state.rooms.map((r) => (r._id === updated._id ? updated : r)),
+      };
+    });
+    try {
+      const socket = getSocket();
+      socket.emit('room:set-ambient', { roomId: activeRoom._id, preset, isPlaying });
+    } catch (e) {}
+  },
+
+  toggleSyncWithRoomAudio: () => {
+    set((state) => ({ syncWithRoomAudio: !state.syncWithRoomAudio }));
+  },
+
+  fetchRoomLeaderboard: async (targetRoomId?: string) => {
+    const roomId = targetRoomId || get().activeRoom?._id;
+    if (!roomId) return;
+    try {
+      const res = await api.get(`/rooms/${roomId}/leaderboard`);
+      if (res.data?.leaderboard) {
+        set({ roomLeaderboard: res.data.leaderboard });
+        return;
+      }
+    } catch (e) {
+      console.warn('API fetchRoomLeaderboard failed, computing from participants');
+    }
+
+    // Local fallback ranking
+    const active = get().activeRoom;
+    if (active && active.participants) {
+      const ranked: RoomLeaderboardEntry[] = [...active.participants]
+        .map((p, idx) => ({
+          rank: idx + 1,
+          user: {
+            _id: p.user._id,
+            name: p.user.name,
+            picture: p.user.picture,
+            level: p.level || 1,
+            streak: p.streak || 1,
+            badges: [],
+          },
+          status: p.status || 'idle',
+          focusMinutes: p.focusMinutes || 0,
+          xpEarned: p.xp || 0,
+          joinedAt: p.joinedAt,
+        }))
+        .sort((a, b) => b.focusMinutes - a.focusMinutes || b.xpEarned - a.xpEarned)
+        .map((item, idx) => ({ ...item, rank: idx + 1 }));
+
+      set({ roomLeaderboard: ranked });
+    }
+  },
+
+  clearGoalCelebration: () => {
+    set({ goalCelebration: null });
   },
 }));

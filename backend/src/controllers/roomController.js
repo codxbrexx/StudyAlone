@@ -115,9 +115,108 @@ const closeRoom = asyncHandler(async (req, res) => {
   res.status(200).json({ message: "Room closed successfully", roomId: room._id });
 });
 
+// @desc    Update room focus goal
+// @route   PATCH /api/rooms/:id/goal
+// @access  Private
+const updateRoomGoal = asyncHandler(async (req, res) => {
+  const { targetMinutes, title } = req.body;
+  const room = await FocusRoom.findById(req.params.id);
+
+  if (!room) {
+    res.status(404);
+    throw new Error("Focus room not found");
+  }
+
+  if (!room.focusGoal) {
+    room.focusGoal = {
+      targetMinutes: 120,
+      currentMinutes: 0,
+      title: "Collective Focus Target",
+      achieved: false,
+    };
+  }
+
+  if (targetMinutes !== undefined) {
+    const mins = Number(targetMinutes);
+    if (isNaN(mins) || mins < 10 || mins > 1440) {
+      res.status(400);
+      throw new Error("targetMinutes must be between 10 and 1440");
+    }
+    room.focusGoal.targetMinutes = mins;
+  }
+
+  if (title !== undefined) {
+    if (typeof title !== "string" || !title.trim()) {
+      res.status(400);
+      throw new Error("Goal title cannot be empty");
+    }
+    room.focusGoal.title = title.trim().substring(0, 80);
+  }
+
+  if (room.focusGoal.currentMinutes < room.focusGoal.targetMinutes) {
+    room.focusGoal.achieved = false;
+  }
+
+  await room.save();
+  res.status(200).json(room.focusGoal);
+});
+
+// @desc    Get room-level leaderboard
+// @route   GET /api/rooms/:id/leaderboard
+// @access  Private
+const getRoomLeaderboard = asyncHandler(async (req, res) => {
+  let room = await FocusRoom.findById(req.params.id)
+    .populate("participants.user", "name picture xp level badges streak avatarFrame");
+
+  if (!room) {
+    room = await FocusRoom.findOne({ slug: req.params.id })
+      .populate("participants.user", "name picture xp level badges streak avatarFrame");
+  }
+
+  if (!room) {
+    res.status(404);
+    throw new Error("Focus room not found");
+  }
+
+  // Rank participants by focusMinutes (desc), then xpEarned (desc)
+  const ranked = (room.participants || [])
+    .filter((p) => p.user)
+    .map((p) => ({
+      user: {
+        _id: p.user._id,
+        name: p.user.name,
+        picture: p.user.picture,
+        level: p.user.level || 1,
+        streak: p.user.streak || 0,
+        badges: p.user.badges || [],
+        avatarFrame: p.user.avatarFrame,
+      },
+      status: p.status || "idle",
+      focusMinutes: p.focusMinutes || 0,
+      xpEarned: p.xpEarned || 0,
+      joinedAt: p.joinedAt,
+    }))
+    .sort((a, b) => b.focusMinutes - a.focusMinutes || b.xpEarned - a.xpEarned);
+
+  // Add rank numbers
+  const leaderboard = ranked.map((entry, idx) => ({
+    ...entry,
+    rank: idx + 1,
+  }));
+
+  res.status(200).json({
+    roomId: room._id,
+    roomName: room.name,
+    focusGoal: room.focusGoal,
+    leaderboard,
+  });
+});
+
 module.exports = {
   getRooms,
   createRoom,
   getRoomById,
   closeRoom,
+  updateRoomGoal,
+  getRoomLeaderboard,
 };

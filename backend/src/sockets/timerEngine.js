@@ -4,6 +4,13 @@ const { awardXP } = require("../services/xpService");
 // Map of active room timers: roomId -> { intervalId, timeLeft, mode, isActive }
 const activeTimers = new Map();
 
+function calculateSynergy(focusingCount) {
+  if (focusingCount >= 5) return { multiplier: 1.5, bonusXP: 10, label: "Squad Synergy" };
+  if (focusingCount >= 3) return { multiplier: 1.35, bonusXP: 5, label: "Trio Synergy" };
+  if (focusingCount >= 2) return { multiplier: 1.2, bonusXP: 3, label: "Duo Synergy" };
+  return { multiplier: 1.0, bonusXP: 0, label: "Solo Focus" };
+}
+
 function startRoomTimer(io, roomId, durationMinutes = 25) {
   if (activeTimers.has(roomId)) {
     const timer = activeTimers.get(roomId);
@@ -35,13 +42,41 @@ function startRoomTimer(io, roomId, durationMinutes = 25) {
           if (state.mode === "focus") {
             room.status = "break";
             room.totalSessions += 1;
-            room.totalFocusMinutes += Math.round(state.totalDuration / 60);
+            const sessionMinutes = Math.round(state.totalDuration / 60);
+            room.totalFocusMinutes += sessionMinutes;
 
-            // Award room XP (+15 XP per focus session) to participants
+            // Count focusing participants for dynamic synergy multiplier
+            const focusingCount = room.participants.filter(
+              (p) => p.status === "focusing"
+            ).length;
+            const synergy = calculateSynergy(focusingCount);
+            const baseXP = 15;
+            const xpPerParticipant = baseXP + synergy.bonusXP;
+
+            // Award room XP to participants and track individual room stats
             for (const p of room.participants) {
               if (p.user && p.user._id && !p.user.isGuest) {
-                await awardXP(p.user._id, 15, "room_focus_session");
-                p.xpEarned += 15;
+                await awardXP(p.user._id, xpPerParticipant, "room_focus_session");
+                p.xpEarned = (p.xpEarned || 0) + xpPerParticipant;
+                p.focusMinutes = (p.focusMinutes || 0) + sessionMinutes;
+              }
+            }
+
+            // Shared Room Goal Progress
+            let goalAchievedNow = false;
+            if (room.focusGoal && typeof room.focusGoal.targetMinutes === "number") {
+              room.focusGoal.currentMinutes = (room.focusGoal.currentMinutes || 0) + sessionMinutes;
+              if (!room.focusGoal.achieved && room.focusGoal.currentMinutes >= room.focusGoal.targetMinutes) {
+                room.focusGoal.achieved = true;
+                goalAchievedNow = true;
+
+                // Award room goal achievement bonus (+50 XP)
+                for (const p of room.participants) {
+                  if (p.user && p.user._id && !p.user.isGuest) {
+                    await awardXP(p.user._id, 50, "room_goal_achieved");
+                    p.xpEarned = (p.xpEarned || 0) + 50;
+                  }
+                }
               }
             }
 
@@ -51,7 +86,26 @@ function startRoomTimer(io, roomId, durationMinutes = 25) {
               mode: "focus",
               nextMode: "shortBreak",
               message: "Focus session complete! Take a break.",
+              synergy: {
+                focusingCount,
+                multiplier: synergy.multiplier,
+                label: synergy.label,
+                xpAwarded: xpPerParticipant,
+              },
             });
+
+            if (room.focusGoal) {
+              io.to(roomId).emit("room:goal-progress", {
+                goal: room.focusGoal,
+              });
+              if (goalAchievedNow) {
+                io.to(roomId).emit("room:goal-achieved", {
+                  goal: room.focusGoal,
+                  bonusXP: 50,
+                  message: `Room focus goal of ${room.focusGoal.targetMinutes}m reached! +50 XP bonus!`,
+                });
+              }
+            }
           } else {
             room.status = "waiting";
             await room.save();
