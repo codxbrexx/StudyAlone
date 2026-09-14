@@ -29,7 +29,7 @@ export const HeroOfferBanner: React.FC = () => {
                 </span>
               </div>
               <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                DeepStudy Plus is completely free for{' '}
+                StudyAlone Plus is completely free for{' '}
                 <strong className="text-slate-900 font-semibold">1 full year</strong>{' '}
                 when you register! Offer is strictly valid for registrations on or before{' '}
                 <strong className="text-slate-900 font-semibold">December 25, 2026</strong>.{' '}

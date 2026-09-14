@@ -1,8 +1,8 @@
-# DeepStudy
+# StudyAlone
 
 <div align="center">
-  <img src="./frontend/public/icon.png" alt="DeepStudy Logo" width="120" />
-  <h2>DeepStudy Inc. — AI-Powered Ambient Productivity & Real-Time Collaboration Platform</h2>
+  <img src="./frontend/public/icon.png" alt="StudyAlone Logo" width="120" />
+  <h2>StudyAlone Inc. — AI-Powered Ambient Productivity & Real-Time Collaboration Platform</h2>
   <p><i>The intelligent digital workspace engineered for cognitive flow states, real-time study collaboration, and RAG-driven knowledge management.</i></p>
 </div>
 
@@ -22,7 +22,7 @@
 
 ## Executive Summary
 
-**DeepStudy** is an enterprise-grade productivity platform engineered to reduce context switching, eliminate visual clutter, and maximize deep work output. By unifying real-time multiplayer focus rooms, procedural audio synthesis, context-aware AI note retrieval, structured time analytics, and a companion Chrome extension into a single cohesive interface, DeepStudy delivers a high-performance workspace for students, researchers, and technical professionals.
+**StudyAlone** is an enterprise-grade productivity platform engineered to reduce context switching, eliminate visual clutter, and maximize deep work output. By unifying real-time multiplayer focus rooms, procedural audio synthesis, context-aware AI note retrieval, structured time analytics, and a companion Chrome extension into a single cohesive interface, StudyAlone delivers a high-performance workspace for students, researchers, and technical professionals.
 
 ---
 
@@ -59,10 +59,10 @@
 - **Micro-Gifting Protocol**: Peer recognition system supporting virtual micro-gifts (coffee, pizza, rocket) tied to user XP points.
 - **User Profiles**: Detailed performance cards showing streak stats, total focused hours, and activity logs.
 
-### 7. DeepStudy Chrome Extension Companion (Manifest V3)
+### 7. StudyAlone Chrome Extension Companion (Manifest V3)
 - **Browser Companion**: Quick-access popup and side panel for distraction-free focus while reading research papers or articles.
 - **Live Tab Badge**: Real-time Pomodoro timer countdown directly displayed in the Chrome extension badge.
-- **Task Synchronization**: Quick task checklist synced with the DeepStudy cloud backend.
+- **Task Synchronization**: Quick task checklist synced with the StudyAlone cloud backend.
 - **Zero Remote Code**: 100% compliant with Chrome Web Store Manifest V3 security requirements (`script-src 'self'`).
 
 ---
@@ -136,7 +136,7 @@ cd FocusMaster/Deep_Study
 Create a `.env` file in the `backend/` directory:
 ```env
 PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/DeepStudy
+MONGO_URI=mongodb://127.0.0.1:27017/StudyAlone
 JWT_SECRET=your_production_jwt_secret_key
 FRONTEND_URL=http://localhost:5173
 GEMINI_API_KEY=your_google_gemini_api_key
@@ -172,7 +172,7 @@ The application will be accessible at `http://localhost:5173`.
 
 ## Quality Assurance & Pre-Production Verification
 
-DeepStudy includes an automated, full-spectrum Pre-Production QA & Security verification engine. Run all checks with a single command from the project root:
+StudyAlone includes an automated, full-spectrum Pre-Production QA & Security verification engine. Run all checks with a single command from the project root:
 
 ```bash
 # Execute complete pre-production verification suite
@@ -209,6 +209,6 @@ For detailed architectural schematics, database entity-relationship models, secu
 ---
 
 <div align="center">
-  <p><b>DeepStudy Inc.</b> &mdash; Engineered for Peak Cognitive Performance</p>
+  <p><b>StudyAlone Inc.</b> &mdash; Engineered for Peak Cognitive Performance</p>
   <p><i>Released under the MIT License.</i></p>
 </div>

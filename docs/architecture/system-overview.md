@@ -1,6 +1,6 @@
 # System Architecture Overview
 
-DeepStudy is an AI-powered ambient productivity platform and real-time focus room ecosystem engineered for deep work, study collaboration, and intelligent learning management.
+StudyAlone is an AI-powered ambient productivity platform and real-time focus room ecosystem engineered for deep work, study collaboration, and intelligent learning management.
 
 ## High-Level Architecture
 

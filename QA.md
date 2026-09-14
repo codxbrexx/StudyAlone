@@ -1,4 +1,4 @@
-# DeepStudy — Pre-Production Quality Assurance (QA) & Security Engine
+# StudyAlone — Pre-Production Quality Assurance (QA) & Security Engine
 
 > **Version:** 2.4.0  
 > **Status:** Automated CI/CD & Local CLI Pre-Production Suite  
@@ -8,7 +8,7 @@
 
 ## 1. Overview & Architecture
 
-The DeepStudy Quality Assurance engine is an automated, modular verification framework designed to validate every layer of the platform before production deployment. It provides static analysis, deep security scanning, test suite orchestration, UI/iconography compliance linting, and production asset validation.
+The StudyAlone Quality Assurance engine is an automated, modular verification framework designed to validate every layer of the platform before production deployment. It provides static analysis, deep security scanning, test suite orchestration, UI/iconography compliance linting, and production asset validation.
 
 ```
 Deep_Study/
@@ -106,19 +106,19 @@ Before deploying to live staging or production infrastructure:
   - `PORT=5000`
   - `MONGO_URI` points to a secured MongoDB Atlas replica set with TLS/SSL.
   - `JWT_SECRET` is a 64+ character cryptographically random string.
-  - `FRONTEND_URL` points to production domain (e.g., `https://deepstudy.app`).
+  - `FRONTEND_URL` points to production domain (e.g., `https://studyalone.com`).
   - `RAZORPAY_KEY_ID` & `RAZORPAY_KEY_SECRET` set to live production keys.
   - `RAZORPAY_WEBHOOK_SECRET` configured and matching Razorpay Dashboard webhook secret.
   - `GEMINI_API_KEY` set to an active Google AI Studio or Vertex API key.
 - [ ] **Google Cloud Console OAuth**:
-  - Authorized JavaScript origins: add `https://deepstudy.app` and `https://api.deepstudy.app`.
+  - Authorized JavaScript origins: add `https://studyalone.com` and `https://api.studyalone.com`.
   - Authorized redirect URIs configured.
 - [ ] **SSL / HTTPS**:
   - Ensure reverse proxy (Nginx / Cloudflare / Vercel) enforces HTTP to HTTPS redirection (HSTS enabled).
 - [ ] **Chrome Web Store Extension**:
-  - Run `zip -r deepstudy-extension.zip extension/` (excluding `node_modules` and `.git`).
+  - Run `zip -r studyalone-extension.zip extension/` (excluding `node_modules` and `.git`).
   - Upload to Chrome Developer Dashboard.
 
 ---
 
-<div align="center"><i>DeepStudy Quality Engineering Documentation &bull; Certified Production-Ready</i></div>
+<div align="center"><i>StudyAlone Quality Engineering Documentation &bull; Certified Production-Ready</i></div>

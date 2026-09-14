@@ -1,6 +1,6 @@
 # Database Schema
 
-DeepStudy uses MongoDB with Mongoose ODM for persistence. Below is the complete collection schema documentation.
+StudyAlone uses MongoDB with Mongoose ODM for persistence. Below is the complete collection schema documentation.
 
 ## Collections Overview
 

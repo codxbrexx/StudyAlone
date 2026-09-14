@@ -25,7 +25,7 @@ export const LandingVideoShowcase = () => {
 
           <div className="hidden sm:flex items-center gap-2 bg-white px-4 py-1 rounded-full border border-slate-200 text-xs text-slate-500 font-mono">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            <span>app.StudyAlone.com/focus-room</span>
+            <span>app.studyalone.com/focus-room</span>
           </div>
 
           <div className="flex items-center gap-2 text-xs text-slate-500 font-semibold">

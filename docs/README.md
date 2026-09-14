@@ -1,6 +1,6 @@
-# DeepStudy Documentation
+# StudyAlone Documentation
 
-Welcome to the DeepStudy documentation. This folder contains comprehensive guides and references for developers working on the platform.
+Welcome to the StudyAlone documentation. This folder contains comprehensive guides and references for developers working on the platform.
 
 ## Documentation Structure
 

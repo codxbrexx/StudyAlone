@@ -1,4 +1,4 @@
-# DeepStudy (StudyAlone) — Comprehensive Security & Vulnerability Audit Report
+# StudyAlone (StudyAlone) — Comprehensive Security & Vulnerability Audit Report
 
 > **Audit Date:** September 7, 2026  
 > **Target System:** StudyAlone (Frontend: React/Vite + Backend: Node.js/Express + MongoDB)  
@@ -8,7 +8,7 @@
 
 ## 1. Executive Summary
 
-This security audit was conducted to review the full-stack security posture of **DeepStudy (StudyAlone)**, with immediate focus on the security warnings presented in the Google Cloud Console **OAuth Overview** (Missing `state` parameter on the `StudyAlone` client, lack of Cross-Account Protection) alongside a deep vulnerability scan of the backend API, authentication flows, and frontend dependencies.
+This security audit was conducted to review the full-stack security posture of **StudyAlone (StudyAlone)**, with immediate focus on the security warnings presented in the Google Cloud Console **OAuth Overview** (Missing `state` parameter on the `StudyAlone` client, lack of Cross-Account Protection) alongside a deep vulnerability scan of the backend API, authentication flows, and frontend dependencies.
 
 ### Overall Security Status: **SECURE (Remediated)**
 - **Critical Vulnerabilities Found & Fixed:** 1 (CORS Wildcard with Credentials)
@@ -104,7 +104,7 @@ sequenceDiagram
 ### C. "WebViews usage: Your app is not using WebViews for authentication"
 
 #### Status: ✅ Compliant
-Google strictly prohibits embedded WebViews for OAuth authentication (Disallowed User-Agent policy). Since DeepStudy uses modern browser popups and Google Identity Services (GIS), your application passes this check with zero issues.
+Google strictly prohibits embedded WebViews for OAuth authentication (Disallowed User-Agent policy). Since StudyAlone uses modern browser popups and Google Identity Services (GIS), your application passes this check with zero issues.
 
 ---
 

@@ -22,9 +22,14 @@ export const FAQSection = () => {
         'Plus Scholar ($1.99/mo) unlocks unlimited private focus rooms, advanced analytics, custom ambient audio mixing, and priority badge customization. Pro AI ($3.99/mo) includes everything in Plus, plus AI Exam Schedule Optimization, cognitive PDF study synthesis, active recall, and AI focus pattern insights.',
     },
     {
-      question: 'How do Multiplayer Focus Rooms work and are they private?',
+      question: 'How do Multiplayer Focus Rooms and Synergy Multipliers work?',
       answer:
-        'Multiplayer Focus Rooms allow you to study synchronously alongside peers. You can create public open rooms or password-protected private rooms for your study group or class. All session timers are synchronized in real time via WebSockets.',
+        'Multiplayer Focus Rooms allow you to study synchronously alongside peers with synchronized timers and ambient audio. When studying together, you unlock team synergy XP multipliers (up to 1.5x XP) and progress toward collective room targets that award +50 XP group celebration bonuses.',
+    },
+    {
+      question: 'What is the Learning Journal and how does post-session debriefing work?',
+      answer:
+        'At the conclusion of each focus session, a structured debrief captures your reflections, energy rating (1-5), and focus depth (1-5). Sessions are organized chronologically at /journal with breakthrough milestone badges, turning daily study into an searchable personal knowledge archive.',
     },
     {
       question: 'Can I cancel or change my plan subscription at any time?',

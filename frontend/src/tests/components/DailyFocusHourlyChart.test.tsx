@@ -8,7 +8,7 @@ import type { PomodoroSession } from '@/store/useHistoryStore';
 function makeSession(
   startHour: number,
   durationSecs: number,
-  date: Date = new Date('2026-09-14'),
+  date: Date = new Date(),
   type: PomodoroSession['type'] = 'pomodoro'
 ): PomodoroSession {
   const start = new Date(date);
@@ -25,7 +25,7 @@ function makeSession(
   };
 }
 
-const TODAY = new Date('2026-09-14T00:00:00');
+const TODAY = new Date();
 
 describe('DailyFocusHourlyChart', () => {
   it('renders all six expected X-axis time labels', () => {

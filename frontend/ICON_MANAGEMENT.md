@@ -20,7 +20,7 @@ Mobile browsers (Chrome on Android, Safari on iOS) look at three key files when 
 
 ## 2. What Has Been Updated Right Now
 
-All files have been updated to use the current **StudyAlone / DeepStudy 3D Lamp Logo**:
+All files have been updated to use the current **StudyAlone / StudyAlone 3D Lamp Logo**:
 
 | File | Purpose | Size / Spec |
 | :--- | :--- | :--- |

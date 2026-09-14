@@ -4,7 +4,7 @@ Guide for deploying FocusMaster to production.
 
 ## Deployment Options
 
-DeepStudy can be deployed to zero-cost cloud platforms:
+StudyAlone can be deployed to zero-cost cloud platforms:
 - **Vercel** (Recommended for Frontend) - Fast global CDN, zero-config Vite deployments
 - **Render** (Recommended for Backend + UptimeRobot) - 100% free Node.js hosting with WebSocket support
 - **Koyeb** (Alternative Backend) - Always-on free tier with zero cold-starts
@@ -160,7 +160,7 @@ vercel --prod
 
 ### Step 3.5: Deploying Backend for WebSockets (Render / Koyeb - Free)
 
-> **Note on Socket.IO**: Because DeepStudy uses real-time Socket.IO multiplayer focus rooms, deploying the backend to a continuous Node.js host (like Render or Koyeb) is recommended over serverless platforms.
+> **Note on Socket.IO**: Because StudyAlone uses real-time Socket.IO multiplayer focus rooms, deploying the backend to a continuous Node.js host (like Render or Koyeb) is recommended over serverless platforms.
 
 #### Option C: Render Free Web Service (100% Free with UptimeRobot)
 1. **Create Render Service**:
@@ -172,7 +172,7 @@ vercel --prod
    ```env
    PORT=5000
    NODE_ENV=production
-   MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/deepstudy
+   MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/studyalone
    JWT_SECRET=your_super_secret_key
    FRONTEND_URL=https://your-frontend.vercel.app
    ```

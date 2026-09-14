@@ -1,12 +1,12 @@
 # Testing & Quality Assurance Guide
 
-Comprehensive production-level testing guide for the DeepStudy platform covering unit tests, integration tests, and Playwright end-to-end (E2E) testing.
+Comprehensive production-level testing guide for the StudyAlone platform covering unit tests, integration tests, and Playwright end-to-end (E2E) testing.
 
 ---
 
 ## Production Playwright E2E Test Suite Matrix
 
-DeepStudy uses [Playwright](https://playwright.dev/) to guarantee production stability, layout responsiveness, state persistence, accessibility compliance, and real-time reliability.
+StudyAlone uses [Playwright](https://playwright.dev/) to guarantee production stability, layout responsiveness, state persistence, accessibility compliance, and real-time reliability.
 
 | Test Suite | File Path | Scope & Assertions | Status |
 |---|---|---|---|

@@ -1,6 +1,6 @@
-# DeepStudy Browser Extension
+# StudyAlone Browser Extension
 
-A production-ready **Chrome Extension (Manifest V3)** companion for the DeepStudy platform.
+A production-ready **Chrome Extension (Manifest V3)** companion for the StudyAlone platform.
 Access your Pomodoro timer, tasks, and focus stats without leaving your current tab.
 
 ---
@@ -14,7 +14,7 @@ Access your Pomodoro timer, tasks, and focus stats without leaving your current 
 | ✅ View, complete, and quick-add tasks | Popup + Side Panel |
 | 📊 Today's sessions, streak, and XP | Popup + Side Panel |
 | 🔔 Desktop notification on timer completion | System notification |
-| 📋 Right-click any selected text → "Add to DeepStudy Tasks" | Context menu |
+| 📋 Right-click any selected text → "Add to StudyAlone Tasks" | Context menu |
 | 🔐 Zero re-login — syncs token from the web app automatically | Content script |
 | 🖥 Side panel — full task list + history | Chrome side panel |
 
@@ -74,7 +74,7 @@ node scripts/generate-icons.js
 2. Enable **Developer mode** (top-right toggle)
 3. Click **Load unpacked**
 4. Select the `extension/` folder (this directory)
-5. The DeepStudy extension icon appears in your toolbar
+5. The StudyAlone extension icon appears in your toolbar
 
 ### 3. Connect to the Web App
 
@@ -118,7 +118,7 @@ Popup / Side Panel
 ### Context Menu
 
 Right-click any selected text on any page:
-- Select **"Add to DeepStudy Tasks"**
+- Select **"Add to StudyAlone Tasks"**
 - Task is created via the API using your stored token
 - Desktop notification confirms success
 
@@ -148,10 +148,10 @@ In `service-worker.js` and `popup/popup.js` and `sidepanel/sidepanel.js`:
 // Change this:
 const API_BASE = 'http://localhost:5000/api';
 // To your production URL:
-const API_BASE = 'https://api.deepstudy.app/api';
+const API_BASE = 'https://api.studyalone.com/api';
 
 // And the app URL:
-const APP_URL = 'https://deepstudy.app';
+const APP_URL = 'https://studyalone.com';
 ```
 
 Also update `manifest.json` → `host_permissions` and `content_scripts.matches`.
@@ -163,7 +163,7 @@ Also update `manifest.json` → `host_permissions` and `content_scripts.matches`
 cd extension
 
 # Create a clean ZIP (exclude node_modules, .git, package files)
-zip -r ../deepstudy-extension.zip . \
+zip -r ../studyalone-extension.zip . \
   --exclude "node_modules/*" \
   --exclude "*.json" \
   --exclude "scripts/*" \
@@ -171,7 +171,7 @@ zip -r ../deepstudy-extension.zip . \
   --exclude ".git*"
 
 # Manually add manifest.json back (it IS needed):
-zip -r ../deepstudy-extension.zip manifest.json
+zip -r ../studyalone-extension.zip manifest.json
 ```
 
 Or use the helper:
@@ -195,7 +195,7 @@ npm run package   # (if you add this script to package.json)
 - The extension only requests permissions it uses (no broad `<all_urls>` host access)
 - Auth token is stored in `chrome.storage.local` (not web-accessible)
 - No remote code execution — all JS is bundled locally
-- Content script only runs on DeepStudy domains (`localhost:5173`, `deepstudy.app`)
+- Content script only runs on StudyAlone domains (`localhost:5173`, `studyalone.com`)
 - Service worker uses `chrome.alarms` (not `setInterval`) for persistence
 
 ---
@@ -214,4 +214,4 @@ npm run package   # (if you add this script to package.json)
 
 ## License
 
-Part of the DeepStudy platform. See root `README.md` for license information.
+Part of the StudyAlone platform. See root `README.md` for license information.

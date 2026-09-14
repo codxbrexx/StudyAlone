@@ -1,4 +1,4 @@
-# DeepStudy Analytics UI Parity Design
+# StudyAlone Analytics UI Parity Design
 
 ## Scope
 
@@ -18,7 +18,7 @@ using a browser/globe icon, explanatory copy, and a white install CTA that
 opens the Chrome Web Store in a new tab.
 
 `ScenePickerModal` will replace the thumbnail title gradient with a flat
-translucent black overlay (`bg-black/60`) so the DeepStudy design remains
+translucent black overlay (`bg-black/60`) so the StudyAlone design remains
 gradient-free.
 
 Existing modal structure, stores, review sessions, clock-in flow, media/chat

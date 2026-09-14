@@ -1,4 +1,4 @@
-# CHROMEWEBSTORE.md — DeepStudy Extension Store Listing
+# CHROMEWEBSTORE.md — StudyAlone Extension Store Listing
 
 > Single source of truth for all Chrome Web Store metadata.
 > Copy-paste directly into the Chrome Developer Dashboard.
@@ -9,8 +9,8 @@
 
 | Field | Value |
 |-------|-------|
-| **Extension Name** | DeepStudy — Focus & Pomodoro Timer |
-| **Short Name** | DeepStudy |
+| **Extension Name** | StudyAlone — Focus & Pomodoro Timer |
+| **Short Name** | StudyAlone |
 | **Version** | 1.0.0 |
 | **Category** | Productivity |
 | **Language** | English |
@@ -21,15 +21,15 @@
 ## Short Description (132 chars max)
 
 ```
-Pomodoro timer, tasks & focus stats — from any tab. Syncs with your DeepStudy account.
+Pomodoro timer, tasks & focus stats — from any tab. Syncs with your StudyAlone account.
 ```
 
 ## Full Description (up to 16,000 chars)
 
 ```
-DeepStudy — Focus & Pomodoro Timer
+StudyAlone — Focus & Pomodoro Timer
 
-Stay in the zone without switching tabs. The DeepStudy extension brings your entire focus
+Stay in the zone without switching tabs. The StudyAlone extension brings your entire focus
 workflow directly into Chrome.
 
 WHAT IT DOES:
@@ -41,7 +41,7 @@ time is left — no need to switch tabs.
 
 ✅ Task Management
 View your pending tasks, mark them complete, and add new ones without leaving your current
-page. Right-click any selected text on any webpage to instantly add it as a DeepStudy task.
+page. Right-click any selected text on any webpage to instantly add it as a StudyAlone task.
 
 📊 Focus Stats
 See today's completed sessions, your current daily streak, and XP earned — right in the
@@ -49,26 +49,26 @@ popup header.
 
 🔔 Desktop Notifications
 Get a desktop notification the moment your Pomodoro finishes. Your session is automatically
-logged to your DeepStudy account.
+logged to your StudyAlone account.
 
 🖥 Side Panel
 Open the full side panel for a detailed view: complete task list with filters (Pending /
 In Progress / Done), timer, and recent session history.
 
 🔐 Zero Re-Login
-If you're already logged in to DeepStudy in Chrome, the extension connects automatically.
+If you're already logged in to StudyAlone in Chrome, the extension connects automatically.
 No second login required.
 
 HOW TO GET STARTED:
 1. Install the extension
-2. Log in at deepstudy.app (or http://localhost:5173 for local dev)
+2. Log in at studyalone.com (or http://localhost:5173 for local dev)
 3. Click the extension icon — you're connected
 4. Start your first Pomodoro!
 
 PRIVACY:
-- Only connects to deepstudy.app (your own account's API)
+- Only connects to studyalone.com (your own account's API)
 - No data is sold or shared with third parties
-- All data stays on DeepStudy servers you control
+- All data stays on StudyAlone servers you control
 ```
 
 ---
@@ -85,16 +85,16 @@ PRIVACY:
 | `alarms` | Drives the Pomodoro countdown. `chrome.alarms` is required because service workers terminate after ~30 seconds of inactivity — `setInterval` would lose the timer. |
 | `notifications` | Shows a desktop notification when a Pomodoro session completes, so users don't have to watch the timer. |
 | `sidePanel` | Powers the full-height side panel that shows the complete task list, timer, and session history. |
-| `contextMenus` | Adds a right-click "Add to DeepStudy Tasks" option when text is selected on any page, allowing quick task capture without opening the app. |
-| `tabs` | Required to open the side panel on the correct window (chrome.sidePanel.open requires a windowId obtained from chrome.tabs.query). Also used to open the DeepStudy app in a new tab when the user clicks "Open App". |
+| `contextMenus` | Adds a right-click "Add to StudyAlone Tasks" option when text is selected on any page, allowing quick task capture without opening the app. |
+| `tabs` | Required to open the side panel on the correct window (chrome.sidePanel.open requires a windowId obtained from chrome.tabs.query). Also used to open the StudyAlone app in a new tab when the user clicks "Open App". |
 
 ### `host_permissions`
 
 | Host | Justification |
 |------|---------------|
-| `http://localhost:5000/*` | Development: DeepStudy backend API runs here during local development. |
-| `https://deepstudy.app/*` | Production: The DeepStudy web app. The content script runs here to sync the auth token from the web app's localStorage to chrome.storage. |
-| `https://api.deepstudy.app/*` | Production: The DeepStudy backend REST API. All timer session logging, task CRUD, and stats fetching go here. |
+| `http://localhost:5000/*` | Development: StudyAlone backend API runs here during local development. |
+| `https://studyalone.com/*` | Production: The StudyAlone web app. The content script runs here to sync the auth token from the web app's localStorage to chrome.storage. |
+| `https://api.studyalone.com/*` | Production: The StudyAlone backend REST API. All timer session logging, task CRUD, and stats fetching go here. |
 
 ---
 
@@ -110,7 +110,7 @@ PRIVACY:
 
 ### Data Sent to External Servers
 
-The extension sends data **only to the DeepStudy API** (`api.deepstudy.app` / `localhost:5000`):
+The extension sends data **only to the StudyAlone API** (`api.studyalone.com` / `localhost:5000`):
 - `GET /auth/profile` — verify session
 - `GET /analytics/stats` — fetch stats
 - `GET/POST/PATCH /tasks` — task management
@@ -128,40 +128,40 @@ The extension sends data **only to the DeepStudy API** (`api.deepstudy.app` / `l
 |---|------|---------|
 | 1 | 1280×800 | Extension popup open, timer running, task list visible |
 | 2 | 1280×800 | Side panel open showing full task list and session history |
-| 3 | 640×400 | Context menu "Add to DeepStudy Tasks" option highlighted |
+| 3 | 640×400 | Context menu "Add to StudyAlone Tasks" option highlighted |
 
 ---
 
 ## Privacy Policy
 
-**Required URL**: Host a privacy policy page at `https://deepstudy.app/privacy`.
+**Required URL**: Host a privacy policy page at `https://studyalone.com/privacy`.
 
 Draft content:
 
 ```
-Privacy Policy for DeepStudy Chrome Extension
+Privacy Policy for StudyAlone Chrome Extension
 
 Last updated: September 2026
 
 What data we collect:
-The DeepStudy extension stores your authentication token and timer preferences
+The StudyAlone extension stores your authentication token and timer preferences
 locally in your browser using chrome.storage.local. This data never leaves your
-browser except when making API calls to your DeepStudy account at deepstudy.app.
+browser except when making API calls to your StudyAlone account at studyalone.com.
 
 What data we send:
-Timer sessions, task operations, and stats requests are sent to the DeepStudy API
-(api.deepstudy.app) using your account's authentication token.
+Timer sessions, task operations, and stats requests are sent to the StudyAlone API
+(api.studyalone.com) using your account's authentication token.
 
 What data we do NOT collect:
 - Browsing history
 - Page content
-- Personal information beyond what you provide to DeepStudy
+- Personal information beyond what you provide to StudyAlone
 - Any data from third-party websites
 
 Data sharing:
 We do not sell, trade, or share your data with any third party.
 
-Contact: support@deepstudy.app
+Contact: support@studyalone.com
 ```
 
 ---

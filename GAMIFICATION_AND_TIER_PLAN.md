@@ -1,7 +1,7 @@
 # StudyAlone — Gamification, Level Identity & Tier Access Plan
 > **Version:** 1.0 · **Date:** 2026-09-06  
 > **Scope:** Full-stack (frontend + backend). Additive only — no existing route or component is removed.  
-> **Ground truth:** Merged from existing codebase audit + `/home/codxbrexx/DS/DeepStudy_Gamification_Plans_Implementation.md`
+> **Ground truth:** Merged from existing codebase audit + `/home/codxbrexx/DS/StudyAlone_Gamification_Plans_Implementation.md`
 
 ---
 

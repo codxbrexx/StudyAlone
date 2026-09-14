@@ -29,9 +29,9 @@ import {
 import { toast } from 'sonner';
 
 const CHROME_EXTENSION_URL =
-  'https://chromewebstore.google.com/detail/deepstudy-pomodoro-focus/placeholder-id';
-const APP_STORE_URL = 'https://apps.apple.com/app/deepstudy-focus-rooms/placeholder-id';
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.deepstudy.app';
+  'https://chromewebstore.google.com/detail/studyalone-pomodoro-focus/placeholder-id';
+const APP_STORE_URL = 'https://apps.apple.com/app/studyalone-focus-rooms/placeholder-id';
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.studyalone.app';
 
 interface TaskItem {
   id: string;
@@ -126,7 +126,7 @@ export const DownloadSection: React.FC = () => {
       return;
     }
     setIsWaitlistSubmitted(true);
-    toast.success('You have been added to the DeepStudy Mobile VIP Beta!');
+    toast.success('You have been added to the StudyAlone Mobile VIP Beta!');
   };
 
   return (
@@ -145,7 +145,7 @@ export const DownloadSection: React.FC = () => {
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
             Whether you&apos;re browsing the web on your laptop or reviewing flashcards on your phone,
-            DeepStudy seamlessly synchronizes your timers, tasks, ambient audio, and XP across all
+            StudyAlone seamlessly synchronizes your timers, tasks, ambient audio, and XP across all
             your devices.
           </p>
 
@@ -185,7 +185,7 @@ export const DownloadSection: React.FC = () => {
 
                 <div>
                   <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-                    DeepStudy for Chrome
+                    StudyAlone for Chrome
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-500 font-medium">
                     100% Free · Manifest V3 Certified · Zero Ads
@@ -200,7 +200,7 @@ export const DownloadSection: React.FC = () => {
                   { icon: BarChart3, text: 'Focus stats at a glance — streaks, sessions & XP' },
                   { icon: Bell, text: 'Native desktop notifications & chime on completion' },
                   { icon: MousePointerClick, text: 'Right-click highlighted text to capture any task' },
-                  { icon: ShieldCheck, text: 'Seamless auto-sync with your DeepStudy web app' },
+                  { icon: ShieldCheck, text: 'Seamless auto-sync with your StudyAlone web app' },
                 ].map((item, i) => {
                   const Icon = item.icon;
                   return (
@@ -260,7 +260,7 @@ export const DownloadSection: React.FC = () => {
 
                     <div className="flex-1 bg-slate-700/80 border border-white/5 rounded-md px-3 py-1 text-[11px] text-slate-300 font-mono text-center truncate flex items-center justify-center gap-1.5">
                       <Lock className="w-3 h-3 text-emerald-400 shrink-0 stroke-[1.75]" />
-                      <span>deepstudy.app/dashboard</span>
+                      <span>studyalone.com/dashboard</span>
                     </div>
 
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -280,7 +280,7 @@ export const DownloadSection: React.FC = () => {
                           <div className="w-5 h-5 rounded-md bg-[#6E36E4] flex items-center justify-center text-white shadow-2xs">
                             <Timer className="w-3 h-3 stroke-[2]" />
                           </div>
-                          <span className="text-xs font-bold text-slate-900 tracking-tight">DeepStudy</span>
+                          <span className="text-xs font-bold text-slate-900 tracking-tight">StudyAlone</span>
                         </div>
                         <div className="flex items-center gap-1 text-[10px] text-slate-500 font-medium">
                           <span className="w-2 h-2 rounded-full bg-emerald-500" />
@@ -435,7 +435,7 @@ export const DownloadSection: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-                    DeepStudy Mobile
+                    StudyAlone Mobile
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-500 font-medium">
                     Native iOS &amp; Android · Public Beta Launching Soon
@@ -587,7 +587,7 @@ export const DownloadSection: React.FC = () => {
             {
               icon: Globe,
               title: 'Web Application',
-              sub: 'deepstudy.app',
+              sub: 'studyalone.com',
               tag: 'Production Live',
               tagColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
             },

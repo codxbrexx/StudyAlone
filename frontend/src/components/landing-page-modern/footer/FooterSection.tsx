@@ -62,11 +62,11 @@ export const FooterSection = () => {
             <div className="flex items-center gap-3 mb-4">
               <img
                 src={CLOUDINARY_ASSETS.iconDark}
-                alt="DeepStudy"
+                alt="StudyAlone"
                 className="w-7 h-7 object-contain"
               />
               <span className="font-serif text-xl font-bold text-slate-900 tracking-tight">
-                DeepStudy
+                StudyAlone
               </span>
             </div>
             <p className="text-slate-500 text-xs sm:text-sm leading-relaxed max-w-sm mb-4">
@@ -80,7 +80,8 @@ export const FooterSection = () => {
             <ul className="space-y-3 text-xs sm:text-sm text-slate-500 font-medium">
               <li><a href="/#features" className="hover:text-indigo-600 transition-colors">Pomodoro Timer</a></li>
               <li><a href="/rooms" className="hover:text-indigo-600 transition-colors">Multiplayer Rooms</a></li>
-              <li><a href="/study" className="hover:text-indigo-600 transition-colors">AI Study Copilot</a></li>
+              <li><a href="/journal" className="hover:text-indigo-600 transition-colors">Learning Journal</a></li>
+              <li><a href="/study" className="hover:text-indigo-600 transition-colors">AI Study Synthesizer</a></li>
               <li><a href="/analytics" className="hover:text-indigo-600 transition-colors">Focus Analytics</a></li>
               <li><a href="/pricing" className="hover:text-indigo-600 transition-colors">Pricing & Plans</a></li>
             </ul>
@@ -130,7 +131,7 @@ export const FooterSection = () => {
 
         {/* Bottom Section */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400 font-medium">
-          <p>© {new Date().getFullYear()} DeepStudy Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} StudyAlone Inc. All rights reserved.</p>
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-emerald-600 stroke-[1.75]" />
             <span>End-to-end encrypted focus analytics & secure cloud sync</span>

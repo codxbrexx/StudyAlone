@@ -1,6 +1,6 @@
 # API Reference
 
-Complete API endpoint documentation for the DeepStudy platform.
+Complete API endpoint documentation for the StudyAlone platform.
 
 **Base URL:** `http://localhost:5000/api`
 

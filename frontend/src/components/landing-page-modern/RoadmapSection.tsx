@@ -2,11 +2,11 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Mic,
-  Trophy,
   Smartphone,
   Brain,
   GraduationCap,
-  MessageSquarePlus,
+  Video,
+  ShieldCheck,
   ChevronRight,
   X,
 } from "lucide-react";
@@ -16,35 +16,27 @@ export const RoadmapSection = () => {
 
   const upcomingFeatures = [
     {
-      icon: Brain,
-      tag: "Pro Plan • Q4 2026",
-      title: "Advanced AI Study Analytics & Trends",
+      icon: Video,
+      tag: "Extension • Q4 2026",
+      title: "YouTube Study Video Sidecar Companion",
       description:
-        "Deep predictive learning insights that analyze your peak retention hours, focus drop-offs, and study patterns to recommend personalized study schedules.",
+        "In-page floating timer and AI transcript study synthesizer directly beside YouTube lecture & study streams without tab switching.",
+      bgColor: "bg-[#FFF0F2]",
+    },
+    {
+      icon: ShieldCheck,
+      tag: "Pro Plan • Q4 2026",
+      title: "Smart Focus Guardian & Reel Restrictor",
+      description:
+        "Intelligent distraction restrictor that blocks Instagram Reels, TikTok, YouTube Shorts, and algorithmic feeds during active Pomodoros.",
       bgColor: "bg-[#F5F3FF]",
-    },
-    {
-      icon: Mic,
-      tag: "Pro Plan • Q4 2026",
-      title: "AI Study Copilot & Voice Companion",
-      description:
-        "Interactive AI study partner that guides active recall verbally, summarizes complex lecture notes, and generates cognitive study syntheses from your uploaded PDFs.",
-      bgColor: "bg-[#F0F9FF]",
-    },
-    {
-      icon: Trophy,
-      tag: "Pro Plan • Q1 2027",
-      title: "AI Task Breakdown & Exam Insights",
-      description:
-        "Automated syllabus deconstruction that breaks down bulky coursework into daily bite-sized Pomodoro sessions with deadline predictions.",
-      bgColor: "bg-[#FFFBEB]",
     },
     {
       icon: GraduationCap,
       tag: "Q1 2027",
-      title: "Verified Campus Hubs",
+      title: "Verified Campus Study Hubs",
       description:
-        "Join verified university focus rooms (MIT, Harvard, Oxford) and rank on your school’s study leaderboard.",
+        "Join verified university focus rooms (MIT, Harvard, Stanford, Oxford) and rank on your school’s collegiate study leaderboard.",
       bgColor: "bg-[#ECFDF5]",
     },
     {
@@ -52,15 +44,23 @@ export const RoadmapSection = () => {
       tag: "Q1 2027",
       title: "Native Mobile & Widget Suite",
       description:
-        "Dedicated iOS & Android apps with live lockscreen widgets, standby focus timers & background audio.",
-      bgColor: "bg-[#FFF0F2]",
+        "Dedicated iOS & Android apps with live lockscreen widgets, standby focus timers & background ambient audio.",
+      bgColor: "bg-[#FFFBEB]",
     },
     {
-      icon: MessageSquarePlus,
-      tag: "Q2 2027",
-      title: "Community Feature Voting",
+      icon: Brain,
+      tag: "Pro Plan • Q1 2027",
+      title: "AI Spaced-Repetition Exam Planner",
       description:
-        "Vote on upcoming feature requests directly from your dashboard and shape the roadmap of StudyAlone.",
+        "Algorithmic review schedules calibrated to your forgetting curve, past session retrospectives, and upcoming exam deadlines.",
+      bgColor: "bg-[#F0F9FF]",
+    },
+    {
+      icon: Mic,
+      tag: "Pro Plan • Q2 2027",
+      title: "Voice-Guided Feynman Copilot",
+      description:
+        "Speak your explanations out loud to the AI copilot and receive real-time constructive feedback highlighting logical gaps in your mental models.",
       bgColor: "bg-[#EEF2FF]",
     },
   ];

@@ -59,7 +59,7 @@ export const FeaturesSection = () => {
           Unlock Your Potential
         </h2>
         <p className="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto">
-          DeepStudy provides the tools you need to eliminate distractions and perform at your best.
+          StudyAlone provides the tools you need to eliminate distractions and perform at your best.
         </p>
       </motion.div>
 
