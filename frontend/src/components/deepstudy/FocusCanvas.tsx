@@ -222,6 +222,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
           onToggleClockIn={handleToggleClockIn}
           onOpenOwnProfile={() => setIsOwnProfileModalOpen(true)}
           onOpenSettings={() => setIsSettingsModalOpen(true)}
+          onOpenPlansModal={() => setIsPlusModalOpen(true)}
         />
       </div>
 

@@ -556,7 +556,7 @@ const getHubStats = async () => {
         as: "userDoc",
       },
     },
-    { $unwind: { path: "$userDoc", preserveNullAndEmpty: false } },
+    { $unwind: "$userDoc" },
     {
       $group: {
         _id: {

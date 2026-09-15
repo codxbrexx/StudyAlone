@@ -213,13 +213,13 @@ export function EmailVerificationModal({
 
             {isVerified ? (
               /* ── Success State ─────────────────────────────────── */
-              <div className="py-8 flex flex-col items-center">
-                <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mb-4 text-emerald-400">
-                  <CheckCircle2 className="w-8 h-8" />
+              <div className="py-6 flex flex-col items-center">
+                <div className="w-12 h-12 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center mb-3 text-white">
+                  <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h3 className="text-lg font-semibold text-white mb-1.5">Email Verified</h3>
+                <h3 className="text-sm font-semibold text-white mb-1">Email Verified</h3>
                 <p className="text-xs text-white/50 max-w-[220px] leading-relaxed">
-                  Your email has been confirmed. Activating your membership…
+                  Your email has been confirmed. Activating your account…
                 </p>
               </div>
             ) : (
@@ -227,20 +227,19 @@ export function EmailVerificationModal({
               <div className="flex flex-col items-center">
 
                 {/* Icon */}
-                <div className="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-5 text-blue-400">
-                  <Mail className="w-6 h-6" />
+                <div className="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center mb-4 text-white/80">
+                  <Mail className="w-5 h-5" />
                 </div>
 
                 {/* Heading */}
-                <h3 className="text-base font-semibold text-white mb-1.5">
-                  {customTitle || 'Check your inbox'}
+                <h3 className="text-sm font-semibold text-white tracking-tight mb-1">
+                  {customTitle || 'Verify your email'}
                 </h3>
                 <p className="text-[12px] text-white/50 max-w-[260px] leading-relaxed mb-6">
                   {customSubtitle || (
                     <>
-                      We sent a 6-digit code to{' '}
+                      Enter the 6-digit verification code sent to{' '}
                       <span className="text-white/80 font-medium">{user?.email || 'your email'}</span>.
-                      Enter it below to verify.
                     </>
                   )}
                 </p>
@@ -267,12 +266,12 @@ export function EmailVerificationModal({
                         onChange={(e) => handleDigitChange(index, e.target.value)}
                         onKeyDown={(e) => handleKeyDown(index, e)}
                         className={cn(
-                          'w-10 h-12 rounded-xl text-center text-lg font-bold transition-all duration-150',
-                          'bg-white/[0.04] text-white caret-transparent select-none focus:outline-none',
+                          'w-10 h-12 rounded-xl text-center text-base font-mono font-medium transition-all duration-150',
+                          'bg-white/[0.03] text-white caret-transparent select-none focus:outline-none',
                           isFocused
-                            ? 'border-2 border-blue-500 ring-2 ring-blue-500/15 bg-blue-500/10'
+                            ? 'border border-white/60 ring-2 ring-white/10 bg-white/[0.08]'
                             : digit
-                            ? 'border border-blue-500/40 text-white bg-white/[0.06]'
+                            ? 'border border-white/25 text-white bg-white/[0.05]'
                             : 'border border-white/10 hover:border-white/20',
                           error && 'border-rose-500/50 bg-rose-500/[0.04]'
                         )}
@@ -283,27 +282,26 @@ export function EmailVerificationModal({
 
                 {/* Error */}
                 {error && (
-                  <div className="flex items-center gap-1.5 text-[11px] text-rose-400 bg-rose-500/[0.08] border border-rose-500/15 px-3 py-2 rounded-lg mb-4 w-full">
+                  <div className="flex items-center gap-1.5 text-[11px] text-rose-300 bg-rose-500/[0.08] border border-rose-500/15 px-3 py-2 rounded-lg mb-4 w-full text-left">
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                     <span>{error}</span>
                   </div>
                 )}
 
-                {/* Verify Button — Blue */}
+                {/* Verify Button — Clean High-Contrast Neutral */}
                 <button
                   type="button"
                   onClick={handleVerify}
                   disabled={isVerifying || digits.join('').length < OTP_LENGTH}
                   className={cn(
-                    'w-full py-3 px-6 rounded-xl font-semibold text-sm text-white transition-all duration-150 cursor-pointer',
-                    'bg-blue-600 hover:bg-blue-500 active:scale-[0.98]',
-                    'disabled:opacity-40 disabled:cursor-not-allowed',
-                    'shadow-lg shadow-blue-600/20'
+                    'w-full py-2.5 px-4 rounded-xl font-medium text-xs text-black transition-all duration-150 cursor-pointer',
+                    'bg-white hover:bg-white/90 active:scale-[0.99]',
+                    'disabled:opacity-30 disabled:cursor-not-allowed'
                   )}
                 >
                   {isVerifying ? (
                     <span className="flex items-center justify-center gap-2">
-                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
                       <span>Verifying…</span>
                     </span>
                   ) : (
@@ -318,16 +316,16 @@ export function EmailVerificationModal({
                     onClick={handleSendOTP}
                     disabled={cooldown > 0 || isSending}
                     className={cn(
-                      'text-[11px] font-medium transition-colors',
+                      'text-[11px] transition-colors',
                       cooldown > 0
                         ? 'text-white/30 cursor-default'
-                        : 'text-white/50 hover:text-white/80 cursor-pointer underline underline-offset-2'
+                        : 'text-white/40 hover:text-white/70 cursor-pointer'
                     )}
                   >
                     {isSending
-                      ? 'Sending…'
+                      ? 'Sending code…'
                       : cooldown > 0
-                      ? `Resend in ${cooldown}s`
+                      ? `Resend code in ${cooldown}s`
                       : 'Resend code'}
                   </button>
                 </div>

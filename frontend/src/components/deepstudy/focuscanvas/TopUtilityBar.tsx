@@ -30,6 +30,7 @@ interface TopUtilityBarProps {
   onToggleClockIn?: () => void;
   onOpenOwnProfile?: () => void;
   onOpenSettings?: () => void;
+  onOpenPlansModal?: () => void;
 }
 
 export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
@@ -44,6 +45,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   onToggleClockIn,
   onOpenOwnProfile,
   onOpenSettings,
+  onOpenPlansModal,
 }) => {
   const activeRoom = useRoomStore((s) => s.activeRoom);
   const leaveRoom = useRoomStore((s) => s.leaveRoom);
@@ -265,6 +267,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
             }}
             onOpenOwnProfile={onOpenOwnProfile}
             onOpenSettings={onOpenSettings}
+            onOpenPlansModal={onOpenPlansModal}
           />
         </div>
       </div>
@@ -339,7 +342,11 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                   type="button"
                   onClick={() => {
                     setIsMobileMenuOpen(false);
-                    navigate('/plans');
+                    if (onOpenPlansModal) {
+                      onOpenPlansModal();
+                    } else {
+                      navigate('/plans');
+                    }
                   }}
                   className="w-full py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-between transition-all cursor-pointer bg-white/5 hover:bg-white/10 text-white/90 border border-white/10 group"
                 >
