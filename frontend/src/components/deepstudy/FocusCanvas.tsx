@@ -22,6 +22,7 @@ import { PlusModal } from './PlusModal';
 import { WhiteNoisesModal } from './WhiteNoisesModal';
 import { JournalModal } from './JournalModal';
 import { AiStudyModal } from './AiStudyModal';
+import { CampusHubsModal } from './CampusHubsModal';
 import { toast } from 'sonner';
 import { useAuth } from '@/context/AuthContext';
 
@@ -123,6 +124,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const [isWhiteNoisesOpen, setIsWhiteNoisesOpen] = useState<boolean>(false);
   const [isJournalModalOpen, setIsJournalModalOpen] = useState<boolean>(false);
   const [isAiStudyModalOpen, setIsAiStudyModalOpen] = useState<boolean>(false);
+  const [isCampusHubsModalOpen, setIsCampusHubsModalOpen] = useState<boolean>(false);
   const [isStreakPopoverOpen, setIsStreakPopoverOpen] = useState<boolean>(false);
   const isClockedIn = clockEntries.some((e) => !e.clockOut);
   const activeClock = clockEntries.find((e) => !e.clockOut);
@@ -301,6 +303,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         setIsJournalModalOpen={setIsJournalModalOpen}
         isAiStudyModalOpen={isAiStudyModalOpen}
         setIsAiStudyModalOpen={setIsAiStudyModalOpen}
+        isCampusHubsModalOpen={isCampusHubsModalOpen}
+        setIsCampusHubsModalOpen={setIsCampusHubsModalOpen}
         isClockedIn={isClockedIn}
         onToggleClockIn={handleToggleClockIn}
       />
@@ -393,6 +397,11 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
       <AiStudyModal
         isOpen={isAiStudyModalOpen}
         onClose={() => setIsAiStudyModalOpen(false)}
+      />
+
+      <CampusHubsModal
+        isOpen={isCampusHubsModalOpen}
+        onClose={() => setIsCampusHubsModalOpen(false)}
       />
 
       <UserProfileModal

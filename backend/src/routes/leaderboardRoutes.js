@@ -6,6 +6,7 @@ const {
   sendGift,
   getProfile,
   toggleFriend,
+  getHubStats,
 } = require("../controllers/leaderboardController");
 const { protect, optionalAuth } = require("../middleware/authMiddleware");
 
@@ -23,5 +24,8 @@ router.get("/profile/:userId", optionalAuth, getProfile);
 
 // POST /api/leaderboard/friend/:userId
 router.post("/friend/:userId", protect, toggleFriend);
+
+// GET /api/leaderboard/hubs — Campus Study Hubs collective stats
+router.get("/hubs", optionalAuth, getHubStats);
 
 module.exports = router;

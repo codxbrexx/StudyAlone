@@ -34,5 +34,32 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Focus Widget",
+      "short_name": "Widget",
+      "description": "Live Pomodoro countdown widget",
+      "url": "/widget",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Campus Study Hubs",
+      "short_name": "Hubs",
+      "description": "Stream-specific community focus leaderboards",
+      "url": "/hubs",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }
+

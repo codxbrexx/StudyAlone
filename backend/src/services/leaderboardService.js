@@ -516,6 +516,129 @@ const resetWeeklyXP = async () => {
   await User.updateMany({}, { $set: { "xp.weekly": 0 } });
 };
 
+/**
+ * GET /api/leaderboard/hubs
+ * Returns per-stream aggregate stats for the Campus Study Hubs feature:
+ * - collectiveMinutes: total focus minutes (all users in stream, today)
+ * - activeUsers: distinct users with at least one session today
+ * - top: top 5 users by today's focus minutes in the stream
+ */
+const getHubStats = async () => {
+  const STREAMS = ["engineering", "medical", "commerce", "competitive", "custom"];
+  const GOALS = {
+    engineering: 10000,
+    medical: 8000,
+    commerce: 6000,
+    competitive: 12000,
+    custom: 5000,
+    global: 50000,
+  };
+
+  const todayStart = new Date();
+  todayStart.setUTCHours(0, 0, 0, 0);
+  const todayEnd = new Date();
+  todayEnd.setUTCHours(23, 59, 59, 999);
+
+  // Aggregate today's focus sessions joined with user stream data
+  const rawAgg = await Session.aggregate([
+    {
+      $match: {
+        type: "focus",
+        completed: true,
+        startTime: { $gte: todayStart, $lte: todayEnd },
+      },
+    },
+    {
+      $lookup: {
+        from: "users",
+        localField: "user",
+        foreignField: "_id",
+        as: "userDoc",
+      },
+    },
+    { $unwind: { path: "$userDoc", preserveNullAndEmpty: false } },
+    {
+      $group: {
+        _id: {
+          stream: { $ifNull: ["$userDoc.studyProfile.stream", "custom"] },
+          user: "$user",
+        },
+        userMinutes: { $sum: { $divide: ["$duration", 60] } },
+        userName: { $first: "$userDoc.name" },
+        userPicture: { $first: "$userDoc.picture" },
+        userXP: { $first: "$userDoc.xp.total" },
+        userLevel: { $first: "$userDoc.xp.level" },
+      },
+    },
+    {
+      $group: {
+        _id: "$_id.stream",
+        collectiveMinutes: { $sum: { $ceil: "$userMinutes" } },
+        activeUsers: { $sum: 1 },
+        top: {
+          $push: {
+            userId: "$_id.user",
+            name: "$userName",
+            picture: "$userPicture",
+            xp: "$userXP",
+            level: "$userLevel",
+            focusMinutes: { $ceil: "$userMinutes" },
+          },
+        },
+      },
+    },
+  ]);
+
+  // Build a map from stream -> aggregated data
+  const streamMap = {};
+  for (const row of rawAgg) {
+    const stream = row._id || "custom";
+    // Sort top by focusMinutes desc and take top 5
+    const top5 = (row.top || [])
+      .sort((a, b) => b.focusMinutes - a.focusMinutes)
+      .slice(0, 5)
+      .map((u, idx) => ({ ...u, rank: idx + 1 }));
+
+    streamMap[stream] = {
+      stream,
+      collectiveMinutes: Math.round(row.collectiveMinutes || 0),
+      activeUsers: row.activeUsers || 0,
+      goalMinutes: GOALS[stream] || 5000,
+      top: top5,
+    };
+  }
+
+  // Global rollup
+  const globalMinutes = Object.values(streamMap).reduce(
+    (acc, s) => acc + s.collectiveMinutes,
+    0,
+  );
+  const globalActiveUsers = Object.values(streamMap).reduce(
+    (acc, s) => acc + s.activeUsers,
+    0,
+  );
+
+  // Ensure every stream key exists with at least zero data
+  const result = STREAMS.map((stream) => ({
+    stream,
+    collectiveMinutes: 0,
+    activeUsers: 0,
+    goalMinutes: GOALS[stream] || 5000,
+    top: [],
+    ...(streamMap[stream] || {}),
+  }));
+
+  return {
+    hubs: result,
+    global: {
+      stream: "global",
+      collectiveMinutes: globalMinutes,
+      activeUsers: globalActiveUsers,
+      goalMinutes: GOALS.global,
+    },
+  };
+};
+
 module.exports = {
   getLeaderboard,
   sendGift,
@@ -523,4 +646,5 @@ module.exports = {
   toggleFriend,
   generateWeeklySnapshots,
   resetWeeklyXP,
+  getHubStats,
 };
