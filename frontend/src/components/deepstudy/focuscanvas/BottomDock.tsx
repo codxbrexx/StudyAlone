@@ -22,7 +22,6 @@ import {
   History,
   X,
   Send,
-  Building2,
 } from 'lucide-react';
 
 interface BottomDockProps {
@@ -56,8 +55,6 @@ interface BottomDockProps {
   setIsJournalModalOpen?: (val: boolean) => void;
   isAiStudyModalOpen?: boolean;
   setIsAiStudyModalOpen?: (val: boolean) => void;
-  isCampusHubsModalOpen?: boolean;
-  setIsCampusHubsModalOpen?: (val: boolean) => void;
   isClockedIn?: boolean;
   onToggleClockIn?: () => void;
 }
@@ -91,8 +88,6 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   setIsJournalModalOpen,
   isAiStudyModalOpen = false,
   setIsAiStudyModalOpen,
-  isCampusHubsModalOpen = false,
-  setIsCampusHubsModalOpen,
   isClockedIn = false,
   onToggleClockIn,
 }) => {
@@ -244,31 +239,16 @@ export const BottomDock: React.FC<BottomDockProps> = ({
               onClick={() => setIsFriendsModalOpen(!isFriendsModalOpen)}
             />
 
-            {/* Leaderboard */}
+            {/* Leaderboard & Hubs */}
             {setIsLeaderboardOpen && (
               <IconButton
                 icon={<Trophy className="w-5 h-5 sm:w-6 sm:h-6" />}
-                label="Leaderboard"
+                label="Leaderboard & Hubs"
                 isActive={isLeaderboardOpen}
                 className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
                 onClick={() => setIsLeaderboardOpen(!isLeaderboardOpen)}
               />
             )}
-
-            {/* Campus Study Hubs */}
-            <IconButton
-              icon={<Building2 className="w-5 h-5 sm:w-6 sm:h-6" />}
-              label="Campus Study Hubs"
-              isActive={!!isCampusHubsModalOpen}
-              className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
-              onClick={() => {
-                if (setIsCampusHubsModalOpen) {
-                  setIsCampusHubsModalOpen(!isCampusHubsModalOpen);
-                } else {
-                  navigate('/hubs');
-                }
-              }}
-            />
 
             {/* Global Chat */}
             <IconButton
