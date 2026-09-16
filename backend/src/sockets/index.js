@@ -1,6 +1,7 @@
 const { Server } = require("socket.io");
 const socketAuth = require("./socketAuth");
 const registerRoomHandlers = require("./roomManager");
+const { registerChatHandlers } = require("./chatManager");
 
 function initSocketServer(server) {
   const isProduction = process.env.NODE_ENV === "production";
@@ -39,6 +40,7 @@ function initSocketServer(server) {
 
   io.on("connection", (socket) => {
     registerRoomHandlers(io, socket);
+    registerChatHandlers(io, socket);
   });
 
   return io;

@@ -250,10 +250,10 @@ export const BottomDock: React.FC<BottomDockProps> = ({
               />
             )}
 
-            {/* Global Chat */}
+            {/* Friends Chat */}
             <IconButton
               icon={<MessageSquare className="w-5 h-5 sm:w-6 sm:h-6" />}
-              label="Global Chat"
+              label="Friends Chat"
               isActive={isChatPanelOpen}
               className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
               onClick={() => setIsChatPanelOpen(!isChatPanelOpen)}

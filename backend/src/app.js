@@ -27,6 +27,7 @@ const noteRoutes = require('./routes/noteRoutes');
 const tagRoutes = require('./routes/tagRoutes');
 const subscriptionRoutes = require('./routes/subscriptionRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
+const chatRoutes = require('./routes/chatRoutes');
 
 const app = express();
 app.set("trust proxy", 1);
@@ -135,6 +136,7 @@ app.use('/api/notes', noteRoutes);
 app.use('/api/tags', tagRoutes);
 app.use('/api/subscription', subscriptionRoutes);
 app.use('/api/payments', paymentRoutes);
+app.use('/api/chat', chatRoutes);
 
 app.get(["/favicon.ico", "/favicon.png"], (req, res) => res.status(204).end());
 
