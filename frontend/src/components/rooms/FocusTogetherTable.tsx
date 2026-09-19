@@ -41,9 +41,9 @@ export const FocusTogetherTable: React.FC<FocusTogetherTableProps> = ({
   });
 
   return (
-    <div className="w-full max-w-5xl mx-auto bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl overflow-hidden font-sans text-white p-6 sm:p-8 space-y-6">
+    <div className="w-full max-w-full lg:max-w-5xl max-h-full flex flex-col mx-auto bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl overflow-hidden font-sans text-white p-3.5 sm:p-6 md:p-8 space-y-4 sm:space-y-6">
       {/* Header */}
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-4 shrink-0">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
             <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
@@ -77,7 +77,7 @@ export const FocusTogetherTable: React.FC<FocusTogetherTableProps> = ({
       </div>
 
       {/* Filter Row: Search & Tag Filter Chips */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 shrink-0">
         <div className="relative w-full sm:w-72">
           <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
@@ -107,7 +107,7 @@ export const FocusTogetherTable: React.FC<FocusTogetherTableProps> = ({
       </div>
 
       {/* Table Section */}
-      <div className="overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex-1 min-h-0 overflow-y-auto overflow-x-auto custom-scrollbar">
         <table className="w-full text-left border-separate border-spacing-y-2.5">
           <thead>
             <tr className="text-xs font-semibold text-neutral-400 border-b border-white/10">

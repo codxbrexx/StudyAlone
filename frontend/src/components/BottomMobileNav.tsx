@@ -55,7 +55,7 @@ export const BottomMobileNav = () => {
                   )}
                   strokeWidth={isActive ? 2.5 : 2}
                 />
-                <span className="text-[9px] font-bold tracking-tight truncate max-w-full text-center px-0.5">
+                <span className="text-[8px] min-[360px]:text-[9px] font-bold tracking-tight truncate max-w-full text-center px-0.5">
                   {item.label}
                 </span>
               </div>

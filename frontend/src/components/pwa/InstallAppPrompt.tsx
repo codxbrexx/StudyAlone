@@ -144,7 +144,7 @@ export const InstallAppPrompt: React.FC = () => {
                   App
                 </span>
               </div>
-              <p className="text-[10px] sm:text-[10.5px] text-neutral-400 truncate mt-0.5">
+              <p className="text-[10px] sm:text-[10.5px] text-neutral-400 truncate mt-0.5 hidden min-[360px]:block">
                 Fast, distraction-free focus app
               </p>
             </div>

@@ -238,7 +238,7 @@ export function FocusHeatmap({
           {/* Scrollable Grid */}
           <div
             ref={scrollContainerRef}
-            className="flex-1 overflow-x-auto pb-2 scrollbar-hide"
+            className="flex-1 overflow-x-auto pb-2 custom-scrollbar"
           >
             <div className="flex flex-col gap-1 min-w-max">
               {/* Month Labels Layer */}

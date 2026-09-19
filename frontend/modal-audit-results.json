@@ -118,7 +118,7 @@
     "viewport": "Mobile Standard (375x667)",
     "found": true,
     "label": "Focus Scene Picker",
-    "width": 351,
+    "width": 355,
     "height": 579,
     "top": 44,
     "bottom": 623,
@@ -129,13 +129,13 @@
     "hasCloseBtn": true,
     "closeBtnPos": {
       "top": 57,
-      "right": 348,
+      "right": 350,
       "visible": true
     },
     "scrollableChildren": [
       {
         "selector": "div.grid.grid-cols-1",
-        "scrollHeight": 4453,
+        "scrollHeight": 4505,
         "clientHeight": 380,
         "scrollbarWidth": "none"
       }
@@ -175,18 +175,18 @@
     "viewport": "Mobile Standard (375x667)",
     "found": true,
     "label": "Learning Journal",
-    "width": 351,
-    "height": 322,
-    "top": 173,
-    "bottom": 494,
+    "width": 355,
+    "height": 385,
+    "top": 141,
+    "bottom": 526,
     "isWidthExceeded": false,
     "isHeightExceeded": false,
     "isTopCutoff": false,
     "isBottomCutoff": false,
     "hasCloseBtn": true,
     "closeBtnPos": {
-      "top": 188,
-      "right": 348,
+      "top": 156,
+      "right": 350,
       "visible": true
     },
     "scrollableChildren": []
@@ -213,44 +213,57 @@
     "viewport": "Mobile Standard (375x667)",
     "found": true,
     "label": "Focus Rooms",
-    "width": 351,
-    "height": 804,
-    "top": 32,
-    "bottom": 836,
+    "width": 355,
+    "height": 643,
+    "top": 12,
+    "bottom": 655,
     "isWidthExceeded": false,
-    "isHeightExceeded": true,
+    "isHeightExceeded": false,
     "isTopCutoff": false,
-    "isBottomCutoff": true,
+    "isBottomCutoff": false,
     "hasCloseBtn": true,
     "closeBtnPos": {
-      "top": 58,
-      "right": 338,
+      "top": 28,
+      "right": 350,
       "visible": true
     },
-    "scrollableChildren": []
+    "scrollableChildren": [
+      {
+        "selector": "div.flex-1.min-h-0",
+        "scrollHeight": 498,
+        "clientHeight": 417,
+        "scrollbarWidth": "auto"
+      }
+    ]
   },
   {
     "viewport": "Mobile Compact (320x568)",
     "found": true,
     "label": "Focus Scene Picker",
-    "width": 296,
-    "height": 579,
-    "top": 32,
-    "bottom": 611,
+    "width": 300,
+    "height": 544,
+    "top": 12,
+    "bottom": 556,
     "isWidthExceeded": false,
-    "isHeightExceeded": true,
+    "isHeightExceeded": false,
     "isTopCutoff": false,
-    "isBottomCutoff": true,
+    "isBottomCutoff": false,
     "hasCloseBtn": true,
     "closeBtnPos": {
-      "top": 45,
-      "right": 315,
+      "top": 25,
+      "right": 313,
       "visible": true
     },
     "scrollableChildren": [
       {
+        "selector": "div.p-3.5.sm:p-6",
+        "scrollHeight": 520,
+        "clientHeight": 485,
+        "scrollbarWidth": "auto"
+      },
+      {
         "selector": "div.grid.grid-cols-1",
-        "scrollHeight": 3742,
+        "scrollHeight": 3793,
         "clientHeight": 380,
         "scrollbarWidth": "none"
       }
@@ -290,7 +303,7 @@
     "viewport": "Mobile Compact (320x568)",
     "found": true,
     "label": "Learning Journal",
-    "width": 296,
+    "width": 300,
     "height": 385,
     "top": 92,
     "bottom": 477,
@@ -301,7 +314,7 @@
     "hasCloseBtn": true,
     "closeBtnPos": {
       "top": 107,
-      "right": 293,
+      "right": 295,
       "visible": true
     },
     "scrollableChildren": []
@@ -328,20 +341,27 @@
     "viewport": "Mobile Compact (320x568)",
     "found": true,
     "label": "Focus Rooms",
-    "width": 296,
-    "height": 820,
-    "top": 32,
-    "bottom": 852,
+    "width": 300,
+    "height": 544,
+    "top": 12,
+    "bottom": 556,
     "isWidthExceeded": false,
-    "isHeightExceeded": true,
+    "isHeightExceeded": false,
     "isTopCutoff": false,
-    "isBottomCutoff": true,
+    "isBottomCutoff": false,
     "hasCloseBtn": true,
     "closeBtnPos": {
-      "top": 58,
-      "right": 299,
+      "top": 28,
+      "right": 295,
       "visible": true
     },
-    "scrollableChildren": []
+    "scrollableChildren": [
+      {
+        "selector": "div.flex-1.min-h-0",
+        "scrollHeight": 498,
+        "clientHeight": 258,
+        "scrollbarWidth": "auto"
+      }
+    ]
   }
 ]
