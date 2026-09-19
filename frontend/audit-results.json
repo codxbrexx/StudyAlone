@@ -1,0 +1,3714 @@
+{
+  "timestamp": "2026-09-19T18:59:15.703Z",
+  "viewportsTested": [
+    "Desktop (1440x900)",
+    "Tablet (768x1024)",
+    "Mobile Standard (375x667)",
+    "Mobile Compact (320x568)"
+  ],
+  "routesTested": [
+    "/",
+    "/login",
+    "/register",
+    "/plans",
+    "/privacy-policy",
+    "/terms-of-service",
+    "/cookie-settings",
+    "/dashboard",
+    "/tasks",
+    "/rooms",
+    "/rooms/test-room-1",
+    "/leaderboard",
+    "/analytics",
+    "/calendar",
+    "/study",
+    "/notes",
+    "/journal",
+    "/progression",
+    "/profile",
+    "/profile/edit",
+    "/widget",
+    "/hubs",
+    "/admin"
+  ],
+  "findings": [
+    {
+      "category": "Text Truncation / Ellipsis Clipping",
+      "severity": "LOW",
+      "page": "/",
+      "viewport": "Desktop (1440x900)",
+      "description": "Text elements truncated by container bounds: \"Sign UpSign Up\" (96px/144px), \"StudyAlone — Free Pomodoro Timer, Task M\" (1px/555px), \"Get Started FreeGet Started Free\" (212px/260px)",
+      "details": {
+        "clipped": [
+          {
+            "text": "Sign UpSign Up",
+            "scrollWidth": 144,
+            "clientWidth": 96,
+            "tag": "button"
+          },
+          {
+            "text": "StudyAlone — Free Pomodoro Timer, Task M",
+            "scrollWidth": 555,
+            "clientWidth": 1,
+            "tag": "h1"
+          },
+          {
+            "text": "Get Started FreeGet Started Free",
+            "scrollWidth": 260,
+            "clientWidth": 212,
+            "tag": "button"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Asset Failure",
+      "severity": "MEDIUM",
+      "page": "/",
+      "viewport": "Desktop (1440x900)",
+      "description": "6 image(s) failed to render or have 0 naturalWidth",
+      "details": {
+        "brokenImages": [
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+            "alt": "Deep Work Focus Session"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+            "alt": "Multiplayer Focus Rooms"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+            "alt": "StudyAlone AI"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+            "alt": "Gamification & Leaderboards"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+            "alt": "Plan & Focus Task Manager"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+            "alt": "Productivity Analytics"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Text Truncation / Ellipsis Clipping",
+      "severity": "LOW",
+      "page": "/privacy-policy",
+      "viewport": "Desktop (1440x900)",
+      "description": "Text elements truncated by container bounds: \"4. Your Rights (GDPR / CCPA)\" (178px/184px)",
+      "details": {
+        "clipped": [
+          {
+            "text": "4. Your Rights (GDPR / CCPA)",
+            "scrollWidth": 184,
+            "clientWidth": 178,
+            "tag": "span"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/tasks",
+      "viewport": "Desktop (1440x900)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/tasks\nCall log:\n  - navigating to \"http://localhost:5173/tasks\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/rooms",
+      "viewport": "Desktop (1440x900)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/rooms\nCall log:\n  - navigating to \"http://localhost:5173/rooms\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/rooms/test-room-1",
+      "viewport": "Desktop (1440x900)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/rooms/test-room-1\nCall log:\n  - navigating to \"http://localhost:5173/rooms/test-room-1\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/leaderboard",
+      "viewport": "Desktop (1440x900)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/leaderboard\nCall log:\n  - navigating to \"http://localhost:5173/leaderboard\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/analytics",
+      "viewport": "Desktop (1440x900)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/analytics\nCall log:\n  - navigating to \"http://localhost:5173/analytics\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/calendar",
+      "viewport": "Desktop (1440x900)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/calendar\nCall log:\n  - navigating to \"http://localhost:5173/calendar\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/study",
+      "viewport": "Desktop (1440x900)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/study\nCall log:\n  - navigating to \"http://localhost:5173/study\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/notes",
+      "viewport": "Desktop (1440x900)",
+      "description": "Failed to load route: page.goto: Navigation to \"http://localhost:5173/notes\" is interrupted by another navigation to \"chrome-error://chromewebdata/\"\nCall log:\n  - navigating to \"http://localhost:5173/notes\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/journal",
+      "viewport": "Desktop (1440x900)",
+      "description": "Failed to load route: page.goto: Navigation to \"http://localhost:5173/journal\" is interrupted by another navigation to \"http://localhost:5173/notes\"\nCall log:\n  - navigating to \"http://localhost:5173/journal\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/progression",
+      "viewport": "Desktop (1440x900)",
+      "description": "Failed to load route: page.goto: Navigation to \"http://localhost:5173/progression\" is interrupted by another navigation to \"http://localhost:5173/journal\"\nCall log:\n  - navigating to \"http://localhost:5173/progression\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/profile",
+      "viewport": "Desktop (1440x900)",
+      "description": "Failed to load route: page.goto: Navigation to \"http://localhost:5173/profile\" is interrupted by another navigation to \"http://localhost:5173/progression\"\nCall log:\n  - navigating to \"http://localhost:5173/profile\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/profile/edit",
+      "viewport": "Desktop (1440x900)",
+      "description": "Failed to load route: page.goto: Navigation to \"http://localhost:5173/profile/edit\" is interrupted by another navigation to \"http://localhost:5173/profile\"\nCall log:\n  - navigating to \"http://localhost:5173/profile/edit\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/widget",
+      "viewport": "Desktop (1440x900)",
+      "description": "Failed to load route: page.goto: Navigation to \"http://localhost:5173/widget\" is interrupted by another navigation to \"http://localhost:5173/profile/edit\"\nCall log:\n  - navigating to \"http://localhost:5173/widget\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/hubs",
+      "viewport": "Desktop (1440x900)",
+      "description": "Failed to load route: page.goto: Navigation to \"http://localhost:5173/hubs\" is interrupted by another navigation to \"http://localhost:5173/widget\"\nCall log:\n  - navigating to \"http://localhost:5173/hubs\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/admin",
+      "viewport": "Desktop (1440x900)",
+      "description": "Failed to load route: page.goto: Navigation to \"http://localhost:5173/admin\" is interrupted by another navigation to \"http://localhost:5173/hubs\"\nCall log:\n  - navigating to \"http://localhost:5173/admin\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Text Truncation / Ellipsis Clipping",
+      "severity": "LOW",
+      "page": "/",
+      "viewport": "Tablet (768x1024)",
+      "description": "Text elements truncated by container bounds: \"Sign UpSign Up\" (96px/144px), \"StudyAlone — Free Pomodoro Timer, Task M\" (1px/555px), \"Get Started FreeGet Started Free\" (212px/260px)",
+      "details": {
+        "clipped": [
+          {
+            "text": "Sign UpSign Up",
+            "scrollWidth": 144,
+            "clientWidth": 96,
+            "tag": "button"
+          },
+          {
+            "text": "StudyAlone — Free Pomodoro Timer, Task M",
+            "scrollWidth": 555,
+            "clientWidth": 1,
+            "tag": "h1"
+          },
+          {
+            "text": "Get Started FreeGet Started Free",
+            "scrollWidth": 260,
+            "clientWidth": 212,
+            "tag": "button"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Asset Failure",
+      "severity": "MEDIUM",
+      "page": "/",
+      "viewport": "Tablet (768x1024)",
+      "description": "8 image(s) failed to render or have 0 naturalWidth",
+      "details": {
+        "brokenImages": [
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+            "alt": "Deep Work Focus Session"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+            "alt": "Multiplayer Focus Rooms"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+            "alt": "StudyAlone AI"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+            "alt": "Gamification & Leaderboards"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+            "alt": "Plan & Focus Task Manager"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+            "alt": "Productivity Analytics"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+            "alt": "Spotify Control"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+            "alt": "Time Tracking"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/tasks",
+      "viewport": "Tablet (768x1024)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/tasks\nCall log:\n  - navigating to \"http://localhost:5173/tasks\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/rooms",
+      "viewport": "Tablet (768x1024)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/rooms\nCall log:\n  - navigating to \"http://localhost:5173/rooms\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/rooms/test-room-1",
+      "viewport": "Tablet (768x1024)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/rooms/test-room-1\nCall log:\n  - navigating to \"http://localhost:5173/rooms/test-room-1\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/leaderboard",
+      "viewport": "Tablet (768x1024)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/leaderboard\nCall log:\n  - navigating to \"http://localhost:5173/leaderboard\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/analytics",
+      "viewport": "Tablet (768x1024)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/analytics\nCall log:\n  - navigating to \"http://localhost:5173/analytics\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/calendar",
+      "viewport": "Tablet (768x1024)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/calendar\nCall log:\n  - navigating to \"http://localhost:5173/calendar\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/study",
+      "viewport": "Tablet (768x1024)",
+      "description": "Failed to load route: page.goto: net::ERR_ABORTED at http://localhost:5173/study\nCall log:\n  - navigating to \"http://localhost:5173/study\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/notes",
+      "viewport": "Tablet (768x1024)",
+      "description": "Failed to load route: page.goto: net::ERR_ABORTED at http://localhost:5173/notes\nCall log:\n  - navigating to \"http://localhost:5173/notes\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Text Truncation / Ellipsis Clipping",
+      "severity": "LOW",
+      "page": "/journal",
+      "viewport": "Tablet (768x1024)",
+      "description": "Text elements truncated by container bounds: \"Sign UpSign Up\" (96px/144px), \"StudyAlone — Free Pomodoro Timer, Task M\" (1px/555px), \"Get Started FreeGet Started Free\" (212px/260px)",
+      "details": {
+        "clipped": [
+          {
+            "text": "Sign UpSign Up",
+            "scrollWidth": 144,
+            "clientWidth": 96,
+            "tag": "button"
+          },
+          {
+            "text": "StudyAlone — Free Pomodoro Timer, Task M",
+            "scrollWidth": 555,
+            "clientWidth": 1,
+            "tag": "h1"
+          },
+          {
+            "text": "Get Started FreeGet Started Free",
+            "scrollWidth": 260,
+            "clientWidth": 212,
+            "tag": "button"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Asset Failure",
+      "severity": "MEDIUM",
+      "page": "/journal",
+      "viewport": "Tablet (768x1024)",
+      "description": "6 image(s) failed to render or have 0 naturalWidth",
+      "details": {
+        "brokenImages": [
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+            "alt": "Multiplayer Focus Rooms"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+            "alt": "Gamification & Leaderboards"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+            "alt": "Plan & Focus Task Manager"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+            "alt": "Productivity Analytics"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+            "alt": "Spotify Control"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+            "alt": "Time Tracking"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Asset Failure",
+      "severity": "MEDIUM",
+      "page": "/progression",
+      "viewport": "Tablet (768x1024)",
+      "description": "9 image(s) failed to render or have 0 naturalWidth",
+      "details": {
+        "brokenImages": [
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788192031/deepstudy_hero.png",
+            "alt": "StudyAlone Hero Illustration"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+            "alt": "Deep Work Focus Session"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+            "alt": "Multiplayer Focus Rooms"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+            "alt": "StudyAlone AI"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+            "alt": "Gamification & Leaderboards"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+            "alt": "Plan & Focus Task Manager"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+            "alt": "Productivity Analytics"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+            "alt": "Spotify Control"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+            "alt": "Time Tracking"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Text Truncation / Ellipsis Clipping",
+      "severity": "LOW",
+      "page": "/profile",
+      "viewport": "Tablet (768x1024)",
+      "description": "Text elements truncated by container bounds: \"Sign UpSign Up\" (96px/144px), \"StudyAlone — Free Pomodoro Timer, Task M\" (1px/555px), \"Get Started FreeGet Started Free\" (212px/260px)",
+      "details": {
+        "clipped": [
+          {
+            "text": "Sign UpSign Up",
+            "scrollWidth": 144,
+            "clientWidth": 96,
+            "tag": "button"
+          },
+          {
+            "text": "StudyAlone — Free Pomodoro Timer, Task M",
+            "scrollWidth": 555,
+            "clientWidth": 1,
+            "tag": "h1"
+          },
+          {
+            "text": "Get Started FreeGet Started Free",
+            "scrollWidth": 260,
+            "clientWidth": 212,
+            "tag": "button"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Asset Failure",
+      "severity": "MEDIUM",
+      "page": "/profile",
+      "viewport": "Tablet (768x1024)",
+      "description": "8 image(s) failed to render or have 0 naturalWidth",
+      "details": {
+        "brokenImages": [
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+            "alt": "Deep Work Focus Session"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+            "alt": "Multiplayer Focus Rooms"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+            "alt": "StudyAlone AI"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+            "alt": "Gamification & Leaderboards"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+            "alt": "Plan & Focus Task Manager"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+            "alt": "Productivity Analytics"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+            "alt": "Spotify Control"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+            "alt": "Time Tracking"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Text Truncation / Ellipsis Clipping",
+      "severity": "LOW",
+      "page": "/",
+      "viewport": "Mobile Standard (375x667)",
+      "description": "Text elements truncated by container bounds: \"StudyAlone — Free Pomodoro Timer, Task M\" (1px/564px), \"Get Started FreeGet Started Free\" (341px/389px), \"studyalone.com/dashboard\" (174px/192px)",
+      "details": {
+        "clipped": [
+          {
+            "text": "StudyAlone — Free Pomodoro Timer, Task M",
+            "scrollWidth": 564,
+            "clientWidth": 1,
+            "tag": "h1"
+          },
+          {
+            "text": "Get Started FreeGet Started Free",
+            "scrollWidth": 389,
+            "clientWidth": 341,
+            "tag": "button"
+          },
+          {
+            "text": "studyalone.com/dashboard",
+            "scrollWidth": 192,
+            "clientWidth": 174,
+            "tag": "div"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Asset Failure",
+      "severity": "MEDIUM",
+      "page": "/",
+      "viewport": "Mobile Standard (375x667)",
+      "description": "9 image(s) failed to render or have 0 naturalWidth",
+      "details": {
+        "brokenImages": [
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788192031/deepstudy_hero.png",
+            "alt": "StudyAlone Hero Illustration"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+            "alt": "Deep Work Focus Session"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+            "alt": "Multiplayer Focus Rooms"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+            "alt": "StudyAlone AI"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+            "alt": "Gamification & Leaderboards"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+            "alt": "Plan & Focus Task Manager"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+            "alt": "Productivity Analytics"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+            "alt": "Spotify Control"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+            "alt": "Time Tracking"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Horizontal Scrollbar / Overflow",
+      "severity": "HIGH",
+      "page": "/plans",
+      "viewport": "Mobile Standard (375x667)",
+      "description": "Unintended horizontal scrollbar detected! Window width: 375px, Content scrollWidth: 399px (Excess: +24px)",
+      "details": {
+        "clientWidth": 375,
+        "scrollWidth": 399,
+        "innerWidth": 375,
+        "hasHorizontalScrollbar": true,
+        "overflowAmount": 24,
+        "overflowingElements": [
+          {
+            "selector": "div.flex.items-center.gap-3",
+            "width": 191,
+            "right": 399,
+            "excess": 24
+          },
+          {
+            "selector": "a.text-[#75736C].hover:text-[#191918].p-2",
+            "width": 36,
+            "right": 399,
+            "excess": 24
+          },
+          {
+            "selector": "svg",
+            "width": 20,
+            "right": 391,
+            "excess": 16
+          },
+          {
+            "selector": "path",
+            "width": 10,
+            "right": 386,
+            "excess": 11
+          },
+          {
+            "selector": "path",
+            "width": 10,
+            "right": 386,
+            "excess": 11
+          }
+        ]
+      }
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/tasks",
+      "viewport": "Mobile Standard (375x667)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/tasks\nCall log:\n  - navigating to \"http://localhost:5173/tasks\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/rooms",
+      "viewport": "Mobile Standard (375x667)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/rooms\nCall log:\n  - navigating to \"http://localhost:5173/rooms\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/rooms/test-room-1",
+      "viewport": "Mobile Standard (375x667)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/rooms/test-room-1\nCall log:\n  - navigating to \"http://localhost:5173/rooms/test-room-1\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/leaderboard",
+      "viewport": "Mobile Standard (375x667)",
+      "description": "Failed to load route: page.goto: net::ERR_ABORTED at http://localhost:5173/leaderboard\nCall log:\n  - navigating to \"http://localhost:5173/leaderboard\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/analytics",
+      "viewport": "Mobile Standard (375x667)",
+      "description": "Failed to load route: page.goto: net::ERR_ABORTED at http://localhost:5173/analytics\nCall log:\n  - navigating to \"http://localhost:5173/analytics\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/calendar",
+      "viewport": "Mobile Standard (375x667)",
+      "description": "Failed to load route: page.goto: net::ERR_ABORTED at http://localhost:5173/calendar\nCall log:\n  - navigating to \"http://localhost:5173/calendar\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/study",
+      "viewport": "Mobile Standard (375x667)",
+      "description": "Failed to load route: page.goto: net::ERR_ABORTED at http://localhost:5173/study\nCall log:\n  - navigating to \"http://localhost:5173/study\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/notes",
+      "viewport": "Mobile Standard (375x667)",
+      "description": "Failed to load route: page.goto: net::ERR_ABORTED at http://localhost:5173/notes\nCall log:\n  - navigating to \"http://localhost:5173/notes\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/journal",
+      "viewport": "Mobile Standard (375x667)",
+      "description": "Failed to load route: page.goto: net::ERR_ABORTED at http://localhost:5173/journal\nCall log:\n  - navigating to \"http://localhost:5173/journal\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Text Truncation / Ellipsis Clipping",
+      "severity": "LOW",
+      "page": "/progression",
+      "viewport": "Mobile Standard (375x667)",
+      "description": "Text elements truncated by container bounds: \"StudyAlone — Free Pomodoro Timer, Task M\" (1px/564px), \"Get Started FreeGet Started Free\" (341px/389px), \"studyalone.com/dashboard\" (174px/192px)",
+      "details": {
+        "clipped": [
+          {
+            "text": "StudyAlone — Free Pomodoro Timer, Task M",
+            "scrollWidth": 564,
+            "clientWidth": 1,
+            "tag": "h1"
+          },
+          {
+            "text": "Get Started FreeGet Started Free",
+            "scrollWidth": 389,
+            "clientWidth": 341,
+            "tag": "button"
+          },
+          {
+            "text": "studyalone.com/dashboard",
+            "scrollWidth": 192,
+            "clientWidth": 174,
+            "tag": "div"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Asset Failure",
+      "severity": "MEDIUM",
+      "page": "/progression",
+      "viewport": "Mobile Standard (375x667)",
+      "description": "9 image(s) failed to render or have 0 naturalWidth",
+      "details": {
+        "brokenImages": [
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+            "alt": "Deep Work Focus Session"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+            "alt": "Multiplayer Focus Rooms"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+            "alt": "StudyAlone AI"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+            "alt": "Gamification & Leaderboards"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+            "alt": "Plan & Focus Task Manager"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+            "alt": "Productivity Analytics"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+            "alt": "Spotify Control"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+            "alt": "Time Tracking"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+            "alt": "StudyAlone"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Text Truncation / Ellipsis Clipping",
+      "severity": "LOW",
+      "page": "/profile/edit",
+      "viewport": "Mobile Standard (375x667)",
+      "description": "Text elements truncated by container bounds: \"StudyAlone — Free Pomodoro Timer, Task M\" (1px/564px), \"Get Started FreeGet Started Free\" (341px/389px), \"studyalone.com/dashboard\" (174px/192px)",
+      "details": {
+        "clipped": [
+          {
+            "text": "StudyAlone — Free Pomodoro Timer, Task M",
+            "scrollWidth": 564,
+            "clientWidth": 1,
+            "tag": "h1"
+          },
+          {
+            "text": "Get Started FreeGet Started Free",
+            "scrollWidth": 389,
+            "clientWidth": 341,
+            "tag": "button"
+          },
+          {
+            "text": "studyalone.com/dashboard",
+            "scrollWidth": 192,
+            "clientWidth": 174,
+            "tag": "div"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Asset Failure",
+      "severity": "MEDIUM",
+      "page": "/profile/edit",
+      "viewport": "Mobile Standard (375x667)",
+      "description": "8 image(s) failed to render or have 0 naturalWidth",
+      "details": {
+        "brokenImages": [
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+            "alt": "Multiplayer Focus Rooms"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+            "alt": "StudyAlone AI"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+            "alt": "Gamification & Leaderboards"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+            "alt": "Plan & Focus Task Manager"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+            "alt": "Productivity Analytics"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+            "alt": "Spotify Control"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+            "alt": "Time Tracking"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+            "alt": "StudyAlone"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Text Truncation / Ellipsis Clipping",
+      "severity": "LOW",
+      "page": "/",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Text elements truncated by container bounds: \"Install StudyAlone\" (95px/98px), \"Fast, distraction-free focus app\" (129px/142px), \"StudyAlone — Free Pomodoro Timer, Task M\" (1px/564px)",
+      "details": {
+        "clipped": [
+          {
+            "text": "Install StudyAlone",
+            "scrollWidth": 98,
+            "clientWidth": 95,
+            "tag": "h4"
+          },
+          {
+            "text": "Fast, distraction-free focus app",
+            "scrollWidth": 142,
+            "clientWidth": 129,
+            "tag": "p"
+          },
+          {
+            "text": "StudyAlone — Free Pomodoro Timer, Task M",
+            "scrollWidth": 564,
+            "clientWidth": 1,
+            "tag": "h1"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Asset Failure",
+      "severity": "MEDIUM",
+      "page": "/",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "8 image(s) failed to render or have 0 naturalWidth",
+      "details": {
+        "brokenImages": [
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+            "alt": "Deep Work Focus Session"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+            "alt": "Multiplayer Focus Rooms"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+            "alt": "StudyAlone AI"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+            "alt": "Gamification & Leaderboards"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+            "alt": "Plan & Focus Task Manager"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+            "alt": "Spotify Control"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+            "alt": "Time Tracking"
+          },
+          {
+            "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+            "alt": "StudyAlone"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Text Truncation / Ellipsis Clipping",
+      "severity": "LOW",
+      "page": "/login",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Text elements truncated by container bounds: \"Install StudyAlone\" (95px/98px), \"Fast, distraction-free focus app\" (129px/142px)",
+      "details": {
+        "clipped": [
+          {
+            "text": "Install StudyAlone",
+            "scrollWidth": 98,
+            "clientWidth": 95,
+            "tag": "h4"
+          },
+          {
+            "text": "Fast, distraction-free focus app",
+            "scrollWidth": 142,
+            "clientWidth": 129,
+            "tag": "p"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Text Truncation / Ellipsis Clipping",
+      "severity": "LOW",
+      "page": "/register",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Text elements truncated by container bounds: \"Install StudyAlone\" (95px/98px), \"Fast, distraction-free focus app\" (129px/142px)",
+      "details": {
+        "clipped": [
+          {
+            "text": "Install StudyAlone",
+            "scrollWidth": 98,
+            "clientWidth": 95,
+            "tag": "h4"
+          },
+          {
+            "text": "Fast, distraction-free focus app",
+            "scrollWidth": 142,
+            "clientWidth": 129,
+            "tag": "p"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Horizontal Scrollbar / Overflow",
+      "severity": "HIGH",
+      "page": "/plans",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Unintended horizontal scrollbar detected! Window width: 320px, Content scrollWidth: 399px (Excess: +79px)",
+      "details": {
+        "clientWidth": 320,
+        "scrollWidth": 399,
+        "innerWidth": 320,
+        "hasHorizontalScrollbar": true,
+        "overflowAmount": 79,
+        "overflowingElements": [
+          {
+            "selector": "div.flex.items-center.gap-3",
+            "width": 191,
+            "right": 399,
+            "excess": 79
+          },
+          {
+            "selector": "a.text-xs.font-medium.bg-[#191918]",
+            "width": 81,
+            "right": 351,
+            "excess": 31
+          },
+          {
+            "selector": "a.text-[#75736C].hover:text-[#191918].p-2",
+            "width": 36,
+            "right": 399,
+            "excess": 79
+          },
+          {
+            "selector": "svg",
+            "width": 20,
+            "right": 391,
+            "excess": 71
+          },
+          {
+            "selector": "path",
+            "width": 10,
+            "right": 386,
+            "excess": 66
+          }
+        ]
+      }
+    },
+    {
+      "category": "Text Truncation / Ellipsis Clipping",
+      "severity": "LOW",
+      "page": "/plans",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Text elements truncated by container bounds: \"Install StudyAlone\" (95px/98px), \"Fast, distraction-free focus app\" (129px/142px)",
+      "details": {
+        "clipped": [
+          {
+            "text": "Install StudyAlone",
+            "scrollWidth": 98,
+            "clientWidth": 95,
+            "tag": "h4"
+          },
+          {
+            "text": "Fast, distraction-free focus app",
+            "scrollWidth": 142,
+            "clientWidth": 129,
+            "tag": "p"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Text Truncation / Ellipsis Clipping",
+      "severity": "LOW",
+      "page": "/privacy-policy",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Text elements truncated by container bounds: \"Install StudyAlone\" (95px/98px), \"Fast, distraction-free focus app\" (129px/142px)",
+      "details": {
+        "clipped": [
+          {
+            "text": "Install StudyAlone",
+            "scrollWidth": 98,
+            "clientWidth": 95,
+            "tag": "h4"
+          },
+          {
+            "text": "Fast, distraction-free focus app",
+            "scrollWidth": 142,
+            "clientWidth": 129,
+            "tag": "p"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Text Truncation / Ellipsis Clipping",
+      "severity": "LOW",
+      "page": "/terms-of-service",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Text elements truncated by container bounds: \"Install StudyAlone\" (95px/98px), \"Fast, distraction-free focus app\" (129px/142px)",
+      "details": {
+        "clipped": [
+          {
+            "text": "Install StudyAlone",
+            "scrollWidth": 98,
+            "clientWidth": 95,
+            "tag": "h4"
+          },
+          {
+            "text": "Fast, distraction-free focus app",
+            "scrollWidth": 142,
+            "clientWidth": 129,
+            "tag": "p"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Text Truncation / Ellipsis Clipping",
+      "severity": "LOW",
+      "page": "/cookie-settings",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Text elements truncated by container bounds: \"Install StudyAlone\" (95px/98px), \"Fast, distraction-free focus app\" (129px/142px)",
+      "details": {
+        "clipped": [
+          {
+            "text": "Install StudyAlone",
+            "scrollWidth": 98,
+            "clientWidth": 95,
+            "tag": "h4"
+          },
+          {
+            "text": "Fast, distraction-free focus app",
+            "scrollWidth": 142,
+            "clientWidth": 129,
+            "tag": "p"
+          }
+        ]
+      }
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/tasks",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/tasks\nCall log:\n  - navigating to \"http://localhost:5173/tasks\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/rooms",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/rooms\nCall log:\n  - navigating to \"http://localhost:5173/rooms\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/rooms/test-room-1",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/rooms/test-room-1\nCall log:\n  - navigating to \"http://localhost:5173/rooms/test-room-1\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/leaderboard",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/leaderboard\nCall log:\n  - navigating to \"http://localhost:5173/leaderboard\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/analytics",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/analytics\nCall log:\n  - navigating to \"http://localhost:5173/analytics\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/calendar",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/calendar\nCall log:\n  - navigating to \"http://localhost:5173/calendar\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/study",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Failed to load route: page.goto: net::ERR_INSUFFICIENT_RESOURCES at http://localhost:5173/study\nCall log:\n  - navigating to \"http://localhost:5173/study\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/notes",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Failed to load route: page.goto: Navigation to \"http://localhost:5173/notes\" is interrupted by another navigation to \"chrome-error://chromewebdata/\"\nCall log:\n  - navigating to \"http://localhost:5173/notes\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/journal",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Failed to load route: page.goto: Navigation to \"http://localhost:5173/journal\" is interrupted by another navigation to \"http://localhost:5173/notes\"\nCall log:\n  - navigating to \"http://localhost:5173/journal\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/progression",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Failed to load route: page.goto: Navigation to \"http://localhost:5173/progression\" is interrupted by another navigation to \"http://localhost:5173/journal\"\nCall log:\n  - navigating to \"http://localhost:5173/progression\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/profile",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Failed to load route: page.goto: Navigation to \"http://localhost:5173/profile\" is interrupted by another navigation to \"http://localhost:5173/progression\"\nCall log:\n  - navigating to \"http://localhost:5173/profile\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/profile/edit",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Failed to load route: page.goto: Navigation to \"http://localhost:5173/profile/edit\" is interrupted by another navigation to \"http://localhost:5173/profile\"\nCall log:\n  - navigating to \"http://localhost:5173/profile/edit\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/widget",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Failed to load route: page.goto: Navigation to \"http://localhost:5173/widget\" is interrupted by another navigation to \"http://localhost:5173/profile/edit\"\nCall log:\n  - navigating to \"http://localhost:5173/widget\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/hubs",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Failed to load route: page.goto: Navigation to \"http://localhost:5173/hubs\" is interrupted by another navigation to \"http://localhost:5173/widget\"\nCall log:\n  - navigating to \"http://localhost:5173/hubs\", waiting until \"load\"\n",
+      "details": {}
+    },
+    {
+      "category": "Navigation Failure",
+      "severity": "HIGH",
+      "page": "/admin",
+      "viewport": "Mobile Compact (320x568)",
+      "description": "Failed to load route: page.goto: Navigation to \"http://localhost:5173/admin\" is interrupted by another navigation to \"http://localhost:5173/hubs\"\nCall log:\n  - navigating to \"http://localhost:5173/admin\", waiting until \"load\"\n",
+      "details": {}
+    }
+  ],
+  "consoleErrors": [
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/privacy-policy",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/login",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/login",
+      "message": "Failed to load resource: the server responded with a status of 403 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/register",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/register",
+      "message": "Failed to load resource: the server responded with a status of 403 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/register",
+      "message": "[GSI_LOGGER]: The given origin is not allowed for the given client ID."
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/plans",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/privacy-policy",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/terms-of-service",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/cookie-settings",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/privacy-policy",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/login",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/register",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/plans",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/privacy-policy",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/terms-of-service",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/cookie-settings",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/journal",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/progression",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/profile",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/admin",
+      "message": "Audit logs data is not an array: <!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n\n    <!-- PRIMARY SEO META TAGS                                        -->\n    <title>StudyAlone — Immersive Focus Workspace & Productivity Tool</title>\n    <meta\n      name=\"description\"\n      content=\"StudyAlone is a Pro distraction-free focus workspace with built-in Pomodoro timer, focus scenes, real-time study rooms, analytics dashboard, and task management.\"\n    />\n    <meta\n      name=\"keywords\"\n      content=\"StudyAlone, focus timer, pomodoro timer, study rooms, deep focus, productivity dashboard, focus scenes, task manager\"\n    />\n    <meta name=\"author\" content=\"StudyAlone\" />\n    <meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n\n    <!-- Canonical URL -->\n    <link rel=\"canonical\" href=\"https://StudyAlone.app/\" />\n\n    <!-- OPEN GRAPH (Facebook, LinkedIn, Discord, WhatsApp)           -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"StudyAlone\" />\n    <meta property=\"og:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      property=\"og:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive photographic focus scenes, Pomodoro timer, study rooms, focus analytics, and task management.\"\n    />\n    <meta property=\"og:url\" content=\"https://StudyAlone.app/\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta property=\"og:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:locale\" content=\"en_US\" />\n\n    <!-- TWITTER / X CARD                                             -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive focus scenes, Pomodoro timer, focus rooms, and analytics.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta name=\"twitter:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n\n    <!-- PWA & ICONS                                                  -->\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icon-192.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/favicon.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\" />\n    <link rel=\"manifest\" href=\"/manifest.json\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"StudyAlone\" />\n    <meta name=\"application-name\" content=\"StudyAlone\" />\n    <meta name=\"theme-color\" content=\"#08080a\" />\n    <meta name=\"msapplication-TileColor\" content=\"#08080a\" />\n\n    <!-- GOOGLE FONTS — PRECONNECT + FONT LOAD                       -->\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap\"\n      rel=\"stylesheet\"\n    />\n\n    <!-- JSON-LD STRUCTURED DATA (Rich Snippets)                     -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"StudyAlone\",\n        \"applicationCategory\": \"ProductivityApplication\",\n        \"applicationSubCategory\": \"TimeManagementApplication\",\n        \"operatingSystem\": \"Web, iOS, Android\",\n        \"browserRequirements\": \"Requires a modern browser with JavaScript enabled\",\n        \"description\": \"StudyAlone is an immersive productivity workspace featuring photographic focus scenes, Pomodoro timer, task manager, focus rooms, and analytics.\",\n        \"url\": \"https://StudyAlone.app\",\n        \"image\": \"https://StudyAlone.app/icon-512.png\",\n        \"softwareVersion\": \"2.0.0\",\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"0\",\n          \"priceCurrency\": \"USD\"\n        },\n        \"featureList\": [\n          \"Focus Scenes\",\n          \"Pomodoro Timer\",\n          \"Stopwatch Mode\",\n          \"Task Manager\",\n          \"Analytics Dashboard\",\n          \"Focus Rooms\",\n          \"Leaderboards\"\n        ]\n      }\n    </script>\n\n    <!-- JSON-LD: WEBSITE (enables Google Sitelinks Search Box)      -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"WebSite\",\n        \"name\": \"StudyAlone\",\n        \"url\": \"https://StudyAlone.app\",\n        \"description\": \"Immersive distraction-free focus workspace for deep work.\",\n        \"inLanguage\": \"en-US\"\n      }\n    </script>\n  </head>\n\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/privacy-policy",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/login",
+      "message": "Failed to load resource: the server responded with a status of 403 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/progression",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/profile/edit",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/admin",
+      "message": "Audit logs data is not an array: <!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n\n    <!-- PRIMARY SEO META TAGS                                        -->\n    <title>StudyAlone — Immersive Focus Workspace & Productivity Tool</title>\n    <meta\n      name=\"description\"\n      content=\"StudyAlone is a Pro distraction-free focus workspace with built-in Pomodoro timer, focus scenes, real-time study rooms, analytics dashboard, and task management.\"\n    />\n    <meta\n      name=\"keywords\"\n      content=\"StudyAlone, focus timer, pomodoro timer, study rooms, deep focus, productivity dashboard, focus scenes, task manager\"\n    />\n    <meta name=\"author\" content=\"StudyAlone\" />\n    <meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n\n    <!-- Canonical URL -->\n    <link rel=\"canonical\" href=\"https://StudyAlone.app/\" />\n\n    <!-- OPEN GRAPH (Facebook, LinkedIn, Discord, WhatsApp)           -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"StudyAlone\" />\n    <meta property=\"og:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      property=\"og:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive photographic focus scenes, Pomodoro timer, study rooms, focus analytics, and task management.\"\n    />\n    <meta property=\"og:url\" content=\"https://StudyAlone.app/\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta property=\"og:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:locale\" content=\"en_US\" />\n\n    <!-- TWITTER / X CARD                                             -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive focus scenes, Pomodoro timer, focus rooms, and analytics.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta name=\"twitter:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n\n    <!-- PWA & ICONS                                                  -->\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icon-192.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/favicon.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\" />\n    <link rel=\"manifest\" href=\"/manifest.json\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"StudyAlone\" />\n    <meta name=\"application-name\" content=\"StudyAlone\" />\n    <meta name=\"theme-color\" content=\"#08080a\" />\n    <meta name=\"msapplication-TileColor\" content=\"#08080a\" />\n\n    <!-- GOOGLE FONTS — PRECONNECT + FONT LOAD                       -->\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap\"\n      rel=\"stylesheet\"\n    />\n\n    <!-- JSON-LD STRUCTURED DATA (Rich Snippets)                     -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"StudyAlone\",\n        \"applicationCategory\": \"ProductivityApplication\",\n        \"applicationSubCategory\": \"TimeManagementApplication\",\n        \"operatingSystem\": \"Web, iOS, Android\",\n        \"browserRequirements\": \"Requires a modern browser with JavaScript enabled\",\n        \"description\": \"StudyAlone is an immersive productivity workspace featuring photographic focus scenes, Pomodoro timer, task manager, focus rooms, and analytics.\",\n        \"url\": \"https://StudyAlone.app\",\n        \"image\": \"https://StudyAlone.app/icon-512.png\",\n        \"softwareVersion\": \"2.0.0\",\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"0\",\n          \"priceCurrency\": \"USD\"\n        },\n        \"featureList\": [\n          \"Focus Scenes\",\n          \"Pomodoro Timer\",\n          \"Stopwatch Mode\",\n          \"Task Manager\",\n          \"Analytics Dashboard\",\n          \"Focus Rooms\",\n          \"Leaderboards\"\n        ]\n      }\n    </script>\n\n    <!-- JSON-LD: WEBSITE (enables Google Sitelinks Search Box)      -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"WebSite\",\n        \"name\": \"StudyAlone\",\n        \"url\": \"https://StudyAlone.app\",\n        \"description\": \"Immersive distraction-free focus workspace for deep work.\",\n        \"inLanguage\": \"en-US\"\n      }\n    </script>\n  </head>\n\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/privacy-policy",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/plans",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/privacy-policy",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/terms-of-service",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/cookie-settings",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/dashboard",
+      "message": "Failed to load resource: net::ERR_INSUFFICIENT_RESOURCES"
+    }
+  ],
+  "consoleWarnings": [
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/admin",
+      "message": "The width(-1) and height(-1) of chart should be greater than 0,\n       please check the style of container, or the props width(100%) and height(100%),\n       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the\n       height and width."
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/admin",
+      "message": "The width(-1) and height(-1) of chart should be greater than 0,\n       please check the style of container, or the props width(100%) and height(100%),\n       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the\n       height and width."
+    }
+  ],
+  "overflowErrors": [
+    {
+      "route": "/plans",
+      "viewport": "Mobile Standard (375x667)",
+      "clientWidth": 375,
+      "scrollWidth": 399,
+      "innerWidth": 375,
+      "hasHorizontalScrollbar": true,
+      "overflowAmount": 24,
+      "overflowingElements": [
+        {
+          "selector": "div.flex.items-center.gap-3",
+          "width": 191,
+          "right": 399,
+          "excess": 24
+        },
+        {
+          "selector": "a.text-[#75736C].hover:text-[#191918].p-2",
+          "width": 36,
+          "right": 399,
+          "excess": 24
+        },
+        {
+          "selector": "svg",
+          "width": 20,
+          "right": 391,
+          "excess": 16
+        },
+        {
+          "selector": "path",
+          "width": 10,
+          "right": 386,
+          "excess": 11
+        },
+        {
+          "selector": "path",
+          "width": 10,
+          "right": 386,
+          "excess": 11
+        }
+      ]
+    },
+    {
+      "route": "/plans",
+      "viewport": "Mobile Compact (320x568)",
+      "clientWidth": 320,
+      "scrollWidth": 399,
+      "innerWidth": 320,
+      "hasHorizontalScrollbar": true,
+      "overflowAmount": 79,
+      "overflowingElements": [
+        {
+          "selector": "div.flex.items-center.gap-3",
+          "width": 191,
+          "right": 399,
+          "excess": 79
+        },
+        {
+          "selector": "a.text-xs.font-medium.bg-[#191918]",
+          "width": 81,
+          "right": 351,
+          "excess": 31
+        },
+        {
+          "selector": "a.text-[#75736C].hover:text-[#191918].p-2",
+          "width": 36,
+          "right": 399,
+          "excess": 79
+        },
+        {
+          "selector": "svg",
+          "width": 20,
+          "right": 391,
+          "excess": 71
+        },
+        {
+          "selector": "path",
+          "width": 10,
+          "right": 386,
+          "excess": 66
+        }
+      ]
+    }
+  ],
+  "scrollbarIssues": [
+    {
+      "route": "/",
+      "viewport": "Tablet (768x1024)",
+      "scrollables": [
+        {
+          "selector": "div.flex.lg:hidden.items-center",
+          "hasVerticalScroll": false,
+          "hasHorizontalScroll": true,
+          "scrollHeight": 102,
+          "clientHeight": 102,
+          "scrollWidth": 1328,
+          "clientWidth": 704,
+          "hasCustomScrollbarClass": true,
+          "scrollbarWidth": "none"
+        }
+      ]
+    },
+    {
+      "route": "/journal",
+      "viewport": "Tablet (768x1024)",
+      "scrollables": [
+        {
+          "selector": "div.flex.lg:hidden.items-center",
+          "hasVerticalScroll": false,
+          "hasHorizontalScroll": true,
+          "scrollHeight": 102,
+          "clientHeight": 102,
+          "scrollWidth": 1328,
+          "clientWidth": 704,
+          "hasCustomScrollbarClass": true,
+          "scrollbarWidth": "none"
+        }
+      ]
+    },
+    {
+      "route": "/profile",
+      "viewport": "Tablet (768x1024)",
+      "scrollables": [
+        {
+          "selector": "div.flex.lg:hidden.items-center",
+          "hasVerticalScroll": false,
+          "hasHorizontalScroll": true,
+          "scrollHeight": 102,
+          "clientHeight": 102,
+          "scrollWidth": 1328,
+          "clientWidth": 704,
+          "hasCustomScrollbarClass": true,
+          "scrollbarWidth": "none"
+        }
+      ]
+    },
+    {
+      "route": "/admin",
+      "viewport": "Tablet (768x1024)",
+      "scrollables": [
+        {
+          "selector": "main.flex-1.overflow-auto.p-6",
+          "hasVerticalScroll": true,
+          "hasHorizontalScroll": false,
+          "scrollHeight": 1050,
+          "clientHeight": 960,
+          "scrollWidth": 508,
+          "clientWidth": 508,
+          "hasCustomScrollbarClass": false,
+          "scrollbarWidth": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "viewport": "Mobile Standard (375x667)",
+      "scrollables": [
+        {
+          "selector": "div.flex.lg:hidden.items-center",
+          "hasVerticalScroll": false,
+          "hasHorizontalScroll": true,
+          "scrollHeight": 98,
+          "clientHeight": 98,
+          "scrollWidth": 1248,
+          "clientWidth": 343,
+          "hasCustomScrollbarClass": true,
+          "scrollbarWidth": "none"
+        },
+        {
+          "selector": "div.w-full.bg-white.border",
+          "hasVerticalScroll": false,
+          "hasHorizontalScroll": true,
+          "scrollHeight": 753,
+          "clientHeight": 753,
+          "scrollWidth": 640,
+          "clientWidth": 341,
+          "hasCustomScrollbarClass": false,
+          "scrollbarWidth": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/progression",
+      "viewport": "Mobile Standard (375x667)",
+      "scrollables": [
+        {
+          "selector": "div.flex.lg:hidden.items-center",
+          "hasVerticalScroll": false,
+          "hasHorizontalScroll": true,
+          "scrollHeight": 98,
+          "clientHeight": 98,
+          "scrollWidth": 1248,
+          "clientWidth": 343,
+          "hasCustomScrollbarClass": true,
+          "scrollbarWidth": "none"
+        },
+        {
+          "selector": "div.w-full.bg-white.border",
+          "hasVerticalScroll": false,
+          "hasHorizontalScroll": true,
+          "scrollHeight": 753,
+          "clientHeight": 753,
+          "scrollWidth": 640,
+          "clientWidth": 341,
+          "hasCustomScrollbarClass": false,
+          "scrollbarWidth": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/profile/edit",
+      "viewport": "Mobile Standard (375x667)",
+      "scrollables": [
+        {
+          "selector": "div.flex.lg:hidden.items-center",
+          "hasVerticalScroll": false,
+          "hasHorizontalScroll": true,
+          "scrollHeight": 98,
+          "clientHeight": 98,
+          "scrollWidth": 1248,
+          "clientWidth": 343,
+          "hasCustomScrollbarClass": true,
+          "scrollbarWidth": "none"
+        },
+        {
+          "selector": "div.w-full.bg-white.border",
+          "hasVerticalScroll": false,
+          "hasHorizontalScroll": true,
+          "scrollHeight": 753,
+          "clientHeight": 753,
+          "scrollWidth": 640,
+          "clientWidth": 341,
+          "hasCustomScrollbarClass": false,
+          "scrollbarWidth": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/admin",
+      "viewport": "Mobile Standard (375x667)",
+      "scrollables": [
+        {
+          "selector": "main.flex-1.overflow-auto.p-6",
+          "hasVerticalScroll": true,
+          "hasHorizontalScroll": false,
+          "scrollHeight": 1317,
+          "clientHeight": 603,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "hasCustomScrollbarClass": false,
+          "scrollbarWidth": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "viewport": "Mobile Compact (320x568)",
+      "scrollables": [
+        {
+          "selector": "div.flex.lg:hidden.items-center",
+          "hasVerticalScroll": false,
+          "hasHorizontalScroll": true,
+          "scrollHeight": 98,
+          "clientHeight": 98,
+          "scrollWidth": 1248,
+          "clientWidth": 288,
+          "hasCustomScrollbarClass": true,
+          "scrollbarWidth": "none"
+        },
+        {
+          "selector": "div.w-full.bg-white.border",
+          "hasVerticalScroll": false,
+          "hasHorizontalScroll": true,
+          "scrollHeight": 753,
+          "clientHeight": 753,
+          "scrollWidth": 640,
+          "clientWidth": 286,
+          "hasCustomScrollbarClass": false,
+          "scrollbarWidth": "auto"
+        }
+      ]
+    }
+  ],
+  "modalIssues": [],
+  "networkErrors": [
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788192031/deepstudy_hero.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "https://ssl.gstatic.com/_/gsi/_/js/k=gsi.gsi.en_GB.8cLqsEZXnAQ.O/am=AAAAAIIAbBME/d=1/rs=AF0KOtXuVx-yTZuR6w3N9km93JuH_Y7wIA/m=credential_button_library",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "https://ssl.gstatic.com/_/gsi/_/ss/k=gsi.gsi.cW2rDqm7Gkk.L.W.O/am=AAAAAYIAbBME/d=1/rs=AF0KOtUTs0KNj219E8BRNPr66fQnsymwPA/m=credential_button_library",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/utils/csvExport.ts",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/FocusHeatmap.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/analytics/DailyFocusHourlyChart.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/analytics/DigitalHabitsCard.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/store/useLeaderboardStore.ts",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/deepstudy/SendGiftModal.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/calendar/CalendarView.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/task-manager/TaskItem.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/task-manager/TaskForm.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/rooms/FocusTogetherTable.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/rooms/CreateRoomModal.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/rooms/JoinRoomInvitation.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/gamification/LevelBadge.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/settings/FocusGuardianSettings.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/billing/RazorpayCheckout.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/store/useSoundStore.ts",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/hooks/useEntitlement.ts",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/study/StudyAssistant.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/study/StudySynthesizer.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/dashboard/AiInsightsPanel.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/dashboard/StudyPlanCard.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/dashboard/RecommendationsCard.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/deepstudy/WeatherOverlay.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/deepstudy/ProfileDropdown.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/rooms/focusroom/RoomSettingsPopover.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/deepstudy/PrimaryButton.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/components/deepstudy/IconButton.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/hooks/useHaptics.ts",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/tasks",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/rooms",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/rooms/test-room-1",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/leaderboard",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/analytics",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/calendar",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/study",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/@vite/client",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/main.tsx",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/main.tsx",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/@vite/client",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/node_modules/.vite/deps/@react-oauth_google.js?v=10311b75",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=10311b75",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/@react-refresh",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/App.tsx",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/index.css",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/node_modules/vite/dist/client/env.mjs",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/node_modules/.vite/deps/@react-oauth_google.js?v=10311b75",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/node_modules/vite/dist/client/env.mjs",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=10311b75",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/@react-refresh",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/index.css",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/App.tsx",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/node_modules/vite/dist/client/env.mjs",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/node_modules/.vite/deps/@react-oauth_google.js?v=10311b75",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/App.tsx",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/@react-refresh",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/index.css",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/node_modules/.vite/deps/chunk-G3PMV62Z.js?v=10311b75",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/node_modules/.vite/deps/chunk-WUR7D6NS.js?v=10311b75",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/@react-refresh",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/node_modules/vite/dist/client/env.mjs",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "url": "http://localhost:5173/src/main.tsx",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788192031/deepstudy_hero.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://accounts.google.com/gsi/button?type=standard&theme=outline&size=large&text=continue_with&shape=pill&logo_alignment=undefined&width=356&locale=undefined&click_listener=undefined&is_fedcm_supported=true&client_id=548395650509-rnpc4j0a21v84u0q8iqbon33mvmv0smh.apps.googleusercontent.com&iframe_id=gsi_371140_343621&cas=3WwkDSNiKpsdHZw9omyRlTPSqPfw%2Fho0Su89XfisYMk",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://accounts.google.com/gsi/style",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://accounts.google.com/gsi/button?type=standard&theme=outline&size=large&text=continue_with&shape=pill&logo_alignment=undefined&width=356&locale=undefined&click_listener=undefined&is_fedcm_supported=true&client_id=548395650509-rnpc4j0a21v84u0q8iqbon33mvmv0smh.apps.googleusercontent.com&iframe_id=gsi_372175_810113&cas=A4IwOHwdSAzusKVXKaRUnNqVOVqa1L8OXqTF60J6Qao",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/ui/card.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/ui/badge.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/utils/csvExport.ts",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/FocusHeatmap.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/analytics/DailyFocusHourlyChart.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/analytics/DigitalHabitsCard.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/store/useLeaderboardStore.ts",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/deepstudy/SendGiftModal.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/calendar/CalendarView.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/task-manager/TaskItem.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/task-manager/TaskForm.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/rooms/FocusTogetherTable.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/rooms/CreateRoomModal.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/rooms/JoinRoomInvitation.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/gamification/LevelBadge.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/settings/FocusGuardianSettings.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/billing/RazorpayCheckout.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/store/useSoundStore.ts",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/hooks/useEntitlement.ts",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/study/StudyAssistant.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/study/StudySynthesizer.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/dashboard/AiInsightsPanel.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/dashboard/StudyPlanCard.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/dashboard/RecommendationsCard.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/deepstudy/WeatherOverlay.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/deepstudy/ProfileDropdown.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/rooms/focusroom/RoomSettingsPopover.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/deepstudy/PrimaryButton.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/components/deepstudy/IconButton.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/src/hooks/useHaptics.ts",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/tasks",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/rooms",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/rooms/test-room-1",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/leaderboard",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/analytics",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/calendar",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/study",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "http://localhost:5173/notes",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788192031/deepstudy_hero.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788192031/deepstudy_hero.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788192031/deepstudy_hero.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788192031/deepstudy_hero.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://ssl.gstatic.com/_/gsi/_/js/k=gsi.gsi.en_GB.8cLqsEZXnAQ.O/am=AAAAAIIAbBME/d=1/rs=AF0KOtXuVx-yTZuR6w3N9km93JuH_Y7wIA/m=credential_button_library",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://ssl.gstatic.com/_/gsi/_/ss/k=gsi.gsi.cW2rDqm7Gkk.L.W.O/am=AAAAAYIAbBME/d=1/rs=AF0KOtUTs0KNj219E8BRNPr66fQnsymwPA/m=credential_button_library",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://accounts.google.com/gsi/button?type=standard&theme=outline&size=large&text=continue_with&shape=pill&logo_alignment=undefined&width=356&locale=undefined&click_listener=undefined&is_fedcm_supported=false&client_id=548395650509-rnpc4j0a21v84u0q8iqbon33mvmv0smh.apps.googleusercontent.com&iframe_id=gsi_395863_114712&cas=NYpEYafEwipz2LxBVILRbGzrLd0L7gIiTDFX5%2Bagg78",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/components/gamification/LevelBadge.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/components/settings/FocusGuardianSettings.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/components/billing/RazorpayCheckout.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/store/useSoundStore.ts",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/hooks/useEntitlement.ts",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/components/study/StudyAssistant.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/components/study/StudySynthesizer.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/components/dashboard/AiInsightsPanel.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/components/dashboard/StudyPlanCard.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/components/dashboard/RecommendationsCard.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/components/deepstudy/WeatherOverlay.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/components/deepstudy/ProfileDropdown.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/components/rooms/focusroom/RoomSettingsPopover.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/components/deepstudy/PrimaryButton.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/components/deepstudy/IconButton.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/hooks/useHaptics.ts",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/src/components/calendar/CalendarEventDialog.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/tasks",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/rooms",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/rooms/test-room-1",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/leaderboard",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/analytics",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/calendar",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/study",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/notes",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "http://localhost:5173/journal",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788192031/deepstudy_hero.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788192031/deepstudy_hero.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://res.cloudinary.com/deeqntusc/image/upload/v1788192031/deepstudy_hero.png",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://accounts.google.com/gsi/button?type=standard&theme=outline&size=large&text=continue_with&shape=pill&logo_alignment=undefined&width=356&locale=undefined&click_listener=undefined&is_fedcm_supported=false&client_id=548395650509-rnpc4j0a21v84u0q8iqbon33mvmv0smh.apps.googleusercontent.com&iframe_id=gsi_418841_32444&cas=7iY2A%2FUi4IN6XB%2FB4dWbZEg2YO6OxeEenEgTExx2bnc",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://accounts.google.com/gsi/style",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://accounts.google.com/gsi/button?type=standard&theme=outline&size=large&text=continue_with&shape=pill&logo_alignment=undefined&width=356&locale=undefined&click_listener=undefined&is_fedcm_supported=false&client_id=548395650509-rnpc4j0a21v84u0q8iqbon33mvmv0smh.apps.googleusercontent.com&iframe_id=gsi_419881_69102&cas=7Z%2B%2BFm5GhSQBOw2ZWhlHkZsah1GtHQ7iUtfQ7rB%2BKFM",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://res.cloudinary.com/deeqntusc/video/upload/v1788096465/login_video.mp4",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://deepstudy-backend-ikj6.onrender.com/api/auth/profile",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "https://accounts.google.com/gsi/style",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/components/rooms/JoinRoomInvitation.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/components/gamification/LevelBadge.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/components/settings/FocusGuardianSettings.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/components/billing/RazorpayCheckout.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/store/useSoundStore.ts",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/hooks/useEntitlement.ts",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/components/study/StudyAssistant.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/components/study/StudySynthesizer.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/components/dashboard/AiInsightsPanel.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/components/dashboard/StudyPlanCard.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/components/dashboard/RecommendationsCard.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/components/deepstudy/WeatherOverlay.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/components/deepstudy/ProfileDropdown.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/components/rooms/focusroom/RoomSettingsPopover.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/components/deepstudy/PrimaryButton.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/components/deepstudy/IconButton.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/hooks/useHaptics.ts",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/components/calendar/CalendarEventDialog.tsx",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/tasks",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/rooms",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/rooms/test-room-1",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/leaderboard",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/analytics",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/calendar",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/study",
+      "failure": "net::ERR_INSUFFICIENT_RESOURCES"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/@vite/client",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/main.tsx",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/main.tsx",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/@vite/client",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/@vite/client",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/main.tsx",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/@vite/client",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/@react-refresh",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/@react-refresh",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/@vite/client",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/src/main.tsx",
+      "failure": "net::ERR_ABORTED"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "url": "http://localhost:5173/admin",
+      "failure": "net::ERR_ABORTED"
+    }
+  ]
+}

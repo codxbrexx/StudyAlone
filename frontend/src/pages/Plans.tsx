@@ -135,30 +135,30 @@ export function Plans() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#FAF9F5] text-[#191918] selection:bg-indigo-100 selection:text-indigo-900 font-sans flex flex-col justify-between">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#FAF9F5] text-[#191918] selection:bg-indigo-100 selection:text-indigo-900 font-sans flex flex-col justify-between">
       {/* Navigation Header */}
-      <header className="w-full px-6 sm:px-12 py-4 flex items-center justify-between z-10 shrink-0 border-b border-[#E6E4DF] bg-white/80 backdrop-blur-md sticky top-0">
-        <Link to="/" className="flex items-center gap-3 group">
+      <header className="w-full px-3 sm:px-6 md:px-12 py-3 sm:py-4 flex items-center justify-between z-10 shrink-0 border-b border-[#E6E4DF] bg-white/80 backdrop-blur-md sticky top-0 max-w-full">
+        <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink min-w-0">
           <img
             src={CLOUDINARY_ASSETS.iconDark}
             alt="StudyAlone Logo"
-            className="h-8 w-8 object-contain transition-transform group-hover:scale-105 duration-300"
+            className="h-7 w-7 sm:h-8 sm:w-8 object-contain transition-transform group-hover:scale-105 duration-300 shrink-0"
           />
-          <div className="flex items-center gap-2">
-            <span className="font-serif text-2xl font-bold tracking-tight text-[#191918]">
+          <div className="flex items-center gap-1.5 sm:gap-2 truncate">
+            <span className="font-serif text-lg sm:text-2xl font-bold tracking-tight text-[#191918] truncate">
               StudyAlone
             </span>
-            <span className="bg-[#191918] text-amber-400 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full tracking-wider">
+            <span className="bg-[#191918] text-amber-400 text-[9px] sm:text-[10px] font-extrabold uppercase px-1.5 sm:px-2 py-0.5 rounded-full tracking-wider shrink-0">
               PLUS
             </span>
           </div>
         </Link>
 
-        <div className="flex items-center gap-3 sm:gap-4">
+        <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
           {isAuthenticated ? (
             <Link
               to="/dashboard"
-              className="text-xs font-semibold bg-[#191918] text-white hover:bg-[#333330] transition-colors px-4 py-2 rounded-xl shadow-sm"
+              className="text-xs font-semibold bg-[#191918] text-white hover:bg-[#333330] transition-colors px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl shadow-sm"
             >
               Dashboard
             </Link>
@@ -166,13 +166,13 @@ export function Plans() {
             <>
               <Link
                 to="/login"
-                className="text-xs font-medium text-[#666560] hover:text-[#191918] transition-colors px-3 py-1.5 rounded-lg hover:bg-[#F4F4F0]"
+                className="text-[11px] sm:text-xs font-medium text-[#666560] hover:text-[#191918] transition-colors px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg hover:bg-[#F4F4F0]"
               >
                 Sign In
               </Link>
               <Link
                 to="/register"
-                className="text-xs font-medium bg-[#191918] text-white hover:bg-[#333330] transition-colors px-4 py-2 rounded-xl shadow-sm"
+                className="text-[11px] sm:text-xs font-medium bg-[#191918] text-white hover:bg-[#333330] transition-colors px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl shadow-sm"
               >
                 Register
               </Link>
@@ -180,16 +180,16 @@ export function Plans() {
           )}
           <Link
             to="/"
-            className="text-[#75736C] hover:text-[#191918] p-2 rounded-full hover:bg-[#EFECE6] transition-colors"
+            className="text-[#75736C] hover:text-[#191918] p-1 sm:p-2 rounded-full hover:bg-[#EFECE6] transition-colors"
             title="Return to Home"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4 sm:h-5 sm:w-5" />
           </Link>
         </div>
       </header>
 
       {/* Main Content Area */}
-      <main className="w-full max-w-7xl mx-auto px-6 sm:px-12 py-12 sm:py-16 flex-1">
+      <main className="w-full max-w-7xl mx-auto px-3.5 sm:px-8 md:px-12 py-8 sm:py-16 flex-1 min-w-0">
         {/* Back Link */}
         <div className="mb-8">
           <button

@@ -73,7 +73,7 @@ export function StudyPage() {
   ] as const;
 
   return (
-    <div className="animate-fade-in space-y-6 max-w-7xl mx-auto p-4 md:p-6 pb-24 font-sans text-slate-900">
+    <div className="animate-fade-in space-y-6 max-w-7xl w-full min-w-0 mx-auto p-3.5 sm:p-6 pb-24 font-sans text-slate-900 overflow-x-hidden">
       {/* Hero Header Banner */}
       <div className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-2xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="space-y-1">
@@ -90,7 +90,7 @@ export function StudyPage() {
       </div>
 
       {/* Sub-Navigation Tabs */}
-      <div className="bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200/60 flex items-center gap-1 overflow-x-auto">
+      <div className="bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200/60 flex items-center gap-1 overflow-x-auto max-w-full scrollbar-none">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -98,14 +98,14 @@ export function StudyPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as TabType)}
-              className={`flex-1 min-w-[180px] py-3 px-4 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+              className={`flex-1 min-w-0 sm:min-w-[140px] py-2.5 px-3 sm:px-4 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shrink-0 sm:shrink ${
                 isActive
                   ? 'bg-white text-slate-900 shadow-sm border border-slate-200/60 font-bold'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
               }`}
             >
               <Icon className={`w-4 h-4 ${isActive ? 'text-slate-900' : 'text-slate-400'}`} />
-              <span>{tab.label}</span>
+              <span className="truncate">{tab.label}</span>
               {tab.count !== null && (
                 <span
                   className={`px-2 py-0.5 rounded-full text-[10px] ${

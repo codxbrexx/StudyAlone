@@ -1,0 +1,1864 @@
+{
+  "generatedAt": "2026-09-19T19:02:00.276Z",
+  "routesChecked": [],
+  "overflowBugs": [
+    {
+      "route": "/leaderboard",
+      "routeName": "Leaderboard Rankings",
+      "viewport": "Tablet (768x1024)",
+      "hasScrollbar": true,
+      "winW": 768,
+      "clientW": 768,
+      "scrollW": 918,
+      "excess": 150,
+      "offending": [
+        {
+          "selector": "div.flex-1.flex.flex-col",
+          "width": 918,
+          "right": 918,
+          "excess": 150
+        },
+        {
+          "selector": "div",
+          "width": 918,
+          "right": 918,
+          "excess": 150
+        },
+        {
+          "selector": "header.h-16.border-b.border-border",
+          "width": 918,
+          "right": 918,
+          "excess": 150
+        },
+        {
+          "selector": "div.flex.items-center.gap-2.5",
+          "width": 226,
+          "right": 894,
+          "excess": 126
+        },
+        {
+          "selector": "div.relative",
+          "width": 165,
+          "right": 894,
+          "excess": 126
+        },
+        {
+          "selector": "button.flex.items-center.gap-2.5",
+          "width": 165,
+          "right": 894,
+          "excess": 126
+        }
+      ]
+    },
+    {
+      "route": "/tasks",
+      "routeName": "Tasks (Kanban)",
+      "viewport": "Mobile Standard (375x667)",
+      "hasScrollbar": true,
+      "winW": 375,
+      "clientW": 375,
+      "scrollW": 483,
+      "excess": 108,
+      "offending": [
+        {
+          "selector": "div.flex-1.flex.flex-col",
+          "width": 483,
+          "right": 483,
+          "excess": 108
+        },
+        {
+          "selector": "div",
+          "width": 483,
+          "right": 483,
+          "excess": 108
+        },
+        {
+          "selector": "header.h-16.border-b.border-border",
+          "width": 483,
+          "right": 483,
+          "excess": 108
+        },
+        {
+          "selector": "div.flex.items-center.gap-2.5",
+          "width": 113,
+          "right": 467,
+          "excess": 92
+        },
+        {
+          "selector": "div.relative",
+          "width": 51,
+          "right": 405,
+          "excess": 30
+        },
+        {
+          "selector": "button.h-9.px-3.flex",
+          "width": 51,
+          "right": 405,
+          "excess": 30
+        }
+      ]
+    },
+    {
+      "route": "/rooms",
+      "routeName": "Focus Rooms Lobby",
+      "viewport": "Mobile Standard (375x667)",
+      "hasScrollbar": true,
+      "winW": 375,
+      "clientW": 375,
+      "scrollW": 509,
+      "excess": 134,
+      "offending": [
+        {
+          "selector": "div.flex-1.flex.flex-col",
+          "width": 509,
+          "right": 509,
+          "excess": 134
+        },
+        {
+          "selector": "div",
+          "width": 509,
+          "right": 509,
+          "excess": 134
+        },
+        {
+          "selector": "header.h-16.border-b.border-border",
+          "width": 509,
+          "right": 509,
+          "excess": 134
+        },
+        {
+          "selector": "div.flex.items-center.gap-2.5",
+          "width": 113,
+          "right": 493,
+          "excess": 118
+        },
+        {
+          "selector": "div.relative",
+          "width": 51,
+          "right": 431,
+          "excess": 56
+        },
+        {
+          "selector": "button.h-9.px-3.flex",
+          "width": 51,
+          "right": 431,
+          "excess": 56
+        }
+      ]
+    },
+    {
+      "route": "/leaderboard",
+      "routeName": "Leaderboard Rankings",
+      "viewport": "Mobile Standard (375x667)",
+      "hasScrollbar": true,
+      "winW": 375,
+      "clientW": 375,
+      "scrollW": 622,
+      "excess": 247,
+      "offending": [
+        {
+          "selector": "div.flex-1.flex.flex-col",
+          "width": 622,
+          "right": 622,
+          "excess": 247
+        },
+        {
+          "selector": "div",
+          "width": 622,
+          "right": 622,
+          "excess": 247
+        },
+        {
+          "selector": "header.h-16.border-b.border-border",
+          "width": 622,
+          "right": 622,
+          "excess": 247
+        },
+        {
+          "selector": "div.flex.items-center.gap-2.5",
+          "width": 113,
+          "right": 606,
+          "excess": 231
+        },
+        {
+          "selector": "div.relative",
+          "width": 51,
+          "right": 544,
+          "excess": 169
+        },
+        {
+          "selector": "button.h-9.px-3.flex",
+          "width": 51,
+          "right": 544,
+          "excess": 169
+        }
+      ]
+    },
+    {
+      "route": "/plans",
+      "routeName": "Pricing Plans",
+      "viewport": "Mobile Compact (320x568)",
+      "hasScrollbar": true,
+      "winW": 320,
+      "clientW": 320,
+      "scrollW": 349,
+      "excess": 29,
+      "offending": [
+        {
+          "selector": "div.flex.items-center.gap-3",
+          "width": 141,
+          "right": 349,
+          "excess": 29
+        },
+        {
+          "selector": "a.text-[#75736C].hover:text-[#191918].p-2",
+          "width": 36,
+          "right": 349,
+          "excess": 29
+        },
+        {
+          "selector": "svg",
+          "width": 20,
+          "right": 341,
+          "excess": 21
+        },
+        {
+          "selector": "path",
+          "width": 10,
+          "right": 336,
+          "excess": 16
+        },
+        {
+          "selector": "path",
+          "width": 10,
+          "right": 336,
+          "excess": 16
+        }
+      ]
+    },
+    {
+      "route": "/tasks",
+      "routeName": "Tasks (Kanban)",
+      "viewport": "Mobile Compact (320x568)",
+      "hasScrollbar": true,
+      "winW": 320,
+      "clientW": 320,
+      "scrollW": 483,
+      "excess": 163,
+      "offending": [
+        {
+          "selector": "div.flex-1.flex.flex-col",
+          "width": 483,
+          "right": 483,
+          "excess": 163
+        },
+        {
+          "selector": "div",
+          "width": 483,
+          "right": 483,
+          "excess": 163
+        },
+        {
+          "selector": "header.h-16.border-b.border-border",
+          "width": 483,
+          "right": 483,
+          "excess": 163
+        },
+        {
+          "selector": "div.flex.items-center.gap-2.5",
+          "width": 113,
+          "right": 467,
+          "excess": 147
+        },
+        {
+          "selector": "div.relative",
+          "width": 51,
+          "right": 405,
+          "excess": 85
+        },
+        {
+          "selector": "button.h-9.px-3.flex",
+          "width": 51,
+          "right": 405,
+          "excess": 85
+        }
+      ]
+    },
+    {
+      "route": "/leaderboard",
+      "routeName": "Leaderboard Rankings",
+      "viewport": "Mobile Compact (320x568)",
+      "hasScrollbar": true,
+      "winW": 320,
+      "clientW": 320,
+      "scrollW": 622,
+      "excess": 302,
+      "offending": [
+        {
+          "selector": "div.flex-1.flex.flex-col",
+          "width": 622,
+          "right": 622,
+          "excess": 302
+        },
+        {
+          "selector": "div",
+          "width": 622,
+          "right": 622,
+          "excess": 302
+        },
+        {
+          "selector": "header.h-16.border-b.border-border",
+          "width": 622,
+          "right": 622,
+          "excess": 302
+        },
+        {
+          "selector": "div.flex.items-center.gap-2.5",
+          "width": 113,
+          "right": 606,
+          "excess": 286
+        },
+        {
+          "selector": "div.relative",
+          "width": 51,
+          "right": 544,
+          "excess": 224
+        },
+        {
+          "selector": "button.h-9.px-3.flex",
+          "width": 51,
+          "right": 544,
+          "excess": 224
+        }
+      ]
+    },
+    {
+      "route": "/study",
+      "routeName": "AI Study Assistant",
+      "viewport": "Mobile Compact (320x568)",
+      "hasScrollbar": true,
+      "winW": 320,
+      "clientW": 320,
+      "scrollW": 626,
+      "excess": 306,
+      "offending": [
+        {
+          "selector": "div.flex-1.flex.flex-col",
+          "width": 626,
+          "right": 626,
+          "excess": 306
+        },
+        {
+          "selector": "div",
+          "width": 626,
+          "right": 626,
+          "excess": 306
+        },
+        {
+          "selector": "header.h-16.border-b.border-border",
+          "width": 626,
+          "right": 626,
+          "excess": 306
+        },
+        {
+          "selector": "div.flex.items-center.gap-2.5",
+          "width": 113,
+          "right": 610,
+          "excess": 290
+        },
+        {
+          "selector": "div.relative",
+          "width": 51,
+          "right": 548,
+          "excess": 228
+        },
+        {
+          "selector": "button.h-9.px-3.flex",
+          "width": 51,
+          "right": 548,
+          "excess": 228
+        }
+      ]
+    }
+  ],
+  "modalAudits": [],
+  "scrollbarDetails": [
+    {
+      "route": "/",
+      "viewport": "Desktop (1440x900)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex.items-center.gap-1.5",
+          "isScrollY": false,
+          "isScrollX": true,
+          "scrollHeight": 60,
+          "clientHeight": 60,
+          "scrollWidth": 882,
+          "clientWidth": 855,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/login",
+      "viewport": "Desktop (1440x900)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex.items-center.gap-1.5",
+          "isScrollY": false,
+          "isScrollX": true,
+          "scrollHeight": 60,
+          "clientHeight": 60,
+          "scrollWidth": 882,
+          "clientWidth": 855,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "viewport": "Tablet (768x1024)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex.lg:hidden.items-center",
+          "isScrollY": false,
+          "isScrollX": true,
+          "scrollHeight": 102,
+          "clientHeight": 102,
+          "scrollWidth": 1328,
+          "clientWidth": 704,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/leaderboard",
+      "viewport": "Tablet (768x1024)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex.items-center.gap-2",
+          "isScrollY": false,
+          "isScrollX": true,
+          "scrollHeight": 34,
+          "clientHeight": 34,
+          "scrollWidth": 558,
+          "clientWidth": 474,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/admin",
+      "viewport": "Tablet (768x1024)",
+      "scrollAreas": [
+        {
+          "selector": "main.flex-1.overflow-auto.p-6",
+          "isScrollY": true,
+          "isScrollX": false,
+          "scrollHeight": 1050,
+          "clientHeight": 960,
+          "scrollWidth": 508,
+          "clientWidth": 508,
+          "hasCustomScrollbar": false,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "viewport": "Mobile Standard (375x667)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex.items-center.gap-1.5",
+          "isScrollY": false,
+          "isScrollX": true,
+          "scrollHeight": 60,
+          "clientHeight": 60,
+          "scrollWidth": 842,
+          "clientWidth": 349,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/login",
+      "viewport": "Mobile Standard (375x667)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex.items-center.gap-1.5",
+          "isScrollY": false,
+          "isScrollX": true,
+          "scrollHeight": 60,
+          "clientHeight": 60,
+          "scrollWidth": 842,
+          "clientWidth": 349,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/tasks",
+      "viewport": "Mobile Standard (375x667)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex-1.px-3.py-4",
+          "isScrollY": true,
+          "isScrollX": false,
+          "scrollHeight": 558,
+          "clientHeight": 494,
+          "scrollWidth": 259,
+          "clientWidth": 259,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        },
+        {
+          "selector": "div.flex.justify-center.border-b",
+          "isScrollY": true,
+          "isScrollX": false,
+          "scrollHeight": 22,
+          "clientHeight": 21,
+          "scrollWidth": 369,
+          "clientWidth": 369,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/rooms",
+      "viewport": "Mobile Standard (375x667)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex-1.px-3.py-4",
+          "isScrollY": true,
+          "isScrollX": false,
+          "scrollHeight": 558,
+          "clientHeight": 494,
+          "scrollWidth": 259,
+          "clientWidth": 259,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/leaderboard",
+      "viewport": "Mobile Standard (375x667)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex-1.px-3.py-4",
+          "isScrollY": true,
+          "isScrollX": false,
+          "scrollHeight": 558,
+          "clientHeight": 494,
+          "scrollWidth": 259,
+          "clientWidth": 259,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/analytics",
+      "viewport": "Mobile Standard (375x667)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex-1.px-3.py-4",
+          "isScrollY": true,
+          "isScrollX": false,
+          "scrollHeight": 558,
+          "clientHeight": 494,
+          "scrollWidth": 259,
+          "clientWidth": 259,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/admin",
+      "viewport": "Mobile Standard (375x667)",
+      "scrollAreas": [
+        {
+          "selector": "main.flex-1.overflow-auto.p-6",
+          "isScrollY": true,
+          "isScrollX": false,
+          "scrollHeight": 1317,
+          "clientHeight": 603,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "hasCustomScrollbar": false,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "viewport": "Mobile Compact (320x568)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex.items-center.gap-1.5",
+          "isScrollY": false,
+          "isScrollX": true,
+          "scrollHeight": 60,
+          "clientHeight": 60,
+          "scrollWidth": 842,
+          "clientWidth": 294,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/login",
+      "viewport": "Mobile Compact (320x568)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex.items-center.gap-1.5",
+          "isScrollY": false,
+          "isScrollX": true,
+          "scrollHeight": 60,
+          "clientHeight": 60,
+          "scrollWidth": 842,
+          "clientWidth": 294,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/tasks",
+      "viewport": "Mobile Compact (320x568)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex-1.px-3.py-4",
+          "isScrollY": true,
+          "isScrollX": false,
+          "scrollHeight": 558,
+          "clientHeight": 395,
+          "scrollWidth": 259,
+          "clientWidth": 259,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        },
+        {
+          "selector": "div.flex.justify-center.border-b",
+          "isScrollY": true,
+          "isScrollX": false,
+          "scrollHeight": 22,
+          "clientHeight": 21,
+          "scrollWidth": 369,
+          "clientWidth": 369,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/leaderboard",
+      "viewport": "Mobile Compact (320x568)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex-1.px-3.py-4",
+          "isScrollY": true,
+          "isScrollX": false,
+          "scrollHeight": 558,
+          "clientHeight": 395,
+          "scrollWidth": 259,
+          "clientWidth": 259,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/study",
+      "viewport": "Mobile Compact (320x568)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex-1.px-3.py-4",
+          "isScrollY": true,
+          "isScrollX": false,
+          "scrollHeight": 558,
+          "clientHeight": 395,
+          "scrollWidth": 259,
+          "clientWidth": 259,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/admin",
+      "viewport": "Mobile Compact (320x568)",
+      "scrollAreas": [
+        {
+          "selector": "main.flex-1.overflow-auto.p-6",
+          "isScrollY": true,
+          "isScrollX": false,
+          "scrollHeight": 1356,
+          "clientHeight": 504,
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "hasCustomScrollbar": false,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    }
+  ],
+  "consoleErrors": [
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/login",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/register",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/register",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/plans",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/privacy-policy",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/terms-of-service",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/cookie-settings",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/tasks",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/analytics",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/progression",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/profile",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/profile",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/profile/edit",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/hubs",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/admin",
+      "text": "Audit logs data is not an array: <!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n\n    <!-- PRIMARY SEO META TAGS                                        -->\n    <title>StudyAlone — Immersive Focus Workspace & Productivity Tool</title>\n    <meta\n      name=\"description\"\n      content=\"StudyAlone is a Pro distraction-free focus workspace with built-in Pomodoro timer, focus scenes, real-time study rooms, analytics dashboard, and task management.\"\n    />\n    <meta\n      name=\"keywords\"\n      content=\"StudyAlone, focus timer, pomodoro timer, study rooms, deep focus, productivity dashboard, focus scenes, task manager\"\n    />\n    <meta name=\"author\" content=\"StudyAlone\" />\n    <meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n\n    <!-- Canonical URL -->\n    <link rel=\"canonical\" href=\"https://StudyAlone.app/\" />\n\n    <!-- OPEN GRAPH (Facebook, LinkedIn, Discord, WhatsApp)           -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"StudyAlone\" />\n    <meta property=\"og:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      property=\"og:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive photographic focus scenes, Pomodoro timer, study rooms, focus analytics, and task management.\"\n    />\n    <meta property=\"og:url\" content=\"https://StudyAlone.app/\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta property=\"og:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:locale\" content=\"en_US\" />\n\n    <!-- TWITTER / X CARD                                             -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive focus scenes, Pomodoro timer, focus rooms, and analytics.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta name=\"twitter:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n\n    <!-- PWA & ICONS                                                  -->\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icon-192.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/favicon.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\" />\n    <link rel=\"manifest\" href=\"/manifest.json\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"StudyAlone\" />\n    <meta name=\"application-name\" content=\"StudyAlone\" />\n    <meta name=\"theme-color\" content=\"#08080a\" />\n    <meta name=\"msapplication-TileColor\" content=\"#08080a\" />\n\n    <!-- GOOGLE FONTS — PRECONNECT + FONT LOAD                       -->\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap\"\n      rel=\"stylesheet\"\n    />\n\n    <!-- JSON-LD STRUCTURED DATA (Rich Snippets)                     -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"StudyAlone\",\n        \"applicationCategory\": \"ProductivityApplication\",\n        \"applicationSubCategory\": \"TimeManagementApplication\",\n        \"operatingSystem\": \"Web, iOS, Android\",\n        \"browserRequirements\": \"Requires a modern browser with JavaScript enabled\",\n        \"description\": \"StudyAlone is an immersive productivity workspace featuring photographic focus scenes, Pomodoro timer, task manager, focus rooms, and analytics.\",\n        \"url\": \"https://StudyAlone.app\",\n        \"image\": \"https://StudyAlone.app/icon-512.png\",\n        \"softwareVersion\": \"2.0.0\",\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"0\",\n          \"priceCurrency\": \"USD\"\n        },\n        \"featureList\": [\n          \"Focus Scenes\",\n          \"Pomodoro Timer\",\n          \"Stopwatch Mode\",\n          \"Task Manager\",\n          \"Analytics Dashboard\",\n          \"Focus Rooms\",\n          \"Leaderboards\"\n        ]\n      }\n    </script>\n\n    <!-- JSON-LD: WEBSITE (enables Google Sitelinks Search Box)      -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"WebSite\",\n        \"name\": \"StudyAlone\",\n        \"url\": \"https://StudyAlone.app\",\n        \"description\": \"Immersive distraction-free focus workspace for deep work.\",\n        \"inLanguage\": \"en-US\"\n      }\n    </script>\n  </head>\n\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/login",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/login",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/terms-of-service",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/cookie-settings",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/widget",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/dashboard",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/dashboard",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/leaderboard",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/analytics",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/study",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/study",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/study",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/study",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/notes",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/notes",
+      "text": "%o\n\n%s\n\n%s\n Error: Too many re-renders. React limits the number of renders to prevent an infinite loop.\n    at renderWithHooksAgain (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5714:19)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5656:67)\n    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:7475:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:8484:199)\n    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:997:72)\n    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12561:98)\n    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12424:43)\n    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12408:13)\n    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:11827:37)\n    at performWorkOnRootViaSchedulerTask (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:13505:9) The above error occurred in the <NotesPage> component. React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary."
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/notes",
+      "text": "Unhandled React Error Boundary caught: Error: Too many re-renders. React limits the number of renders to prevent an infinite loop.\n    at renderWithHooksAgain (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5714:19)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5656:67)\n    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:7475:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:8484:199)\n    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:997:72)\n    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12561:98)\n    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12424:43)\n    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12408:13)\n    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:11827:37)\n    at performWorkOnRootViaSchedulerTask (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:13505:9) {componentStack: \n    at NotesPage (http://localhost:5173/src/pages…ite/deps/@react-oauth_google.js?v=10311b75:42:32)}"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/journal",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/journal",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/journal",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/progression",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/progression",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/profile",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/profile/edit",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/hubs",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/admin",
+      "text": "Audit logs data is not an array: <!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n\n    <!-- PRIMARY SEO META TAGS                                        -->\n    <title>StudyAlone — Immersive Focus Workspace & Productivity Tool</title>\n    <meta\n      name=\"description\"\n      content=\"StudyAlone is a Pro distraction-free focus workspace with built-in Pomodoro timer, focus scenes, real-time study rooms, analytics dashboard, and task management.\"\n    />\n    <meta\n      name=\"keywords\"\n      content=\"StudyAlone, focus timer, pomodoro timer, study rooms, deep focus, productivity dashboard, focus scenes, task manager\"\n    />\n    <meta name=\"author\" content=\"StudyAlone\" />\n    <meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n\n    <!-- Canonical URL -->\n    <link rel=\"canonical\" href=\"https://StudyAlone.app/\" />\n\n    <!-- OPEN GRAPH (Facebook, LinkedIn, Discord, WhatsApp)           -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"StudyAlone\" />\n    <meta property=\"og:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      property=\"og:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive photographic focus scenes, Pomodoro timer, study rooms, focus analytics, and task management.\"\n    />\n    <meta property=\"og:url\" content=\"https://StudyAlone.app/\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta property=\"og:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:locale\" content=\"en_US\" />\n\n    <!-- TWITTER / X CARD                                             -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive focus scenes, Pomodoro timer, focus rooms, and analytics.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta name=\"twitter:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n\n    <!-- PWA & ICONS                                                  -->\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icon-192.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/favicon.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\" />\n    <link rel=\"manifest\" href=\"/manifest.json\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"StudyAlone\" />\n    <meta name=\"application-name\" content=\"StudyAlone\" />\n    <meta name=\"theme-color\" content=\"#08080a\" />\n    <meta name=\"msapplication-TileColor\" content=\"#08080a\" />\n\n    <!-- GOOGLE FONTS — PRECONNECT + FONT LOAD                       -->\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap\"\n      rel=\"stylesheet\"\n    />\n\n    <!-- JSON-LD STRUCTURED DATA (Rich Snippets)                     -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"StudyAlone\",\n        \"applicationCategory\": \"ProductivityApplication\",\n        \"applicationSubCategory\": \"TimeManagementApplication\",\n        \"operatingSystem\": \"Web, iOS, Android\",\n        \"browserRequirements\": \"Requires a modern browser with JavaScript enabled\",\n        \"description\": \"StudyAlone is an immersive productivity workspace featuring photographic focus scenes, Pomodoro timer, task manager, focus rooms, and analytics.\",\n        \"url\": \"https://StudyAlone.app\",\n        \"image\": \"https://StudyAlone.app/icon-512.png\",\n        \"softwareVersion\": \"2.0.0\",\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"0\",\n          \"priceCurrency\": \"USD\"\n        },\n        \"featureList\": [\n          \"Focus Scenes\",\n          \"Pomodoro Timer\",\n          \"Stopwatch Mode\",\n          \"Task Manager\",\n          \"Analytics Dashboard\",\n          \"Focus Rooms\",\n          \"Leaderboards\"\n        ]\n      }\n    </script>\n\n    <!-- JSON-LD: WEBSITE (enables Google Sitelinks Search Box)      -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"WebSite\",\n        \"name\": \"StudyAlone\",\n        \"url\": \"https://StudyAlone.app\",\n        \"description\": \"Immersive distraction-free focus workspace for deep work.\",\n        \"inLanguage\": \"en-US\"\n      }\n    </script>\n  </head>\n\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/admin",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/login",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/register",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/register",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/register",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/plans",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/privacy-policy",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/terms-of-service",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/cookie-settings",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/widget",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/dashboard",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/dashboard",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/tasks",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/rooms",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/leaderboard",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/analytics",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/calendar",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/calendar",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/calendar",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/study",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/study",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/study",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/study",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/notes",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/notes",
+      "text": "%o\n\n%s\n\n%s\n Error: Too many re-renders. React limits the number of renders to prevent an infinite loop.\n    at renderWithHooksAgain (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5714:19)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5656:67)\n    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:7475:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:8484:199)\n    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:997:72)\n    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12561:98)\n    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12424:43)\n    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12408:13)\n    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:11827:37)\n    at performWorkOnRootViaSchedulerTask (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:13505:9) The above error occurred in the <NotesPage> component. React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary."
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/notes",
+      "text": "Unhandled React Error Boundary caught: Error: Too many re-renders. React limits the number of renders to prevent an infinite loop.\n    at renderWithHooksAgain (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5714:19)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5656:67)\n    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:7475:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:8484:199)\n    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:997:72)\n    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12561:98)\n    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12424:43)\n    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12408:13)\n    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:11827:37)\n    at performWorkOnRootViaSchedulerTask (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:13505:9) {componentStack: \n    at NotesPage (http://localhost:5173/src/pages…ite/deps/@react-oauth_google.js?v=10311b75:42:32)}"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/journal",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/journal",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/progression",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/progression",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/profile",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/profile",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/profile",
+      "text": "Failed to fetch heatmap data AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/profile",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/profile/edit",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/profile/edit",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/hubs",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/hubs",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/admin",
+      "text": "Audit logs data is not an array: <!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n\n    <!-- PRIMARY SEO META TAGS                                        -->\n    <title>StudyAlone — Immersive Focus Workspace & Productivity Tool</title>\n    <meta\n      name=\"description\"\n      content=\"StudyAlone is a Pro distraction-free focus workspace with built-in Pomodoro timer, focus scenes, real-time study rooms, analytics dashboard, and task management.\"\n    />\n    <meta\n      name=\"keywords\"\n      content=\"StudyAlone, focus timer, pomodoro timer, study rooms, deep focus, productivity dashboard, focus scenes, task manager\"\n    />\n    <meta name=\"author\" content=\"StudyAlone\" />\n    <meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n\n    <!-- Canonical URL -->\n    <link rel=\"canonical\" href=\"https://StudyAlone.app/\" />\n\n    <!-- OPEN GRAPH (Facebook, LinkedIn, Discord, WhatsApp)           -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"StudyAlone\" />\n    <meta property=\"og:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      property=\"og:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive photographic focus scenes, Pomodoro timer, study rooms, focus analytics, and task management.\"\n    />\n    <meta property=\"og:url\" content=\"https://StudyAlone.app/\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta property=\"og:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:locale\" content=\"en_US\" />\n\n    <!-- TWITTER / X CARD                                             -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive focus scenes, Pomodoro timer, focus rooms, and analytics.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta name=\"twitter:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n\n    <!-- PWA & ICONS                                                  -->\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icon-192.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/favicon.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\" />\n    <link rel=\"manifest\" href=\"/manifest.json\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"StudyAlone\" />\n    <meta name=\"application-name\" content=\"StudyAlone\" />\n    <meta name=\"theme-color\" content=\"#08080a\" />\n    <meta name=\"msapplication-TileColor\" content=\"#08080a\" />\n\n    <!-- GOOGLE FONTS — PRECONNECT + FONT LOAD                       -->\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap\"\n      rel=\"stylesheet\"\n    />\n\n    <!-- JSON-LD STRUCTURED DATA (Rich Snippets)                     -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"StudyAlone\",\n        \"applicationCategory\": \"ProductivityApplication\",\n        \"applicationSubCategory\": \"TimeManagementApplication\",\n        \"operatingSystem\": \"Web, iOS, Android\",\n        \"browserRequirements\": \"Requires a modern browser with JavaScript enabled\",\n        \"description\": \"StudyAlone is an immersive productivity workspace featuring photographic focus scenes, Pomodoro timer, task manager, focus rooms, and analytics.\",\n        \"url\": \"https://StudyAlone.app\",\n        \"image\": \"https://StudyAlone.app/icon-512.png\",\n        \"softwareVersion\": \"2.0.0\",\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"0\",\n          \"priceCurrency\": \"USD\"\n        },\n        \"featureList\": [\n          \"Focus Scenes\",\n          \"Pomodoro Timer\",\n          \"Stopwatch Mode\",\n          \"Task Manager\",\n          \"Analytics Dashboard\",\n          \"Focus Rooms\",\n          \"Leaderboards\"\n        ]\n      }\n    </script>\n\n    <!-- JSON-LD: WEBSITE (enables Google Sitelinks Search Box)      -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"WebSite\",\n        \"name\": \"StudyAlone\",\n        \"url\": \"https://StudyAlone.app\",\n        \"description\": \"Immersive distraction-free focus workspace for deep work.\",\n        \"inLanguage\": \"en-US\"\n      }\n    </script>\n  </head>\n\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/admin",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/login",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/register",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/register",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/plans",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/privacy-policy",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/terms-of-service",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/cookie-settings",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/widget",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/dashboard",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/dashboard",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/tasks",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/rooms",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/rooms",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/leaderboard",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/analytics",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/calendar",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/calendar",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/calendar",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/study",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/notes",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/notes",
+      "text": "%o\n\n%s\n\n%s\n Error: Too many re-renders. React limits the number of renders to prevent an infinite loop.\n    at renderWithHooksAgain (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5714:19)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5656:67)\n    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:7475:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:8484:199)\n    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:997:72)\n    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12561:98)\n    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12424:43)\n    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12408:13)\n    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:11827:37)\n    at performWorkOnRootViaSchedulerTask (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:13505:9) The above error occurred in the <NotesPage> component. React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary."
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/notes",
+      "text": "Unhandled React Error Boundary caught: Error: Too many re-renders. React limits the number of renders to prevent an infinite loop.\n    at renderWithHooksAgain (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5714:19)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5656:67)\n    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:7475:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:8484:199)\n    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:997:72)\n    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12561:98)\n    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12424:43)\n    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12408:13)\n    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:11827:37)\n    at performWorkOnRootViaSchedulerTask (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:13505:9) {componentStack: \n    at NotesPage (http://localhost:5173/src/pages…ite/deps/@react-oauth_google.js?v=10311b75:42:32)}"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/journal",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/journal",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/progression",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/progression",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/progression",
+      "text": "Failed to fetch badges AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/progression",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/progression",
+      "text": "Failed to fetch frames AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/progression",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/progression",
+      "text": "Failed to fetch frame of the day AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/progression",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/profile",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/profile",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/profile/edit",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/profile/edit",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/hubs",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/hubs",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/admin",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/admin",
+      "text": "Audit logs data is not an array: <!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n\n    <!-- PRIMARY SEO META TAGS                                        -->\n    <title>StudyAlone — Immersive Focus Workspace & Productivity Tool</title>\n    <meta\n      name=\"description\"\n      content=\"StudyAlone is a Pro distraction-free focus workspace with built-in Pomodoro timer, focus scenes, real-time study rooms, analytics dashboard, and task management.\"\n    />\n    <meta\n      name=\"keywords\"\n      content=\"StudyAlone, focus timer, pomodoro timer, study rooms, deep focus, productivity dashboard, focus scenes, task manager\"\n    />\n    <meta name=\"author\" content=\"StudyAlone\" />\n    <meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n\n    <!-- Canonical URL -->\n    <link rel=\"canonical\" href=\"https://StudyAlone.app/\" />\n\n    <!-- OPEN GRAPH (Facebook, LinkedIn, Discord, WhatsApp)           -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"StudyAlone\" />\n    <meta property=\"og:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      property=\"og:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive photographic focus scenes, Pomodoro timer, study rooms, focus analytics, and task management.\"\n    />\n    <meta property=\"og:url\" content=\"https://StudyAlone.app/\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta property=\"og:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:locale\" content=\"en_US\" />\n\n    <!-- TWITTER / X CARD                                             -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive focus scenes, Pomodoro timer, focus rooms, and analytics.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta name=\"twitter:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n\n    <!-- PWA & ICONS                                                  -->\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icon-192.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/favicon.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\" />\n    <link rel=\"manifest\" href=\"/manifest.json\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"StudyAlone\" />\n    <meta name=\"application-name\" content=\"StudyAlone\" />\n    <meta name=\"theme-color\" content=\"#08080a\" />\n    <meta name=\"msapplication-TileColor\" content=\"#08080a\" />\n\n    <!-- GOOGLE FONTS — PRECONNECT + FONT LOAD                       -->\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap\"\n      rel=\"stylesheet\"\n    />\n\n    <!-- JSON-LD STRUCTURED DATA (Rich Snippets)                     -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"StudyAlone\",\n        \"applicationCategory\": \"ProductivityApplication\",\n        \"applicationSubCategory\": \"TimeManagementApplication\",\n        \"operatingSystem\": \"Web, iOS, Android\",\n        \"browserRequirements\": \"Requires a modern browser with JavaScript enabled\",\n        \"description\": \"StudyAlone is an immersive productivity workspace featuring photographic focus scenes, Pomodoro timer, task manager, focus rooms, and analytics.\",\n        \"url\": \"https://StudyAlone.app\",\n        \"image\": \"https://StudyAlone.app/icon-512.png\",\n        \"softwareVersion\": \"2.0.0\",\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"0\",\n          \"priceCurrency\": \"USD\"\n        },\n        \"featureList\": [\n          \"Focus Scenes\",\n          \"Pomodoro Timer\",\n          \"Stopwatch Mode\",\n          \"Task Manager\",\n          \"Analytics Dashboard\",\n          \"Focus Rooms\",\n          \"Leaderboards\"\n        ]\n      }\n    </script>\n\n    <!-- JSON-LD: WEBSITE (enables Google Sitelinks Search Box)      -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"WebSite\",\n        \"name\": \"StudyAlone\",\n        \"url\": \"https://StudyAlone.app\",\n        \"description\": \"Immersive distraction-free focus workspace for deep work.\",\n        \"inLanguage\": \"en-US\"\n      }\n    </script>\n  </head>\n\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+    }
+  ],
+  "brokenImages": [
+    {
+      "route": "/",
+      "viewport": "Desktop (1440x900)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Study Alone Icon"
+        }
+      ]
+    },
+    {
+      "route": "/login",
+      "viewport": "Desktop (1440x900)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Study Alone Icon"
+        }
+      ]
+    },
+    {
+      "route": "/dashboard",
+      "viewport": "Desktop (1440x900)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+          "alt": "StudyAlone"
+        }
+      ]
+    },
+    {
+      "route": "/rooms",
+      "viewport": "Desktop (1440x900)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+          "alt": "StudyAlone"
+        }
+      ]
+    },
+    {
+      "route": "/leaderboard",
+      "viewport": "Desktop (1440x900)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+          "alt": "StudyAlone"
+        }
+      ]
+    },
+    {
+      "route": "/calendar",
+      "viewport": "Desktop (1440x900)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+          "alt": "StudyAlone"
+        }
+      ]
+    },
+    {
+      "route": "/notes",
+      "viewport": "Desktop (1440x900)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+          "alt": "StudyAlone"
+        }
+      ]
+    },
+    {
+      "route": "/journal",
+      "viewport": "Desktop (1440x900)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+          "alt": "StudyAlone"
+        }
+      ]
+    },
+    {
+      "route": "/profile/edit",
+      "viewport": "Desktop (1440x900)",
+      "count": 2,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "StudyAlone Logo"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Profile"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "viewport": "Tablet (768x1024)",
+      "count": 11,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+          "alt": "StudyAlone"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788192031/deepstudy_hero.png",
+          "alt": "StudyAlone Hero Illustration"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+          "alt": "Deep Work Focus Session"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+          "alt": "Multiplayer Focus Rooms"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+          "alt": "StudyAlone AI"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+          "alt": "Gamification & Leaderboards"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+          "alt": "Plan & Focus Task Manager"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+          "alt": "Productivity Analytics"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+          "alt": "Spotify Control"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+          "alt": "Time Tracking"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+          "alt": "StudyAlone"
+        }
+      ]
+    },
+    {
+      "route": "/login",
+      "viewport": "Tablet (768x1024)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+          "alt": "StudyAlone"
+        }
+      ]
+    },
+    {
+      "route": "/register",
+      "viewport": "Tablet (768x1024)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+          "alt": "StudyAlone Logo"
+        }
+      ]
+    },
+    {
+      "route": "/plans",
+      "viewport": "Tablet (768x1024)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+          "alt": "StudyAlone Logo"
+        }
+      ]
+    },
+    {
+      "route": "/rooms",
+      "viewport": "Tablet (768x1024)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+          "alt": "StudyAlone"
+        }
+      ]
+    },
+    {
+      "route": "/leaderboard",
+      "viewport": "Tablet (768x1024)",
+      "count": 10,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "StudyAlone Logo"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Profile"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+          "alt": "Stream Leaderboard Pedestal 1-2-3"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Mai Linh"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Spoorthi"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "✨Sunshine✨"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "TDK"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Imuthu Iraj Wijamuni"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Nguyễn Quốc Khánh"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "BloodyGloves"
+        }
+      ]
+    },
+    {
+      "route": "/analytics",
+      "viewport": "Tablet (768x1024)",
+      "count": 2,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "StudyAlone Logo"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Profile"
+        }
+      ]
+    },
+    {
+      "route": "/calendar",
+      "viewport": "Tablet (768x1024)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+          "alt": "StudyAlone"
+        }
+      ]
+    },
+    {
+      "route": "/profile/edit",
+      "viewport": "Tablet (768x1024)",
+      "count": 2,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "StudyAlone Logo"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Profile"
+        }
+      ]
+    },
+    {
+      "route": "/hubs",
+      "viewport": "Tablet (768x1024)",
+      "count": 2,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "StudyAlone Logo"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Profile"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "viewport": "Mobile Standard (375x667)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Study Alone Icon"
+        }
+      ]
+    },
+    {
+      "route": "/login",
+      "viewport": "Mobile Standard (375x667)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Study Alone Icon"
+        }
+      ]
+    },
+    {
+      "route": "/dashboard",
+      "viewport": "Mobile Standard (375x667)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+          "alt": "StudyAlone"
+        }
+      ]
+    },
+    {
+      "route": "/tasks",
+      "viewport": "Mobile Standard (375x667)",
+      "count": 2,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "StudyAlone Logo"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Profile"
+        }
+      ]
+    },
+    {
+      "route": "/leaderboard",
+      "viewport": "Mobile Standard (375x667)",
+      "count": 10,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "StudyAlone Logo"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Profile"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+          "alt": "Stream Leaderboard Pedestal 1-2-3"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Mai Linh"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Spoorthi"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "✨Sunshine✨"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "TDK"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Imuthu Iraj Wijamuni"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Nguyễn Quốc Khánh"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "BloodyGloves"
+        }
+      ]
+    },
+    {
+      "route": "/analytics",
+      "viewport": "Mobile Standard (375x667)",
+      "count": 2,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "StudyAlone Logo"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Profile"
+        }
+      ]
+    },
+    {
+      "route": "/profile/edit",
+      "viewport": "Mobile Standard (375x667)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+          "alt": "StudyAlone"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "viewport": "Mobile Compact (320x568)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Study Alone Icon"
+        }
+      ]
+    },
+    {
+      "route": "/login",
+      "viewport": "Mobile Compact (320x568)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Study Alone Icon"
+        }
+      ]
+    },
+    {
+      "route": "/register",
+      "viewport": "Mobile Compact (320x568)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
+          "alt": "StudyAlone"
+        }
+      ]
+    },
+    {
+      "route": "/tasks",
+      "viewport": "Mobile Compact (320x568)",
+      "count": 2,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "StudyAlone Logo"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Profile"
+        }
+      ]
+    },
+    {
+      "route": "/leaderboard",
+      "viewport": "Mobile Compact (320x568)",
+      "count": 8,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+          "alt": "Stream Leaderboard Pedestal 1-2-3"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Mai Linh"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Spoorthi"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "✨Sunshine✨"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "TDK"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Imuthu Iraj Wijamuni"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Nguyễn Quốc Khánh"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "BloodyGloves"
+        }
+      ]
+    }
+  ],
+  "textClippings": []
+}
