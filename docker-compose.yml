@@ -11,6 +11,15 @@ services:
     volumes:
       - redis-data:/data
 
+  mongodb:
+    image: mongo:7.0
+    container_name: studyalone-mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
   backend:
     build:
       context: ./backend
@@ -22,13 +31,14 @@ services:
     environment:
       - PORT=5000
       - NODE_ENV=production
-      - MONGO_URI=${MONGO_URI}
+      - MONGO_URI=${MONGO_URI:-mongodb://mongodb:27017/deepstudy}
       - REDIS_URL=redis://redis:6379
-      - JWT_SECRET=${JWT_SECRET}
-      - FRONTEND_URL=${FRONTEND_URL}
+      - JWT_SECRET=${JWT_SECRET:-studyalone-secret-key-32chars-minimum}
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost}
       - GEMINI_API_KEY=${GEMINI_API_KEY}
     depends_on:
       - redis
+      - mongodb
 
   frontend:
     build:
@@ -43,3 +53,4 @@ services:
 
 volumes:
   redis-data:
+  mongo-data:
