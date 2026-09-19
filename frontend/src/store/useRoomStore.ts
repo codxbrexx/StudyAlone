@@ -568,7 +568,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
         socket.off('room:timer-complete');
         socket.on('room:timer-complete', (data) => {
           set((state) => ({
-            timer: { ...state.timer, timeLeft: 0, isActive: false },
+            timer: { ...state.timer, timeLeft: 25 * 60, totalDuration: 25 * 60, isActive: false, mode: 'focus' },
             synergy: data?.synergy || null,
             messages: [
               ...state.messages,

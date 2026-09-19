@@ -13,6 +13,7 @@ export function GlobalTimer() {
     setIsActive,
     totalDuration,
     setTotalDuration,
+    setTimeLeft,
     countdownDeadline,
     setCountdownDeadline,
     setMode,
@@ -164,16 +165,28 @@ export function GlobalTimer() {
             setMode('short-break');
             const breakDuration = settings.shortBreakDuration * 60;
             setTotalDuration(breakDuration);
+            setTimeLeft(breakDuration);
+            setCountdownDeadline(Date.now() + breakDuration * 1000);
             setIsActive(true);
+          } else {
+            // Automatically reset to focus duration (default 25m) so user can start again immediately
+            const focusDuration = (settings.pomodoroDuration || 25) * 60;
+            setMode('pomodoro');
+            setTotalDuration(focusDuration);
+            setTimeLeft(focusDuration);
+            setCountdownDeadline?.(null);
           }
         } else {
           toast.info('Break is over!', {
             description: 'Time to get back to focus.',
           });
+          const focusDuration = (settings.pomodoroDuration || 25) * 60;
+          setMode('pomodoro');
+          setTotalDuration(focusDuration);
+          setTimeLeft(focusDuration);
+          setCountdownDeadline?.(null);
           if (settings.autoStartPomodoro) {
-            setMode('pomodoro');
-            const focusDuration = settings.pomodoroDuration * 60;
-            setTotalDuration(focusDuration);
+            setCountdownDeadline?.(Date.now() + focusDuration * 1000);
             setIsActive(true);
           }
         }
@@ -191,6 +204,8 @@ export function GlobalTimer() {
     selectedTaskId,
     setMode,
     setTotalDuration,
+    setTimeLeft,
+    setCountdownDeadline,
   ]);
 
   return <RetrospectiveModal />;

@@ -226,16 +226,50 @@ export const useTimerStore = create<TimerState>((set, get) => ({
 
   setTimeLeft: (time) => set({ timeLeft: time }),
 
-  setIsActive: (isActive) => set({ isActive, ...(isActive ? {} : { countdownDeadline: null }) }),
+  setIsActive: (isActive) =>
+    set((state) => {
+      if (isActive && state.mode !== 'stopwatch' && state.timeLeft <= 0) {
+        const resetDuration = state.totalDuration > 0 ? state.totalDuration : 25 * 60;
+        return {
+          isActive: true,
+          timeLeft: resetDuration,
+          totalDuration: resetDuration,
+          countdownDeadline: Date.now() + resetDuration * 1000,
+        };
+      }
+      return { isActive, ...(isActive ? {} : { countdownDeadline: null }) };
+    }),
 
-  toggleTimer: () => set((state) => ({ isActive: !state.isActive })),
+  toggleTimer: () =>
+    set((state) => {
+      const nextActive = !state.isActive;
+      if (nextActive && state.mode !== 'stopwatch' && state.timeLeft <= 0) {
+        const resetDuration = state.totalDuration > 0 ? state.totalDuration : 25 * 60;
+        return {
+          isActive: true,
+          timeLeft: resetDuration,
+          totalDuration: resetDuration,
+          countdownDeadline: Date.now() + resetDuration * 1000,
+        };
+      }
+      return {
+        isActive: nextActive,
+        ...(nextActive
+          ? { countdownDeadline: Date.now() + state.timeLeft * 1000 }
+          : { countdownDeadline: null }),
+      };
+    }),
 
   resetTimer: () =>
-    set((state) => ({
-      isActive: false,
-      countdownDeadline: null,
-      timeLeft: state.mode === 'stopwatch' ? 0 : state.totalDuration,
-    })),
+    set((state) => {
+      const defaultDuration = state.totalDuration > 0 ? state.totalDuration : 25 * 60;
+      return {
+        isActive: false,
+        countdownDeadline: null,
+        totalDuration: defaultDuration,
+        timeLeft: state.mode === 'stopwatch' ? 0 : defaultDuration,
+      };
+    }),
 
   tick: () =>
     set((state) => {
@@ -243,7 +277,8 @@ export const useTimerStore = create<TimerState>((set, get) => ({
         return { timeLeft: state.timeLeft + 1 };
       }
       if (state.timeLeft <= 0) {
-        return { isActive: false, timeLeft: 0 };
+        const resetDuration = state.totalDuration > 0 ? state.totalDuration : 25 * 60;
+        return { isActive: false, timeLeft: resetDuration, totalDuration: resetDuration, countdownDeadline: null };
       }
       return { timeLeft: state.timeLeft - 1 };
     }),

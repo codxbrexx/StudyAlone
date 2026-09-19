@@ -49,6 +49,7 @@ describe('GlobalTimer', () => {
       selectedTag: 'Work',
       selectedTaskId: '1',
       setTimeLeft: mockSetTimeLeft,
+      setCountdownDeadline: vi.fn(),
     });
 
     const mockUnsubscribe = vi.fn();
