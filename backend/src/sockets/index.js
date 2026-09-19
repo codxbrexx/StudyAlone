@@ -2,8 +2,15 @@ const { Server } = require("socket.io");
 const socketAuth = require("./socketAuth");
 const registerRoomHandlers = require("./roomManager");
 const { registerChatHandlers } = require("./chatManager");
+const distributedPresence = require("./distributedPresence");
+const { initRedis } = require("../infrastructure/cache/redisAdapter");
 
 function initSocketServer(server) {
+  // Initialize Redis clustering if configured
+  initRedis().catch((err) => {
+    console.warn("[Sockets] Redis cluster adapter initialization deferred:", err.message);
+  });
+
   const isProduction = process.env.NODE_ENV === "production";
   const configuredOrigins = (
     process.env.FRONTEND_URLS ||
@@ -35,6 +42,9 @@ function initSocketServer(server) {
     pingTimeout: 60000,
     pingInterval: 25000,
   });
+
+  // Attach distributed presence io instance for cluster-wide Pub/Sub broadcast
+  distributedPresence.setIO(io);
 
   io.use(socketAuth);
 

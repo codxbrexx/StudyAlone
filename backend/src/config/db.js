@@ -21,10 +21,17 @@ const MONGOOSE_OPTS = {
     strict: true,
     deprecationErrors: true,
   },
-  maxPoolSize: 10,
-  minPoolSize: 2,
+  maxPoolSize: process.env.MONGO_MAX_POOL_SIZE
+    ? parseInt(process.env.MONGO_MAX_POOL_SIZE, 10)
+    : 50,
+  minPoolSize: process.env.MONGO_MIN_POOL_SIZE
+    ? parseInt(process.env.MONGO_MIN_POOL_SIZE, 10)
+    : 10,
+  maxIdleTimeMS: 30000,
+  waitQueueTimeoutMS: 5000,
   serverSelectionTimeoutMS: 5000,
   socketTimeoutMS: 45000,
+  heartbeatFrequencyMS: 10000,
 };
 
 const connectDB = async () => {
@@ -72,5 +79,7 @@ const connectDB = async () => {
     process.exit(1);
   }
 };
+
+connectDB.MONGOOSE_OPTS = MONGOOSE_OPTS;
 
 module.exports = connectDB;

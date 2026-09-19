@@ -3,6 +3,7 @@ const User = require("../models/User");
 const Session = require("../models/Session");
 const WorkLog = require("../models/WorkLog");
 const LeaderboardSnapshot = require("../models/LeaderboardSnapshot");
+const leaderboardCacheService = require("./leaderboardCacheService");
 const {
   calculateLevel,
   getLevelDef,
@@ -126,6 +127,36 @@ const getLeaderboard = async ({
 }) => {
   await ensureTestUsers();
 
+  const cacheKey = `${leaderboardCacheService.getKey(period, dateAnchor)}:${limit}`;
+  if (scope === "global") {
+    const cached = await leaderboardCacheService.getCachedPayload(cacheKey);
+    if (cached) {
+      if (currentUserId && !cached.userRank) {
+        const userInList = cached.rankings.find((u) => u.userId === currentUserId.toString());
+        if (userInList) {
+          return {
+            ...cached,
+            userRank: userInList,
+          };
+        }
+        const userRankInfo = await leaderboardCacheService.getUserRank(period, dateAnchor, currentUserId);
+        if (userRankInfo) {
+          return {
+            ...cached,
+            userRank: {
+              rank: userRankInfo.rank,
+              userId: currentUserId.toString(),
+              rawMinutes: userRankInfo.rawMinutes,
+              focusedTime: formatDuration(userRankInfo.rawMinutes),
+              trend: "neutral",
+            },
+          };
+        }
+      }
+      return cached;
+    }
+  }
+
   const query = { status: { $ne: "banned" } };
 
   // Handle Friends scope filter
@@ -234,7 +265,7 @@ const getLeaderboard = async ({
     }
   }
 
-  return {
+  const result = {
     scope,
     period,
     dateAnchor: new Date(dateAnchor).toISOString(),
@@ -242,6 +273,17 @@ const getLeaderboard = async ({
     userRank,
     totalParticipants: users.length,
   };
+
+  if (scope === "global") {
+    leaderboardCacheService.setCachedPayload(cacheKey, result, 30).catch(() => {});
+    leaderboardCacheService.seedUserScores(
+      period,
+      dateAnchor,
+      userRankingsData.map((u) => ({ userId: u.userId, minutes: u.rawMinutes }))
+    ).catch(() => {});
+  }
+
+  return result;
 };
 
 /**

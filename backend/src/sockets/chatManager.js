@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const ChatMessage = require("../models/ChatMessage");
 const User = require("../models/User");
+const distributedPresence = require("./distributedPresence");
 
 // In-memory mapping of userId -> Set of active socketIds
 const onlineUsers = new Map();
@@ -8,8 +9,10 @@ let ioInstance = null;
 
 function isUserOnline(userId) {
   if (!userId) return false;
-  const sockets = onlineUsers.get(userId.toString());
-  return !!(sockets && sockets.size > 0);
+  const uid = userId.toString();
+  const sockets = onlineUsers.get(uid);
+  if (sockets && sockets.size > 0) return true;
+  return distributedPresence.localSockets.has(uid) && distributedPresence.localSockets.get(uid).size > 0;
 }
 
 function getOnlineUserIds() {
@@ -45,6 +48,11 @@ function registerChatHandlers(io, socket) {
     onlineUsers.set(userIdStr, new Set());
   }
   onlineUsers.get(userIdStr).add(socket.id);
+
+  // Sync to distributed cluster presence
+  distributedPresence.userConnected(userIdStr, socket.id).catch((err) => {
+    console.warn("[Presence] Failed to sync connected user to cluster:", err.message);
+  });
 
   // Automatically join the user's personal private room
   socket.join(`user:${userIdStr}`);
@@ -152,6 +160,10 @@ function registerChatHandlers(io, socket) {
 
   // Handle disconnect
   socket.on("disconnect", () => {
+    distributedPresence.userDisconnected(userIdStr, socket.id).catch((err) => {
+      console.warn("[Presence] Failed to sync disconnected user from cluster:", err.message);
+    });
+
     const userSockets = onlineUsers.get(userIdStr);
     if (userSockets) {
       userSockets.delete(socket.id);

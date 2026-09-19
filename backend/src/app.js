@@ -140,7 +140,8 @@ app.use('/api/chat', chatRoutes);
 
 app.get(["/favicon.ico", "/favicon.png"], (req, res) => res.status(204).end());
 
-app.get("/api/health", (req, res) => {
+// Shallow liveness probe (ALB / Docker / K8s)
+app.get(["/health", "/api/health"], (req, res) => {
   const mongoose = require("mongoose");
   const dbStatus = mongoose.connection.readyState === 1 ? "connected" : "disconnected";
   res.status(200).json({
@@ -152,6 +153,33 @@ app.get("/api/health", (req, res) => {
     memoryUsageMB: Math.round(process.memoryUsage().heapUsed / 1024 / 1024),
     timestamp: new Date().toISOString(),
   });
+});
+
+// Deep readiness probe checking MongoDB and Redis/Cache state
+app.get(["/health/ready", "/api/health/ready"], (req, res) => {
+  const mongoose = require("mongoose");
+  const cache = require("./infrastructure/cache/cacheClient");
+  const isDbReady = mongoose.connection.readyState === 1;
+  const memUsage = process.memoryUsage();
+
+  const isReady = isDbReady;
+
+  const payload = {
+    status: isReady ? "ready" : "degraded",
+    checks: {
+      database: isDbReady ? "healthy" : "unavailable",
+      cache: cache.isRedis ? "redis_cluster" : "in_memory_fallback",
+      memory: {
+        heapUsedMB: Math.round(memUsage.heapUsed / 1024 / 1024),
+        heapTotalMB: Math.round(memUsage.heapTotal / 1024 / 1024),
+        rssMB: Math.round(memUsage.rss / 1024 / 1024),
+      },
+    },
+    uptimeSeconds: Math.floor(process.uptime()),
+    timestamp: new Date().toISOString(),
+  };
+
+  res.status(isReady ? 200 : 503).json(payload);
 });
 
 app.get("/", (req, res) => {

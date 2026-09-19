@@ -3,6 +3,7 @@ const Session = require("../models/Session");
 const User = require("../models/User");
 const Task = require("../models/Task");
 const { awardXP } = require("../services/xpService");
+const leaderboardCacheService = require("../services/leaderboardCacheService");
 
 // @desc    Log a completed session
 // @route   POST /api/sessions
@@ -28,6 +29,12 @@ const createSession = asyncHandler(async (req, res) => {
     xpResult = await awardXP(req.user._id, 10, "solo_focus_session", {
       totalPomodoroCount: userSessions,
       dailyFocusMinutes: (duration || 25),
+    });
+
+    // Asynchronously record focus minutes into O(log N) sorted set leaderboards
+    const focusMinutes = Math.round((duration || 25 * 60) / 60) || 25;
+    leaderboardCacheService.recordSessionFocus(req.user._id, focusMinutes).catch((err) => {
+      console.warn("[LeaderboardCache] Failed to record session focus:", err.message);
     });
 
     if (task) {
