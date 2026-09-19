@@ -408,7 +408,7 @@ export function LeaderboardPage() {
           <div>
             <p className="text-[11px] text-white/40 font-semibold uppercase tracking-wider">Your Rank</p>
             <p className="text-2xl font-extrabold text-white font-mono">1</p>
-            <p className="text-xs text-white/50 font-normal">Keep it up! 🔥</p>
+            <p className="text-xs text-white/50 font-normal">Top of the cohort</p>
           </div>
         </div>
 
@@ -444,7 +444,7 @@ export function LeaderboardPage() {
           <div>
             <p className="text-[11px] text-white/40 font-semibold uppercase tracking-wider">Current Streak</p>
             <p className="text-2xl font-extrabold text-white font-mono">7 days</p>
-            <p className="text-xs text-emerald-400 font-semibold">Amazing consistency! 🚀</p>
+            <p className="text-xs text-emerald-400 font-semibold">Active focus streak</p>
           </div>
         </div>
       </div>

@@ -354,7 +354,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
             <div className="relative min-h-[320px] max-h-[380px] overflow-y-auto pr-1 space-y-1.5 scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
               {/* Subtle Top Loading Line for Background Refetches (No Content Jumping) */}
               {isLoading && (
-                <div className="absolute top-0 left-0 right-0 z-20 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent animate-pulse" />
+                <div className="absolute top-0 left-0 right-0 z-20 h-0.5 bg-white/20 animate-pulse" />
               )}
 
               {/* Table Header */}

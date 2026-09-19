@@ -504,7 +504,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
           try {
             await api.post('/subscription/upgrade', { plan: 'plus' });
             await refreshUser();
-            toast.success('🎉 Email verified & 1-Year Plus activated!');
+            toast.success('Email verified & 1-Year Plus activated!');
           } catch {
             toast.info('Email verified!');
           }

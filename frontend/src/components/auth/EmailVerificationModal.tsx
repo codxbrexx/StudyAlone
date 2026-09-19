@@ -155,7 +155,7 @@ export function EmailVerificationModal({
       await api.put('/auth/otp/verify-email', { otp });
       setIsVerified(true);
       updateUser({ emailVerified: true });
-      toast.success('Email verified successfully! 🎉');
+      toast.success('Email verified successfully!');
       setTimeout(() => {
         onVerified?.();
         onClose();

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Search, X, ArrowRight, RefreshCw, Radio } from 'lucide-react';
+import { Plus, Search, X, ArrowRight, RefreshCw } from 'lucide-react';
 import type { FocusRoom } from '@/store/useRoomStore';
 
 interface FocusTogetherTableProps {
@@ -151,7 +151,6 @@ export const FocusTogetherTable: React.FC<FocusTogetherTableProps> = ({
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-2">
                           <span className="truncate">{room.name}</span>
-                          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
                         </div>
                         <p className="text-[11px] text-white/50 font-normal sm:hidden truncate">
                           {room.description || 'Live Focus Session'}
@@ -162,10 +161,6 @@ export const FocusTogetherTable: React.FC<FocusTogetherTableProps> = ({
                     {/* Status & Topic */}
                     <td className="py-3.5 px-4 text-xs text-neutral-300 font-medium max-w-[220px] truncate hidden sm:table-cell">
                       <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center gap-1 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full text-[10px] font-bold">
-                          <Radio className="w-3 h-3 animate-pulse" />
-                          Live
-                        </span>
                         <span className="truncate text-white/70">{room.description || 'Silent Study'}</span>
                       </div>
                     </td>

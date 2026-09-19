@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 import { useHistoryStore } from '@/store/useHistoryStore';
-import { Trophy } from 'lucide-react';
+import { Trophy, Star, BookOpen, Target, Flame, Gem, type LucideIcon } from 'lucide-react';
 
 interface Achievement {
-  icon: string;
+  icon: LucideIcon;
   label: string;
   unlocked: boolean;
 }
@@ -31,12 +31,12 @@ export const AchievementsCard = () => {
     }
 
     return [
-      { icon: '🏆', label: `${streak} Day Streak`, unlocked: streak >= 3 },
-      { icon: '⭐', label: `${focusSessions.length} Sessions`, unlocked: focusSessions.length >= 10 },
-      { icon: '📚', label: `${Math.floor(totalFocusMin / 60)}h Focus`, unlocked: totalFocusMin >= 120 },
-      { icon: '🎯', label: 'Goal Crusher', unlocked: focusSessions.length >= 50 },
-      { icon: '🔥', label: '7-Day Streak', unlocked: streak >= 7 },
-      { icon: '💎', label: '100 Sessions', unlocked: focusSessions.length >= 100 },
+      { icon: Trophy, label: `${streak} Day Streak`, unlocked: streak >= 3 },
+      { icon: Star, label: `${focusSessions.length} Sessions`, unlocked: focusSessions.length >= 10 },
+      { icon: BookOpen, label: `${Math.floor(totalFocusMin / 60)}h Focus`, unlocked: totalFocusMin >= 120 },
+      { icon: Target, label: 'Goal Crusher', unlocked: focusSessions.length >= 50 },
+      { icon: Flame, label: '7-Day Streak', unlocked: streak >= 7 },
+      { icon: Gem, label: '100 Sessions', unlocked: focusSessions.length >= 100 },
     ];
   }, [sessions]);
 
@@ -44,26 +44,30 @@ export const AchievementsCard = () => {
     <div className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-2xs space-y-4 font-sans text-slate-900">
       <div className="flex items-center justify-between border-b border-slate-100 pb-3">
         <h3 className="font-bold text-sm text-slate-900 flex items-center gap-2">
-          <Trophy className="w-4 h-4 text-amber-500" />
+          <Trophy className="w-4 h-4 text-[#191918]" />
           Key Milestones
         </h3>
         <span className="text-xs font-semibold text-slate-400">Unlocked</span>
       </div>
 
       <div className="space-y-2">
-        {achievements.map(({ icon, label, unlocked }) => (
+        {achievements.map(({ icon: Icon, label, unlocked }) => (
           <div
             key={label}
             className={`flex items-center gap-2.5 p-2 rounded-xl transition-all border ${
               unlocked
-                ? 'bg-purple-50/60 border-purple-100 text-slate-900'
-                : 'bg-slate-50/60 border-slate-100 text-slate-400 opacity-60'
+                ? 'bg-slate-50 border-slate-200/80 text-slate-900'
+                : 'bg-slate-50/40 border-slate-100 text-slate-400 opacity-60'
             }`}
           >
-            <span className="text-base">{icon}</span>
-            <span className="text-xs font-bold flex-1">{label}</span>
+            <div className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${
+              unlocked ? 'bg-slate-900 text-white' : 'bg-slate-200 text-slate-400'
+            }`}>
+              <Icon className="w-3.5 h-3.5" />
+            </div>
+            <span className="text-xs font-semibold flex-1">{label}</span>
             {unlocked && (
-              <span className="text-[9px] font-bold text-[#6E36E4] bg-white border border-purple-200 px-2 py-0.5 rounded-full shadow-2xs">
+              <span className="text-[9px] font-bold text-slate-700 bg-white border border-slate-200 px-2 py-0.5 rounded-full shadow-2xs">
                 Unlocked
               </span>
             )}

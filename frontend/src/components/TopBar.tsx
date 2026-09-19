@@ -377,7 +377,7 @@ export function TopBar({ onMenuClick }: TopBarProps) {
           try {
             await api.post('/subscription/upgrade', { plan: 'plus' });
             await refreshUser();
-            toast.success('🎉 Email verified & 1 Year of Plus activated!');
+            toast.success('Email verified & 1 Year of Plus activated!');
           } catch {
             await refreshUser();
             toast.info('Email verified!');

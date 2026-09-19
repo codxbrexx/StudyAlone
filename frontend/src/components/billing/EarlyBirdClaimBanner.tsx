@@ -72,7 +72,7 @@ export function EarlyBirdClaimBanner({ className, forceShow = false }: EarlyBird
     try {
       const res = await api.post('/subscription/upgrade', { plan: 'plus' });
       await refreshUser();
-      toast.success(res.data?.message || '🎉 1 Year of Plus activated! Enjoy StudyAlone Plus.');
+      toast.success(res.data?.message || '1 Year of Plus activated! Enjoy StudyAlone Plus.');
       handleDismiss();
     } catch (err: any) {
       const msg = err?.response?.data?.message || 'Failed to claim. Please try again.';
@@ -91,7 +91,7 @@ export function EarlyBirdClaimBanner({ className, forceShow = false }: EarlyBird
     try {
       await api.post('/subscription/upgrade', { plan: 'plus' });
       await refreshUser();
-      toast.success('🎉 Email verified & 1 Year of Plus activated!');
+      toast.success('Email verified & 1 Year of Plus activated!');
       handleDismiss();
     } catch {
       toast.info('Email verified! Click Claim to activate your free year of Plus.');

@@ -84,11 +84,11 @@ export const UniversalBottomNav: React.FC<UniversalBottomNavProps> = ({
             title={item.label}
             className={`relative flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer ${
               active
-                ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-semibold shadow-[0_2px_12px_rgba(124,58,237,0.45)]'
+                ? 'bg-white text-black font-semibold shadow-sm'
                 : 'text-white/60 hover:text-white hover:bg-white/10'
             }`}
           >
-            <Icon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${active ? 'text-white' : ''}`} />
+            <Icon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 ${active ? 'text-black' : ''}`} />
             {!compact && (
               <span className="hidden md:inline text-[11px] tracking-tight">
                 {item.label}

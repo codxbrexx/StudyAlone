@@ -519,7 +519,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
             },
             messages: [
               ...state.messages,
-              buildSystemMessage(`🎉 ${data.message || 'Room goal achieved! +50 XP bonus!'}`),
+              buildSystemMessage(data.message || 'Room goal achieved! +50 XP bonus!'),
             ],
           }));
         });
