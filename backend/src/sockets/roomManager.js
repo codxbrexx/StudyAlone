@@ -1,5 +1,6 @@
 const FocusRoom = require("../models/FocusRoom");
 const User = require("../models/User");
+const RoomMessage = require("../models/RoomMessage");
 const { startRoomTimer, pauseRoomTimer, resetRoomTimer, getTimerState } = require("./timerEngine");
 
 function registerRoomHandlers(io, socket) {
@@ -169,20 +170,86 @@ function registerRoomHandlers(io, socket) {
     });
   });
 
-  // Handle room chat messages
-  socket.on("room:chat-message", ({ roomId, text }) => {
+  // Handle room community chat messages across channels (#general, #resources, #pomodoro-logs)
+  socket.on("room:chat-message", async ({ roomId, channel = "general", text }) => {
     if (!text || !text.trim()) return;
 
-    io.to(roomId).emit("room:chat-message", {
-      id: `msg-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
-      user: {
-        _id: user._id,
-        name: user.name,
-        picture: user.picture,
-      },
-      text: text.trim().substring(0, 300),
-      timestamp: new Date().toISOString(),
-    });
+    try {
+      const validChannels = ["general", "resources", "pomodoro-logs"];
+      const targetChannel = validChannels.includes(channel) ? channel : "general";
+      const trimmedText = text.trim().substring(0, 1000);
+
+      // Determine sender's role in this room
+      const room = await FocusRoom.findById(roomId);
+      if (!room) return;
+
+      let role = "member";
+      if (room.host && room.host.toString() === user._id.toString()) {
+        role = "host";
+      } else if (user.role === "admin") {
+        role = "moderator";
+      } else if ((user.level && user.level >= 5) || (user.streak && user.streak >= 7)) {
+        role = "scholar";
+      }
+
+      // Persist community message
+      const savedMsg = await RoomMessage.create({
+        room: roomId,
+        channel: targetChannel,
+        sender: user.isGuest ? null : user._id,
+        senderName: user.name || "Anonymous",
+        senderPicture: user.picture || "",
+        text: trimmedText,
+        role,
+        createdAt: new Date(),
+      });
+
+      io.to(roomId).emit("room:chat-message", {
+        id: savedMsg._id.toString(),
+        room: roomId,
+        channel: targetChannel,
+        user: {
+          _id: user._id,
+          name: user.name,
+          picture: user.picture,
+          level: user.level || 1,
+          streak: user.streak || 0,
+          avatarFrame: user.avatarFrame,
+        },
+        text: trimmedText,
+        role,
+        pinned: false,
+        timestamp: savedMsg.createdAt.toISOString(),
+      });
+    } catch (err) {
+      console.error("room:chat-message error:", err);
+    }
+  });
+
+  // Real-time message pin / unpin
+  socket.on("room:pin-message", async ({ roomId, messageId, pinned }) => {
+    try {
+      const room = await FocusRoom.findById(roomId);
+      if (!room) return;
+
+      const isHost = room.host.toString() === user._id.toString();
+      const isAdmin = user.role === "admin";
+      if (!isHost && !isAdmin) return;
+
+      const msg = await RoomMessage.findById(messageId);
+      if (msg) {
+        msg.pinned = typeof pinned === "boolean" ? pinned : !msg.pinned;
+        await msg.save();
+        io.to(roomId).emit("room:message-pinned", {
+          messageId: msg._id.toString(),
+          channel: msg.channel,
+          pinned: msg.pinned,
+          pinnedBy: user.name,
+        });
+      }
+    } catch (err) {
+      console.error("room:pin-message error:", err);
+    }
   });
 
   // Handle leaving room

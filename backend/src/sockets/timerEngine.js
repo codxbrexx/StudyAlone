@@ -1,4 +1,5 @@
 const FocusRoom = require("../models/FocusRoom");
+const RoomMessage = require("../models/RoomMessage");
 const { awardXP } = require("../services/xpService");
 
 // Map of active room timers: roomId -> { intervalId, timeLeft, mode, isActive }
@@ -82,6 +83,19 @@ function startRoomTimer(io, roomId, durationMinutes = 25) {
 
             await room.save();
 
+            // Persist session log to #pomodoro-logs channel
+            try {
+              await RoomMessage.create({
+                room: roomId,
+                channel: "pomodoro-logs",
+                sender: null,
+                senderName: "Focus Bot",
+                text: `Pomodoro completed (${sessionMinutes}m) · ${synergy.label} (${synergy.multiplier}x) · +${xpPerParticipant} XP awarded to ${focusingCount} active student${focusingCount === 1 ? "" : "s"}`,
+                role: "system",
+                createdAt: new Date(),
+              });
+            } catch {}
+
             io.to(roomId).emit("room:timer-complete", {
               mode: "focus",
               nextMode: "shortBreak",
@@ -99,6 +113,18 @@ function startRoomTimer(io, roomId, durationMinutes = 25) {
                 goal: room.focusGoal,
               });
               if (goalAchievedNow) {
+                try {
+                  await RoomMessage.create({
+                    room: roomId,
+                    channel: "pomodoro-logs",
+                    sender: null,
+                    senderName: "Focus Bot",
+                    text: `Collective Room Goal Reached! Target of ${room.focusGoal.targetMinutes}m achieved · +50 XP bonus awarded to all participants!`,
+                    role: "system",
+                    createdAt: new Date(),
+                  });
+                } catch {}
+
                 io.to(roomId).emit("room:goal-achieved", {
                   goal: room.focusGoal,
                   bonusXP: 50,

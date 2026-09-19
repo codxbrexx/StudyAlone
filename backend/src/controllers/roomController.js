@@ -1,5 +1,6 @@
 const asyncHandler = require("express-async-handler");
 const FocusRoom = require("../models/FocusRoom");
+const RoomMessage = require("../models/RoomMessage");
 
 // @desc    Get all public or stream focus rooms
 // @route   GET /api/rooms
@@ -212,6 +213,65 @@ const getRoomLeaderboard = asyncHandler(async (req, res) => {
   });
 });
 
+// @desc    Get channel message history for a focus room
+// @route   GET /api/rooms/:id/messages
+// @access  Private
+const getRoomMessages = asyncHandler(async (req, res) => {
+  const { channel = "general", limit = 50 } = req.query;
+  const room = await FocusRoom.findById(req.params.id);
+
+  if (!room) {
+    res.status(404);
+    throw new Error("Room not found");
+  }
+
+  const validChannels = ["general", "resources", "pomodoro-logs"];
+  const targetChannel = validChannels.includes(channel) ? channel : "general";
+
+  const messages = await RoomMessage.find({
+    room: room._id,
+    channel: targetChannel,
+  })
+    .populate("sender", "name picture level streak avatarFrame")
+    .sort({ createdAt: 1 })
+    .limit(Math.min(parseInt(limit, 10) || 50, 100));
+
+  res.status(200).json(messages);
+});
+
+// @desc    Pin or unpin a room message
+// @route   PATCH /api/rooms/:id/messages/:messageId/pin
+// @access  Private (Host or Admin only)
+const pinRoomMessage = asyncHandler(async (req, res) => {
+  const room = await FocusRoom.findById(req.params.id);
+  if (!room) {
+    res.status(404);
+    throw new Error("Room not found");
+  }
+
+  const isHost = room.host.equals(req.user._id);
+  const isAdmin = req.user.role === "admin";
+  if (!isHost && !isAdmin) {
+    res.status(403);
+    throw new Error("Only the room host can pin announcements");
+  }
+
+  const message = await RoomMessage.findOne({
+    _id: req.params.messageId,
+    room: room._id,
+  });
+
+  if (!message) {
+    res.status(404);
+    throw new Error("Message not found");
+  }
+
+  message.pinned = !message.pinned;
+  await message.save();
+
+  res.status(200).json(message);
+});
+
 module.exports = {
   getRooms,
   createRoom,
@@ -219,4 +279,6 @@ module.exports = {
   closeRoom,
   updateRoomGoal,
   getRoomLeaderboard,
+  getRoomMessages,
+  pinRoomMessage,
 };
