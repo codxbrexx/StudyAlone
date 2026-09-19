@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import type { FocusScene } from '../../../styles/DeepStudyTokens';
 import { PrimaryButton } from '../PrimaryButton';
 import { IconButton } from '../IconButton';
+import { useHaptics } from '../../../hooks/useHaptics';
 
 interface TimerDisplayProps {
   isMinimalDisplayMode: boolean;
@@ -50,6 +51,13 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
   const [pipWindow, setPipWindow] = useState<Window | null>(null);
   const [pipContainer, setPipContainer] = useState<HTMLElement | null>(null);
   const [realTime, setRealTime] = useState<Date>(new Date());
+
+  const { impactMedium } = useHaptics();
+
+  const handleToggleTimer = () => {
+    impactMedium();
+    toggleTimer();
+  };
 
   useEffect(() => {
     if (!pipWindow) return;
@@ -342,7 +350,7 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
           />
 
           {/* Center: Large White Start/Pause Button */}
-          <PrimaryButton size="lg" onClick={toggleTimer} className="min-w-[120px] sm:min-w-[160px]">
+          <PrimaryButton size="lg" onClick={handleToggleTimer} className="min-w-[120px] sm:min-w-[160px]">
             {isActive ? 'Pause' : 'Start'}
           </PrimaryButton>
 
@@ -386,7 +394,7 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
       
       {/* Start / Pause Button */}
       <button 
-        onClick={toggleTimer} 
+        onClick={handleToggleTimer} 
         className="z-10 px-10 py-2.5 rounded-full text-slate-900 bg-white hover:bg-gray-100 font-bold shadow-lg transition-transform hover:scale-105 active:scale-95"
       >
         {isActive ? 'Pause' : 'Start'}
