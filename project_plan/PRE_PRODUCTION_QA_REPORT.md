@@ -61,4 +61,4 @@ npm run qa -- --build       # Production build and asset verification only
 ```
 
 ---
-<div align="center"><i>DeepStudy Quality Engineering Team</i></div>
+<div align="center"><i>StudyAlone Quality Engineering Team</i></div>
