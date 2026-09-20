@@ -195,12 +195,6 @@ export const NotesModal: React.FC = () => {
 
   if (!isNotesModalOpen) return null;
 
-  // TEMP DEBUG INSTRUMENTATION — remove before commit
-  console.log('[DEBUG] notes.length', notes.length, 'ids', notes.map(n => n._id));
-  console.log('[DEBUG] filteredNotes.length', filteredNotes.length, 'ids', filteredNotes.map(n => n._id));
-  console.log('[DEBUG] activeNote', activeNote ? { id: activeNote._id, tags: activeNote.tags } : null);
-  console.log('[DEBUG] isLoading', isLoading, 'selectedFolder', selectedFolder);
-
   return (
     <AnimatePresence>
       <div
