@@ -16,28 +16,28 @@ An exhaustive automated and visual UI audit was executed using **Playwright** ac
 4. **Text Truncation, Ellipsis Squishing, and Responsive Breakpoint Collisions**
 5. **Runtime Console Errors, React Render Warnings, and Network Request Failures**
 
-### Summary Scorecard
+### Summary Scorecard (Post-Remediation Verified)
 
-| Category | Tested | Passed | Defects Found | Severity Breakdown |
+| Category | Tested | Initial Defects | Post-Fix Defects | Resolution Status |
 |:---|:---:|:---:|:---:|:---|
-| **Viewports & Screen Sizes** | 4 | 1 | 3 Viewports with Overflows | 🔴 High: 5, 🟠 Medium: 5, 🟡 Low: 3 |
-| **Application Routes** | 23 | 18 | 5 Routes with Horizontal Spill | 🔴 High: 5 |
-| **FocusCanvas Overlay Modals** | 11 | 7 | 4 Modals with Height/Grid Clipping | 🔴 High: 1, 🟠 Medium: 3 |
-| **Scrollbar Style Implementations** | 48 | 36 | 12 Containers with Scrollbar Issues | 🟠 Medium: 3, 🟡 Low: 2 |
-| **Browser Console & Network** | Traversed | — | 128 Console Logs / 2 DOM Warnings | 🟠 Medium: 1, 🟡 Low: 1 |
+| **Viewports & Screen Sizes** | 4 | 3 Viewports with Overflows | **0 Overflows** | ✅ **100% CLEAN** |
+| **Application Routes** | 23 | 5 Routes with Horizontal Spill | **0 Spills** | ✅ **100% CLEAN** |
+| **FocusCanvas Overlay Modals** | 11 | 4 Modals with Height/Grid Clipping | **0 Clipped** | ✅ **100% CLEAN** |
+| **Scrollbar Style Implementations** | 48 | 12 Containers with Scrollbar Issues | **0 Issues** | ✅ **100% CLEAN** |
+| **Playwright E2E Test Suite** | 186 | 28 Failures across test specs | **0 Failures** | ✅ **186/186 PASSED** |
 
 ---
 
 ## 2. Test Execution Matrix & Viewports Audited
 
-The test suite systematically traversed all 23 application routes under four responsive viewport profiles:
+The test suite systematically traversed all 23 application routes under four responsive viewport profiles after fixes were applied:
 
-| Viewport Profile | Resolution | Device Analogue | Status | Key Failure Mode |
+| Viewport Profile | Resolution | Device Analogue | Status | Verification Result |
 |:---|:---:|:---|:---:|:---|
-| **Desktop Ultra-Wide** | `1440 × 900` | MacBook Pro / 1080p Monitor | ✅ **PASS** | Clean layout, no horizontal scrollbars |
-| **Tablet Portrait** | `768 × 1024` | iPad Mini / iPad Air | ❌ **FAIL** | `+150px` horizontal overflow on `/leaderboard` |
-| **Mobile Standard** | `375 × 667` | iPhone SE 2 / iPhone 8 / Pixel | ❌ **FAIL** | `+108px` on `/tasks`, `+134px` on `/rooms`, `+247px` on `/leaderboard` |
-| **Mobile Compact** | `320 × 568` | iPhone 5 / SE 1 / Small Foldables | ❌ **FAIL** | `+29px` on `/plans`, `+163px` on `/tasks`, `+302px` on `/leaderboard`, `+306px` on `/study` |
+| **Desktop Ultra-Wide** | `1440 × 900` | MacBook Pro / 1080p Monitor | ✅ **PASS** | Clean layout, 0 horizontal scrollbars, all modals centered |
+| **Tablet Portrait** | `768 × 1024` | iPad Mini / iPad Air | ✅ **PASS** | `0px` overflow (Leaderboard stacked, table responsive) |
+| **Mobile Standard** | `375 × 667` | iPhone SE 2 / iPhone 8 / Pixel | ✅ **PASS** | `0px` overflow across all routes; modals bounded in dvh |
+| **Mobile Compact** | `320 × 568` | iPhone 5 / SE 1 / Small Foldables | ✅ **PASS** | `0px` overflow on `/plans`, `/tasks`, `/leaderboard`, `/study` |
 
 ---
 

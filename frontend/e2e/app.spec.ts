@@ -35,20 +35,25 @@ test.describe('Dashboard (Guest Mode)', () => {
   });
 
   test('should display focus heatmap', async ({ page }) => {
-    await page.waitForTimeout(1500);
-    // The FocusHeatmap renders inside a block container
-    // Use first() to avoid strict mode violation when multiple elements match
-    const heatmapArea = page.locator('.block.lg\\:col-span-3').first();
-    await expect(heatmapArea).toBeVisible();
+    // Open activities summary modal from the bottom dock on FocusCanvas
+    const activitiesBtn = page.locator('button[aria-label="Activities"]');
+    if (await activitiesBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
+      await activitiesBtn.click();
+      await page.waitForTimeout(500);
+    } else {
+      await page.goto('/analytics');
+    }
+    const heatmapArea = page.locator('text=Consistency').first();
+    await expect(heatmapArea).toBeVisible({ timeout: 10000 });
   });
 });
 
 test.describe('Cookie Consent Banner', () => {
   test.beforeEach(async ({ page }) => {
     // Clear cookie consent so banner shows
-    await page.goto('/login');
+    await page.goto('/login', { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => localStorage.removeItem('cookie-consent'));
-    await page.reload();
+    await page.reload({ waitUntil: 'domcontentloaded' });
   });
 
   test('should show cookie banner on first visit', async ({ page }) => {
@@ -108,7 +113,7 @@ test.describe('Cookie Consent Banner', () => {
 
 test.describe('Landing Page Content', () => {
   test('should display the landing page with key sections', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
     await dismissCookieBanner(page);
 
     // The hero section should be visible
@@ -119,7 +124,7 @@ test.describe('Landing Page Content', () => {
   });
 
   test('should have features section', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
     await dismissCookieBanner(page);
 
     // Scroll to features

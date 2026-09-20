@@ -34,6 +34,12 @@ export function FocusHeatmap({
   const { sessions, clockEntries } = useHistoryStore();
 
   useEffect(() => {
+    const isGuest = localStorage.getItem('isGuest') === 'true';
+    if (isGuest && !userId) {
+      setIsLoading(false);
+      return;
+    }
+
     const fetchHeatmap = async () => {
       try {
         const url = userId ? `/analytics/heatmap?userId=${userId}` : '/analytics/heatmap';

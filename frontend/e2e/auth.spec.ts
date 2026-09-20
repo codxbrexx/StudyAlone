@@ -40,7 +40,7 @@ test.describe('Registration Page', () => {
     await page.locator('#password').fill('abc12');
     await page.locator('#confirmPassword').fill('abc12');
     await page.getByRole('button', { name: /create account/i }).click();
-    await expect(page.locator('text=Password must be at least 8 characters')).toBeVisible();
+    await expect(page.locator('text=Password must be at least 8 characters').first()).toBeVisible();
   });
 
   test('should reject password without a letter', async ({ page }) => {
@@ -50,7 +50,7 @@ test.describe('Registration Page', () => {
     await page.locator('#password').fill('12345678');
     await page.locator('#confirmPassword').fill('12345678');
     await page.getByRole('button', { name: /create account/i }).click();
-    await expect(page.locator('text=Password must include at least one letter')).toBeVisible();
+    await expect(page.locator('text=Password must include at least one letter').first()).toBeVisible();
   });
 
   test('should reject password without a number', async ({ page }) => {
@@ -60,7 +60,7 @@ test.describe('Registration Page', () => {
     await page.locator('#password').fill('abcdefgh');
     await page.locator('#confirmPassword').fill('abcdefgh');
     await page.getByRole('button', { name: /create account/i }).click();
-    await expect(page.locator('text=Password must include at least one number')).toBeVisible();
+    await expect(page.locator('text=Password must include at least one number').first()).toBeVisible();
   });
 
   test('should reject mismatched passwords', async ({ page }) => {
@@ -70,7 +70,7 @@ test.describe('Registration Page', () => {
     await page.locator('#password').fill('TestPass123');
     await page.locator('#confirmPassword').fill('Different456');
     await page.getByRole('button', { name: /create account/i }).click();
-    await expect(page.locator('text=Passwords do not match')).toBeVisible();
+    await expect(page.locator('text=Passwords do not match').first()).toBeVisible();
   });
 
   test('should show password strength indicator', async ({ page }) => {
@@ -200,8 +200,7 @@ test.describe('Full Registration + Login Flow', () => {
 
     // 4. Logout — clear auth and navigate to login
     await page.evaluate(() => {
-      localStorage.removeItem('isAuthenticated');
-      localStorage.removeItem('isGuest');
+      localStorage.clear();
     });
     await page.goto('/login');
     await expect(page).toHaveURL('/login');

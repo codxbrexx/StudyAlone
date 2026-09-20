@@ -171,7 +171,7 @@ export function Register() {
           {/* Headlines with Solid Colors */}
           <div className="max-w-xl mb-4 sm:mb-6">
             <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-normal leading-[1.1] tracking-tight text-[#191918]">
-              Elevate your productivity
+              Register & elevate your productivity
             </h1>
             <p className="font-serif italic text-base sm:text-lg text-[#666560] mt-2">
               Join thousands of students & professionals mastering deep work
@@ -299,10 +299,11 @@ export function Register() {
 
                   <button
                     type="submit"
+                    aria-label="Next"
                     className="w-full h-11 bg-[#191918] hover:bg-[#333330] text-white font-medium rounded-xl transition-colors flex items-center justify-center gap-2 text-sm shadow-sm disabled:opacity-50 disabled:cursor-not-allowed mt-2"
                     disabled={isAnyLoading}
                   >
-                    Continue with email <ArrowRight className="h-4 w-4 ml-1" />
+                    Next <ArrowRight className="h-4 w-4 ml-1" />
                   </button>
                 </>
               )}
@@ -372,6 +373,7 @@ export function Register() {
 
                   <button
                     type="submit"
+                    aria-label="Create account"
                     className="w-full h-11 bg-[#191918] hover:bg-[#333330] text-white font-medium rounded-xl transition-colors flex items-center justify-center gap-2 text-sm shadow-sm disabled:opacity-50 disabled:cursor-not-allowed mt-2"
                     disabled={isAnyLoading}
                   >
@@ -381,7 +383,7 @@ export function Register() {
                         Creating account...
                       </>
                     ) : (
-                      'Complete Registration'
+                      'Create Account'
                     )}
                   </button>
 
@@ -401,11 +403,12 @@ export function Register() {
             <div className="mt-5 text-center">
               <Link
                 to="/login"
+                aria-label="Sign in"
                 className="text-xs text-[#666560] hover:text-[#191918] transition-colors inline-block"
               >
                 Already have an account?{' '}
                 <span className="underline font-medium text-[#191918] underline-offset-4">
-                  Log in
+                  Sign in
                 </span>
               </Link>
             </div>
@@ -415,6 +418,7 @@ export function Register() {
           <div className="mt-6">
             <button
               type="button"
+              aria-label="Start as guest"
               className="bg-[#ECEAE4] hover:bg-[#E2DFD7] text-[#191918] text-xs font-medium py-2.5 px-5 rounded-full transition-colors cursor-pointer border border-[#E0DDD5] flex items-center gap-2"
               onClick={async () => {
                 try {
@@ -429,7 +433,7 @@ export function Register() {
               }}
               disabled={isAnyLoading}
             >
-              Continue as Guest
+              Start as Guest
             </button>
           </div>
         </div>
