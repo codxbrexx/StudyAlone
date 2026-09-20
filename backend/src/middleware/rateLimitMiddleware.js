@@ -134,21 +134,9 @@ const otpLimiter = lazyLimiter("otp", {
   },
 });
 
-/** Payment write endpoints: 30 / min per user. */
-const paymentLimiter = lazyLimiter("pay", {
-  ...standard,
-  windowMs: 60 * 1000,
-  limit: isProduction ? 30 : 1000,
-  keyGenerator: userOrIpKey,
-  message: {
-    message: "Too many payment requests. Please wait before retrying.",
-  },
-});
-
 module.exports = {
   apiLimiter,
   authLimiter,
   aiLimiter,
   otpLimiter,
-  paymentLimiter,
 };

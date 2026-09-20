@@ -161,30 +161,56 @@ app.get(["/health", "/api/health"], (req, res) => {
   });
 });
 
-// Deep readiness probe checking MongoDB and Redis/Cache state
-app.get(["/health/ready", "/api/health/ready"], (req, res) => {
+// Deep readiness probe checking MongoDB, Redis/Cache, event loop lag and
+// downstream circuit breaker state. An orchestrator should pull a node from
+// rotation the moment any of these turns unhealthy, well before it starts
+// timing out real requests.
+app.get(["/health/ready", "/api/health/ready"], async (req, res) => {
   const mongoose = require("mongoose");
   const cache = require("./infrastructure/cache/cacheClient");
   const isDbReady = mongoose.connection.readyState === 1;
   const memUsage = process.memoryUsage();
 
-  const isReady = isDbReady;
+  const [cachePing, loopSnapshot] = await Promise.all([
+    cache.ping(),
+    Promise.resolve(eventLoopMonitor.snapshot()),
+  ]);
+  eventLoopMonitor.reset();
+
+  const loopHealthy = eventLoopMonitor.isHealthy();
+  // A cache outage degrades performance (every read falls through to Mongo)
+  // but the app still functions, so it lowers readiness without failing it
+  // outright — unlike the database, which is a hard dependency.
+  const cacheHealthy = cachePing.ok;
+
+  const isReady = isDbReady && loopHealthy;
+  const isDegraded = isReady && !cacheHealthy;
 
   const payload = {
-    status: isReady ? "ready" : "degraded",
+    status: !isReady ? "not_ready" : isDegraded ? "degraded" : "ready",
     checks: {
       database: isDbReady ? "healthy" : "unavailable",
       cache: cache.isRedis ? "redis_cluster" : "in_memory_fallback",
+      cacheReachable: cacheHealthy,
+      cacheDegradedOps: cache.degradedOps,
+      eventLoop: {
+        healthy: loopHealthy,
+        ...loopSnapshot,
+      },
       memory: {
         heapUsedMB: Math.round(memUsage.heapUsed / 1024 / 1024),
         heapTotalMB: Math.round(memUsage.heapTotal / 1024 / 1024),
         rssMB: Math.round(memUsage.rss / 1024 / 1024),
       },
+      circuits: circuitSnapshots(),
     },
     uptimeSeconds: Math.floor(process.uptime()),
     timestamp: new Date().toISOString(),
   };
 
+  // 503 only for the hard failure (DB down or loop saturated) so the load
+  // balancer stops routing traffic here; "degraded" still returns 200 because
+  // the node can serve requests, just more slowly.
   res.status(isReady ? 200 : 503).json(payload);
 });
 

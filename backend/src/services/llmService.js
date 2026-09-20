@@ -13,6 +13,19 @@
  */
 
 const { GoogleGenAI } = require("@google/genai");
+const { getBreaker } = require("../infrastructure/resilience/circuitBreaker");
+
+// Trips after half of the last 10 calls fail or time out, and stays OPEN for
+// 30s before probing again. During that window callers get CircuitOpenError
+// immediately instead of queuing behind a 5s timeout each — which, at even
+// modest concurrency, is what turns "Gemini is slow" into "the whole API is
+// unresponsive" as every worker thread blocks on the same dying upstream.
+const geminiBreaker = getBreaker("gemini", {
+  timeoutMs: 5000,
+  failureThreshold: 0.5,
+  windowSize: 10,
+  resetTimeoutMs: 30000,
+});
 
 // Singleton Client
 let _client = null;
@@ -46,16 +59,26 @@ const SAFETY_SETTINGS = [
 ];
 
 // Retry Helper
+//
+// Each attempt runs through the circuit breaker individually (not the whole
+// retry loop): that keeps the breaker's 5s timeout meaningful as a per-call
+// deadline rather than a budget that a 3-attempt exponential backoff would
+// blow through on its own. If the breaker is OPEN, execute() rejects with
+// CircuitOpenError immediately — that is deliberately NOT in the retryable
+// list below, so an open circuit fails fast instead of burning all 3 retries
+// (and their backoff sleeps) against an upstream we already know is down.
 async function withRetry(fn, retries = MAX_RETRIES) {
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
-      return await fn();
+      return await geminiBreaker.execute(fn);
     } catch (err) {
       const isRetryable =
-        err.status === 429 ||
-        err.status === 503 ||
-        err.message?.includes("RESOURCE_EXHAUSTED") ||
-        err.message?.includes("UNAVAILABLE");
+        err.code !== "CIRCUIT_OPEN" &&
+        (err.status === 429 ||
+          err.status === 503 ||
+          err.code === "CIRCUIT_TIMEOUT" ||
+          err.message?.includes("RESOURCE_EXHAUSTED") ||
+          err.message?.includes("UNAVAILABLE"));
 
       if (!isRetryable || attempt === retries) {
         throw err;
@@ -188,4 +211,35 @@ async function generateEmbedding(text, model) {
   });
 }
 
-module.exports = { generate, generateJSON, generateEmbedding, getClient };
+/**
+ * Runs a Gemini call with a fallback for when the circuit is open or the call
+ * ultimately fails — e.g. serving a cached study sheet instead of an error
+ * page. `fallback` receives the triggering error.
+ *
+ * @example
+ *   const sheet = await withGeminiFallback(
+ *     () => generateJSON(prompt),
+ *     () => getLastCachedStudySheet(userId),
+ *   );
+ */
+async function withGeminiFallback(fn, fallback) {
+  try {
+    return await fn();
+  } catch (err) {
+    console.warn(`[LLM] Falling back after Gemini failure: ${err.message}`);
+    return fallback(err);
+  }
+}
+
+function getCircuitStatus() {
+  return geminiBreaker.snapshot();
+}
+
+module.exports = {
+  generate,
+  generateJSON,
+  generateEmbedding,
+  getClient,
+  withGeminiFallback,
+  getCircuitStatus,
+};

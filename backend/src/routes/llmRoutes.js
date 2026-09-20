@@ -1,7 +1,7 @@
 const express = require("express");
 const asyncHandler = require("express-async-handler");
 const { protect } = require("../middleware/authMiddleware");
-const { apiLimiter } = require("../middleware/rateLimitMiddleware");
+const { aiLimiter } = require("../middleware/rateLimitMiddleware");
 const { validate } = require("../middleware/validateMiddleware");
 const { generate } = require("../services/llmService");
 const { llmBodySchema } = require("../validation/schemas");
@@ -21,7 +21,7 @@ router.post(
     }
     next();
   }),
-  apiLimiter,
+  aiLimiter,
   validate({ body: llmBodySchema }),
   asyncHandler(async (req, res) => {
     const { prompt, model, options } = req.body;
