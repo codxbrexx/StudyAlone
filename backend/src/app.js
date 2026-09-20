@@ -4,6 +4,12 @@ const cookieParser = require("cookie-parser");
 const crypto = require("crypto");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 const logger = require("./utils/logger");
+const eventLoopMonitor = require("./infrastructure/observability/eventLoopMonitor");
+const { snapshotAll: circuitSnapshots } = require("./infrastructure/resilience/circuitBreaker");
+
+// Started at module load so the histogram has samples by the time the first
+// /health/ready request arrives.
+eventLoopMonitor.start();
 
 // Route imports
 const authRoutes = require("./routes/authRoutes");
