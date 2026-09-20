@@ -4,6 +4,7 @@ const Session = require("../models/Session");
 const WorkLog = require("../models/WorkLog");
 const LeaderboardSnapshot = require("../models/LeaderboardSnapshot");
 const leaderboardCacheService = require("./leaderboardCacheService");
+const { withSecondaryRead } = require("../config/db");
 const {
   calculateLevel,
   getLevelDef,
@@ -160,18 +161,29 @@ const getLeaderboard = async ({
   const query = { status: { $ne: "banned" } };
 
   // Handle Friends scope filter
+  // Read/write segregation: this is a read-only lookup of the viewer's own
+  // friends list, used only to narrow the leaderboard scope. It doesn't
+  // follow a write in this flow, so a replica a few hundred ms behind the
+  // primary is fine — and this endpoint is hit on every leaderboard load.
   if (scope === "friends" && currentUserId) {
-    const currentUserObj = await User.findById(currentUserId).select("friends").lean();
+    const currentUserObj = await withSecondaryRead(
+      User.findById(currentUserId).select("friends"),
+    ).lean();
     const friendIds = currentUserObj?.friends || [];
     query._id = { $in: [...friendIds, currentUserId] };
   }
 
   const { start, end } = getUTCBounds(period, dateAnchor);
 
-  // Fetch registered Users from production MongoDB
-  const users = await User.find(query)
-    .select("name picture bio countryFlag giftsCount xp currentStreak friends createdAt")
-    .lean();
+  // Fetch registered Users from production MongoDB.
+  // Read/write segregation: rendering a leaderboard never needs read-your-own-write
+  // freshness, so this routes to a secondary replica to keep this
+  // frequently-polled read off the primary's CPU budget.
+  const users = await withSecondaryRead(
+    User.find(query).select(
+      "name picture bio countryFlag giftsCount xp currentStreak friends createdAt",
+    ),
+  ).lean();
 
   if (!users || users.length === 0) {
     return {
@@ -186,23 +198,28 @@ const getLeaderboard = async ({
 
   const userIds = users.map((u) => u._id);
 
-  // Aggregate focus session logs within date window
-  const sessionAgg = await Session.aggregate([
-    {
-      $match: {
-        user: { $in: userIds },
-        completed: true,
-        type: "focus",
-        startTime: { $gte: start, $lte: end },
+  // Aggregate focus session logs within date window.
+  // Read/write segregation: this scans potentially thousands of Session
+  // documents per leaderboard render — exactly the read-heavy, tolerant-of-lag
+  // workload secondaryPreferred exists for.
+  const sessionAgg = await withSecondaryRead(
+    Session.aggregate([
+      {
+        $match: {
+          user: { $in: userIds },
+          completed: true,
+          type: "focus",
+          startTime: { $gte: start, $lte: end },
+        },
       },
-    },
-    {
-      $group: {
-        _id: "$user",
-        totalSeconds: { $sum: "$duration" },
+      {
+        $group: {
+          _id: "$user",
+          totalSeconds: { $sum: "$duration" },
+        },
       },
-    },
-  ]);
+    ]),
+  );
 
   const sessionMap = new Map();
   sessionAgg.forEach((item) => {
@@ -349,8 +366,14 @@ const getUserProfile = async (targetUserId, currentUserId) => {
   let isFriend = false;
   let currentUserObj = null;
 
+  // Read/write segregation: viewing someone else's public profile is the
+  // textbook "read-heavy, tolerates eventual consistency" case the spec
+  // calls out by name — it never needs to observe the viewer's or the
+  // target's own most recent write.
   if (currentUserId && effectiveUserId && currentUserId.toString() !== effectiveUserId.toString()) {
-    currentUserObj = await User.findById(currentUserId).select("friends").lean();
+    currentUserObj = await withSecondaryRead(
+      User.findById(currentUserId).select("friends"),
+    ).lean();
     if (currentUserObj && currentUserObj.friends) {
       isFriend = currentUserObj.friends.some((fId) => fId.toString() === effectiveUserId.toString());
     }
@@ -358,13 +381,17 @@ const getUserProfile = async (targetUserId, currentUserId) => {
 
   let user = null;
   if (effectiveUserId && mongoose.Types.ObjectId.isValid(effectiveUserId)) {
-    user = await User.findById(effectiveUserId).select("-password").lean();
+    user = await withSecondaryRead(
+      User.findById(effectiveUserId).select("-password"),
+    ).lean();
   }
 
   if (!user && effectiveUserId && typeof effectiveUserId === "string" && effectiveUserId !== "me") {
-    user = await User.findOne({
-      $or: [{ name: effectiveUserId }, { email: effectiveUserId }],
-    }).select("-password").lean();
+    user = await withSecondaryRead(
+      User.findOne({
+        $or: [{ name: effectiveUserId }, { email: effectiveUserId }],
+      }).select("-password"),
+    ).lean();
   }
 
   if (user) {
@@ -384,7 +411,9 @@ const getUserProfile = async (targetUserId, currentUserId) => {
     let focusMinutes = 0;
     let thisWeekCount = 0;
     try {
-      const userSessions = await Session.find({ user: user._id, type: "focus" }).lean();
+      const userSessions = await withSecondaryRead(
+        Session.find({ user: user._id, type: "focus" }),
+      ).lean();
       completedFocusCount = userSessions.length;
       const totalFocusSecs = userSessions.reduce((acc, s) => acc + (s.duration || 0), 0);
       focusMinutes = Math.floor(totalFocusSecs / 60);
@@ -581,55 +610,61 @@ const getHubStats = async () => {
   const todayEnd = new Date();
   todayEnd.setUTCHours(23, 59, 59, 999);
 
-  // Aggregate today's focus sessions joined with user stream data
-  const rawAgg = await Session.aggregate([
-    {
-      $match: {
-        type: "focus",
-        completed: true,
-        startTime: { $gte: todayStart, $lte: todayEnd },
-      },
-    },
-    {
-      $lookup: {
-        from: "users",
-        localField: "user",
-        foreignField: "_id",
-        as: "userDoc",
-      },
-    },
-    { $unwind: "$userDoc" },
-    {
-      $group: {
-        _id: {
-          stream: { $ifNull: ["$userDoc.studyProfile.stream", "custom"] },
-          user: "$user",
+  // Aggregate today's focus sessions joined with user stream data.
+  // Read/write segregation: this scans EVERY user's sessions for the day —
+  // the heaviest read in this file — for a Campus Hub display that is
+  // already served through leaderboardCacheService's payload cache, so a
+  // replica lagging by a second or two is invisible to users.
+  const rawAgg = await withSecondaryRead(
+    Session.aggregate([
+      {
+        $match: {
+          type: "focus",
+          completed: true,
+          startTime: { $gte: todayStart, $lte: todayEnd },
         },
-        userMinutes: { $sum: { $divide: ["$duration", 60] } },
-        userName: { $first: "$userDoc.name" },
-        userPicture: { $first: "$userDoc.picture" },
-        userXP: { $first: "$userDoc.xp.total" },
-        userLevel: { $first: "$userDoc.xp.level" },
       },
-    },
-    {
-      $group: {
-        _id: "$_id.stream",
-        collectiveMinutes: { $sum: { $ceil: "$userMinutes" } },
-        activeUsers: { $sum: 1 },
-        top: {
-          $push: {
-            userId: "$_id.user",
-            name: "$userName",
-            picture: "$userPicture",
-            xp: "$userXP",
-            level: "$userLevel",
-            focusMinutes: { $ceil: "$userMinutes" },
+      {
+        $lookup: {
+          from: "users",
+          localField: "user",
+          foreignField: "_id",
+          as: "userDoc",
+        },
+      },
+      { $unwind: "$userDoc" },
+      {
+        $group: {
+          _id: {
+            stream: { $ifNull: ["$userDoc.studyProfile.stream", "custom"] },
+            user: "$user",
+          },
+          userMinutes: { $sum: { $divide: ["$duration", 60] } },
+          userName: { $first: "$userDoc.name" },
+          userPicture: { $first: "$userDoc.picture" },
+          userXP: { $first: "$userDoc.xp.total" },
+          userLevel: { $first: "$userDoc.xp.level" },
+        },
+      },
+      {
+        $group: {
+          _id: "$_id.stream",
+          collectiveMinutes: { $sum: { $ceil: "$userMinutes" } },
+          activeUsers: { $sum: 1 },
+          top: {
+            $push: {
+              userId: "$_id.user",
+              name: "$userName",
+              picture: "$userPicture",
+              xp: "$userXP",
+              level: "$userLevel",
+              focusMinutes: { $ceil: "$userMinutes" },
+            },
           },
         },
       },
-    },
-  ]);
+    ]),
+  );
 
   // Build a map from stream -> aggregated data
   const streamMap = {};

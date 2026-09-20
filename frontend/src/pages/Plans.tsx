@@ -9,7 +9,6 @@ import { RazorpayCheckout } from '@/components/billing/RazorpayCheckout';
 import api from '@/services/api';
 
 export function Plans() {
-  const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('yearly');
   const [isUpgrading, setIsUpgrading] = useState(false);
   const [isCancelling, setIsCancelling] = useState(false);
   const [showVerifyModal, setShowVerifyModal] = useState(false);
@@ -214,31 +213,17 @@ export function Plans() {
             Supercharge your study workflow with AI exam planners, custom focus scenes & unlimited private rooms.
           </p>
 
-          {/* Billing Switch */}
-          <div className="mt-8 inline-flex items-center gap-3 p-1.5 rounded-full bg-white border border-[#E6E4DF] shadow-sm">
-            <button
-              onClick={() => setBillingCycle('monthly')}
-              className={`px-5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                billingCycle === 'monthly'
-                  ? 'bg-[#191918] text-white shadow-sm'
-                  : 'text-[#666560] hover:text-[#191918]'
-              }`}
-            >
-              Monthly Billing
-            </button>
-            <button
-              onClick={() => setBillingCycle('yearly')}
-              className={`px-5 py-2 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
-                billingCycle === 'yearly'
-                  ? 'bg-[#191918] text-white shadow-sm'
-                  : 'text-[#666560] hover:text-[#191918]'
-              }`}
-            >
-              <span>Annual Billing</span>
-              <span className="text-[10px] font-semibold bg-emerald-500/20 text-emerald-700 px-2 py-0.5 rounded-full">
-                Save 35%
-              </span>
-            </button>
+          {/* Billing note: Plus and Pro are annual-only, Lifetime is a one-time
+              payment — there is no monthly SKU on the backend (see
+              backend/src/controllers/razorpayController.js PLAN_CONFIG), so
+              this page shows exactly the amounts that will actually be
+              charged rather than a Monthly/Yearly toggle with no effect on
+              the real checkout. */}
+          <div className="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#E6E4DF] shadow-sm text-xs font-medium text-[#666560]">
+            <span>Annual billing</span>
+            <span className="text-[10px] font-semibold bg-emerald-500/20 text-emerald-700 px-2 py-0.5 rounded-full">
+              Save 35% vs monthly
+            </span>
           </div>
 
           {/* 1-Year Free Promotional Banner */}
@@ -331,7 +316,7 @@ export function Plans() {
               </p>
 
               <div className="my-6">
-                <span className="text-4xl font-serif font-normal text-[#191918]">$0</span>
+                <span className="text-4xl font-serif font-normal text-[#191918]">₹0</span>
                 <span className="text-xs text-[#9C9A92] ml-1">/ forever</span>
               </div>
 
@@ -423,11 +408,15 @@ export function Plans() {
 
               <div className="my-6">
                 <div className="flex items-baseline gap-2 flex-wrap">
+                  {/* ₹799/year matches PLAN_CONFIG.plus.amount (79900 paise)
+                      in backend/src/controllers/razorpayController.js — this
+                      is the real price a user would pay outside the early
+                      bird window, not a placeholder. */}
                   <span className="text-2xl font-serif text-[#9C9A92] line-through">
-                    ${billingCycle === 'yearly' ? '9.99' : '1.99'}
+                    ₹799
                   </span>
                   <span className="text-4xl font-serif font-black text-[#191918]">
-                    $0
+                    ₹0
                   </span>
                   <span className="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 px-2 py-0.5 rounded-full">
                     FREE FOR 1 YEAR
@@ -507,11 +496,14 @@ export function Plans() {
 
               <div className="my-6">
                 <div className="flex items-baseline gap-2 flex-wrap">
+                  {/* ₹1,499/year matches PLAN_CONFIG.pro.amount (149900 paise)
+                      — this is exactly what the Razorpay checkout modal
+                      charges when this card's button is clicked. */}
                   <span className="text-4xl font-serif font-black text-white">
-                    ${billingCycle === 'yearly' ? '19.99' : '3.99'}
+                    ₹1,499
                   </span>
                   <span className="text-xs text-[#A1A09A]">
-                    /{billingCycle === 'yearly' ? 'year' : 'month'}
+                    /year
                   </span>
                 </div>
                 <span className="text-xs text-[#A1A09A] block mt-1.5 font-medium">

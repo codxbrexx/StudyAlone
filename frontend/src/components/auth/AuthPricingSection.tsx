@@ -1,18 +1,43 @@
-import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Check, Zap, ShieldCheck, ArrowRight, Star, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
+import { useAuth } from '@/context/AuthContext';
 
 interface AuthPricingSectionProps {
   showPromotionalBanner?: boolean;
 }
 
+// Prices below match backend/src/controllers/razorpayController.js PLAN_CONFIG
+// exactly (Plus ₹799/year, Pro ₹1,499/year). There is no monthly SKU on the
+// backend, so this section — unlike its previous version — does not offer a
+// Monthly/Yearly toggle with fake per-plan prices that the real checkout
+// would ignore.
 export function AuthPricingSection({ showPromotionalBanner = true }: AuthPricingSectionProps = {}) {
-  const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('yearly');
+  const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
 
-  const handleSelectPlan = (planName: string) => {
-    toast.success(`Selected ${planName} Plan! Proceeding to checkout...`, {
-      description: 'You can complete your upgrade before or after logging in.',
-    });
+  // This used to just fire a toast and do nothing — clicking any plan card
+  // "selected" it with no real effect, since this component (used on the
+  // landing page and the Login/Register pages) has no logged-in session to
+  // create a Razorpay order against. It now hands off to the one real,
+  // backend-verified checkout flow (Plans.tsx + RazorpayCheckout), the same
+  // flow the paid /plans page already uses correctly.
+  const handleSelectPlan = (planKey: 'free' | 'plus' | 'pro', planName: string) => {
+    if (planKey === 'free') {
+      navigate(isAuthenticated ? '/dashboard' : '/register');
+      return;
+    }
+
+    if (!isAuthenticated) {
+      toast.success(`${planName} selected`, {
+        description: 'Create your free account to continue — you can claim or pay for this plan right after.',
+      });
+      navigate('/register');
+      return;
+    }
+
+    toast.success(`Redirecting to checkout for ${planName}...`);
+    navigate('/plans');
   };
 
   return (
@@ -26,33 +51,17 @@ export function AuthPricingSection({ showPromotionalBanner = true }: AuthPricing
           Free during beta. Upgrade for unlimited AI synthesis, private high-fidelity focus rooms, and deep behavioral analytics.
         </p>
 
-        {/* Billing Switcher */}
-        <div className="flex items-center justify-center gap-3 mt-8">
-          <button
-            type="button"
-            onClick={() => setBillingCycle('monthly')}
-            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
-              billingCycle === 'monthly'
-                ? 'bg-[#191918] text-white shadow-sm'
-                : 'text-[#666560] hover:text-[#191918]'
-            }`}
-          >
-            Monthly
-          </button>
-          <button
-            type="button"
-            onClick={() => setBillingCycle('yearly')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
-              billingCycle === 'yearly'
-                ? 'bg-[#191918] text-white shadow-sm'
-                : 'text-[#666560] hover:text-[#191918]'
-            }`}
-          >
-            Yearly
+        {/* Plus and Pro are annual-only and Lifetime is one-time — there is no
+            monthly SKU on the backend (PLAN_CONFIG in
+            razorpayController.js), so this no longer offers a Monthly/Yearly
+            toggle that had no effect on what checkout would actually charge. */}
+        <div className="flex items-center justify-center mt-8">
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F4F4F0] border border-[#E6E4DF] text-xs sm:text-sm font-semibold text-[#666560]">
+            <span>Annual billing</span>
             <span className="text-[10px] font-semibold bg-emerald-500/20 text-emerald-700 px-2 py-0.5 rounded-full">
-              Save 35%
+              Save 35% vs monthly
             </span>
-          </button>
+          </span>
         </div>
 
         {/* 1-Year Free Promotional Banner */}
@@ -95,7 +104,7 @@ export function AuthPricingSection({ showPromotionalBanner = true }: AuthPricing
             </p>
 
             <div className="my-6">
-              <span className="text-4xl font-serif font-normal text-[#191918]">$0</span>
+              <span className="text-4xl font-serif font-normal text-[#191918]">₹0</span>
               <span className="text-xs text-[#9C9A92] ml-1">/ forever</span>
             </div>
 
@@ -124,7 +133,7 @@ export function AuthPricingSection({ showPromotionalBanner = true }: AuthPricing
           </div>
 
           <button
-            onClick={() => handleSelectPlan('StudyAlone Free')}
+            onClick={() => handleSelectPlan('free', 'StudyAlone Free')}
             className="w-full mt-8 py-3 px-4 rounded-xl border border-[#E6E4DF] text-[#191918] font-medium text-xs hover:bg-[#F4F4F0] transition-colors"
           >
             Current Plan
@@ -150,11 +159,14 @@ export function AuthPricingSection({ showPromotionalBanner = true }: AuthPricing
 
             <div className="my-6">
               <div className="flex items-baseline gap-2 flex-wrap">
+                {/* ₹799/year matches PLAN_CONFIG.plus.amount in
+                    razorpayController.js — the real price after the early
+                    bird window closes, not a placeholder. */}
                 <span className="text-2xl font-serif text-[#9C9A92] line-through">
-                  ${billingCycle === 'yearly' ? '9.99' : '1.99'}
+                  ₹799
                 </span>
                 <span className="text-4xl font-serif font-black text-[#191918]">
-                  $0
+                  ₹0
                 </span>
                 <span className="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 px-2 py-0.5 rounded-full">
                   FREE FOR 1 YEAR
@@ -190,7 +202,7 @@ export function AuthPricingSection({ showPromotionalBanner = true }: AuthPricing
           </div>
 
           <button
-            onClick={() => handleSelectPlan('StudyAlone Plus (1 Year Free)')}
+            onClick={() => handleSelectPlan('plus', 'StudyAlone Plus (1 Year Free)')}
             className="w-full mt-8 py-3.5 px-4 rounded-xl bg-[#191918] hover:bg-[#333330] text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 shadow-sm"
           >
             <span>Claim Free 1-Year Plus</span>
@@ -217,11 +229,13 @@ export function AuthPricingSection({ showPromotionalBanner = true }: AuthPricing
 
             <div className="my-6">
               <div className="flex items-baseline gap-2 flex-wrap">
+                {/* ₹1,499/year matches PLAN_CONFIG.pro.amount — exactly what
+                    the Razorpay checkout modal charges for this plan. */}
                 <span className="text-4xl font-serif font-black text-white">
-                  ${billingCycle === 'yearly' ? '19.99' : '3.99'}
+                  ₹1,499
                 </span>
                 <span className="text-xs text-[#A1A09A]">
-                  /{billingCycle === 'yearly' ? 'year' : 'month'}
+                  /year
                 </span>
               </div>
               <span className="text-xs text-[#A1A09A] block mt-1.5 font-medium">
@@ -273,7 +287,7 @@ export function AuthPricingSection({ showPromotionalBanner = true }: AuthPricing
           </div>
 
           <button
-            onClick={() => handleSelectPlan('StudyAlone Pro AI')}
+            onClick={() => handleSelectPlan('pro', 'StudyAlone Pro AI')}
             className="w-full mt-8 py-3.5 px-4 rounded-xl bg-white hover:bg-neutral-200 text-[#191918] font-bold text-xs transition-colors flex items-center justify-center gap-2 shadow-sm cursor-pointer"
           >
             <span>Upgrade to Pro AI</span>
