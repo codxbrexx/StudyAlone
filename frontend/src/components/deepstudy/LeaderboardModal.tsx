@@ -112,6 +112,15 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
   const [giftTargetUser, setGiftTargetUser] = useState<LeaderboardUser | null>(null);
   const [selectedProfileUser, setSelectedProfileUser] = useState<LeaderboardUser | null>(null);
   const navigate = useNavigate();
+  // Bug fix: useAuth() used to be called AFTER the `if (!isOpen) return null;`
+  // early return below. Hooks must run unconditionally in the same order on
+  // every render (Rules of Hooks) — while closed, this component skipped the
+  // useAuth() hook entirely; the moment it opened, that call appeared out of
+  // nowhere and every hook after it shifted into the wrong slot. React's
+  // internal hook list is order-indexed, not name-indexed, so this silently
+  // corrupts state for any hook declared later than this one, and React logs
+  // "change in the order of Hooks" the first time a closed instance opens.
+  const { user } = useAuth();
 
   const [activeTab, setActiveTab] = useState<'rankings' | 'hubs'>('rankings');
   const [hubs, setHubs] = useState<HubData[]>([]);
@@ -156,7 +165,6 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
 
   if (!isOpen) return null;
 
-  const { user } = useAuth();
   const displayedRankings = storeRankings;
 
   const currentUserPosition: LeaderboardUser | null = storeUserRank || (user ? {

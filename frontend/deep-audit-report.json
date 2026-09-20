@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-20T05:34:34.954Z",
+  "generatedAt": "2026-09-20T05:47:43.181Z",
   "routesChecked": [],
   "overflowBugs": [],
   "modalAudits": [
@@ -32,8 +32,8 @@
     {
       "viewport": "Desktop (1440x900)",
       "modalLabel": "Ambient Noises",
-      "width": 320,
-      "height": 279,
+      "width": 420,
+      "height": 458,
       "winW": 1440,
       "winH": 900,
       "isWidthOverflowing": false,
@@ -45,8 +45,8 @@
     {
       "viewport": "Desktop (1440x900)",
       "modalLabel": "Tasks Dock Modal",
-      "width": 768,
-      "height": 473,
+      "width": 320,
+      "height": 279,
       "winW": 1440,
       "winH": 900,
       "isWidthOverflowing": false,
@@ -526,7 +526,7 @@
   ],
   "scrollbarDetails": [
     {
-      "route": "/",
+      "route": "/login",
       "viewport": "Desktop (1440x900)",
       "scrollAreas": [
         {
@@ -609,6 +609,24 @@
           "clientHeight": 158,
           "scrollWidth": 950,
           "clientWidth": 824,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "viewport": "Tablet (768x1024)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex.items-center.gap-1.5",
+          "isScrollY": false,
+          "isScrollX": true,
+          "scrollHeight": 60,
+          "clientHeight": 60,
+          "scrollWidth": 882,
+          "clientWidth": 702,
           "hasCustomScrollbar": true,
           "styleOverflowX": "auto",
           "styleOverflowY": "auto"
@@ -736,17 +754,53 @@
       ]
     },
     {
-      "route": "/progression",
+      "route": "/analytics",
+      "viewport": "Tablet (768x1024)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex-1.overflow-x-auto.pb-2",
+          "isScrollY": false,
+          "isScrollX": true,
+          "scrollHeight": 158,
+          "clientHeight": 158,
+          "scrollWidth": 950,
+          "clientWidth": 586,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/calendar",
       "viewport": "Tablet (768x1024)",
       "scrollAreas": [
         {
           "selector": "div.flex.items-center.gap-1.5",
           "isScrollY": false,
           "isScrollX": true,
-          "scrollHeight": 30,
-          "clientHeight": 30,
-          "scrollWidth": 624,
-          "clientWidth": 418,
+          "scrollHeight": 26,
+          "clientHeight": 26,
+          "scrollWidth": 420,
+          "clientWidth": 190,
+          "hasCustomScrollbar": false,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/profile",
+      "viewport": "Tablet (768x1024)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex-1.overflow-x-auto.pb-2",
+          "isScrollY": false,
+          "isScrollX": true,
+          "scrollHeight": 158,
+          "clientHeight": 158,
+          "scrollWidth": 950,
+          "clientWidth": 520,
           "hasCustomScrollbar": true,
           "styleOverflowX": "auto",
           "styleOverflowY": "auto"
@@ -959,9 +1013,9 @@
           "selector": "div.overflow-x-auto",
           "isScrollY": false,
           "isScrollX": true,
-          "scrollHeight": 3797,
-          "clientHeight": 3797,
-          "scrollWidth": 386,
+          "scrollHeight": 510,
+          "clientHeight": 510,
+          "scrollWidth": 352,
           "clientWidth": 309,
           "hasCustomScrollbar": false,
           "styleOverflowX": "auto",
@@ -1060,6 +1114,24 @@
       ]
     },
     {
+      "route": "/notes",
+      "viewport": "Mobile Standard (375x667)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex-1.px-3.py-4",
+          "isScrollY": true,
+          "isScrollX": false,
+          "scrollHeight": 558,
+          "clientHeight": 494,
+          "scrollWidth": 259,
+          "clientWidth": 259,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
       "route": "/journal",
       "viewport": "Mobile Standard (375x667)",
       "scrollAreas": [
@@ -1114,18 +1186,6 @@
           "scrollWidth": 582,
           "clientWidth": 311,
           "hasCustomScrollbar": false,
-          "styleOverflowX": "auto",
-          "styleOverflowY": "auto"
-        },
-        {
-          "selector": "div.flex.items-center.gap-1.5",
-          "isScrollY": false,
-          "isScrollX": true,
-          "scrollHeight": 34,
-          "clientHeight": 34,
-          "scrollWidth": 624,
-          "clientWidth": 311,
-          "hasCustomScrollbar": true,
           "styleOverflowX": "auto",
           "styleOverflowY": "auto"
         }
@@ -1356,6 +1416,18 @@
           "hasCustomScrollbar": true,
           "styleOverflowX": "auto",
           "styleOverflowY": "auto"
+        },
+        {
+          "selector": "div.flex-1.min-h-0.overflow-y-auto",
+          "isScrollY": false,
+          "isScrollX": true,
+          "scrollHeight": 498,
+          "clientHeight": 498,
+          "scrollWidth": 590,
+          "clientWidth": 226,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
         }
       ]
     },
@@ -1487,6 +1559,24 @@
     },
     {
       "route": "/study",
+      "viewport": "Mobile Compact (320x568)",
+      "scrollAreas": [
+        {
+          "selector": "div.flex-1.px-3.py-4",
+          "isScrollY": true,
+          "isScrollX": false,
+          "scrollHeight": 558,
+          "clientHeight": 395,
+          "scrollWidth": 259,
+          "clientWidth": 259,
+          "hasCustomScrollbar": true,
+          "styleOverflowX": "auto",
+          "styleOverflowY": "auto"
+        }
+      ]
+    },
+    {
+      "route": "/notes",
       "viewport": "Mobile Compact (320x568)",
       "scrollAreas": [
         {
@@ -1675,22 +1765,7 @@
   "consoleErrors": [
     {
       "viewport": "Desktop (1440x900)",
-      "route": "/",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Desktop (1440x900)",
-      "route": "/",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Desktop (1440x900)",
-      "route": "/",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Desktop (1440x900)",
-      "route": "/register",
+      "route": "/login",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
@@ -1800,11 +1875,6 @@
     },
     {
       "viewport": "Desktop (1440x900)",
-      "route": "/dashboard",
-      "text": "React has detected a change in the order of Hooks called by %s. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks\n\n   Previous render            Next render\n   ------------------------------------------------------\n%s   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n LeaderboardModal 1. useCallback                useCallback\n2. useCallback                useCallback\n3. useSyncExternalStore       useSyncExternalStore\n4. useDebugValue              useDebugValue\n5. useState                   useState\n6. useState                   useState\n7. useContext                 useContext\n8. useContext                 useContext\n9. useContext                 useContext\n10. useContext                useContext\n11. useContext                useContext\n12. useContext                useContext\n13. useContext                useContext\n14. useRef                    useRef\n15. useContext                useContext\n16. useLayoutEffect           useLayoutEffect\n17. useCallback               useCallback\n18. useState                  useState\n19. useState                  useState\n20. useState                  useState\n21. useState                  useState\n22. useState                  useState\n23. useEffect                 useEffect\n24. useEffect                 useEffect\n25. undefined                 useContext\n"
-    },
-    {
-      "viewport": "Desktop (1440x900)",
       "route": "/tasks",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
@@ -1815,7 +1885,7 @@
     },
     {
       "viewport": "Desktop (1440x900)",
-      "route": "/rooms",
+      "route": "/tasks",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
@@ -1831,16 +1901,6 @@
     {
       "viewport": "Desktop (1440x900)",
       "route": "/rooms",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Desktop (1440x900)",
-      "route": "/leaderboard",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Desktop (1440x900)",
-      "route": "/leaderboard",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
@@ -1870,41 +1930,6 @@
     },
     {
       "viewport": "Desktop (1440x900)",
-      "route": "/calendar",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Desktop (1440x900)",
-      "route": "/study",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Desktop (1440x900)",
-      "route": "/study",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Desktop (1440x900)",
-      "route": "/study",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Desktop (1440x900)",
-      "route": "/study",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Desktop (1440x900)",
-      "route": "/study",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Desktop (1440x900)",
-      "route": "/study",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Desktop (1440x900)",
       "route": "/study",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
@@ -1912,16 +1937,6 @@
       "viewport": "Desktop (1440x900)",
       "route": "/notes",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Desktop (1440x900)",
-      "route": "/notes",
-      "text": "%o\n\n%s\n\n%s\n Error: Too many re-renders. React limits the number of renders to prevent an infinite loop.\n    at renderWithHooksAgain (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5714:19)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5656:67)\n    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:7475:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:8484:199)\n    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:997:72)\n    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12561:98)\n    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12424:43)\n    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12408:13)\n    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:11827:37)\n    at performWorkOnRootViaSchedulerTask (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:13505:9) The above error occurred in the <NotesPage> component. React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary."
-    },
-    {
-      "viewport": "Desktop (1440x900)",
-      "route": "/notes",
-      "text": "Unhandled React Error Boundary caught: Error: Too many re-renders. React limits the number of renders to prevent an infinite loop.\n    at renderWithHooksAgain (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5714:19)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5656:67)\n    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:7475:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:8484:199)\n    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:997:72)\n    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12561:98)\n    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12424:43)\n    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12408:13)\n    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:11827:37)\n    at performWorkOnRootViaSchedulerTask (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:13505:9) {componentStack: \n    at NotesPage (http://localhost:5173/src/pages…ite/deps/@react-oauth_google.js?v=10311b75:42:32)}"
     },
     {
       "viewport": "Desktop (1440x900)",
@@ -1947,6 +1962,41 @@
       "viewport": "Desktop (1440x900)",
       "route": "/progression",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/progression",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/progression",
+      "text": "Failed to fetch frame of the day AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/progression",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/progression",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/progression",
+      "text": "Failed to fetch badges AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/progression",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Desktop (1440x900)",
+      "route": "/progression",
+      "text": "Failed to fetch frames AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
     },
     {
       "viewport": "Desktop (1440x900)",
@@ -1981,12 +2031,17 @@
     {
       "viewport": "Desktop (1440x900)",
       "route": "/admin",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
+      "text": "Audit logs data is not an array: <!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n\n    <!-- PRIMARY SEO META TAGS                                        -->\n    <title>StudyAlone — Immersive Focus Workspace & Productivity Tool</title>\n    <meta\n      name=\"description\"\n      content=\"StudyAlone is a Pro distraction-free focus workspace with built-in Pomodoro timer, focus scenes, real-time study rooms, analytics dashboard, and task management.\"\n    />\n    <meta\n      name=\"keywords\"\n      content=\"StudyAlone, focus timer, pomodoro timer, study rooms, deep focus, productivity dashboard, focus scenes, task manager\"\n    />\n    <meta name=\"author\" content=\"StudyAlone\" />\n    <meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n\n    <!-- Canonical URL -->\n    <link rel=\"canonical\" href=\"https://StudyAlone.app/\" />\n\n    <!-- OPEN GRAPH (Facebook, LinkedIn, Discord, WhatsApp)           -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"StudyAlone\" />\n    <meta property=\"og:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      property=\"og:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive photographic focus scenes, Pomodoro timer, study rooms, focus analytics, and task management.\"\n    />\n    <meta property=\"og:url\" content=\"https://StudyAlone.app/\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta property=\"og:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:locale\" content=\"en_US\" />\n\n    <!-- TWITTER / X CARD                                             -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive focus scenes, Pomodoro timer, focus rooms, and analytics.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta name=\"twitter:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n\n    <!-- PWA & ICONS                                                  -->\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icon-192.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/favicon.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\" />\n    <link rel=\"manifest\" href=\"/manifest.json\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"StudyAlone\" />\n    <meta name=\"application-name\" content=\"StudyAlone\" />\n    <meta name=\"theme-color\" content=\"#08080a\" />\n    <meta name=\"msapplication-TileColor\" content=\"#08080a\" />\n\n    <!-- GOOGLE FONTS — PRECONNECT + FONT LOAD                       -->\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap\"\n      rel=\"stylesheet\"\n    />\n\n    <!-- JSON-LD STRUCTURED DATA (Rich Snippets)                     -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"StudyAlone\",\n        \"applicationCategory\": \"ProductivityApplication\",\n        \"applicationSubCategory\": \"TimeManagementApplication\",\n        \"operatingSystem\": \"Web, iOS, Android\",\n        \"browserRequirements\": \"Requires a modern browser with JavaScript enabled\",\n        \"description\": \"StudyAlone is an immersive productivity workspace featuring photographic focus scenes, Pomodoro timer, task manager, focus rooms, and analytics.\",\n        \"url\": \"https://StudyAlone.app\",\n        \"image\": \"https://StudyAlone.app/icon-512.png\",\n        \"softwareVersion\": \"2.0.0\",\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"0\",\n          \"priceCurrency\": \"USD\"\n        },\n        \"featureList\": [\n          \"Focus Scenes\",\n          \"Pomodoro Timer\",\n          \"Stopwatch Mode\",\n          \"Task Manager\",\n          \"Analytics Dashboard\",\n          \"Focus Rooms\",\n          \"Leaderboards\"\n        ]\n      }\n    </script>\n\n    <!-- JSON-LD: WEBSITE (enables Google Sitelinks Search Box)      -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"WebSite\",\n        \"name\": \"StudyAlone\",\n        \"url\": \"https://StudyAlone.app\",\n        \"description\": \"Immersive distraction-free focus workspace for deep work.\",\n        \"inLanguage\": \"en-US\"\n      }\n    </script>\n  </head>\n\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx?t=1789883262578\"></script>\n  </body>\n</html>\n"
     },
     {
       "viewport": "Desktop (1440x900)",
       "route": "/admin",
-      "text": "Audit logs data is not an array: <!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n\n    <!-- PRIMARY SEO META TAGS                                        -->\n    <title>StudyAlone — Immersive Focus Workspace & Productivity Tool</title>\n    <meta\n      name=\"description\"\n      content=\"StudyAlone is a Pro distraction-free focus workspace with built-in Pomodoro timer, focus scenes, real-time study rooms, analytics dashboard, and task management.\"\n    />\n    <meta\n      name=\"keywords\"\n      content=\"StudyAlone, focus timer, pomodoro timer, study rooms, deep focus, productivity dashboard, focus scenes, task manager\"\n    />\n    <meta name=\"author\" content=\"StudyAlone\" />\n    <meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n\n    <!-- Canonical URL -->\n    <link rel=\"canonical\" href=\"https://StudyAlone.app/\" />\n\n    <!-- OPEN GRAPH (Facebook, LinkedIn, Discord, WhatsApp)           -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"StudyAlone\" />\n    <meta property=\"og:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      property=\"og:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive photographic focus scenes, Pomodoro timer, study rooms, focus analytics, and task management.\"\n    />\n    <meta property=\"og:url\" content=\"https://StudyAlone.app/\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta property=\"og:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:locale\" content=\"en_US\" />\n\n    <!-- TWITTER / X CARD                                             -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive focus scenes, Pomodoro timer, focus rooms, and analytics.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta name=\"twitter:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n\n    <!-- PWA & ICONS                                                  -->\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icon-192.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/favicon.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\" />\n    <link rel=\"manifest\" href=\"/manifest.json\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"StudyAlone\" />\n    <meta name=\"application-name\" content=\"StudyAlone\" />\n    <meta name=\"theme-color\" content=\"#08080a\" />\n    <meta name=\"msapplication-TileColor\" content=\"#08080a\" />\n\n    <!-- GOOGLE FONTS — PRECONNECT + FONT LOAD                       -->\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap\"\n      rel=\"stylesheet\"\n    />\n\n    <!-- JSON-LD STRUCTURED DATA (Rich Snippets)                     -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"StudyAlone\",\n        \"applicationCategory\": \"ProductivityApplication\",\n        \"applicationSubCategory\": \"TimeManagementApplication\",\n        \"operatingSystem\": \"Web, iOS, Android\",\n        \"browserRequirements\": \"Requires a modern browser with JavaScript enabled\",\n        \"description\": \"StudyAlone is an immersive productivity workspace featuring photographic focus scenes, Pomodoro timer, task manager, focus rooms, and analytics.\",\n        \"url\": \"https://StudyAlone.app\",\n        \"image\": \"https://StudyAlone.app/icon-512.png\",\n        \"softwareVersion\": \"2.0.0\",\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"0\",\n          \"priceCurrency\": \"USD\"\n        },\n        \"featureList\": [\n          \"Focus Scenes\",\n          \"Pomodoro Timer\",\n          \"Stopwatch Mode\",\n          \"Task Manager\",\n          \"Analytics Dashboard\",\n          \"Focus Rooms\",\n          \"Leaderboards\"\n        ]\n      }\n    </script>\n\n    <!-- JSON-LD: WEBSITE (enables Google Sitelinks Search Box)      -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"WebSite\",\n        \"name\": \"StudyAlone\",\n        \"url\": \"https://StudyAlone.app\",\n        \"description\": \"Immersive distraction-free focus workspace for deep work.\",\n        \"inLanguage\": \"en-US\"\n      }\n    </script>\n  </head>\n\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
       "viewport": "Tablet (768x1024)",
@@ -2120,16 +2175,6 @@
     },
     {
       "viewport": "Tablet (768x1024)",
-      "route": "/dashboard",
-      "text": "React has detected a change in the order of Hooks called by %s. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks\n\n   Previous render            Next render\n   ------------------------------------------------------\n%s   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n LeaderboardModal 1. useCallback                useCallback\n2. useCallback                useCallback\n3. useSyncExternalStore       useSyncExternalStore\n4. useDebugValue              useDebugValue\n5. useState                   useState\n6. useState                   useState\n7. useContext                 useContext\n8. useContext                 useContext\n9. useContext                 useContext\n10. useContext                useContext\n11. useContext                useContext\n12. useContext                useContext\n13. useContext                useContext\n14. useRef                    useRef\n15. useContext                useContext\n16. useLayoutEffect           useLayoutEffect\n17. useCallback               useCallback\n18. useState                  useState\n19. useState                  useState\n20. useState                  useState\n21. useState                  useState\n22. useState                  useState\n23. useEffect                 useEffect\n24. useEffect                 useEffect\n25. undefined                 useContext\n"
-    },
-    {
-      "viewport": "Tablet (768x1024)",
-      "route": "/tasks",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Tablet (768x1024)",
       "route": "/tasks",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
@@ -2180,7 +2225,57 @@
     },
     {
       "viewport": "Tablet (768x1024)",
+      "route": "/analytics",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
       "route": "/calendar",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/calendar",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/calendar",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/calendar",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/study",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/study",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/study",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/study",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/study",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/study",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
@@ -2196,12 +2291,27 @@
     {
       "viewport": "Tablet (768x1024)",
       "route": "/notes",
-      "text": "%o\n\n%s\n\n%s\n Error: Too many re-renders. React limits the number of renders to prevent an infinite loop.\n    at renderWithHooksAgain (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5714:19)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5656:67)\n    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:7475:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:8484:199)\n    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:997:72)\n    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12561:98)\n    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12424:43)\n    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12408:13)\n    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:11827:37)\n    at performWorkOnRootViaSchedulerTask (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:13505:9) The above error occurred in the <NotesPage> component. React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary."
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
       "viewport": "Tablet (768x1024)",
       "route": "/notes",
-      "text": "Unhandled React Error Boundary caught: Error: Too many re-renders. React limits the number of renders to prevent an infinite loop.\n    at renderWithHooksAgain (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5714:19)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5656:67)\n    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:7475:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:8484:199)\n    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:997:72)\n    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12561:98)\n    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12424:43)\n    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12408:13)\n    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:11827:37)\n    at performWorkOnRootViaSchedulerTask (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:13505:9) {componentStack: \n    at NotesPage (http://localhost:5173/src/pages…ite/deps/@react-oauth_google.js?v=10311b75:42:32)}"
+      "text": "Failed to fetch notes: AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/notes",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/notes",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/journal",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
       "viewport": "Tablet (768x1024)",
@@ -2245,26 +2355,26 @@
     },
     {
       "viewport": "Tablet (768x1024)",
-      "route": "/progression",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Tablet (768x1024)",
-      "route": "/progression",
-      "text": "Failed to fetch frame of the day AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
-    },
-    {
-      "viewport": "Tablet (768x1024)",
-      "route": "/progression",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Tablet (768x1024)",
       "route": "/profile",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
       "viewport": "Tablet (768x1024)",
+      "route": "/profile/edit",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/profile/edit",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
+      "route": "/profile/edit",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Tablet (768x1024)",
       "route": "/hubs",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
@@ -2281,11 +2391,16 @@
     {
       "viewport": "Tablet (768x1024)",
       "route": "/admin",
-      "text": "Audit logs data is not an array: <!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n\n    <!-- PRIMARY SEO META TAGS                                        -->\n    <title>StudyAlone — Immersive Focus Workspace & Productivity Tool</title>\n    <meta\n      name=\"description\"\n      content=\"StudyAlone is a Pro distraction-free focus workspace with built-in Pomodoro timer, focus scenes, real-time study rooms, analytics dashboard, and task management.\"\n    />\n    <meta\n      name=\"keywords\"\n      content=\"StudyAlone, focus timer, pomodoro timer, study rooms, deep focus, productivity dashboard, focus scenes, task manager\"\n    />\n    <meta name=\"author\" content=\"StudyAlone\" />\n    <meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n\n    <!-- Canonical URL -->\n    <link rel=\"canonical\" href=\"https://StudyAlone.app/\" />\n\n    <!-- OPEN GRAPH (Facebook, LinkedIn, Discord, WhatsApp)           -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"StudyAlone\" />\n    <meta property=\"og:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      property=\"og:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive photographic focus scenes, Pomodoro timer, study rooms, focus analytics, and task management.\"\n    />\n    <meta property=\"og:url\" content=\"https://StudyAlone.app/\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta property=\"og:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:locale\" content=\"en_US\" />\n\n    <!-- TWITTER / X CARD                                             -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive focus scenes, Pomodoro timer, focus rooms, and analytics.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta name=\"twitter:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n\n    <!-- PWA & ICONS                                                  -->\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icon-192.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/favicon.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\" />\n    <link rel=\"manifest\" href=\"/manifest.json\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"StudyAlone\" />\n    <meta name=\"application-name\" content=\"StudyAlone\" />\n    <meta name=\"theme-color\" content=\"#08080a\" />\n    <meta name=\"msapplication-TileColor\" content=\"#08080a\" />\n\n    <!-- GOOGLE FONTS — PRECONNECT + FONT LOAD                       -->\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap\"\n      rel=\"stylesheet\"\n    />\n\n    <!-- JSON-LD STRUCTURED DATA (Rich Snippets)                     -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"StudyAlone\",\n        \"applicationCategory\": \"ProductivityApplication\",\n        \"applicationSubCategory\": \"TimeManagementApplication\",\n        \"operatingSystem\": \"Web, iOS, Android\",\n        \"browserRequirements\": \"Requires a modern browser with JavaScript enabled\",\n        \"description\": \"StudyAlone is an immersive productivity workspace featuring photographic focus scenes, Pomodoro timer, task manager, focus rooms, and analytics.\",\n        \"url\": \"https://StudyAlone.app\",\n        \"image\": \"https://StudyAlone.app/icon-512.png\",\n        \"softwareVersion\": \"2.0.0\",\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"0\",\n          \"priceCurrency\": \"USD\"\n        },\n        \"featureList\": [\n          \"Focus Scenes\",\n          \"Pomodoro Timer\",\n          \"Stopwatch Mode\",\n          \"Task Manager\",\n          \"Analytics Dashboard\",\n          \"Focus Rooms\",\n          \"Leaderboards\"\n        ]\n      }\n    </script>\n\n    <!-- JSON-LD: WEBSITE (enables Google Sitelinks Search Box)      -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"WebSite\",\n        \"name\": \"StudyAlone\",\n        \"url\": \"https://StudyAlone.app\",\n        \"description\": \"Immersive distraction-free focus workspace for deep work.\",\n        \"inLanguage\": \"en-US\"\n      }\n    </script>\n  </head>\n\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
       "viewport": "Tablet (768x1024)",
       "route": "/admin",
+      "text": "Audit logs data is not an array: <!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n\n    <!-- PRIMARY SEO META TAGS                                        -->\n    <title>StudyAlone — Immersive Focus Workspace & Productivity Tool</title>\n    <meta\n      name=\"description\"\n      content=\"StudyAlone is a Pro distraction-free focus workspace with built-in Pomodoro timer, focus scenes, real-time study rooms, analytics dashboard, and task management.\"\n    />\n    <meta\n      name=\"keywords\"\n      content=\"StudyAlone, focus timer, pomodoro timer, study rooms, deep focus, productivity dashboard, focus scenes, task manager\"\n    />\n    <meta name=\"author\" content=\"StudyAlone\" />\n    <meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n\n    <!-- Canonical URL -->\n    <link rel=\"canonical\" href=\"https://StudyAlone.app/\" />\n\n    <!-- OPEN GRAPH (Facebook, LinkedIn, Discord, WhatsApp)           -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"StudyAlone\" />\n    <meta property=\"og:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      property=\"og:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive photographic focus scenes, Pomodoro timer, study rooms, focus analytics, and task management.\"\n    />\n    <meta property=\"og:url\" content=\"https://StudyAlone.app/\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta property=\"og:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:locale\" content=\"en_US\" />\n\n    <!-- TWITTER / X CARD                                             -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive focus scenes, Pomodoro timer, focus rooms, and analytics.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta name=\"twitter:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n\n    <!-- PWA & ICONS                                                  -->\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icon-192.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/favicon.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\" />\n    <link rel=\"manifest\" href=\"/manifest.json\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"StudyAlone\" />\n    <meta name=\"application-name\" content=\"StudyAlone\" />\n    <meta name=\"theme-color\" content=\"#08080a\" />\n    <meta name=\"msapplication-TileColor\" content=\"#08080a\" />\n\n    <!-- GOOGLE FONTS — PRECONNECT + FONT LOAD                       -->\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap\"\n      rel=\"stylesheet\"\n    />\n\n    <!-- JSON-LD STRUCTURED DATA (Rich Snippets)                     -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"StudyAlone\",\n        \"applicationCategory\": \"ProductivityApplication\",\n        \"applicationSubCategory\": \"TimeManagementApplication\",\n        \"operatingSystem\": \"Web, iOS, Android\",\n        \"browserRequirements\": \"Requires a modern browser with JavaScript enabled\",\n        \"description\": \"StudyAlone is an immersive productivity workspace featuring photographic focus scenes, Pomodoro timer, task manager, focus rooms, and analytics.\",\n        \"url\": \"https://StudyAlone.app\",\n        \"image\": \"https://StudyAlone.app/icon-512.png\",\n        \"softwareVersion\": \"2.0.0\",\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"0\",\n          \"priceCurrency\": \"USD\"\n        },\n        \"featureList\": [\n          \"Focus Scenes\",\n          \"Pomodoro Timer\",\n          \"Stopwatch Mode\",\n          \"Task Manager\",\n          \"Analytics Dashboard\",\n          \"Focus Rooms\",\n          \"Leaderboards\"\n        ]\n      }\n    </script>\n\n    <!-- JSON-LD: WEBSITE (enables Google Sitelinks Search Box)      -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"WebSite\",\n        \"name\": \"StudyAlone\",\n        \"url\": \"https://StudyAlone.app\",\n        \"description\": \"Immersive distraction-free focus workspace for deep work.\",\n        \"inLanguage\": \"en-US\"\n      }\n    </script>\n  </head>\n\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx?t=1789883262578\"></script>\n  </body>\n</html>\n"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
@@ -2296,6 +2411,21 @@
     {
       "viewport": "Mobile Standard (375x667)",
       "route": "/login",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/login",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/login",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/register",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
@@ -2405,11 +2535,6 @@
     },
     {
       "viewport": "Mobile Standard (375x667)",
-      "route": "/dashboard",
-      "text": "React has detected a change in the order of Hooks called by %s. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks\n\n   Previous render            Next render\n   ------------------------------------------------------\n%s   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n LeaderboardModal 1. useCallback                useCallback\n2. useCallback                useCallback\n3. useSyncExternalStore       useSyncExternalStore\n4. useDebugValue              useDebugValue\n5. useState                   useState\n6. useState                   useState\n7. useContext                 useContext\n8. useContext                 useContext\n9. useContext                 useContext\n10. useContext                useContext\n11. useContext                useContext\n12. useContext                useContext\n13. useContext                useContext\n14. useRef                    useRef\n15. useContext                useContext\n16. useLayoutEffect           useLayoutEffect\n17. useCallback               useCallback\n18. useState                  useState\n19. useState                  useState\n20. useState                  useState\n21. useState                  useState\n22. useState                  useState\n23. useEffect                 useEffect\n24. useEffect                 useEffect\n25. undefined                 useContext\n"
-    },
-    {
-      "viewport": "Mobile Standard (375x667)",
       "route": "/tasks",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
@@ -2436,16 +2561,6 @@
     {
       "viewport": "Mobile Standard (375x667)",
       "route": "/rooms",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Mobile Standard (375x667)",
-      "route": "/rooms",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Mobile Standard (375x667)",
-      "route": "/leaderboard",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
@@ -2456,6 +2571,21 @@
     {
       "viewport": "Mobile Standard (375x667)",
       "route": "/analytics",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/calendar",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/calendar",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/calendar",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
@@ -2506,16 +2636,21 @@
     {
       "viewport": "Mobile Standard (375x667)",
       "route": "/notes",
-      "text": "%o\n\n%s\n\n%s\n Error: Too many re-renders. React limits the number of renders to prevent an infinite loop.\n    at renderWithHooksAgain (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5714:19)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5656:67)\n    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:7475:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:8484:199)\n    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:997:72)\n    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12561:98)\n    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12424:43)\n    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12408:13)\n    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:11827:37)\n    at performWorkOnRootViaSchedulerTask (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:13505:9) The above error occurred in the <NotesPage> component. React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary."
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
       "viewport": "Mobile Standard (375x667)",
       "route": "/notes",
-      "text": "Unhandled React Error Boundary caught: Error: Too many re-renders. React limits the number of renders to prevent an infinite loop.\n    at renderWithHooksAgain (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5714:19)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5656:67)\n    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:7475:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:8484:199)\n    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:997:72)\n    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12561:98)\n    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12424:43)\n    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12408:13)\n    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:11827:37)\n    at performWorkOnRootViaSchedulerTask (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:13505:9) {componentStack: \n    at NotesPage (http://localhost:5173/src/pages…ite/deps/@react-oauth_google.js?v=10311b75:42:32)}"
+      "text": "Failed to fetch notes: AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
     },
     {
       "viewport": "Mobile Standard (375x667)",
-      "route": "/journal",
+      "route": "/notes",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/notes",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
@@ -2535,47 +2670,7 @@
     },
     {
       "viewport": "Mobile Standard (375x667)",
-      "route": "/progression",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Mobile Standard (375x667)",
-      "route": "/progression",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Mobile Standard (375x667)",
-      "route": "/progression",
-      "text": "Failed to fetch frame of the day AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
-    },
-    {
-      "viewport": "Mobile Standard (375x667)",
-      "route": "/progression",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Mobile Standard (375x667)",
-      "route": "/progression",
-      "text": "Failed to fetch badges AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
-    },
-    {
-      "viewport": "Mobile Standard (375x667)",
-      "route": "/progression",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Mobile Standard (375x667)",
-      "route": "/progression",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Mobile Standard (375x667)",
-      "route": "/progression",
-      "text": "Failed to fetch frames AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
-    },
-    {
-      "viewport": "Mobile Standard (375x667)",
-      "route": "/progression",
+      "route": "/journal",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
@@ -2586,6 +2681,16 @@
     {
       "viewport": "Mobile Standard (375x667)",
       "route": "/profile",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/profile/edit",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Standard (375x667)",
+      "route": "/profile/edit",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
@@ -2611,12 +2716,12 @@
     {
       "viewport": "Mobile Standard (375x667)",
       "route": "/admin",
-      "text": "Audit logs data is not an array: <!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n\n    <!-- PRIMARY SEO META TAGS                                        -->\n    <title>StudyAlone — Immersive Focus Workspace & Productivity Tool</title>\n    <meta\n      name=\"description\"\n      content=\"StudyAlone is a Pro distraction-free focus workspace with built-in Pomodoro timer, focus scenes, real-time study rooms, analytics dashboard, and task management.\"\n    />\n    <meta\n      name=\"keywords\"\n      content=\"StudyAlone, focus timer, pomodoro timer, study rooms, deep focus, productivity dashboard, focus scenes, task manager\"\n    />\n    <meta name=\"author\" content=\"StudyAlone\" />\n    <meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n\n    <!-- Canonical URL -->\n    <link rel=\"canonical\" href=\"https://StudyAlone.app/\" />\n\n    <!-- OPEN GRAPH (Facebook, LinkedIn, Discord, WhatsApp)           -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"StudyAlone\" />\n    <meta property=\"og:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      property=\"og:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive photographic focus scenes, Pomodoro timer, study rooms, focus analytics, and task management.\"\n    />\n    <meta property=\"og:url\" content=\"https://StudyAlone.app/\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta property=\"og:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:locale\" content=\"en_US\" />\n\n    <!-- TWITTER / X CARD                                             -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive focus scenes, Pomodoro timer, focus rooms, and analytics.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta name=\"twitter:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n\n    <!-- PWA & ICONS                                                  -->\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icon-192.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/favicon.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\" />\n    <link rel=\"manifest\" href=\"/manifest.json\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"StudyAlone\" />\n    <meta name=\"application-name\" content=\"StudyAlone\" />\n    <meta name=\"theme-color\" content=\"#08080a\" />\n    <meta name=\"msapplication-TileColor\" content=\"#08080a\" />\n\n    <!-- GOOGLE FONTS — PRECONNECT + FONT LOAD                       -->\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap\"\n      rel=\"stylesheet\"\n    />\n\n    <!-- JSON-LD STRUCTURED DATA (Rich Snippets)                     -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"StudyAlone\",\n        \"applicationCategory\": \"ProductivityApplication\",\n        \"applicationSubCategory\": \"TimeManagementApplication\",\n        \"operatingSystem\": \"Web, iOS, Android\",\n        \"browserRequirements\": \"Requires a modern browser with JavaScript enabled\",\n        \"description\": \"StudyAlone is an immersive productivity workspace featuring photographic focus scenes, Pomodoro timer, task manager, focus rooms, and analytics.\",\n        \"url\": \"https://StudyAlone.app\",\n        \"image\": \"https://StudyAlone.app/icon-512.png\",\n        \"softwareVersion\": \"2.0.0\",\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"0\",\n          \"priceCurrency\": \"USD\"\n        },\n        \"featureList\": [\n          \"Focus Scenes\",\n          \"Pomodoro Timer\",\n          \"Stopwatch Mode\",\n          \"Task Manager\",\n          \"Analytics Dashboard\",\n          \"Focus Rooms\",\n          \"Leaderboards\"\n        ]\n      }\n    </script>\n\n    <!-- JSON-LD: WEBSITE (enables Google Sitelinks Search Box)      -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"WebSite\",\n        \"name\": \"StudyAlone\",\n        \"url\": \"https://StudyAlone.app\",\n        \"description\": \"Immersive distraction-free focus workspace for deep work.\",\n        \"inLanguage\": \"en-US\"\n      }\n    </script>\n  </head>\n\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
       "viewport": "Mobile Standard (375x667)",
       "route": "/admin",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
+      "text": "Audit logs data is not an array: <!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n\n    <!-- PRIMARY SEO META TAGS                                        -->\n    <title>StudyAlone — Immersive Focus Workspace & Productivity Tool</title>\n    <meta\n      name=\"description\"\n      content=\"StudyAlone is a Pro distraction-free focus workspace with built-in Pomodoro timer, focus scenes, real-time study rooms, analytics dashboard, and task management.\"\n    />\n    <meta\n      name=\"keywords\"\n      content=\"StudyAlone, focus timer, pomodoro timer, study rooms, deep focus, productivity dashboard, focus scenes, task manager\"\n    />\n    <meta name=\"author\" content=\"StudyAlone\" />\n    <meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n\n    <!-- Canonical URL -->\n    <link rel=\"canonical\" href=\"https://StudyAlone.app/\" />\n\n    <!-- OPEN GRAPH (Facebook, LinkedIn, Discord, WhatsApp)           -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"StudyAlone\" />\n    <meta property=\"og:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      property=\"og:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive photographic focus scenes, Pomodoro timer, study rooms, focus analytics, and task management.\"\n    />\n    <meta property=\"og:url\" content=\"https://StudyAlone.app/\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta property=\"og:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:locale\" content=\"en_US\" />\n\n    <!-- TWITTER / X CARD                                             -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive focus scenes, Pomodoro timer, focus rooms, and analytics.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta name=\"twitter:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n\n    <!-- PWA & ICONS                                                  -->\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icon-192.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/favicon.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\" />\n    <link rel=\"manifest\" href=\"/manifest.json\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"StudyAlone\" />\n    <meta name=\"application-name\" content=\"StudyAlone\" />\n    <meta name=\"theme-color\" content=\"#08080a\" />\n    <meta name=\"msapplication-TileColor\" content=\"#08080a\" />\n\n    <!-- GOOGLE FONTS — PRECONNECT + FONT LOAD                       -->\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap\"\n      rel=\"stylesheet\"\n    />\n\n    <!-- JSON-LD STRUCTURED DATA (Rich Snippets)                     -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"StudyAlone\",\n        \"applicationCategory\": \"ProductivityApplication\",\n        \"applicationSubCategory\": \"TimeManagementApplication\",\n        \"operatingSystem\": \"Web, iOS, Android\",\n        \"browserRequirements\": \"Requires a modern browser with JavaScript enabled\",\n        \"description\": \"StudyAlone is an immersive productivity workspace featuring photographic focus scenes, Pomodoro timer, task manager, focus rooms, and analytics.\",\n        \"url\": \"https://StudyAlone.app\",\n        \"image\": \"https://StudyAlone.app/icon-512.png\",\n        \"softwareVersion\": \"2.0.0\",\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"0\",\n          \"priceCurrency\": \"USD\"\n        },\n        \"featureList\": [\n          \"Focus Scenes\",\n          \"Pomodoro Timer\",\n          \"Stopwatch Mode\",\n          \"Task Manager\",\n          \"Analytics Dashboard\",\n          \"Focus Rooms\",\n          \"Leaderboards\"\n        ]\n      }\n    </script>\n\n    <!-- JSON-LD: WEBSITE (enables Google Sitelinks Search Box)      -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"WebSite\",\n        \"name\": \"StudyAlone\",\n        \"url\": \"https://StudyAlone.app\",\n        \"description\": \"Immersive distraction-free focus workspace for deep work.\",\n        \"inLanguage\": \"en-US\"\n      }\n    </script>\n  </head>\n\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx?t=1789883262578\"></script>\n  </body>\n</html>\n"
     },
     {
       "viewport": "Mobile Compact (320x568)",
@@ -2631,6 +2736,21 @@
     {
       "viewport": "Mobile Compact (320x568)",
       "route": "/login",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/login",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/register",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/register",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
@@ -2735,12 +2855,32 @@
     },
     {
       "viewport": "Mobile Compact (320x568)",
-      "route": "/dashboard",
-      "text": "React has detected a change in the order of Hooks called by %s. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks\n\n   Previous render            Next render\n   ------------------------------------------------------\n%s   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n LeaderboardModal 1. useCallback                useCallback\n2. useCallback                useCallback\n3. useSyncExternalStore       useSyncExternalStore\n4. useDebugValue              useDebugValue\n5. useState                   useState\n6. useState                   useState\n7. useContext                 useContext\n8. useContext                 useContext\n9. useContext                 useContext\n10. useContext                useContext\n11. useContext                useContext\n12. useContext                useContext\n13. useContext                useContext\n14. useRef                    useRef\n15. useContext                useContext\n16. useLayoutEffect           useLayoutEffect\n17. useCallback               useCallback\n18. useState                  useState\n19. useState                  useState\n20. useState                  useState\n21. useState                  useState\n22. useState                  useState\n23. useEffect                 useEffect\n24. useEffect                 useEffect\n25. undefined                 useContext\n"
+      "route": "/tasks",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
       "viewport": "Mobile Compact (320x568)",
       "route": "/tasks",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/tasks",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/rooms",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/rooms",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/rooms",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
@@ -2820,16 +2960,6 @@
     },
     {
       "viewport": "Mobile Compact (320x568)",
-      "route": "/notes",
-      "text": "%o\n\n%s\n\n%s\n Error: Too many re-renders. React limits the number of renders to prevent an infinite loop.\n    at renderWithHooksAgain (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5714:19)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5656:67)\n    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:7475:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:8484:199)\n    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:997:72)\n    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12561:98)\n    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12424:43)\n    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12408:13)\n    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:11827:37)\n    at performWorkOnRootViaSchedulerTask (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:13505:9) The above error occurred in the <NotesPage> component. React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary."
-    },
-    {
-      "viewport": "Mobile Compact (320x568)",
-      "route": "/notes",
-      "text": "Unhandled React Error Boundary caught: Error: Too many re-renders. React limits the number of renders to prevent an infinite loop.\n    at renderWithHooksAgain (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5714:19)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:5656:67)\n    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:7475:21)\n    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:8484:199)\n    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:997:72)\n    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12561:98)\n    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12424:43)\n    at renderRootSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:12408:13)\n    at performWorkOnRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:11827:37)\n    at performWorkOnRootViaSchedulerTask (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=10311b75:13505:9) {componentStack: \n    at NotesPage (http://localhost:5173/src/pages…ite/deps/@react-oauth_google.js?v=10311b75:42:32)}"
-    },
-    {
-      "viewport": "Mobile Compact (320x568)",
       "route": "/journal",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
@@ -2866,7 +2996,7 @@
     {
       "viewport": "Mobile Compact (320x568)",
       "route": "/progression",
-      "text": "Failed to fetch badges AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
+      "text": "Failed to fetch frames AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
     },
     {
       "viewport": "Mobile Compact (320x568)",
@@ -2886,7 +3016,12 @@
     {
       "viewport": "Mobile Compact (320x568)",
       "route": "/progression",
-      "text": "Failed to fetch frames AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
+      "text": "Failed to fetch badges AxiosError: Request failed with status code 401\n    at settle (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1534:12)\n    at XMLHttpRequest.onloadend (http://localhost:5173/node_modules/.vite/deps/axios.js?v=10311b75:1997:7)"
+    },
+    {
+      "viewport": "Mobile Compact (320x568)",
+      "route": "/progression",
+      "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
       "viewport": "Mobile Compact (320x568)",
@@ -2925,78 +3060,61 @@
     },
     {
       "viewport": "Mobile Compact (320x568)",
-      "route": "/hubs",
-      "text": "Failed to load resource: the server responded with a status of 401 ()"
-    },
-    {
-      "viewport": "Mobile Compact (320x568)",
       "route": "/admin",
       "text": "Failed to load resource: the server responded with a status of 401 ()"
     },
     {
       "viewport": "Mobile Compact (320x568)",
       "route": "/admin",
-      "text": "Audit logs data is not an array: <!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n\n    <!-- PRIMARY SEO META TAGS                                        -->\n    <title>StudyAlone — Immersive Focus Workspace & Productivity Tool</title>\n    <meta\n      name=\"description\"\n      content=\"StudyAlone is a Pro distraction-free focus workspace with built-in Pomodoro timer, focus scenes, real-time study rooms, analytics dashboard, and task management.\"\n    />\n    <meta\n      name=\"keywords\"\n      content=\"StudyAlone, focus timer, pomodoro timer, study rooms, deep focus, productivity dashboard, focus scenes, task manager\"\n    />\n    <meta name=\"author\" content=\"StudyAlone\" />\n    <meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n\n    <!-- Canonical URL -->\n    <link rel=\"canonical\" href=\"https://StudyAlone.app/\" />\n\n    <!-- OPEN GRAPH (Facebook, LinkedIn, Discord, WhatsApp)           -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"StudyAlone\" />\n    <meta property=\"og:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      property=\"og:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive photographic focus scenes, Pomodoro timer, study rooms, focus analytics, and task management.\"\n    />\n    <meta property=\"og:url\" content=\"https://StudyAlone.app/\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta property=\"og:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:locale\" content=\"en_US\" />\n\n    <!-- TWITTER / X CARD                                             -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive focus scenes, Pomodoro timer, focus rooms, and analytics.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta name=\"twitter:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n\n    <!-- PWA & ICONS                                                  -->\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icon-192.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/favicon.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\" />\n    <link rel=\"manifest\" href=\"/manifest.json\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"StudyAlone\" />\n    <meta name=\"application-name\" content=\"StudyAlone\" />\n    <meta name=\"theme-color\" content=\"#08080a\" />\n    <meta name=\"msapplication-TileColor\" content=\"#08080a\" />\n\n    <!-- GOOGLE FONTS — PRECONNECT + FONT LOAD                       -->\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap\"\n      rel=\"stylesheet\"\n    />\n\n    <!-- JSON-LD STRUCTURED DATA (Rich Snippets)                     -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"StudyAlone\",\n        \"applicationCategory\": \"ProductivityApplication\",\n        \"applicationSubCategory\": \"TimeManagementApplication\",\n        \"operatingSystem\": \"Web, iOS, Android\",\n        \"browserRequirements\": \"Requires a modern browser with JavaScript enabled\",\n        \"description\": \"StudyAlone is an immersive productivity workspace featuring photographic focus scenes, Pomodoro timer, task manager, focus rooms, and analytics.\",\n        \"url\": \"https://StudyAlone.app\",\n        \"image\": \"https://StudyAlone.app/icon-512.png\",\n        \"softwareVersion\": \"2.0.0\",\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"0\",\n          \"priceCurrency\": \"USD\"\n        },\n        \"featureList\": [\n          \"Focus Scenes\",\n          \"Pomodoro Timer\",\n          \"Stopwatch Mode\",\n          \"Task Manager\",\n          \"Analytics Dashboard\",\n          \"Focus Rooms\",\n          \"Leaderboards\"\n        ]\n      }\n    </script>\n\n    <!-- JSON-LD: WEBSITE (enables Google Sitelinks Search Box)      -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"WebSite\",\n        \"name\": \"StudyAlone\",\n        \"url\": \"https://StudyAlone.app\",\n        \"description\": \"Immersive distraction-free focus workspace for deep work.\",\n        \"inLanguage\": \"en-US\"\n      }\n    </script>\n  </head>\n\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+      "text": "Audit logs data is not an array: <!doctype html>\n<html lang=\"en\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n\n    <!-- PRIMARY SEO META TAGS                                        -->\n    <title>StudyAlone — Immersive Focus Workspace & Productivity Tool</title>\n    <meta\n      name=\"description\"\n      content=\"StudyAlone is a Pro distraction-free focus workspace with built-in Pomodoro timer, focus scenes, real-time study rooms, analytics dashboard, and task management.\"\n    />\n    <meta\n      name=\"keywords\"\n      content=\"StudyAlone, focus timer, pomodoro timer, study rooms, deep focus, productivity dashboard, focus scenes, task manager\"\n    />\n    <meta name=\"author\" content=\"StudyAlone\" />\n    <meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n\n    <!-- Canonical URL -->\n    <link rel=\"canonical\" href=\"https://StudyAlone.app/\" />\n\n    <!-- OPEN GRAPH (Facebook, LinkedIn, Discord, WhatsApp)           -->\n    <meta property=\"og:type\" content=\"website\" />\n    <meta property=\"og:site_name\" content=\"StudyAlone\" />\n    <meta property=\"og:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      property=\"og:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive photographic focus scenes, Pomodoro timer, study rooms, focus analytics, and task management.\"\n    />\n    <meta property=\"og:url\" content=\"https://StudyAlone.app/\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta property=\"og:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta property=\"og:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n    <meta property=\"og:image:width\" content=\"1200\" />\n    <meta property=\"og:image:height\" content=\"630\" />\n    <meta property=\"og:locale\" content=\"en_US\" />\n\n    <!-- TWITTER / X CARD                                             -->\n    <meta name=\"twitter:card\" content=\"summary_large_image\" />\n    <meta name=\"twitter:title\" content=\"StudyAlone — Immersive Focus Workspace & Productivity Tool\" />\n    <meta\n      name=\"twitter:description\"\n      content=\"Boost your productivity with StudyAlone. Immersive focus scenes, Pomodoro timer, focus rooms, and analytics.\"\n    />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/icon-512.png\" />\n    <meta name=\"twitter:image\" content=\"https://StudyAlone.app/deep_study_logo.png\" />\n    <meta name=\"twitter:image:alt\" content=\"StudyAlone — Focus Workspace\" />\n\n    <!-- PWA & ICONS                                                  -->\n    <link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"/icon-192.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/favicon.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\" />\n    <link rel=\"manifest\" href=\"/manifest.json\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"StudyAlone\" />\n    <meta name=\"application-name\" content=\"StudyAlone\" />\n    <meta name=\"theme-color\" content=\"#08080a\" />\n    <meta name=\"msapplication-TileColor\" content=\"#08080a\" />\n\n    <!-- GOOGLE FONTS — PRECONNECT + FONT LOAD                       -->\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap\"\n      rel=\"stylesheet\"\n    />\n\n    <!-- JSON-LD STRUCTURED DATA (Rich Snippets)                     -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"SoftwareApplication\",\n        \"name\": \"StudyAlone\",\n        \"applicationCategory\": \"ProductivityApplication\",\n        \"applicationSubCategory\": \"TimeManagementApplication\",\n        \"operatingSystem\": \"Web, iOS, Android\",\n        \"browserRequirements\": \"Requires a modern browser with JavaScript enabled\",\n        \"description\": \"StudyAlone is an immersive productivity workspace featuring photographic focus scenes, Pomodoro timer, task manager, focus rooms, and analytics.\",\n        \"url\": \"https://StudyAlone.app\",\n        \"image\": \"https://StudyAlone.app/icon-512.png\",\n        \"softwareVersion\": \"2.0.0\",\n        \"offers\": {\n          \"@type\": \"Offer\",\n          \"price\": \"0\",\n          \"priceCurrency\": \"USD\"\n        },\n        \"featureList\": [\n          \"Focus Scenes\",\n          \"Pomodoro Timer\",\n          \"Stopwatch Mode\",\n          \"Task Manager\",\n          \"Analytics Dashboard\",\n          \"Focus Rooms\",\n          \"Leaderboards\"\n        ]\n      }\n    </script>\n\n    <!-- JSON-LD: WEBSITE (enables Google Sitelinks Search Box)      -->\n    <script type=\"application/ld+json\">\n      {\n        \"@context\": \"https://schema.org\",\n        \"@type\": \"WebSite\",\n        \"name\": \"StudyAlone\",\n        \"url\": \"https://StudyAlone.app\",\n        \"description\": \"Immersive distraction-free focus workspace for deep work.\",\n        \"inLanguage\": \"en-US\"\n      }\n    </script>\n  </head>\n\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx?t=1789883262578\"></script>\n  </body>\n</html>\n"
     }
   ],
   "brokenImages": [
     {
-      "route": "/login",
+      "route": "/",
       "viewport": "Desktop (1440x900)",
-      "count": 1,
+      "count": 11,
       "images": [
         {
           "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
-          "alt": "StudyAlone Logo"
-        }
-      ]
-    },
-    {
-      "route": "/leaderboard",
-      "viewport": "Desktop (1440x900)",
-      "count": 2,
-      "images": [
-        {
-          "src": "https://lh3.googleusercontent.com/a/ACg8ocJbZ2k242YkPxyryPBx3ZN7CA_jIh2iHP5SJ5M9HJZOg_Ur8bCb8g=s96-c",
-          "alt": "Mozammil Ali"
+          "alt": "StudyAlone"
         },
         {
-          "src": "https://lh3.googleusercontent.com/a/ACg8ocKv26WSgaM0HYwxtU0HqEAkdxD13OsyI6fhWyrff1tCY7JGvEoU=s96-c",
-          "alt": "SRishti Nikitha"
-        }
-      ]
-    },
-    {
-      "route": "/login",
-      "viewport": "Tablet (768x1024)",
-      "count": 1,
-      "images": [
-        {
-          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
-          "alt": "Study Alone Icon"
-        }
-      ]
-    },
-    {
-      "route": "/leaderboard",
-      "viewport": "Tablet (768x1024)",
-      "count": 2,
-      "images": [
-        {
-          "src": "https://lh3.googleusercontent.com/a/ACg8ocJbZ2k242YkPxyryPBx3ZN7CA_jIh2iHP5SJ5M9HJZOg_Ur8bCb8g=s96-c",
-          "alt": "Mozammil Ali"
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788192031/deepstudy_hero.png",
+          "alt": "StudyAlone Hero Illustration"
         },
         {
-          "src": "https://lh3.googleusercontent.com/a/ACg8ocKv26WSgaM0HYwxtU0HqEAkdxD13OsyI6fhWyrff1tCY7JGvEoU=s96-c",
-          "alt": "SRishti Nikitha"
-        }
-      ]
-    },
-    {
-      "route": "/profile/edit",
-      "viewport": "Tablet (768x1024)",
-      "count": 1,
-      "images": [
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181693/deep_work_elements.png",
+          "alt": "Deep Work Focus Session"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/room-ui.png",
+          "alt": "Multiplayer Focus Rooms"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/ai_elements.png",
+          "alt": "StudyAlone AI"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/leaderboard-ui.png",
+          "alt": "Gamification & Leaderboards"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/plan_focus.png",
+          "alt": "Plan & Focus Task Manager"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181694/productivity_element.png",
+          "alt": "Productivity Analytics"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181698/sportify_elements.png",
+          "alt": "Spotify Control"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181697/time_tracker_elements.png",
+          "alt": "Time Tracking"
+        },
         {
           "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181696/dark_icon.png",
           "alt": "StudyAlone"
@@ -3004,237 +3122,8 @@
       ]
     },
     {
-      "route": "/",
-      "viewport": "Mobile Standard (375x667)",
-      "count": 1,
-      "images": [
-        {
-          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
-          "alt": "Study Alone Icon"
-        }
-      ]
-    },
-    {
       "route": "/login",
-      "viewport": "Mobile Standard (375x667)",
-      "count": 1,
-      "images": [
-        {
-          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
-          "alt": "Study Alone Icon"
-        }
-      ]
-    },
-    {
-      "route": "/leaderboard",
-      "viewport": "Mobile Standard (375x667)",
-      "count": 50,
-      "images": [
-        {
-          "src": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
-          "alt": "Mai Linh"
-        },
-        {
-          "src": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80",
-          "alt": "Spoorthi"
-        },
-        {
-          "src": "https://lh3.googleusercontent.com/a/ACg8ocJbZ2k242YkPxyryPBx3ZN7CA_jIh2iHP5SJ5M9HJZOg_Ur8bCb8g=s96-c",
-          "alt": "Mozammil Ali"
-        },
-        {
-          "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80",
-          "alt": "✨Sunshine✨"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 4f6dcba5"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 4e8f4f90"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 220e4d76"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 5a3b2df9"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 47f9ec83"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest ca1e15dc"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest cab860fb"
-        },
-        {
-          "src": "https://lh3.googleusercontent.com/a/ACg8ocKv26WSgaM0HYwxtU0HqEAkdxD13OsyI6fhWyrff1tCY7JGvEoU=s96-c",
-          "alt": "SRishti Nikitha"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 30e9e8f9"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 396a6f52"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest a057b80d"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest acf05f38"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 59f63ade"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest fd97f769"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 9715dd2b"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 14dd45bf"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 207900a2"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest cd3e8e0f"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 2750ab5d"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 481ba08f"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 3c51564d"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 6c799ee1"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 89ff4bf2"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest a813a9ce"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 43ee8975"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 63fc78d1"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 07903c7b"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest b96a7987"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 9c7e0e7c"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest b6f26011"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 5603aea1"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest a2e90cb2"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 80fd041a"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 1a373137"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest a5ab0852"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 60d8a3af"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 4d6b0a10"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest b634f02e"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest e0375136"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 9a76f37b"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest ecb5d9d9"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest b3dd3e0d"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest eb134117"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 3d3f0626"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 0d45813f"
-        },
-        {
-          "src": "https://github.com/shadcn.png",
-          "alt": "Guest 95a5c966"
-        }
-      ]
-    },
-    {
-      "route": "/",
-      "viewport": "Mobile Compact (320x568)",
+      "viewport": "Desktop (1440x900)",
       "count": 1,
       "images": [
         {
@@ -3245,7 +3134,7 @@
     },
     {
       "route": "/register",
-      "viewport": "Mobile Compact (320x568)",
+      "viewport": "Desktop (1440x900)",
       "count": 1,
       "images": [
         {
@@ -3255,8 +3144,51 @@
       ]
     },
     {
-      "route": "/rooms",
-      "viewport": "Mobile Compact (320x568)",
+      "route": "/leaderboard",
+      "viewport": "Desktop (1440x900)",
+      "count": 9,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "StudyAlone Logo"
+        },
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Profile"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Mai Linh"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Spoorthi"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "✨Sunshine✨"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "TDK"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Imuthu Iraj Wijamuni"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Nguyễn Quốc Khánh"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "BloodyGloves"
+        }
+      ]
+    },
+    {
+      "route": "/study",
+      "viewport": "Desktop (1440x900)",
       "count": 2,
       "images": [
         {
@@ -3266,6 +3198,112 @@
         {
           "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
           "alt": "Profile"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "viewport": "Tablet (768x1024)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Study Alone Icon"
+        }
+      ]
+    },
+    {
+      "route": "/login",
+      "viewport": "Tablet (768x1024)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Study Alone Icon"
+        }
+      ]
+    },
+    {
+      "route": "/leaderboard",
+      "viewport": "Tablet (768x1024)",
+      "count": 2,
+      "images": [
+        {
+          "src": "https://lh3.googleusercontent.com/a/ACg8ocJbZ2k242YkPxyryPBx3ZN7CA_jIh2iHP5SJ5M9HJZOg_Ur8bCb8g=s96-c",
+          "alt": "Mozammil Ali"
+        },
+        {
+          "src": "https://lh3.googleusercontent.com/a/ACg8ocKv26WSgaM0HYwxtU0HqEAkdxD13OsyI6fhWyrff1tCY7JGvEoU=s96-c",
+          "alt": "SRishti Nikitha"
+        }
+      ]
+    },
+    {
+      "route": "/rooms",
+      "viewport": "Mobile Standard (375x667)",
+      "count": 4,
+      "images": [
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Alex Rivera"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Devon Lane"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Dr. Maya Patel"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Sarah Chen"
+        }
+      ]
+    },
+    {
+      "route": "/leaderboard",
+      "viewport": "Mobile Standard (375x667)",
+      "count": 7,
+      "images": [
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Mai Linh"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Spoorthi"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "✨Sunshine✨"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "TDK"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Imuthu Iraj Wijamuni"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "Nguyễn Quốc Khánh"
+        },
+        {
+          "src": "https://github.com/shadcn.png",
+          "alt": "BloodyGloves"
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "viewport": "Mobile Compact (320x568)",
+      "count": 1,
+      "images": [
+        {
+          "src": "https://res.cloudinary.com/deeqntusc/image/upload/v1788181691/icon.png",
+          "alt": "Study Alone Icon"
         }
       ]
     },
