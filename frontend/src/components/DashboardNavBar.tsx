@@ -156,6 +156,7 @@ export function DashboardNavBar() {
     switch (id) {
       case 'tasks': setIsTasksOpen(true); break;
       case 'rooms': setIsRoomsOpen(true); break;
+      case 'notes': navigate('/notes'); break;
       case 'ai': setIsAiOpen(true); break;
       case 'journal': setIsJournalOpen(true); break;
       case 'leaderboard': setIsLeaderboardOpen(true); break;

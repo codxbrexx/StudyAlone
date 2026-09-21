@@ -39,11 +39,11 @@ export const IconButton: React.FC<IconButtonProps> = ({
         {icon}
       </button>
 
-      {/* Floating Hover Tooltip: Instantly displays icon text on hover */}
+      {/* Floating Hover & Focus Tooltip: Displays icon text on hover and keyboard focus */}
       {label && (
         <div
           role="tooltip"
-          className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover/btn:opacity-100 group-hover/btn:-translate-y-1 transition-all duration-200 z-50 whitespace-nowrap px-2.5 py-1 rounded-lg bg-[#0B0E14]/95 text-white text-[11px] font-semibold tracking-tight border border-white/15 shadow-[0_4px_20px_rgba(0,0,0,0.7)] backdrop-blur-md"
+          className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover/btn:opacity-100 group-hover/btn:-translate-y-1 group-focus-within/btn:opacity-100 group-focus-within/btn:-translate-y-1 transition-all duration-200 z-50 whitespace-nowrap px-2.5 py-1 rounded-lg bg-[#0B0E14]/95 text-white text-[11px] font-semibold tracking-tight border border-white/15 shadow-[0_4px_20px_rgba(0,0,0,0.7)] backdrop-blur-md"
         >
           {label}
           <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-[#0B0E14] border-r border-b border-white/15 rotate-45" />

@@ -163,7 +163,7 @@ below touch, so answer them first.
 
 ### 2.1 `P1` — live canvas, ship independently of DEC-1
 
-- [ ] **DB-1 — The mobile dock hides 57% of its controls.**
+- [x] **DB-1 — The mobile dock hides 57% of its controls.**
       Measured: 842px of content in a 364px viewport (and 882/754 on tablet).
       `BottomDock.tsx:135` is `overflow-x-auto` with every scrollbar affordance removed
       (`scrollbar-hide no-scrollbar [&::-webkit-scrollbar]:hidden`) and no fade or chevron.
@@ -174,22 +174,22 @@ below touch, so answer them first.
       comments/dividers at `:165`, `:219`, `:263`.
       → [DASHBOARD_UI_UX_REVIEW.md §3.1](DASHBOARD_UI_UX_REVIEW.md)
 
-- [ ] **DB-2 — Timer chips are 21px tall.**
+- [x] **DB-2 — Timer chips are 21px tall.**
       Measured at 390px: `-5`/`-1`/`+1`/`+5`/`+10` are 26-34 × **21px**, below both WCAG 2.2
       (24px) and platform guidance (44px), on the most-used control in the app, ~8px apart.
       Fix with `py-2.5 -my-2.5` or a `::before` overlay — no visual change.
       *(The 15 dock buttons are all ≥44px and are fine.)*
       → [DASHBOARD_UI_UX_REVIEW.md §3.2](DASHBOARD_UI_UX_REVIEW.md)
 
-- [ ] **DB-3 — Defer the PWA install banner.** It covers `TopUtilityBar` entirely on first
+- [x] **DB-3 — Defer the PWA install banner.** It covers `TopUtilityBar` entirely on first
       paint at mobile. Gate it behind a completed session or a second visit.
 
-- [ ] **DB-4 — Dock tooltips don't show on keyboard focus.** `IconButton.tsx:43-51` is
+- [x] **DB-4 — Dock tooltips don't show on keyboard focus.** `IconButton.tsx:43-51` is
       `group-hover` only. Add `group-focus-within/btn:opacity-100`. One line.
       *(`aria-label` and `title` are both set at `:30-31`, so screen readers are fine — this
       is the sighted keyboard user.)*
 
-- [ ] **DB-5 — Two low-contrast tokens.** `text-white/40` measures 3.36:1 and 3.38:1 against
+- [x] **DB-5 — Two low-contrast tokens.** `text-white/40` measures 3.36:1 and 3.38:1 against
       4.5:1 required. Raise to `text-white/60` (≈5.2:1).
 
 ### 2.2 `P2` — structure (needs DEC-1)

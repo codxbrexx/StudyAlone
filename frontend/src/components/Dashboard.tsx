@@ -5,6 +5,7 @@ import { useTaskStore } from '@/store/useTaskStore';
 import { useSettingsStore } from '@/store/useSettingsStore';
 import { useHistoryStore } from '@/store/useHistoryStore';
 import { useAuth } from '../context/AuthContext';
+import { DashboardNavBar } from './DashboardNavBar';
 import { WelcomeHeader } from './dashboard/WelcomeHeader';
 import { StatsOverview } from './dashboard/StatsOverview';
 import { PriorityTasks } from './dashboard/PriorityTasks';
@@ -112,51 +113,54 @@ export function Dashboard() {
   );
 
   return (
-    <motion.div
-      variants={container}
-      initial="hidden"
-      animate="show"
-      className="max-w-7xl mx-auto space-y-6 sm:space-y-8 pb-10 px-0.5 sm:px-0"
-    >
-      <WelcomeHeader user={user} settings={settings} randomQuote={randomQuote} points={points} />
+    <div className="min-h-screen w-full flex flex-col bg-[#0B0E14] text-white">
+      <DashboardNavBar />
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="max-w-7xl mx-auto w-full space-y-6 sm:space-y-8 pb-10 px-3 sm:px-6 pt-4 sm:pt-6"
+      >
+        <WelcomeHeader user={user} settings={settings} randomQuote={randomQuote} points={points} />
 
-      <StatsOverview
-        todayPomodoros={todayPomodoros}
-        todayMinutes={todayMinutes}
-        dailyGoal={settings.dailyGoal}
-        pomodoroDuration={settings.pomodoroDuration}
-        currentStreak={currentStreak}
-        completedToday={completedToday}
-        totalTasks={tasks.length}
-      />
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <PriorityTasks tasks={todayTasks} />
-
-        <DailyOverviewChart
-          progressPercentage={progressPercentage}
+        <StatsOverview
           todayPomodoros={todayPomodoros}
-          dailyGoal={settings.dailyGoal}
           todayMinutes={todayMinutes}
-          sessionCount={sessions.length}
-          averageFocusDuration={averageFocusDuration}
+          dailyGoal={settings.dailyGoal}
+          pomodoroDuration={settings.pomodoroDuration}
+          currentStreak={currentStreak}
+          completedToday={completedToday}
+          totalTasks={tasks.length}
         />
 
-        {/* Live Focus Rooms Grid Section */}
-        <FocusRoomsDashboardSection />
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <PriorityTasks tasks={todayTasks} />
 
-        <div className="block lg:col-span-3">
-          <GamificationCard />
-        </div>
+          <DailyOverviewChart
+            progressPercentage={progressPercentage}
+            todayPomodoros={todayPomodoros}
+            dailyGoal={settings.dailyGoal}
+            todayMinutes={todayMinutes}
+            sessionCount={sessions.length}
+            averageFocusDuration={averageFocusDuration}
+          />
 
-        <div className="block lg:col-span-3">
-          <WeeklyDigestCard />
-        </div>
+          {/* Live Focus Rooms Grid Section */}
+          <FocusRoomsDashboardSection />
 
-        <div className="block lg:col-span-3">
-          <FocusHeatmap />
+          <div className="block lg:col-span-3">
+            <GamificationCard />
+          </div>
+
+          <div className="block lg:col-span-3">
+            <WeeklyDigestCard />
+          </div>
+
+          <div className="block lg:col-span-3">
+            <FocusHeatmap />
+          </div>
         </div>
-      </div>
-    </motion.div>
+      </motion.div>
+    </div>
   );
 }
