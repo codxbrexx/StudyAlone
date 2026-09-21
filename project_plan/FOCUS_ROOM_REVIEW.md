@@ -507,8 +507,16 @@ These are small, self-contained, and every one of them is live today.
 
 ## 7. Tests worth adding
 
-The existing `useRoomStore.test.ts` covers the client store. Nothing covers the server
-logic where every bug in §3 and §4 lives.
+**Correction to an earlier draft of this doc:** I first wrote that nothing covers the
+server logic. That was too broad. `backend/tests/room.test.js` has 6 tests over the REST
+controller (create, list, close, goal validation, leaderboard) and `roomCommunity.test.js`
+covers the chat channels.
+
+What is accurate is narrower and still the point: **neither file touches
+`sockets/roomManager.js` or `sockets/timerEngine.js`.** There are no socket-layer tests at
+all, which is exactly where §3.1, §3.2, §3.4, §3.5 and the whole of §4 live. §3.3 sits in a
+controller that *is* partly tested — `getRooms` has a test — but no test passes
+`?visibility=private`, so the leak goes unnoticed.
 
 - **Disconnect removes the participant** — would have caught §3.1, the worst bug here.
 - **A non-host cannot start/pause/reset a timer** — §3.2.

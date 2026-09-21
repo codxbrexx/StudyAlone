@@ -2,7 +2,13 @@ import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate, useParams } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { PublicOnlyRoute } from '@/components/PublicOnlyRoute';
-import { Layout } from '@/components/Layout';
+// Lazy: Layout pulls in the whole authenticated app shell (Sidebar, TopBar,
+// FocusCanvas, NotesModal + Quill editor, room store, badge/room widgets…).
+// None of that is reachable from the public landing page, so keeping it out of
+// the eager bundle removes ~370KB (recharts, dragged in only via a shared
+// eventemitter3 dependency with Quill) and ~25KB of Quill CSS from every
+// anonymous visitor's first load.
+const Layout = lazy(() => import('@/components/Layout').then((m) => ({ default: m.Layout })));
 import { LoadingPage } from '@/components/ui/LoadingPage';
 
 import { LandingPageModern } from '@/pages/LandingPageModern';

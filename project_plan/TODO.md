@@ -7,7 +7,8 @@ to the doc that explains the reasoning and the evidence.
 [DASHBOARD_UI_UX_REVIEW.md](DASHBOARD_UI_UX_REVIEW.md) ·
 [I18N_IMPLEMENTATION.md](I18N_IMPLEMENTATION.md) ·
 [UI_UX_AUDIT_AND_FIXES.md](UI_UX_AUDIT_AND_FIXES.md) ·
-[IMPLEMENTATION_SCALE.md](IMPLEMENTATION_SCALE.md)
+[IMPLEMENTATION_SCALE.md](IMPLEMENTATION_SCALE.md) ·
+[PROJECT_STATUS_AND_REMAINING_WORK.md](PROJECT_STATUS_AND_REMAINING_WORK.md)
 
 **Legend** — `P0` live bug or security issue · `P1` high value · `P2` worth doing ·
 `P3` nice to have · `DEC` needs your decision before work starts
@@ -327,16 +328,94 @@ Needs DEC-3.
 
 ---
 
+## 5. Production readiness
+
+From [PROJECT_STATUS_AND_REMAINING_WORK.md](PROJECT_STATUS_AND_REMAINING_WORK.md) §3.
+These are operability gaps, not feature work, and none appear in the other review docs.
+
+- [ ] **PR-1 `P0` — Real-time is absent from the Vercel deployment path.**
+      `api/index.js` exports the Express app and **never calls `initSocketServer`** (that
+      call exists only in `backend/src/server.js:22`). `vercel.json` has no `/socket.io/`
+      route, and `@vercel/node` is serverless anyway. A split deployment *is* the intended
+      architecture (`docs/guides/deployment.md:9` recommends Render), but
+      **`VITE_SOCKET_URL` is missing from `frontend/.env.example`** — unset, the client
+      silently falls back to the Vercel domain and every socket dies with no visible error.
+      Fix: document the var, surface a visible "realtime unavailable" state, and correct
+      the deployment guide (it says `your-api.vercel.app` at lines 72/80).
+
+- [ ] **PR-2 `P1` — Add error monitoring.** No Sentry/Datadog/New Relic anywhere.
+      `utils/logger.js` is a 27-line `console.log` wrapper with no levels, no JSON output
+      and no request IDs, and is barely adopted (~50 files use raw `console.*`). Today a
+      production crash is invisible unless a user reports it.
+
+- [ ] **PR-3 `P1` — Fix the 11 React hooks lint errors.** `npm run lint` reports
+      **92 problems (73 errors)**. The dangerous ones are the same bug classes already
+      fixed by hand as BUG-01/BUG-02:
+      - `CalendarView.tsx:42,100,117,134` — 4 × `rules-of-hooks`; `useQueryClient()` sits
+        inside a `try/catch`, so a throw changes hook count and crashes React
+      - 5 × `set-state-in-effect` (`CalendarEventDialog:43`, `EditProfileModal:46`,
+        `DownloadSection:68`, `InstallAppPrompt:45`, `RoomChatPanel:91`)
+      - 2 × `purity` — `Date.now()` during render (`Profile:196`,
+        `FloatingParticipantsList:55`)
+      *(`NotesModal.tsx:105` also flags `immutability`, but it is probably safe at runtime
+      and is **not** a confirmed explanation for OT-2.)*
+
+- [ ] **PR-4 `P1` — Add a lint job to `.github/workflows/ci.yml`.** CI runs backend tests,
+      frontend build/typecheck and Playwright — **but never lint**, which is why 73 errors
+      accumulated. Do this after PR-3 so it starts green.
+
+- [ ] **PR-5 `P2` — Clear the remaining 62 lint errors.** 29 `no-unused-vars`,
+      27 `no-empty`, 3 `prefer-const`, 2 `react-refresh/only-export-components`. Mechanical.
+      Treat the 19 `exhaustive-deps` warnings as a separate, slower pass — some are deliberate.
+
+- [ ] **PR-6 `P2` — Document 17 missing env vars in `backend/.env.example`:**
+      all 7 `REDIS_*`, 3 `PRESENCE_*`, 3 `SOCKET_*`, `EVENT_LOOP_LAG_THRESHOLD_MS`,
+      `DEFAULT_EMBEDDING_MODEL`. Compounds OT-4 — everything Feature 24 built is currently
+      invisible to whoever deploys it.
+
+- [ ] **PR-7 `P1` — Add socket-layer tests.** `room.test.js` (6 tests) covers the REST
+      controller and `roomCommunity.test.js` covers channels, but **neither imports
+      `roomManager.js` or `timerEngine.js`**. Pairs with FR-23..FR-27.
+
+- [ ] **PR-8 `P3` — Resync Blueprint state.** `blueprint/context/current-feature.md` names
+      branch `feature/native-mobile-app-packaging-capacitor-pwa` (Feature 25, verified);
+      the checked-out branch is `feature/friends-only-direct-messaging-and-presence`.
+      `/status` and `/complete` read that file.
+
+---
+
+## 6. Remaining build-plan features
+
+**25 of 33 built.** #29 (AI Voice Coach) and #30 (Whiteboard) are deferred in the plan
+text itself, leaving six. Reasoning in
+[PROJECT_STATUS_AND_REMAINING_WORK.md §2](PROJECT_STATUS_AND_REMAINING_WORK.md).
+
+- [ ] **BP-26 `P1`** — Native push notifications & Dynamic Island. Capacitor (#25) already
+      ships; push is what makes installing it worthwhile, and streak reminders are the
+      retention hook.
+- [ ] **BP-27 `P2`** — Calendar two-way sync (Google/Outlook/iCal). Self-contained.
+- [ ] **BP-28 `P2`** — Spaced repetition (SM-2 / FSRS). Largest of the six.
+- [ ] **BP-31 `P3`** — Campus/institutional portals (SAML SSO). Sales-led.
+- [ ] **BP-32 `P3`** — Global edge infra (K8s/Terraform). **Hold until PR-1 is resolved** —
+      no point engineering multi-region for a socket layer that isn't deployed.
+- [ ] **BP-33 `P3`** — Desktop apps (Tauri) + distraction blocker.
+
+---
+
 ## Suggested order
 
-1. **DEC-1..DEC-4** — cheap to answer, they unblock everything else.
-2. **FR-1..FR-6** — the only genuinely *live* security and correctness bugs on this list.
-3. **DB-1, DB-2** — highest user-visible impact in the shipping app, both small.
+1. **PR-1, PR-2, PR-3, PR-4, PR-6** — operability. Without these, real-time is silently
+   dead on Vercel, crashes are invisible, and the linter's 11 hook errors keep shipping.
+2. **DEC-1..DEC-4** — cheap to answer, they unblock everything else.
+3. **FR-1..FR-6** — the only genuinely *live* security and correctness bugs on this list.
 4. **OT-5** — users keep paid features after paying stops.
-5. **FR-7..FR-13** — make the room timer trustworthy.
-6. **I18N-1..I18N-10** — a genuinely bilingual public site; validates the pipeline before the
-   expensive app-wide migration.
-7. Everything else by priority tag.
+5. **DB-1, DB-2** — highest user-visible impact in the shipping app, both small.
+6. **FR-7..FR-13 + PR-7** — make the room timer trustworthy, with tests alongside.
+7. **DEC-1/DEC-2 follow-through** — ~4,300 lines of UI are unreachable; finish or delete
+   before adding more surface area.
+8. **BP-26, BP-27** — the two remaining features worth doing next.
+9. **I18N-1..I18N-10** — a genuinely bilingual public site.
+10. Everything else by priority tag.
 
 ---
 
