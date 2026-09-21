@@ -12,7 +12,7 @@ interface AuthPricingSectionProps {
 // backend, so this section — unlike its previous version — does not offer a
 // Monthly/Yearly toggle with fake per-plan prices that the real checkout
 // would ignore.
-export function AuthPricingSection({ showPromotionalBanner = true }: AuthPricingSectionProps = {}) {
+export function AuthPricingSection({ showPromotionalBanner: _showPromotionalBanner = true }: AuthPricingSectionProps = {}) {
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
 
@@ -63,31 +63,6 @@ export function AuthPricingSection({ showPromotionalBanner = true }: AuthPricing
             </span>
           </span>
         </div>
-
-        {/* 1-Year Free Promotional Banner */}
-        {showPromotionalBanner && (
-          <div className="mt-8 max-w-2xl mx-auto bg-white border border-[#E6E4DF] rounded-2xl p-4 sm:p-5 flex items-center gap-4 text-left shadow-sm">
-            <div className="w-11 h-11 rounded-xl bg-neutral-100 text-[#191918] flex items-center justify-center shrink-0 border border-[#E6E4DF]">
-              <Sparkles className="w-5 h-5 stroke-[1.75]" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#191918]">
-                  Early Bird Special
-                </span>
-                <span className="bg-[#191918] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
-                  100% Free Plus for 1 Year
-                </span>
-                <span className="bg-neutral-100 text-[#666560] border border-neutral-200 text-[10px] font-semibold px-2 py-0.5 rounded-full uppercase">
-                  Valid Till Dec 25, 2026 Only
-                </span>
-              </div>
-              <p className="text-xs text-[#666560] mt-1.5 leading-relaxed">
-                DeepStudy Plus is completely free for <strong>1 full year</strong> when you register! Offer is strictly valid for registrations on or before <strong>December 25, 2026</strong>. Zero credit card required!
-              </p>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Pricing Cards Grid */}

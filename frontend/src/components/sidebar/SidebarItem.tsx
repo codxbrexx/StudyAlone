@@ -1,14 +1,18 @@
-import { motion, AnimatePresence } from 'framer-motion';
 import { NavLink } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { type LucideIcon } from 'lucide-react';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+
+export interface SidebarItemData {
+  path?: string;
+  label: string;
+  icon: LucideIcon;
+  badge?: string | number;
+  onClick?: () => void;
+}
 
 interface SidebarItemProps {
-  item: {
-    path: string;
-    label: string;
-    icon: LucideIcon;
-  };
+  item: SidebarItemData;
   isOpen: boolean;
   onClick?: () => void;
 }
@@ -16,63 +20,94 @@ interface SidebarItemProps {
 export const SidebarItem = ({ item, isOpen, onClick }: SidebarItemProps) => {
   const Icon = item.icon;
 
-  return (
+  const renderContent = (isActive: boolean) => (
+    <>
+      {isActive && (
+        <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-4 bg-indigo-500 rounded-r-full shadow-[0_0_8px_rgba(99,102,241,0.8)]" />
+      )}
+
+      <div className="relative z-10 flex items-center justify-center shrink-0">
+        <Icon
+          className={cn(
+            'w-[18px] h-[18px] transition-colors duration-150',
+            isActive
+              ? 'text-indigo-400'
+              : 'text-[#6F7993] group-hover:text-slate-200'
+          )}
+          strokeWidth={isActive ? 2.2 : 1.8}
+        />
+      </div>
+
+      {isOpen && (
+        <span
+          className={cn(
+            'relative z-10 text-[13px] tracking-tight truncate font-sans',
+            isActive ? 'text-white font-semibold' : 'text-[#8E97AF] group-hover:text-white font-medium'
+          )}
+        >
+          {item.label}
+        </span>
+      )}
+
+      {isOpen && item.badge !== undefined && (
+        <span className="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+          {item.badge}
+        </span>
+      )}
+    </>
+  );
+
+  const buttonClasses = (isActive: boolean) =>
+    cn(
+      'relative flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-150 group overflow-hidden font-sans select-none cursor-pointer text-left',
+      !isOpen ? 'justify-center px-2 w-10 h-10 mx-auto' : 'w-full',
+      isActive
+        ? 'bg-white/[0.08] text-white'
+        : 'text-[#8E97AF] hover:text-white hover:bg-white/[0.05]'
+    );
+
+  const element = item.path ? (
     <NavLink
       to={item.path}
-      end={item.path === '/'}
+      end={item.path === '/dashboard'}
       onClick={(e) => {
         e.stopPropagation();
         onClick?.();
+        item.onClick?.();
       }}
-      className={({ isActive }) =>
-        cn(
-          'relative flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group overflow-hidden font-sans',
-          !isOpen && 'justify-center px-2',
-          isActive
-            ? 'bg-purple-50 text-[#6E36E4] font-bold border border-purple-100/80 shadow-2xs'
-            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 font-semibold'
-        )
-      }
+      className={({ isActive }) => buttonClasses(isActive)}
     >
-      {({ isActive }) => (
-        <>
-          {isActive && (
-            <motion.div
-              layoutId="sidebar-active-pill"
-              className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-[#6E36E4] rounded-r-full"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 20 }}
-              exit={{ opacity: 0, height: 0 }}
-            />
-          )}
-
-          <div className="relative z-10 flex items-center justify-center shrink-0">
-            <Icon
-              className={cn(
-                'w-5 h-5 transition-all duration-200',
-                isActive
-                  ? 'text-[#6E36E4]'
-                  : 'text-slate-400 group-hover:text-slate-700 group-hover:scale-105'
-              )}
-              strokeWidth={isActive ? 2.5 : 2}
-            />
-          </div>
-
-          <AnimatePresence>
-            {isOpen && (
-              <motion.span
-                initial={{ opacity: 0, x: -6 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -6 }}
-                transition={{ duration: 0.15 }}
-                className="relative z-10 text-xs tracking-tight whitespace-nowrap"
-              >
-                {item.label}
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </>
-      )}
+      {({ isActive }) => renderContent(isActive)}
     </NavLink>
+  ) : (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick?.();
+        item.onClick?.();
+      }}
+      className={buttonClasses(false)}
+    >
+      {renderContent(false)}
+    </button>
   );
+
+  if (!isOpen) {
+    return (
+      <Tooltip delayDuration={150}>
+        <TooltipTrigger asChild>
+          {element}
+        </TooltipTrigger>
+        <TooltipContent
+          side="right"
+          className="bg-[#181c2b] text-white border border-[#262c3e] text-xs font-medium py-1 px-2.5 shadow-xl z-50"
+        >
+          {item.label}
+        </TooltipContent>
+      </Tooltip>
+    );
+  }
+
+  return element;
 };

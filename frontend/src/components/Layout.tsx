@@ -96,7 +96,7 @@ export const Layout = () => {
 
         <div
           className={`flex-1 min-w-0 max-w-full flex flex-col transition-all duration-300 ml-0 overflow-x-hidden ${
-            sidebarOpen ? 'lg:ml-72' : 'lg:ml-20'
+            sidebarOpen ? 'lg:ml-[216px]' : 'lg:ml-16'
           }`}
         >
           {/* Top Promotional Strip */}

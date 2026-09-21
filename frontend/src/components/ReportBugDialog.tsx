@@ -24,7 +24,11 @@ import api from '../services/api';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 
-export function ReportBugDialog() {
+interface ReportBugDialogProps {
+  children?: React.ReactNode;
+}
+
+export function ReportBugDialog({ children }: ReportBugDialogProps = {}) {
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState('');
@@ -66,13 +70,15 @@ export function ReportBugDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button
-          className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-200/10 hover:border-red-500/70 text-gray-700 dark:text-gray-500 hover:text-gray-500 border border-gray-600/10 transition-all duration-300 group"
-          title="Report Information"
-        >
-          <Bug className="w-3.5 h-3.5 group-hover:rotate-12 transition-transform" />
-          <span className="text-[11px] text-gray-700 dark:text-gray-500 font-medium hidden sm:inline-block">Report Issue</span>
-        </button>
+        {children || (
+          <button
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-200/10 hover:border-red-500/70 text-gray-700 dark:text-gray-500 hover:text-gray-500 border border-gray-600/10 transition-all duration-300 group"
+            title="Report Information"
+          >
+            <Bug className="w-3.5 h-3.5 group-hover:rotate-12 transition-transform" />
+            <span className="text-[11px] text-gray-700 dark:text-gray-500 font-medium hidden sm:inline-block">Report Issue</span>
+          </button>
+        )}
       </DialogTrigger>
       <DialogContent className="sm:max-w-[500px] border-white/10 bg-black/40 backdrop-blur-xl shadow-2xl p-0 overflow-hidden">
         <DialogHeader className="flex flex-row items-center gap-4 space-y-0 p-6 border-b border-white/5 bg-white/5">
