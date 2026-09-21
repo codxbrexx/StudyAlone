@@ -1,5 +1,4 @@
 import { Check, X, Sparkles, Zap, Trophy, Layers } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 const impactCards = [
   {
@@ -81,13 +80,7 @@ export const ComparisonSection = () => {
       </div>
 
       {/* Four highlights */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16"
-      >
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
         {impactCards.map((card) => {
           const Icon = card.icon;
           return (
@@ -108,7 +101,7 @@ export const ComparisonSection = () => {
             </div>
           );
         })}
-      </motion.div>
+      </div>
 
       {/* Comparison table */}
       <h3 className="font-serif text-xl font-bold text-[#191918] mb-4 px-2">
