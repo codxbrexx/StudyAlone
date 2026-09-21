@@ -47,7 +47,7 @@ below touch, so answer them first.
 
 ### 1.1 `P0` — live bugs, ship independently of DEC-2
 
-- [ ] **FR-1 — Participants are never removed on disconnect.**
+- [x] **FR-1 — Participants are never removed on disconnect.**
       `backend/src/sockets/roomManager.js:281-285` calls `socket.emit("room:leave")`, which
       sends *to the client* on an already-closing socket and does nothing. Closing a tab
       leaves you in the room forever.
@@ -55,32 +55,32 @@ below touch, so answer them first.
       Use `$pull` (see FR-6). Add a reaper for rows orphaned by server restarts.
       → [FOCUS_ROOM_REVIEW.md §3.1](FOCUS_ROOM_REVIEW.md)
 
-- [ ] **FR-2 — Timer controls have no host or membership check.**
+- [x] **FR-2 — Timer controls have no host or membership check.**
       `roomManager.js:77-88` — any authenticated socket that knows a `roomId` can start,
       pause or reset a stranger's session. Add `assertMember` / `assertHost` guards.
       The pattern already exists at `roomManager.js:235-237` (`room:pin-message`).
       → [FOCUS_ROOM_REVIEW.md §3.2](FOCUS_ROOM_REVIEW.md)
 
-- [ ] **FR-3 — Same missing guards on the other room events.**
+- [x] **FR-3 — Same missing guards on the other room events.**
       `room:update-goal` (`roomManager.js:116`), `room:set-ambient` (`:140`),
       `room:chat-message` (`:174`), and `PATCH /api/rooms/:id/goal`
       (`roomController.js:122`, no host check unlike `closeRoom` at `:108`).
 
-- [ ] **FR-4 — XP is awarded to idle users and the log lies about it.**
+- [x] **FR-4 — XP is awarded to idle users and the log lies about it.**
       `timerEngine.js:50-64` — `focusingCount` filters on `status === "focusing"`, the award
       loop does not. The chat log then claims XP went to N active students while paying
       everyone. With FR-1 unfixed, a closed tab farms XP indefinitely.
       Filter the award loop; derive status from a verified heartbeat, not the client.
       → [FOCUS_ROOM_REVIEW.md §4.2](FOCUS_ROOM_REVIEW.md)
 
-- [ ] **FR-5 — Private rooms are listable and readable.**
+- [x] **FR-5 — Private rooms are listable and readable.**
       `roomController.js:16-20` lets the caller pass `?visibility=private` and get every
       private room. `getRoomById` (`:78`) and `getRoomMessages` (`:219`) check neither
       visibility nor membership, so any logged-in user can read any private room's chat.
       `inviteCode` (`FocusRoom.js:45`) is never checked anywhere.
       → [FOCUS_ROOM_REVIEW.md §3.3](FOCUS_ROOM_REVIEW.md)
 
-- [ ] **FR-6 — Closing a room does not stop its timer.**
+- [x] **FR-6 — Closing a room does not stop its timer.**
       `roomController.js:100-117` sets `status = "closed"` but never calls into
       `timerEngine`. The interval keeps ticking and awarding XP.
 
@@ -98,23 +98,23 @@ below touch, so answer them first.
 - [ ] **FR-8 — Stop emitting one message per room per second.**
       `timerEngine.js:152`. Broadcast the deadline once, resync every ~15s.
 
-- [ ] **FR-9 — Implement the break phase.** `DEC-4` sibling.
+- [x] **FR-9 — Implement the break phase.** `DEC-4` sibling.
       `startRoomTimer` hardcodes `mode: "focus"`; nothing ever sets `shortBreak`/`longBreak`,
       so the `else` branch at `timerEngine.js:135` is dead and
       `timerConfig.shortBreakDuration` / `longBreakDuration` / `autoStart` are read nowhere.
       **Synchronised breaks — the core reason to study in a group — do not exist.**
       → [FOCUS_ROOM_REVIEW.md §4.1](FOCUS_ROOM_REVIEW.md)
 
-- [ ] **FR-10 — Timer drift.** `timeLeft -= 1` per `setInterval` tick drifts from wall clock
+- [x] **FR-10 — Timer drift.** `timeLeft -= 1` per `setInterval` tick drifts from wall clock
       over 25 minutes. Derive from `deadline` instead.
 
-- [ ] **FR-11 — Atomic participant updates.** `roomManager.js:12-33` and `:264-269` do
+- [x] **FR-11 — Atomic participant updates.** `roomManager.js:12-33` and `:264-269` do
       read-modify-`save()`; two simultaneous joins lose one. Use `$push`/`$pull`.
 
-- [ ] **FR-12 — Enforce `maxParticipants`.** Defined at `FocusRoom.js:29-34`, collected by
+- [x] **FR-12 — Enforce `maxParticipants`.** Defined at `FocusRoom.js:29-34`, collected by
       `CreateRoomModal`, never checked in `room:join`.
 
-- [ ] **FR-13 — Batch the XP awards.** `timerEngine.js:58-64` does sequential `await` per
+- [x] **FR-13 — Batch the XP awards.** `timerEngine.js:58-64` does sequential `await` per
       participant inside a 1-second interval callback; 100 round trips for a full room.
 
 ### 1.3 `P1` — structure (needs DEC-2)
@@ -145,11 +145,14 @@ below touch, so answer them first.
 
 ### 1.5 `P1` — tests (none exist for server room logic)
 
-- [ ] **FR-23** — disconnect removes the participant (would have caught FR-1)
-- [ ] **FR-24** — a non-host cannot start/pause/reset a timer (FR-2)
-- [ ] **FR-25** — XP goes only to `focusing` participants, and the log count equals the
+- [x] **FR-23** — disconnect removes the participant (would have caught FR-1)
+- [x] **FR-24** — a non-host cannot start/pause/reset a timer (FR-2)
+- [x] **FR-25** — XP goes only to `focusing` participants, and the log count equals the
       number actually paid (FR-4)
-- [ ] **FR-26** — `?visibility=private` does not leak rooms (FR-5)
+- [x] **FR-26** — `?visibility=private` does not leak rooms (FR-5)
+- [ ] **FR-27** — two instances do not double-award (FR-7)
+- [ ] **FR-28** — a **route** test asserting `/rooms/:id` renders the room. This class of
+      test is what's missing everywhere — see OT-1.
 - [ ] **FR-27** — two instances do not double-award (FR-7)
 - [ ] **FR-28** — a **route** test asserting `/rooms/:id` renders the room. This class of
       test is what's missing everywhere — see OT-1.

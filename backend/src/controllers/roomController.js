@@ -1,8 +1,9 @@
 const asyncHandler = require("express-async-handler");
 const FocusRoom = require("../models/FocusRoom");
 const RoomMessage = require("../models/RoomMessage");
+const { stopRoomTimer } = require("../sockets/timerEngine");
 
-// @desc    Get all public or stream focus rooms
+// @desc    Get all public or stream focus rooms (FR-5: private rooms restricted to member/host)
 // @route   GET /api/rooms
 // @access  Private
 const getRooms = asyncHandler(async (req, res) => {
@@ -13,10 +14,21 @@ const getRooms = asyncHandler(async (req, res) => {
     filter.stream = stream;
   }
 
-  if (visibility) {
+  if (visibility === "private") {
+    filter.visibility = "private";
+    filter.$or = [
+      { host: req.user._id },
+      { "participants.user": req.user._id },
+    ];
+  } else if (visibility && visibility !== "all") {
     filter.visibility = visibility;
   } else {
-    filter.visibility = { $in: ["public", "stream"] };
+    // Default: public or stream rooms, plus private rooms the user belongs to
+    filter.$or = [
+      { visibility: { $in: ["public", "stream"] } },
+      { visibility: "private", host: req.user._id },
+      { visibility: "private", "participants.user": req.user._id },
+    ];
   }
 
   const rooms = await FocusRoom.find(filter)
@@ -72,7 +84,7 @@ const createRoom = asyncHandler(async (req, res) => {
   res.status(201).json(populatedRoom);
 });
 
-// @desc    Get single focus room by ID or Slug
+// @desc    Get single focus room by ID or Slug (FR-5: private access guarded)
 // @route   GET /api/rooms/:id
 // @access  Private
 const getRoomById = asyncHandler(async (req, res) => {
@@ -91,10 +103,25 @@ const getRoomById = asyncHandler(async (req, res) => {
     throw new Error("Focus room not found");
   }
 
+  // Gate private rooms: host, member, or matching invite code required (FR-5)
+  if (room.visibility === "private") {
+    const isHost = room.host && (room.host._id ? room.host._id.toString() : room.host.toString()) === req.user._id.toString();
+    const isMember = (room.participants || []).some(
+      (p) => p.user && (p.user._id ? p.user._id.toString() : p.user.toString()) === req.user._id.toString()
+    );
+    const codeProvided = req.query.code || req.headers["x-room-invite-code"];
+    const isCodeValid = room.inviteCode && codeProvided === room.inviteCode;
+
+    if (!isHost && !isMember && !isCodeValid) {
+      res.status(403);
+      throw new Error("This is a private focus room. Valid invite code or membership required.");
+    }
+  }
+
   res.status(200).json(room);
 });
 
-// @desc    Close / Delete a focus room (Host only)
+// @desc    Close / Delete a focus room (Host only, FR-6: stops timer)
 // @route   DELETE /api/rooms/:id
 // @access  Private
 const closeRoom = asyncHandler(async (req, res) => {
@@ -113,10 +140,14 @@ const closeRoom = asyncHandler(async (req, res) => {
   room.status = "closed";
   await room.save();
 
+  // Stop active room timer if running (FR-6)
+  const io = req.app.get("io");
+  stopRoomTimer(io, room._id.toString());
+
   res.status(200).json({ message: "Room closed successfully", roomId: room._id });
 });
 
-// @desc    Update room focus goal
+// @desc    Update room focus goal (Host only - FR-3)
 // @route   PATCH /api/rooms/:id/goal
 // @access  Private
 const updateRoomGoal = asyncHandler(async (req, res) => {
@@ -126,6 +157,12 @@ const updateRoomGoal = asyncHandler(async (req, res) => {
   if (!room) {
     res.status(404);
     throw new Error("Focus room not found");
+  }
+
+  // Host guard (FR-3)
+  if (room.host.toString() !== req.user._id.toString()) {
+    res.status(403);
+    throw new Error("Only the room host can update the focus goal");
   }
 
   if (!room.focusGoal) {
@@ -162,7 +199,7 @@ const updateRoomGoal = asyncHandler(async (req, res) => {
   res.status(200).json(room.focusGoal);
 });
 
-// @desc    Get room-level leaderboard
+// @desc    Get room-level leaderboard (FR-5: private access guarded)
 // @route   GET /api/rooms/:id/leaderboard
 // @access  Private
 const getRoomLeaderboard = asyncHandler(async (req, res) => {
@@ -177,6 +214,18 @@ const getRoomLeaderboard = asyncHandler(async (req, res) => {
   if (!room) {
     res.status(404);
     throw new Error("Focus room not found");
+  }
+
+  // Gate private rooms (FR-5)
+  if (room.visibility === "private") {
+    const isHost = room.host && room.host.toString() === req.user._id.toString();
+    const isMember = (room.participants || []).some(
+      (p) => p.user && (p.user._id ? p.user._id.toString() : p.user.toString()) === req.user._id.toString()
+    );
+    if (!isHost && !isMember) {
+      res.status(403);
+      throw new Error("Access denied to private room leaderboard");
+    }
   }
 
   // Rank participants by focusMinutes (desc), then xpEarned (desc)
@@ -213,7 +262,7 @@ const getRoomLeaderboard = asyncHandler(async (req, res) => {
   });
 });
 
-// @desc    Get channel message history for a focus room
+// @desc    Get channel message history for a focus room (FR-5: private access guarded)
 // @route   GET /api/rooms/:id/messages
 // @access  Private
 const getRoomMessages = asyncHandler(async (req, res) => {
@@ -223,6 +272,18 @@ const getRoomMessages = asyncHandler(async (req, res) => {
   if (!room) {
     res.status(404);
     throw new Error("Room not found");
+  }
+
+  // Gate private rooms (FR-5)
+  if (room.visibility === "private") {
+    const isHost = room.host && room.host.toString() === req.user._id.toString();
+    const isMember = (room.participants || []).some(
+      (p) => p.user && p.user.toString() === req.user._id.toString()
+    );
+    if (!isHost && !isMember) {
+      res.status(403);
+      throw new Error("Access denied to private room message history");
+    }
   }
 
   const validChannels = ["general", "resources", "pomodoro-logs"];

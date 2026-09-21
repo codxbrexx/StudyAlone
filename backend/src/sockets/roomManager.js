@@ -3,34 +3,96 @@ const User = require("../models/User");
 const RoomMessage = require("../models/RoomMessage");
 const { startRoomTimer, pauseRoomTimer, resetRoomTimer, getTimerState } = require("./timerEngine");
 
+function assertMember(socket, roomId) {
+  if (!socket.currentRoomId || socket.currentRoomId.toString() !== (roomId || "").toString()) {
+    throw new Error("You must be an active member of this room");
+  }
+}
+
+async function assertHost(roomId, user) {
+  if (!user || user.isGuest) {
+    throw new Error("Guests cannot perform host actions");
+  }
+  const room = await FocusRoom.findById(roomId).select("host");
+  if (!room) {
+    throw new Error("Room not found");
+  }
+  if (!room.host || room.host.toString() !== user._id.toString()) {
+    throw new Error("Only the room host can perform this action");
+  }
+  return room;
+}
+
+async function handleLeave(io, socket, user) {
+  if (!socket.currentRoomId) return;
+
+  const roomId = socket.currentRoomId;
+  socket.leave(roomId);
+  socket.currentRoomId = null;
+
+  try {
+    if (user && !user.isGuest && user._id) {
+      await FocusRoom.findByIdAndUpdate(roomId, {
+        $pull: { participants: { user: user._id } },
+      });
+    }
+
+    io.to(roomId).emit("room:user-left", {
+      userId: user?._id,
+      userName: user?.name || "Participant",
+    });
+  } catch (err) {
+    console.error("handleLeave error:", err);
+  }
+}
+
 function registerRoomHandlers(io, socket) {
   const user = socket.user;
 
-  // Handle joining a room
+  // Handle joining a room (FR-11, FR-12)
   socket.on("room:join", async ({ roomId }) => {
     try {
       const room = await FocusRoom.findById(roomId).populate("participants.user", "name picture xp badges");
-      if (!room) {
-        return socket.emit("error", { message: "Room not found" });
+      if (!room || room.status === "closed") {
+        return socket.emit("error", { message: "Room not found or closed" });
+      }
+
+      const userIdStr = user?._id ? user._id.toString() : null;
+      const isAlreadyIn = (room.participants || []).some(
+        (p) => p.user && (p.user._id ? p.user._id.toString() : p.user.toString()) === userIdStr
+      );
+
+      // Enforce maxParticipants (FR-12)
+      const maxCap = room.maxParticipants || 25;
+      if (!isAlreadyIn && room.participants.length >= maxCap) {
+        return socket.emit("error", { message: `Room has reached maximum capacity (${maxCap})` });
       }
 
       socket.join(roomId);
       socket.currentRoomId = roomId;
 
-      // Add participant if not already present
-      const userIdStr = user._id.toString();
-      const existingIdx = room.participants.findIndex(
-        (p) => p.user && p.user._id.toString() === userIdStr
-      );
-
-      if (existingIdx === -1 && !user.isGuest) {
+      // Add participant atomically if not already present (FR-11)
+      if (!isAlreadyIn && !user.isGuest && user._id) {
+        await FocusRoom.findByIdAndUpdate(roomId, {
+          $push: {
+            participants: {
+              user: user._id,
+              joinedAt: new Date(),
+              status: "idle",
+              isMuted: false,
+            },
+          },
+        });
         room.participants.push({
-          user: user._id,
+          user: {
+            _id: user._id,
+            name: user.name,
+            picture: user.picture,
+          },
           joinedAt: new Date(),
           status: "idle",
           isMuted: false,
         });
-        await room.save();
 
         // Increment user roomsJoined count
         await User.findByIdAndUpdate(user._id, { $inc: { roomsJoined: 1 } });
@@ -73,48 +135,71 @@ function registerRoomHandlers(io, socket) {
     }
   });
 
-  // Handle room timer controls
+  // Handle room timer controls with member & host guards (FR-2)
   socket.on("room:start-timer", async ({ roomId, durationMinutes }) => {
-    startRoomTimer(io, roomId, durationMinutes || 25);
-    await FocusRoom.findByIdAndUpdate(roomId, { status: "focusing" });
+    try {
+      assertMember(socket, roomId);
+      await assertHost(roomId, user);
+      startRoomTimer(io, roomId, durationMinutes || 25);
+      await FocusRoom.findByIdAndUpdate(roomId, { status: "focusing" });
+    } catch (err) {
+      socket.emit("error", { message: err.message });
+    }
   });
 
-  socket.on("room:pause-timer", ({ roomId }) => {
-    pauseRoomTimer(io, roomId);
+  socket.on("room:pause-timer", async ({ roomId }) => {
+    try {
+      assertMember(socket, roomId);
+      await assertHost(roomId, user);
+      pauseRoomTimer(io, roomId);
+    } catch (err) {
+      socket.emit("error", { message: err.message });
+    }
   });
 
-  socket.on("room:reset-timer", ({ roomId, durationMinutes }) => {
-    resetRoomTimer(io, roomId, durationMinutes || 25);
+  socket.on("room:reset-timer", async ({ roomId, durationMinutes }) => {
+    try {
+      assertMember(socket, roomId);
+      await assertHost(roomId, user);
+      resetRoomTimer(io, roomId, durationMinutes || 25);
+      await FocusRoom.findByIdAndUpdate(roomId, { status: "waiting" });
+    } catch (err) {
+      socket.emit("error", { message: err.message });
+    }
   });
 
-  // Handle participant status/mute toggle
+  // Handle participant status/mute toggle (member only)
   socket.on("room:status-update", async ({ roomId, status, isMuted }) => {
     try {
-      const room = await FocusRoom.findById(roomId);
-      if (room) {
-        const p = room.participants.find(
-          (part) => part.user && part.user.toString() === user._id.toString()
-        );
-        if (p) {
-          if (status) p.status = status;
-          if (typeof isMuted === "boolean") p.isMuted = isMuted;
-          await room.save();
+      assertMember(socket, roomId);
+      if (user && !user.isGuest && user._id) {
+        const updateFields = {};
+        if (status) updateFields["participants.$.status"] = status;
+        if (typeof isMuted === "boolean") updateFields["participants.$.isMuted"] = isMuted;
+
+        if (Object.keys(updateFields).length > 0) {
+          await FocusRoom.updateOne(
+            { _id: roomId, "participants.user": user._id },
+            { $set: updateFields }
+          );
         }
       }
-    } catch (err) {
-      console.error("room:status-update persistence error:", err);
-    }
 
-    io.to(roomId).emit("room:participant-status", {
-      userId: user._id,
-      status,
-      isMuted,
-    });
+      io.to(roomId).emit("room:participant-status", {
+        userId: user._id,
+        status,
+        isMuted,
+      });
+    } catch (err) {
+      socket.emit("error", { message: err.message });
+    }
   });
 
-  // Handle room focus goal update (host or participants)
+  // Handle room focus goal update (host only - FR-3)
   socket.on("room:update-goal", async ({ roomId, targetMinutes, title }) => {
     try {
+      assertMember(socket, roomId);
+      await assertHost(roomId, user);
       const room = await FocusRoom.findById(roomId);
       if (!room) return;
       if (!room.focusGoal) room.focusGoal = {};
@@ -132,13 +217,15 @@ function registerRoomHandlers(io, socket) {
       await room.save();
       io.to(roomId).emit("room:goal-updated", { goal: room.focusGoal });
     } catch (err) {
-      console.error("room:update-goal error:", err);
+      socket.emit("error", { message: err.message });
     }
   });
 
-  // Handle synchronized room ambient audio
+  // Handle synchronized room ambient audio (host only - FR-3)
   socket.on("room:set-ambient", async ({ roomId, preset, isPlaying }) => {
     try {
+      assertMember(socket, roomId);
+      await assertHost(roomId, user);
       const room = await FocusRoom.findById(roomId);
       if (!room) return;
 
@@ -152,29 +239,34 @@ function registerRoomHandlers(io, socket) {
         updatedBy: user.name,
       });
     } catch (err) {
-      console.error("room:set-ambient error:", err);
+      socket.emit("error", { message: err.message });
     }
   });
 
-  // Opt-in shared task. Only the title the user explicitly chose to share is relayed;
-  // the rest of their task list never leaves their own client.
+  // Opt-in shared task (member only)
   socket.on("room:share-task", ({ roomId, title }) => {
-    const sharedTask =
-      typeof title === "string" && title.trim()
-        ? title.trim().substring(0, 80)
-        : null;
+    try {
+      assertMember(socket, roomId);
+      const sharedTask =
+        typeof title === "string" && title.trim()
+          ? title.trim().substring(0, 80)
+          : null;
 
-    io.to(roomId).emit("room:participant-task", {
-      userId: user._id,
-      sharedTask,
-    });
+      io.to(roomId).emit("room:participant-task", {
+        userId: user._id,
+        sharedTask,
+      });
+    } catch (err) {
+      socket.emit("error", { message: err.message });
+    }
   });
 
-  // Handle room community chat messages across channels (#general, #resources, #pomodoro-logs)
+  // Handle room community chat messages across channels (member only - FR-3)
   socket.on("room:chat-message", async ({ roomId, channel = "general", text }) => {
     if (!text || !text.trim()) return;
 
     try {
+      assertMember(socket, roomId);
       const validChannels = ["general", "resources", "pomodoro-logs"];
       const targetChannel = validChannels.includes(channel) ? channel : "general";
       const trimmedText = text.trim().substring(0, 1000);
@@ -222,19 +314,22 @@ function registerRoomHandlers(io, socket) {
         timestamp: savedMsg.createdAt.toISOString(),
       });
     } catch (err) {
-      console.error("room:chat-message error:", err);
+      socket.emit("error", { message: err.message });
     }
   });
 
-  // Real-time message pin / unpin
+  // Real-time message pin / unpin (host or admin only)
   socket.on("room:pin-message", async ({ roomId, messageId, pinned }) => {
     try {
+      assertMember(socket, roomId);
       const room = await FocusRoom.findById(roomId);
       if (!room) return;
 
       const isHost = room.host.toString() === user._id.toString();
       const isAdmin = user.role === "admin";
-      if (!isHost && !isAdmin) return;
+      if (!isHost && !isAdmin) {
+        return socket.emit("error", { message: "Only the host or admin can pin messages" });
+      }
 
       const msg = await RoomMessage.findById(messageId);
       if (msg) {
@@ -248,40 +343,18 @@ function registerRoomHandlers(io, socket) {
         });
       }
     } catch (err) {
-      console.error("room:pin-message error:", err);
+      socket.emit("error", { message: err.message });
     }
   });
 
-  // Handle leaving room
+  // Handle leaving room (FR-1)
   socket.on("room:leave", async () => {
-    if (!socket.currentRoomId) return;
-
-    const roomId = socket.currentRoomId;
-    socket.leave(roomId);
-    socket.currentRoomId = null;
-
-    try {
-      const room = await FocusRoom.findById(roomId);
-      if (room && !user.isGuest) {
-        room.participants = room.participants.filter(
-          (p) => p.user && p.user.toString() !== user._id.toString()
-        );
-        await room.save();
-      }
-
-      io.to(roomId).emit("room:user-left", {
-        userId: user._id,
-        userName: user.name,
-      });
-    } catch (err) {
-      console.error("room:leave error:", err);
-    }
+    await handleLeave(io, socket, user);
   });
 
+  // Handle socket disconnect (FR-1: invoke leave logic directly)
   socket.on("disconnect", async () => {
-    if (socket.currentRoomId) {
-      socket.emit("room:leave");
-    }
+    await handleLeave(io, socket, user);
   });
 }
 
