@@ -95,8 +95,8 @@ export const Layout = () => {
         <Sidebar open={sidebarOpen} onOpenChange={setSidebarOpen} />
 
         <div
-          className={`flex-1 flex flex-col transition-all duration-300 ml-0 ${
-            sidebarOpen ? 'lg:ml-72' : 'lg:ml-20'
+          className={`flex-1 min-w-0 max-w-full flex flex-col transition-all duration-300 ml-0 overflow-x-hidden ${
+            sidebarOpen ? 'lg:ml-[216px]' : 'lg:ml-16'
           }`}
         >
           {/* Top Promotional Strip */}
@@ -112,8 +112,8 @@ export const Layout = () => {
             <TopBar onMenuClick={() => setSidebarOpen(true)} />
           </div>
           <main className="flex-1 p-4 md:p-6 pb-24 lg:pb-6 overflow-x-hidden overflow-y-auto bg-[#0b0b0d]">
-            <div className="max-w-7xl mx-auto h-full flex flex-col">
-              <div className="flex-1">
+            <div className="max-w-7xl w-full min-w-0 mx-auto h-full flex flex-col">
+              <div className="flex-1 min-w-0 w-full">
                 <Outlet />
               </div>
             </div>

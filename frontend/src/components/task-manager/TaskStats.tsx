@@ -24,7 +24,7 @@ export function TaskStats({
           <p className="text-[11px] font-semibold text-white/50 uppercase tracking-wider">Active Tasks</p>
           <div className="flex items-baseline gap-2 mt-0.5">
             <h3 className="text-2xl font-extrabold text-white font-mono">{activeCount}</h3>
-            <span className="text-[11px] text-white/40 font-medium">to complete</span>
+            <span className="text-[11px] text-white/60 font-medium">to complete</span>
           </div>
         </div>
         <div className="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-300 border border-purple-500/30 flex items-center justify-center shrink-0">

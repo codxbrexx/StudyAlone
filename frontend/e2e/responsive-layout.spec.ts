@@ -2,7 +2,7 @@ import { test, expect, dismissCookieBanner } from './fixtures';
 
 test.describe('Responsive Layout Adaptivity (Mobile, Tablet & Desktop)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/login');
+    await page.goto('/login', { waitUntil: 'domcontentloaded' });
     await dismissCookieBanner(page);
     await page.getByRole('button', { name: /continue as guest/i }).click();
     await expect(page).toHaveURL('/dashboard', { timeout: 15000 });

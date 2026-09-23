@@ -28,6 +28,13 @@ const errorHandler = (err, req, res, next) => {
     stack: err.stack,
   });
 
+  // A tripped circuit breaker (Gemini/Razorpay) tells the client exactly how
+  // long to wait, so it can back off instead of retrying into the same OPEN
+  // window and wasting the request.
+  if (err.code === "CIRCUIT_OPEN" && Number.isFinite(err.retryAfterMs)) {
+    res.setHeader("Retry-After", Math.ceil(err.retryAfterMs / 1000));
+  }
+
   res.status(statusCode).json({
     message:
       isProduction && statusCode >= 500 ? "Internal Server Error" : message,

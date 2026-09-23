@@ -103,12 +103,12 @@ export const RoadmapSection = () => {
 
       {/* Interactive Roadmap Layout */}
       <motion.div layout transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}>
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           {expandedIndex === null ? (
             /* ── Collapsed Grid: 6 Compact Cards ── */
             <motion.div
               key="collapsed-grid"
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}

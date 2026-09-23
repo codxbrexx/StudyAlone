@@ -1,28 +1,33 @@
+import { useEffect, useMemo } from 'react';
 import {
-  LayoutDashboard,
+  Home,
+  Users,
+  CalendarCheck,
+  GraduationCap,
+  BarChart3,
+  Sparkles,
+  FileText,
+  BookMarked,
   BarChart2,
-  Calendar as CalendarIcon,
   Music,
   ShieldCheck,
   ChevronLeft,
   ChevronRight,
-  Users,
-  BookOpen,
-  BookMarked,
-  Trophy,
-  User,
+  Flame,
+  MessageSquareQuote,
   Settings as SettingsIcon,
-  ListTodo,
-  FileText,
-  Award,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useDevice } from '@/context/DeviceContext';
 import { useAuth } from '@/context/AuthContext';
-import { SidebarItem } from './SidebarItem';
+import { useBadgeStore } from '@/store/useBadgeStore';
+import { useHistoryStore } from '@/store/useHistoryStore';
+import { computeStreak } from '@/utils/streakUtils';
+import { SidebarItem, type SidebarItemData } from './SidebarItem';
+import { ReportBugDialog } from '@/components/ReportBugDialog';
 import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 
 interface SidebarProps {
@@ -30,22 +35,21 @@ interface SidebarProps {
   onOpenChange: (open: boolean) => void;
 }
 
-const MENU_ITEMS = [
-  { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { path: '/tasks', label: 'Tasks', icon: ListTodo },
+const MENU_ITEMS: SidebarItemData[] = [
+  { path: '/dashboard', label: 'Dashboard', icon: Home },
   { path: '/rooms', label: 'Focus Rooms', icon: Users },
-  { path: '/leaderboard', label: 'Leaderboards', icon: Trophy },
-  { path: '/progression', label: 'Progression', icon: Award },
+  { path: '/tasks', label: 'Tasks', icon: CalendarCheck },
+  { path: '/hubs', label: 'Groups', icon: GraduationCap },
+  { path: '/leaderboard', label: 'Leaderboards', icon: BarChart3 },
+  { path: '/study', label: 'Study AI', icon: Sparkles },
   { path: '/notes', label: 'Notes', icon: FileText },
   { path: '/journal', label: 'Journal', icon: BookMarked },
   { path: '/analytics', label: 'Analytics', icon: BarChart2 },
-  { path: '/calendar', label: 'Calendar', icon: CalendarIcon },
-  { path: '/study', label: 'Study AI', icon: BookOpen },
-  { path: '/spotify', label: 'Spotify', icon: Music },
+  { path: '/spotify', label: 'Music', icon: Music },
 ];
 
-const SIDEBAR_WIDTH = 260;
-const SIDEBAR_WIDTH_COLLAPSED = 76;
+export const SIDEBAR_WIDTH = 216;
+export const SIDEBAR_WIDTH_COLLAPSED = 64;
 
 export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
   const navigate = useNavigate();
@@ -53,6 +57,29 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
   const { user } = useAuth();
   const isScreenSmall = useMediaQuery('(max-width: 1023px)');
   const isMobile = deviceType === 'mobile' || deviceType === 'tablet' || isScreenSmall;
+
+  const { xpSummary, fetchXpSummary } = useBadgeStore();
+  const { sessions, fetchHistory } = useHistoryStore();
+
+  useEffect(() => {
+    fetchXpSummary();
+    fetchHistory();
+  }, [fetchXpSummary, fetchHistory]);
+
+  const streakData = useMemo(
+    () =>
+      computeStreak(
+        sessions,
+        xpSummary?.currentStreak ?? user?.currentStreak ?? user?.streak ?? 0,
+        xpSummary?.longestStreak ?? user?.longestStreak ?? 0
+      ),
+    [sessions, xpSummary, user]
+  );
+
+  const currentStreak = Math.max(
+    0,
+    xpSummary?.currentStreak ?? user?.currentStreak ?? user?.streak ?? streakData.current ?? 0
+  );
 
   const sidebarVariants = {
     desktop: {
@@ -81,60 +108,52 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
       variants={sidebarVariants}
       transition={{
         type: 'spring',
-        stiffness: 300,
-        damping: 26,
-        opacity: { duration: 0.2 },
+        stiffness: 340,
+        damping: 30,
       }}
       className={cn(
-        'h-screen fixed left-0 top-0 z-40 flex flex-col font-sans border-r border-slate-200/80 bg-white shadow-2xs text-slate-900',
-        isMobile && 'w-full max-w-[280px]'
+        'h-screen fixed left-0 top-0 z-40 flex flex-col font-sans border-r border-[#1e2333] bg-[#121520] shadow-xl text-slate-200 select-none',
+        isMobile && 'w-full max-w-[240px]'
       )}
     >
-      {/* Header */}
+      {/* Header / Brand */}
       <div
         className={cn(
-          'h-16 flex items-center border-b border-slate-100 relative group transition-all duration-300 shrink-0',
-          open ? 'justify-between px-5' : 'justify-center'
+          'h-14 flex items-center border-b border-[#1c2132] px-4 shrink-0 transition-all duration-200',
+          open ? 'justify-between' : 'justify-center'
         )}
       >
         <div
-          className="flex items-center gap-3 cursor-pointer"
-          onClick={(e) => {
-            e.stopPropagation();
+          className="flex items-center gap-2.5 cursor-pointer"
+          onClick={() => {
             navigate('/dashboard');
+            if (isMobile) onOpenChange(false);
           }}
         >
-          <div className="relative shrink-0 flex items-center justify-center">
-            <img
-              src={CLOUDINARY_ASSETS.iconLight}
-              alt="StudyAlone Logo"
-              className="w-8 h-8 transition-transform duration-300 shrink-0 object-contain group-hover:scale-105"
-            />
+          {/* Logo with clean gradient border matching the design */}
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-sky-400 p-[1.5px] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(99,102,241,0.25)]">
+            <div className="w-full h-full bg-[#121520] rounded-[10px] flex items-center justify-center overflow-hidden">
+              <img
+                src={CLOUDINARY_ASSETS.iconLight}
+                alt="StudyAlone"
+                className="w-5 h-5 object-contain"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).style.display = 'none';
+                }}
+              />
+            </div>
           </div>
 
-          <AnimatePresence>
-            {open && (
-              <motion.div
-                initial={{ opacity: 0, x: -8 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -8 }}
-                transition={{ duration: 0.15 }}
-                className="flex flex-col min-w-0"
-              >
-                <h1 className="font-bold text-base tracking-tight text-slate-900 leading-tight">
-                  StudyAlone
-                </h1>
-                <span className="text-[9px] text-[#6E36E4] font-bold uppercase tracking-wider">
-                  Deep Work Workspace
-                </span>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {open && (
+            <span className="font-bold text-[15px] tracking-tight text-white font-sans">
+              StudyAlone
+            </span>
+          )}
         </div>
       </div>
 
-      {/* Menu List */}
-      <div className="flex-1 px-3 py-4 space-y-1 overflow-y-auto scrollbar-none">
+      {/* Navigation List */}
+      <div className="flex-1 px-2.5 py-3 space-y-1 overflow-y-auto scrollbar-none">
         {/* Admin Link */}
         {user?.role === 'admin' && (
           <SidebarItem
@@ -144,6 +163,7 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
           />
         )}
 
+        {/* Primary Menu Items */}
         {MENU_ITEMS.map((item) => (
           <SidebarItem
             key={item.path}
@@ -154,20 +174,62 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
             }}
           />
         ))}
+
+        {/* Feedback item connected to ReportBugDialog */}
+        <ReportBugDialog>
+          <div>
+            <SidebarItem
+              item={{ label: 'Feedback', icon: MessageSquareQuote }}
+              isOpen={open}
+            />
+          </div>
+        </ReportBugDialog>
       </div>
 
-      {/* Footer Profile & Settings Shortcuts */}
-      <div className="p-3 border-t border-slate-100 bg-slate-50/50 shrink-0 space-y-1">
-        <SidebarItem
-          item={{ path: '/profile', label: 'My Profile', icon: User }}
-          isOpen={open}
-          onClick={() => isMobile && onOpenChange(false)}
-        />
-        <SidebarItem
-          item={{ path: '/settings', label: 'Settings', icon: SettingsIcon }}
-          isOpen={open}
-          onClick={() => isMobile && onOpenChange(false)}
-        />
+      {/* Bottom Streak Widget (matching user screenshot) */}
+      <div className="border-t border-[#1c2132] p-2.5 shrink-0">
+        <div
+          onClick={() => {
+            navigate('/rooms');
+            if (isMobile) onOpenChange(false);
+          }}
+          className={cn(
+            'rounded-xl transition-all cursor-pointer group bg-[#181c2b]/70 border border-[#22283a] hover:border-indigo-500/40 hover:bg-[#1b2032]',
+            open ? 'p-3' : 'p-2 flex flex-col items-center justify-center'
+          )}
+          title={`${currentStreak} day streak — Join a focus room for 30m to build your streak!`}
+        >
+          <div className={cn('flex items-center gap-2.5', !open && 'justify-center')}>
+            {/* Vibrant Flame Icon */}
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500/20 via-orange-500/20 to-red-500/20 flex items-center justify-center shrink-0 border border-orange-500/20 shadow-[0_0_10px_rgba(249,115,22,0.15)]">
+              <Flame className="w-4.5 h-4.5 text-orange-500 fill-orange-500 drop-shadow-[0_0_6px_rgba(249,115,22,0.5)]" />
+            </div>
+            {open && (
+              <div className="flex items-baseline gap-1.5 min-w-0">
+                <span className="font-extrabold text-lg text-indigo-300 font-mono leading-none">
+                  {currentStreak}
+                </span>
+                <span className="text-xs font-medium text-slate-300 truncate">
+                  day streak
+                </span>
+              </div>
+            )}
+          </div>
+          {open && (
+            <p className="text-[11px] text-slate-400 group-hover:text-slate-300 leading-tight mt-2 transition-colors">
+              Join a focus room for 30m to build your streak!
+            </p>
+          )}
+        </div>
+
+        {/* Small Settings link */}
+        <div className="mt-1 pt-1 border-t border-[#1c2132]/60">
+          <SidebarItem
+            item={{ path: '/settings', label: 'Settings', icon: SettingsIcon }}
+            isOpen={open}
+            onClick={() => isMobile && onOpenChange(false)}
+          />
+        </div>
       </div>
 
       {/* Edge Collapse Trigger */}
@@ -175,7 +237,7 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
         <button
           aria-label={open ? 'Close Sidebar' : 'Open Sidebar'}
           onClick={() => onOpenChange(!open)}
-          className="absolute top-1/2 -translate-y-1/2 -right-3.5 w-7 h-7 flex items-center justify-center bg-white border border-slate-200/80 rounded-full shadow-2xs text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-all z-50 cursor-pointer"
+          className="absolute top-1/2 -translate-y-1/2 -right-3 w-6 h-6 flex items-center justify-center bg-[#181c2b] border border-[#282f42] rounded-full shadow-md text-slate-400 hover:text-white hover:bg-[#202538] transition-all z-50 cursor-pointer"
         >
           {open ? (
             <ChevronLeft className="w-3.5 h-3.5" />

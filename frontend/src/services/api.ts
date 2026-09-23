@@ -31,7 +31,9 @@ api.interceptors.response.use(
     // indication that a previously-valid session was revoked.
     const isAuthProbe = requestUrl.includes('/auth/profile');
 
-    if (status === 401 && !isAuthProbe) {
+    const isGuest = localStorage.getItem('isGuest') === 'true';
+
+    if (status === 401 && !isAuthProbe && !isGuest) {
       // A protected resource returned 401 — the session has expired.
       // Clear all auth storage and redirect to login.
       localStorage.removeItem('auth_token');

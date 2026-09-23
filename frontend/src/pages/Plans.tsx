@@ -9,7 +9,6 @@ import { RazorpayCheckout } from '@/components/billing/RazorpayCheckout';
 import api from '@/services/api';
 
 export function Plans() {
-  const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('yearly');
   const [isUpgrading, setIsUpgrading] = useState(false);
   const [isCancelling, setIsCancelling] = useState(false);
   const [showVerifyModal, setShowVerifyModal] = useState(false);
@@ -81,7 +80,7 @@ export function Plans() {
         setIsUpgrading(true);
         const res = await api.post('/subscription/upgrade', { plan: 'plus' });
         await refreshUser();
-        toast.success(res.data.message || '🎉 1 Year of Plus activated for free!');
+        toast.success(res.data.message || '1 Year of Plus activated for free!');
       } catch (err: any) {
         const msg = err.response?.data?.message || 'Failed to claim Plus';
         if (msg.toLowerCase().includes('verify your email')) {
@@ -116,7 +115,7 @@ export function Plans() {
         setIsUpgrading(true);
         const res = await api.post('/subscription/upgrade', { plan: 'plus' });
         await refreshUser();
-        toast.success(res.data.message || '🎉 Email verified & 1 Year of Plus activated!');
+        toast.success(res.data.message || 'Email verified & 1 Year of Plus activated!');
       } catch {
         toast.info('Email verified! Click Claim to activate your Plus membership.');
       } finally {
@@ -135,30 +134,30 @@ export function Plans() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#FAF9F5] text-[#191918] selection:bg-indigo-100 selection:text-indigo-900 font-sans flex flex-col justify-between">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#FAF9F5] text-[#191918] selection:bg-indigo-100 selection:text-indigo-900 font-sans flex flex-col justify-between">
       {/* Navigation Header */}
-      <header className="w-full px-6 sm:px-12 py-4 flex items-center justify-between z-10 shrink-0 border-b border-[#E6E4DF] bg-white/80 backdrop-blur-md sticky top-0">
-        <Link to="/" className="flex items-center gap-3 group">
+      <header className="w-full px-3 sm:px-6 md:px-12 py-3 sm:py-4 flex items-center justify-between z-10 shrink-0 border-b border-[#E6E4DF] bg-white/80 backdrop-blur-md sticky top-0 max-w-full">
+        <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink min-w-0">
           <img
             src={CLOUDINARY_ASSETS.iconDark}
             alt="StudyAlone Logo"
-            className="h-8 w-8 object-contain transition-transform group-hover:scale-105 duration-300"
+            className="h-7 w-7 sm:h-8 sm:w-8 object-contain transition-transform group-hover:scale-105 duration-300 shrink-0"
           />
-          <div className="flex items-center gap-2">
-            <span className="font-serif text-2xl font-bold tracking-tight text-[#191918]">
+          <div className="flex items-center gap-1.5 sm:gap-2 truncate">
+            <span className="font-serif text-lg sm:text-2xl font-bold tracking-tight text-[#191918] truncate">
               StudyAlone
             </span>
-            <span className="bg-[#191918] text-amber-400 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full tracking-wider">
+            <span className="bg-[#191918] text-amber-400 text-[9px] sm:text-[10px] font-extrabold uppercase px-1.5 sm:px-2 py-0.5 rounded-full tracking-wider shrink-0">
               PLUS
             </span>
           </div>
         </Link>
 
-        <div className="flex items-center gap-3 sm:gap-4">
+        <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
           {isAuthenticated ? (
             <Link
               to="/dashboard"
-              className="text-xs font-semibold bg-[#191918] text-white hover:bg-[#333330] transition-colors px-4 py-2 rounded-xl shadow-sm"
+              className="text-xs font-semibold bg-[#191918] text-white hover:bg-[#333330] transition-colors px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl shadow-sm"
             >
               Dashboard
             </Link>
@@ -166,13 +165,13 @@ export function Plans() {
             <>
               <Link
                 to="/login"
-                className="text-xs font-medium text-[#666560] hover:text-[#191918] transition-colors px-3 py-1.5 rounded-lg hover:bg-[#F4F4F0]"
+                className="text-[11px] sm:text-xs font-medium text-[#666560] hover:text-[#191918] transition-colors px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg hover:bg-[#F4F4F0]"
               >
                 Sign In
               </Link>
               <Link
                 to="/register"
-                className="text-xs font-medium bg-[#191918] text-white hover:bg-[#333330] transition-colors px-4 py-2 rounded-xl shadow-sm"
+                className="text-[11px] sm:text-xs font-medium bg-[#191918] text-white hover:bg-[#333330] transition-colors px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl shadow-sm"
               >
                 Register
               </Link>
@@ -180,16 +179,16 @@ export function Plans() {
           )}
           <Link
             to="/"
-            className="text-[#75736C] hover:text-[#191918] p-2 rounded-full hover:bg-[#EFECE6] transition-colors"
+            className="text-[#75736C] hover:text-[#191918] p-1 sm:p-2 rounded-full hover:bg-[#EFECE6] transition-colors"
             title="Return to Home"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4 sm:h-5 sm:w-5" />
           </Link>
         </div>
       </header>
 
       {/* Main Content Area */}
-      <main className="w-full max-w-7xl mx-auto px-6 sm:px-12 py-12 sm:py-16 flex-1">
+      <main className="w-full max-w-7xl mx-auto px-3.5 sm:px-8 md:px-12 py-8 sm:py-16 flex-1 min-w-0">
         {/* Back Link */}
         <div className="mb-8">
           <button
@@ -214,47 +213,33 @@ export function Plans() {
             Supercharge your study workflow with AI exam planners, custom focus scenes & unlimited private rooms.
           </p>
 
-          {/* Billing Switch */}
-          <div className="mt-8 inline-flex items-center gap-3 p-1.5 rounded-full bg-white border border-[#E6E4DF] shadow-sm">
-            <button
-              onClick={() => setBillingCycle('monthly')}
-              className={`px-5 py-2 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                billingCycle === 'monthly'
-                  ? 'bg-[#191918] text-white shadow-sm'
-                  : 'text-[#666560] hover:text-[#191918]'
-              }`}
-            >
-              Monthly Billing
-            </button>
-            <button
-              onClick={() => setBillingCycle('yearly')}
-              className={`px-5 py-2 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
-                billingCycle === 'yearly'
-                  ? 'bg-[#191918] text-white shadow-sm'
-                  : 'text-[#666560] hover:text-[#191918]'
-              }`}
-            >
-              <span>Annual Billing</span>
-              <span className="text-[10px] font-semibold bg-emerald-500/20 text-emerald-700 px-2 py-0.5 rounded-full">
-                Save 35%
-              </span>
-            </button>
+          {/* Billing note: Plus and Pro are annual-only, Lifetime is a one-time
+              payment — there is no monthly SKU on the backend (see
+              backend/src/controllers/razorpayController.js PLAN_CONFIG), so
+              this page shows exactly the amounts that will actually be
+              charged rather than a Monthly/Yearly toggle with no effect on
+              the real checkout. */}
+          <div className="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#E6E4DF] shadow-sm text-xs font-medium text-[#666560]">
+            <span>Annual billing</span>
+            <span className="text-[10px] font-semibold bg-emerald-500/20 text-emerald-700 px-2 py-0.5 rounded-full">
+              Save 35% vs monthly
+            </span>
           </div>
 
           {/* 1-Year Free Promotional Banner */}
-          <div className="mt-8 max-w-2xl mx-auto bg-gradient-to-r from-amber-500/10 via-emerald-500/15 to-amber-500/10 border border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex items-center gap-4 text-left shadow-sm">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-700 flex items-center justify-center text-2xl shrink-0">
-              🎉
+          <div className="mt-8 max-w-2xl mx-auto bg-white border border-[#E6E4DF] rounded-2xl p-4 sm:p-5 flex items-center gap-4 text-left shadow-sm">
+            <div className="w-11 h-11 rounded-xl bg-[#191918]/5 text-[#191918] flex items-center justify-center shrink-0 border border-[#191918]/10">
+              <Sparkles className="w-5 h-5 text-[#191918]" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-900">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#191918]">
                   Early Bird Special
                 </span>
-                <span className="bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
+                <span className="bg-[#191918] text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
                   100% Free Plus for 1 Year
                 </span>
-                <span className="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase">
+                <span className="bg-[#F4F4F0] text-[#666560] border border-[#E6E4DF] text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">
                   Valid Till Dec 25, 2026 Only
                 </span>
               </div>
@@ -331,7 +316,7 @@ export function Plans() {
               </p>
 
               <div className="my-6">
-                <span className="text-4xl font-serif font-normal text-[#191918]">$0</span>
+                <span className="text-4xl font-serif font-normal text-[#191918]">₹0</span>
                 <span className="text-xs text-[#9C9A92] ml-1">/ forever</span>
               </div>
 
@@ -397,71 +382,75 @@ export function Plans() {
             </button>
           </div>
 
-          {/* Card 2: StudyAlone Plus (Light Yellow Theme) */}
-          <div className={`bg-[#FFFDF5] border-2 rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_8px_28px_rgba(251,191,36,0.15)] hover:shadow-[0_16px_40px_rgba(251,191,36,0.25)] transition-all duration-300 hover:-translate-y-1 relative ${currentPlan === 'plus' ? 'border-amber-500 ring-2 ring-amber-500' : 'border-amber-300'}`}>
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-amber-400 text-amber-950 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">
+          {/* Card 2: StudyAlone Plus (Executive White & Black Focus) */}
+          <div className={`bg-white border-2 rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_8px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 relative ${currentPlan === 'plus' ? 'border-[#191918] ring-2 ring-[#191918]' : 'border-[#191918]'}`}>
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#191918] text-white text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">
               <Sparkles className="w-3 h-3 fill-current" />
               <span>Best Value</span>
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <div className="text-amber-800 text-xs font-semibold uppercase tracking-wider flex items-center gap-1">
+                <div className="text-[#191918] text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5">
                   <span>StudyAlone Plus</span>
-                  <span className="bg-amber-200/80 text-amber-900 text-[10px] px-1.5 py-0.5 rounded-full font-bold">PLUS</span>
+                  <span className="bg-neutral-100 text-[#191918] border border-neutral-200 text-[10px] px-1.5 py-0.5 rounded-md font-bold">PLUS</span>
                 </div>
                 {currentPlan === 'plus' && (
-                  <span className="bg-amber-300 text-amber-950 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                  <span className="bg-neutral-100 text-[#191918] border border-neutral-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
                     Your Current Plan
                   </span>
                 )}
               </div>
-              <h2 className="font-serif text-2xl font-bold text-amber-950">Plus Scholar</h2>
-              <p className="text-xs text-amber-900/70 mt-1 min-h-[36px]">
+              <h2 className="font-serif text-2xl font-bold text-[#191918]">Plus Scholar</h2>
+              <p className="text-xs text-[#666560] mt-1 min-h-[36px]">
                 Unlimited tasks, custom study scenes & ad-free immersion.
               </p>
 
               <div className="my-6">
                 <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="text-2xl font-serif text-amber-900/40 line-through">
-                    ${billingCycle === 'yearly' ? '9.99' : '1.99'}
+                  {/* ₹799/year matches PLAN_CONFIG.plus.amount (79900 paise)
+                      in backend/src/controllers/razorpayController.js — this
+                      is the real price a user would pay outside the early
+                      bird window, not a placeholder. */}
+                  <span className="text-2xl font-serif text-[#9C9A92] line-through">
+                    ₹799
                   </span>
-                  <span className="text-4xl font-serif font-black text-amber-950">
-                    $0
+                  <span className="text-4xl font-serif font-black text-[#191918]">
+                    ₹0
                   </span>
-                  <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 px-2 py-0.5 rounded-full">
                     FREE FOR 1 YEAR
                   </span>
                 </div>
-                <span className="text-xs text-amber-900/70 block mt-1.5 font-medium">
+                <span className="text-xs text-[#666560] block mt-1.5 font-medium">
                   Full Plus access for 1 full year from registration • No card required
                 </span>
               </div>
 
-              <ul className="space-y-3.5 border-t border-amber-200/60 pt-6 text-xs text-amber-950">
-                <li className="flex items-center justify-between gap-2.5 font-semibold text-amber-900">
+              <ul className="space-y-3.5 border-t border-[#E6E4DF] pt-6 text-xs text-[#191918]">
+                <li className="flex items-center justify-between gap-2.5 font-semibold text-[#191918]">
                   <div className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-amber-600 shrink-0" />
+                    <Check className="w-4 h-4 text-[#191918] shrink-0" />
                     <span>Unlimited tags, tasks & notes</span>
                   </div>
-                  <Link to="/tasks" className="text-[10px] text-amber-800 hover:text-amber-950 underline font-normal">
+                  <Link to="/tasks" className="text-[10px] text-[#666560] hover:text-[#191918] underline font-normal">
                     Tasks →
                   </Link>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-amber-600 shrink-0" />
+                  <Check className="w-4 h-4 text-[#191918] shrink-0" />
                   <span>All Ambient Soundscapes & Music</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-amber-600 shrink-0" />
+                  <Check className="w-4 h-4 text-[#191918] shrink-0" />
                   <span>Personalized Study Scenes</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-amber-600 shrink-0" />
+                  <Check className="w-4 h-4 text-[#191918] shrink-0" />
                   <span>Unlimited Study History (No Expiration)</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-amber-600 shrink-0" />
+                  <Check className="w-4 h-4 text-[#191918] shrink-0" />
                   <span>Ad-Free & Plus Profile Badge</span>
                 </li>
               </ul>
@@ -472,8 +461,8 @@ export function Plans() {
               disabled={currentPlan === 'plus' || isUpgrading}
               className={`w-full mt-8 py-3.5 px-4 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-sm ${
                 currentPlan === 'plus'
-                  ? 'bg-amber-200 text-amber-800 cursor-default'
-                  : 'bg-amber-400 hover:bg-amber-300 text-amber-950 cursor-pointer'
+                  ? 'bg-neutral-100 text-neutral-400 border border-neutral-200 cursor-default'
+                  : 'bg-[#191918] hover:bg-[#333330] text-white cursor-pointer'
               }`}
             >
               <span>{currentPlan === 'plus' ? 'Plus Active (Free Access)' : 'Claim Free 1-Year Plus'}</span>
@@ -481,21 +470,21 @@ export function Plans() {
             </button>
           </div>
 
-          {/* Card 3: StudyAlone Pro AI (Orange Theme) */}
-          <div className={`bg-[#191918] text-white rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_16px_40px_rgba(249,115,22,0.15)] relative hover:-translate-y-1.5 transition-all duration-300 border ${currentPlan === 'pro' ? 'border-orange-400 ring-2 ring-orange-400' : 'border-orange-500/30'}`}>
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-orange-500 text-white text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">
+          {/* Card 3: StudyAlone Pro AI (Executive Dark Theme) */}
+          <div className={`bg-[#191918] text-white rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_16px_40px_rgba(0,0,0,0.18)] relative hover:-translate-y-1.5 transition-all duration-300 border ${currentPlan === 'pro' ? 'border-white ring-2 ring-white/60' : 'border-white/10'}`}>
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-white text-[#191918] text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">
               <Zap className="w-3 h-3 fill-current" />
               <span>AI Supercharged</span>
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <div className="text-orange-400 text-xs font-semibold uppercase tracking-wider flex items-center gap-1">
+                <div className="text-white/80 text-xs font-semibold uppercase tracking-wider flex items-center gap-1">
                   <span>StudyAlone Pro</span>
-                  <Star className="w-3.5 h-3.5 text-orange-400 fill-orange-400" />
+                  <Star className="w-3.5 h-3.5 text-white fill-white" />
                 </div>
                 {currentPlan === 'pro' && (
-                  <span className="bg-orange-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                  <span className="bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/20">
                     Your Current Plan
                   </span>
                 )}
@@ -507,11 +496,14 @@ export function Plans() {
 
               <div className="my-6">
                 <div className="flex items-baseline gap-2 flex-wrap">
+                  {/* ₹1,499/year matches PLAN_CONFIG.pro.amount (149900 paise)
+                      — this is exactly what the Razorpay checkout modal
+                      charges when this card's button is clicked. */}
                   <span className="text-4xl font-serif font-black text-white">
-                    ${billingCycle === 'yearly' ? '19.99' : '3.99'}
+                    ₹1,499
                   </span>
                   <span className="text-xs text-[#A1A09A]">
-                    /{billingCycle === 'yearly' ? 'year' : 'month'}
+                    /year
                   </span>
                 </div>
                 <span className="text-xs text-[#A1A09A] block mt-1.5 font-medium">
@@ -519,50 +511,50 @@ export function Plans() {
                 </span>
               </div>
 
-              <ul className="space-y-3.5 border-t border-[#333330] pt-6 text-xs text-[#E6E4DF]">
-                <li className="flex items-center gap-2.5 font-semibold text-orange-400">
-                  <Check className="w-4 h-4 text-orange-400 shrink-0" />
+              <ul className="space-y-3.5 border-t border-white/10 pt-6 text-xs text-[#E6E4DF]">
+                <li className="flex items-center gap-2.5 font-semibold text-white">
+                  <Check className="w-4 h-4 text-white shrink-0" />
                   <span>Everything in Plus included</span>
                 </li>
                 <li className="flex items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-orange-400 shrink-0" />
+                    <Check className="w-4 h-4 text-white shrink-0" />
                     <span>Advanced AI Study Analytics & Trends</span>
                   </div>
-                  <span className="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
+                  <span className="text-[9px] font-bold uppercase px-2 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/20 shrink-0">
                     Building Next
                   </span>
                 </li>
                 <li className="flex items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-orange-400 shrink-0" />
+                    <Check className="w-4 h-4 text-white shrink-0" />
                     <span>AI-Driven Schedule Optimization</span>
                   </div>
-                  <span className="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
+                  <span className="text-[9px] font-bold uppercase px-2 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/20 shrink-0">
                     Building Next
                   </span>
                 </li>
                 <li className="flex items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-orange-400 shrink-0" />
+                    <Check className="w-4 h-4 text-white shrink-0" />
                     <span>AI Task Breakdown & Exam Insights</span>
                   </div>
-                  <span className="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
+                  <span className="text-[9px] font-bold uppercase px-2 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/20 shrink-0">
                     Building Next
                   </span>
                 </li>
                 <li className="flex items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-orange-400 shrink-0" />
+                    <Check className="w-4 h-4 text-white shrink-0" />
                     <span>Unlimited Private Focus Rooms</span>
                   </div>
-                  <Link to="/rooms" className="text-[10px] text-orange-300 hover:text-orange-200 underline font-normal">
+                  <Link to="/rooms" className="text-[10px] text-white/70 hover:text-white underline font-normal">
                     Rooms →
                   </Link>
                 </li>
               </ul>
 
-              <div className="mt-4 pt-3 border-t border-[#262624] text-[11px] text-[#A1A09A]/80 italic">
+              <div className="mt-4 pt-3 border-t border-white/10 text-[11px] text-[#A1A09A]/80 italic">
                 * Note: AI Analysis & Schedule features are actively being built for our next release. All other Plus & Pro room/timer features are 100% live now.
               </div>
             </div>
@@ -570,10 +562,10 @@ export function Plans() {
             <button
               onClick={() => handleSelectPlan('pro', 'StudyAlone Pro AI')}
               disabled={currentPlan === 'pro' || isUpgrading}
-              className={`w-full mt-8 py-3.5 px-4 rounded-xl font-semibold text-xs transition-all flex items-center justify-center gap-2 shadow-sm ${
+              className={`w-full mt-8 py-3.5 px-4 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-sm ${
                 currentPlan === 'pro'
-                  ? 'bg-neutral-800 text-emerald-400 cursor-default'
-                  : 'bg-orange-500 hover:bg-orange-400 text-white cursor-pointer'
+                  ? 'bg-neutral-800 text-neutral-400 border border-white/10 cursor-default'
+                  : 'bg-white hover:bg-neutral-200 text-[#191918] cursor-pointer'
               }`}
             >
               <span>{currentPlan === 'pro' ? 'Pro AI Active' : 'Upgrade to Pro AI'}</span>
@@ -581,27 +573,27 @@ export function Plans() {
             </button>
           </div>
 
-          {/* Card 4: StudyAlone Lifetime (Emerald Theme) */}
-          <div className={`bg-[#0B1E19] text-white rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_16px_40px_rgba(16,185,129,0.15)] relative hover:-translate-y-1.5 transition-all duration-300 border ${currentPlan === 'lifetime' ? 'border-emerald-400 ring-2 ring-emerald-400' : 'border-emerald-500/30'}`}>
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm">
+          {/* Card 4: StudyAlone Lifetime (Midnight Obsidian Theme) */}
+          <div className={`bg-[#111118] text-white rounded-[28px] p-6 sm:p-8 flex flex-col justify-between shadow-[0_16px_40px_rgba(0,0,0,0.25)] relative hover:-translate-y-1.5 transition-all duration-300 border ${currentPlan === 'lifetime' ? 'border-white ring-2 ring-white/60' : 'border-white/10'}`}>
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-white/10 text-white border border-white/20 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-sm backdrop-blur-sm">
               <Crown className="w-3 h-3 fill-current" />
               <span>One-Time Pass</span>
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <div className="text-emerald-400 text-xs font-semibold uppercase tracking-wider flex items-center gap-1">
+                <div className="text-white/80 text-xs font-semibold uppercase tracking-wider flex items-center gap-1">
                   <span>StudyAlone Lifetime</span>
-                  <Crown className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400" />
+                  <Crown className="w-3.5 h-3.5 text-white/80" />
                 </div>
                 {currentPlan === 'lifetime' && (
-                  <span className="bg-emerald-500 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                  <span className="bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/20">
                     Your Current Plan
                   </span>
                 )}
               </div>
               <h2 className="font-serif text-2xl font-bold text-white">Lifetime Access</h2>
-              <p className="text-xs text-emerald-200/70 mt-1 min-h-[36px]">
+              <p className="text-xs text-[#A1A09A] mt-1 min-h-[36px]">
                 One payment for permanent access to all Pro features and upcoming tools forever.
               </p>
 
@@ -610,39 +602,39 @@ export function Plans() {
                   <span className="text-4xl font-serif font-black text-white">
                     ₹2,999
                   </span>
-                  <span className="text-xs text-emerald-300/80 font-medium">
+                  <span className="text-xs text-[#A1A09A] font-medium">
                     / one-time payment
                   </span>
                 </div>
-                <span className="text-xs text-emerald-200/60 block mt-1.5 font-medium">
-                  Zero recurring fees : Full access forever
+                <span className="text-xs text-[#A1A09A] block mt-1.5 font-medium">
+                  Zero recurring fees • Full access forever
                 </span>
               </div>
 
-              <ul className="space-y-3.5 border-t border-emerald-900/60 pt-6 text-xs text-emerald-100">
-                <li className="flex items-center gap-2.5 font-semibold text-emerald-300">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+              <ul className="space-y-3.5 border-t border-white/10 pt-6 text-xs text-[#E6E4DF]">
+                <li className="flex items-center gap-2.5 font-semibold text-white">
+                  <Check className="w-4 h-4 text-white shrink-0" />
                   <span>Everything in Pro included forever</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <Check className="w-4 h-4 text-white shrink-0" />
                   <span>Permanent access with zero renewals</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <Check className="w-4 h-4 text-white shrink-0" />
                   <span>Exclusive Founding Member profile badge</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <Check className="w-4 h-4 text-white shrink-0" />
                   <span>All future premium feature updates</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <Check className="w-4 h-4 text-white shrink-0" />
                   <span>Priority 24/7 dedicated support</span>
                 </li>
               </ul>
 
-              <div className="mt-4 pt-3 border-t border-[#262624] text-[11px] text-[#A1A09A]/80 italic">
+              <div className="mt-4 pt-3 border-t border-white/10 text-[11px] text-[#A1A09A]/80 italic">
                 * Note: AI Analysis & Schedule features are actively being built for our next release. All other Plus & Pro room/timer features are 100% live now.
               </div>
             </div>
@@ -652,8 +644,8 @@ export function Plans() {
               disabled={currentPlan === 'lifetime' || isUpgrading}
               className={`w-full mt-8 py-3.5 px-4 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-sm ${
                 currentPlan === 'lifetime'
-                  ? 'bg-neutral-800 text-emerald-400 cursor-default'
-                  : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 cursor-pointer'
+                  ? 'bg-neutral-800 text-neutral-400 border border-white/10 cursor-default'
+                  : 'bg-white hover:bg-neutral-200 text-[#191918] cursor-pointer'
               }`}
             >
               <span>{currentPlan === 'lifetime' ? 'Lifetime Active' : 'Get Lifetime Access'}</span>

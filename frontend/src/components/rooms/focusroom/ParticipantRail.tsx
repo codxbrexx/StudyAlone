@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Users, Plus, LayoutGrid, Sparkles } from 'lucide-react';
+import { Users, Plus, LayoutGrid, Sparkles, Bot } from 'lucide-react';
 import { ParticipantCard } from './ParticipantCard';
 import { SidePanelShell } from '@/components/deepstudy/SidePanelShell';
 import { ROOM_RAIL_THRESHOLDS } from '@/styles/DeepStudyTokens';
@@ -105,16 +105,16 @@ export const ParticipantRail: React.FC<ParticipantRailProps> = ({
           </button>
         </div>
 
-        {/* Mascot Avatar Icon at bottom of left rail */}
+        {/* Companion Avatar Icon at bottom of left rail */}
         <div className="pt-2">
           <div
-            title="StudyAlone Mascot"
-            className="focusroom-glass rounded-[16px] p-2 flex flex-col items-center justify-center hover:border-emerald-500/40 transition-all cursor-pointer bg-gradient-to-b from-emerald-500/10 to-transparent border border-emerald-500/20"
+            title="Study Companion"
+            className="focusroom-glass rounded-[16px] p-2 flex flex-col items-center justify-center hover:border-white/30 transition-all cursor-pointer bg-white/5 border border-white/10"
           >
-            <div className="w-9 h-9 rounded-full bg-emerald-400/20 flex items-center justify-center text-emerald-300 font-bold text-lg shadow-inner">
-              👾
+            <div className="w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white font-bold shadow-inner">
+              <Bot className="w-5 h-5 text-white/90" />
             </div>
-            <span className="text-[9px] font-semibold text-emerald-300 mt-1 flex items-center gap-0.5">
+            <span className="text-[9px] font-semibold text-white/80 mt-1 flex items-center gap-0.5">
               <Sparkles className="w-2.5 h-2.5" /> Study Buddy
             </span>
           </div>

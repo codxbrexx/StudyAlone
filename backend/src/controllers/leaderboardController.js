@@ -1,6 +1,20 @@
 const leaderboardService = require("../services/leaderboardService");
 
 /**
+ * GET /api/leaderboard/hubs
+ * Returns per-stream collective focus stats for the Campus Study Hubs feature.
+ */
+const getHubStats = async (req, res) => {
+  try {
+    const data = await leaderboardService.getHubStats();
+    res.status(200).json({ success: true, data });
+  } catch (error) {
+    console.error("Error fetching hub stats:", error);
+    res.status(500).json({ success: false, message: error.message || "Failed to fetch hub stats" });
+  }
+};
+
+/**
  * GET /api/leaderboard
  * Query params: scope (global | friends), period (daily | weekly | monthly), date (YYYY-MM-DD)
  */
@@ -151,4 +165,5 @@ module.exports = {
   getUserRank,
   getProfile,
   toggleFriend,
+  getHubStats,
 };

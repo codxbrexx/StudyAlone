@@ -72,15 +72,25 @@ export interface RoomLeaderboardEntry {
   joinedAt?: string;
 }
 
+export type RoomChannel = 'general' | 'resources' | 'pomodoro-logs';
+
 export interface ChatMessage {
   id: string;
   user: {
     _id: string;
     name: string;
     picture?: string;
+    level?: number;
+    streak?: number;
+    avatarFrame?: string;
   };
   text: string;
   timestamp: string;
+  /** Discord-style community channel */
+  channel?: RoomChannel;
+  /** Role badge for this room */
+  role?: 'host' | 'moderator' | 'scholar' | 'member' | 'system';
+  pinned?: boolean;
   /** 'system' renders muted (joins, leaves, session events). Defaults to a normal message. */
   kind?: 'user' | 'system';
 }
@@ -100,6 +110,8 @@ interface RoomState {
     isActive: boolean;
   };
   messages: ChatMessage[];
+  activeChannel: RoomChannel;
+  channelLoading: boolean;
   roomLeaderboard: RoomLeaderboardEntry[];
   syncWithRoomAudio: boolean;
   synergy: {
@@ -127,7 +139,10 @@ interface RoomState {
   toggleScreenShare: () => void;
   /** Shares one task title with the room, or clears it with `null`. */
   shareCurrentTask: (title: string | null) => void;
-  sendChatMessage: (text: string) => void;
+  setActiveChannel: (channel: RoomChannel) => void;
+  fetchChannelMessages: (roomId: string, channel: RoomChannel) => Promise<void>;
+  sendChatMessage: (text: string, channel?: RoomChannel) => void;
+  pinChatMessage: (messageId: string) => Promise<void>;
   updateRoomGoal: (targetMinutes: number, title?: string) => Promise<void>;
   setRoomAmbient: (preset: string, isPlaying?: boolean) => void;
   toggleSyncWithRoomAudio: () => void;
@@ -139,12 +154,14 @@ interface RoomState {
  * Room events (joins, leaves, session completion) surface as muted system lines in the
  * chat transcript rather than a modal or a banner, per the Focus Room UX docs.
  */
-const buildSystemMessage = (text: string): ChatMessage => ({
+const buildSystemMessage = (text: string, channel: RoomChannel = 'pomodoro-logs'): ChatMessage => ({
   id: `sys-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
   user: { _id: 'system', name: 'Room' },
   text,
   timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
   kind: 'system',
+  channel,
+  role: 'system',
 });
 
 const FALLBACK_ROOMS: FocusRoom[] = [
@@ -272,6 +289,8 @@ export const useRoomStore = create<RoomState>((set, get) => ({
     isActive: false,
   },
   messages: [],
+  activeChannel: 'general',
+  channelLoading: false,
   roomLeaderboard: [],
   syncWithRoomAudio: true,
   synergy: null,
@@ -519,7 +538,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
             },
             messages: [
               ...state.messages,
-              buildSystemMessage(`🎉 ${data.message || 'Room goal achieved! +50 XP bonus!'}`),
+              buildSystemMessage(data.message || 'Room goal achieved! +50 XP bonus!'),
             ],
           }));
         });
@@ -549,7 +568,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
         socket.off('room:timer-complete');
         socket.on('room:timer-complete', (data) => {
           set((state) => ({
-            timer: { ...state.timer, timeLeft: 0, isActive: false },
+            timer: { ...state.timer, timeLeft: 25 * 60, totalDuration: 25 * 60, isActive: false, mode: 'focus' },
             synergy: data?.synergy || null,
             messages: [
               ...state.messages,
@@ -572,6 +591,15 @@ export const useRoomStore = create<RoomState>((set, get) => ({
             };
           });
         });
+
+        socket.off('room:message-pinned');
+        socket.on('room:message-pinned', (data: { messageId: string; pinned: boolean }) => {
+          set((state) => ({
+            messages: state.messages.map((m) =>
+              m.id === data.messageId ? { ...m, pinned: data.pinned } : m
+            ),
+          }));
+        });
       } catch (sockErr) {
         console.warn('Socket connect failed, using offline room state');
       }
@@ -581,6 +609,8 @@ export const useRoomStore = create<RoomState>((set, get) => ({
         rooms: state.rooms.map((r) => (r._id === room._id ? room : r)),
         isLoading: false,
       }));
+
+      get().fetchChannelMessages(room._id, 'general');
     } catch (err: any) {
       console.warn('Backend API get room failed, activating local room:', roomId);
       const currentRooms = get().rooms;
@@ -656,11 +686,20 @@ export const useRoomStore = create<RoomState>((set, get) => ({
         socket.off('room:goal-progress');
         socket.off('room:goal-achieved');
         socket.off('room:ambient-sync');
+        socket.off('room:message-pinned');
       } catch (e) {
         // Socket offline
       }
     }
-    set({ activeRoom: null, messages: [], roomLeaderboard: [], synergy: null, goalCelebration: null });
+    set({
+      activeRoom: null,
+      messages: [],
+      activeChannel: 'general',
+      channelLoading: false,
+      roomLeaderboard: [],
+      synergy: null,
+      goalCelebration: null,
+    });
   },
 
   startRoomTimer: (durationMinutes = 25) => {
@@ -739,30 +778,108 @@ export const useRoomStore = create<RoomState>((set, get) => ({
     }
   },
 
-  sendChatMessage: (text: string) => {
+  setActiveChannel: (channel: RoomChannel) => {
+    set({ activeChannel: channel });
     const { activeRoom } = get();
+    if (activeRoom) {
+      get().fetchChannelMessages(activeRoom._id, channel);
+    }
+  },
+
+  fetchChannelMessages: async (roomId: string, channel: RoomChannel) => {
+    set({ channelLoading: true });
+    try {
+      const res = await api.get(`/rooms/${roomId}/messages?channel=${channel}`);
+      if (Array.isArray(res.data)) {
+        set((state) => {
+          const otherChannelMessages = state.messages.filter((m) => (m.channel || 'general') !== channel);
+          return {
+            messages: [...otherChannelMessages, ...res.data],
+            channelLoading: false,
+          };
+        });
+        return;
+      }
+    } catch (err) {
+      console.warn('Failed to fetch channel messages, using cached state:', err);
+    }
+    set({ channelLoading: false });
+  },
+
+  sendChatMessage: (text: string, channel?: RoomChannel) => {
+    const { activeRoom, activeChannel } = get();
     if (!activeRoom || !text.trim()) return;
+    const targetChannel = channel || activeChannel || 'general';
 
     let socketEmitted = false;
     try {
       const socket = getSocket();
       if (socket && socket.connected) {
-        socket.emit('room:chat-message', { roomId: activeRoom._id, text: text.trim() });
+        socket.emit('room:chat-message', {
+          roomId: activeRoom._id,
+          text: text.trim(),
+          channel: targetChannel,
+        });
         socketEmitted = true;
       }
     } catch (e) {}
 
     // Only add local message if socket emit failed or offline
     if (!socketEmitted) {
+      const savedUser = (() => {
+        try {
+          const u = localStorage.getItem('user');
+          return u ? JSON.parse(u) : null;
+        } catch {
+          return null;
+        }
+      })();
+
       const newMsg: ChatMessage = {
         id: `msg-${Date.now()}`,
-        user: { _id: 'me', name: 'Md Mozammi', picture: 'https://github.com/shadcn.png' },
+        user: {
+          _id: savedUser?._id || 'me',
+          name: savedUser?.name || 'Md Mozammi',
+          picture: savedUser?.picture || 'https://github.com/shadcn.png',
+        },
         text: text.trim(),
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        channel: targetChannel,
+        role: 'member',
+        pinned: false,
+        kind: 'user',
       };
       set((state) => ({
         messages: [...state.messages, newMsg],
       }));
+    }
+  },
+
+  pinChatMessage: async (messageId: string) => {
+    const { activeRoom } = get();
+    if (!activeRoom) return;
+
+    try {
+      const res = await api.patch(`/rooms/${activeRoom._id}/messages/${messageId}/pin`);
+      if (res.data) {
+        set((state) => ({
+          messages: state.messages.map((m) =>
+            m.id === messageId ? { ...m, pinned: res.data.pinned } : m
+          ),
+        }));
+      }
+    } catch (err) {
+      console.warn('Failed to pin message via API, updating locally & socket');
+      set((state) => ({
+        messages: state.messages.map((m) =>
+          m.id === messageId ? { ...m, pinned: !m.pinned } : m
+        ),
+      }));
+      try {
+        const socket = getSocket();
+        const msg = get().messages.find((m) => m.id === messageId);
+        socket.emit('room:pin-message', { roomId: activeRoom._id, messageId, pinned: !!msg?.pinned });
+      } catch (e) {}
     }
   },
 

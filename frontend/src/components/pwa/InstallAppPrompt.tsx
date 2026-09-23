@@ -44,6 +44,27 @@ export const InstallAppPrompt: React.FC = () => {
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     setIsIOS(isIOSDevice);
 
+    // Track visit count (DB-3: Defer prompt on first paint)
+    let isFirstVisit = false;
+    try {
+      const currentVisits = parseInt(localStorage.getItem('deepstudy_visit_count') || '0', 10);
+      if (currentVisits === 0) {
+        isFirstVisit = true;
+      }
+      localStorage.setItem('deepstudy_visit_count', String(currentVisits + 1));
+    } catch {}
+
+    // Check if user has completed a session or visited more than once (DB-3 deferral)
+    const isReturningOrActiveUser = () => {
+      try {
+        if (!isFirstVisit) return true;
+        const guestSessions = JSON.parse(localStorage.getItem('guest-sessions') || '[]');
+        if (Array.isArray(guestSessions) && guestSessions.length > 0) return true;
+        if (localStorage.getItem('deepstudy_has_completed_session') === 'true') return true;
+      } catch {}
+      return false;
+    };
+
     // Only display on tablet or mobile screens (< 1024px), never on large devices
     const isMobileOrTablet = () => window.innerWidth < 1024;
 
@@ -51,19 +72,19 @@ export const InstallAppPrompt: React.FC = () => {
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
-      if (isMobileOrTablet()) {
+      if (isMobileOrTablet() && isReturningOrActiveUser()) {
         setIsVisible(true);
       }
     };
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
 
-    // Show prompt only for tablet or mobile devices
+    // Show prompt only for tablet or mobile devices after return visit or completed session
     const autoShowTimer = setTimeout(() => {
-      if (isMobileOrTablet()) {
+      if (isMobileOrTablet() && isReturningOrActiveUser()) {
         setIsVisible(true);
       }
-    }, 300);
+    }, 2500);
 
     const handleResize = () => {
       if (!isMobileOrTablet()) {
@@ -144,7 +165,7 @@ export const InstallAppPrompt: React.FC = () => {
                   App
                 </span>
               </div>
-              <p className="text-[10px] sm:text-[10.5px] text-neutral-400 truncate mt-0.5">
+              <p className="text-[10px] sm:text-[10.5px] text-neutral-400 truncate mt-0.5 hidden min-[360px]:block">
                 Fast, distraction-free focus app
               </p>
             </div>

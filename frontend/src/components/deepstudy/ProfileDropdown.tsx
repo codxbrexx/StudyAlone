@@ -14,7 +14,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { toast } from 'sonner';
-import { RazorpayCheckout } from '@/components/billing/RazorpayCheckout';
+import { PlusModal } from '@/components/deepstudy/PlusModal';
 
 interface ProfileDropdownProps {
   isOpen: boolean;
@@ -23,6 +23,7 @@ interface ProfileDropdownProps {
   onOpenRoomSettings?: () => void;
   onOpenOwnProfile?: () => void;
   onOpenSettings?: () => void;
+  onOpenPlansModal?: () => void;
 }
 
 export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
@@ -32,9 +33,10 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
   onOpenRoomSettings,
   onOpenOwnProfile,
   onOpenSettings,
+  onOpenPlansModal,
 }) => {
   const navigate = useNavigate();
-  const { user, logout, refreshUser } = useAuth();
+  const { user, logout } = useAuth();
   const [showPaymentModal, setShowPaymentModal] = useState(false);
 
   if (!isOpen) return null;
@@ -110,7 +112,14 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
           <div className="space-y-0.5">
             {/* Membership Plans / Upgrade */}
             <button
-              onClick={() => setShowPaymentModal(true)}
+              onClick={() => {
+                if (onOpenPlansModal) {
+                  onOpenPlansModal();
+                  onClose();
+                } else {
+                  setShowPaymentModal(true);
+                }
+              }}
               className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-white/70 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer group"
             >
               <div className="flex items-center gap-2.5">
@@ -215,16 +224,10 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
         </motion.div>
       </AnimatePresence>
 
-      {/* Razorpay Checkout — handles email verification gate internally */}
-      <RazorpayCheckout
+      {/* Unified Choose Plan Modal */}
+      <PlusModal
         isOpen={showPaymentModal}
         onClose={() => setShowPaymentModal(false)}
-        defaultPlan="pro"
-        onSuccess={() => {
-          setShowPaymentModal(false);
-          refreshUser();
-          onClose();
-        }}
       />
     </>
   );

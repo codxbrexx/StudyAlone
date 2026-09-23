@@ -12,6 +12,18 @@ const Razorpay = require("razorpay");
 const crypto = require("crypto");
 const User = require("../models/User");
 const logger = require("../utils/logger");
+const { getBreaker } = require("../infrastructure/resilience/circuitBreaker");
+
+// Payments get the same protection as Gemini: a slow or degraded Razorpay
+// endpoint must not pin down the request thread pool. Unlike an AI study
+// sheet there is no safe cached fallback for "create an order" — an open
+// circuit here correctly surfaces as "try again shortly" rather than a hang.
+const razorpayBreaker = getBreaker("razorpay", {
+  timeoutMs: 5000,
+  failureThreshold: 0.5,
+  windowSize: 10,
+  resetTimeoutMs: 30000,
+});
 
 // ─────────────────────────────────────────────────────────────────────
 // Razorpay SDK instance (singleton)
@@ -77,16 +89,18 @@ const createOrder = asyncHandler(async (req, res) => {
   // Idempotency: include userId + plan in receipt so duplicate orders are traceable
   const receipt = `rcpt_${req.user._id}_${plan}_${Date.now()}`.slice(0, 40);
 
-  const order = await razorpay.orders.create({
-    amount: planDetails.amount,
-    currency: planDetails.currency,
-    receipt,
-    notes: {
-      userId: req.user._id.toString(),
-      plan,
-      userEmail: req.user.email,
-    },
-  });
+  const order = await razorpayBreaker.execute(() =>
+    razorpay.orders.create({
+      amount: planDetails.amount,
+      currency: planDetails.currency,
+      receipt,
+      notes: {
+        userId: req.user._id.toString(),
+        plan,
+        userEmail: req.user.email,
+      },
+    }),
+  );
 
   logger.info("Razorpay order created", {
     orderId: order.id,

@@ -44,9 +44,9 @@ export const StreakCard = () => {
       </div>
 
       {/* Streak count banner */}
-      <div className="flex items-center justify-between p-3 bg-gradient-to-r from-amber-500/10 via-orange-500/5 to-transparent rounded-2xl border border-amber-500/20">
+      <div className="flex items-center justify-between p-3 bg-slate-50 rounded-2xl border border-slate-200/80">
         <div className="flex items-center gap-2.5 sm:gap-3">
-          <div className="p-2 sm:p-2.5 bg-amber-500 text-white rounded-xl shadow-xs shrink-0">
+          <div className="p-2 sm:p-2.5 bg-slate-900 text-white rounded-xl shadow-xs shrink-0">
             <Flame className="w-5 h-5 fill-white" />
           </div>
           <div>

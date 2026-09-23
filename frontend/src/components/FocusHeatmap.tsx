@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Flame } from 'lucide-react';
@@ -30,9 +30,16 @@ export function FocusHeatmap({
 }: FocusHeatmapProps) {
   const [data, setData] = useState<HeatmapData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const { sessions, clockEntries } = useHistoryStore();
 
   useEffect(() => {
+    const isGuest = localStorage.getItem('isGuest') === 'true';
+    if (isGuest && !userId) {
+      setIsLoading(false);
+      return;
+    }
+
     const fetchHeatmap = async () => {
       try {
         const url = userId ? `/analytics/heatmap?userId=${userId}` : '/analytics/heatmap';
@@ -46,6 +53,27 @@ export function FocusHeatmap({
     };
     fetchHeatmap();
   }, [userId]);
+
+  // Default scroll to the rightmost edge so the most recent weeks and today are visible immediately
+  useEffect(() => {
+    if (!isLoading && scrollContainerRef.current) {
+      const container = scrollContainerRef.current;
+      const scrollToRight = () => {
+        if (container) {
+          container.scrollLeft = container.scrollWidth;
+        }
+      };
+
+      scrollToRight();
+      const raf = requestAnimationFrame(scrollToRight);
+      const timer = setTimeout(scrollToRight, 60);
+
+      return () => {
+        cancelAnimationFrame(raf);
+        clearTimeout(timer);
+      };
+    }
+  }, [isLoading]);
 
   // 1. Prepare Data Map - real backend data merged with local live sessions without double counting
   const dataMap = useMemo(() => {
@@ -214,7 +242,10 @@ export function FocusHeatmap({
           </div>
 
           {/* Scrollable Grid */}
-          <div className="flex-1 overflow-x-auto pb-2 scrollbar-hide">
+          <div
+            ref={scrollContainerRef}
+            className="flex-1 overflow-x-auto pb-2 custom-scrollbar"
+          >
             <div className="flex flex-col gap-1 min-w-max">
               {/* Month Labels Layer */}
               <div className="relative h-6 w-full text-[11px] font-medium text-neutral-400">

@@ -56,15 +56,15 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
   const activeSoundItems = WHITE_NOISE_SOUNDS.filter((s) => activeSoundIds.includes(s.id));
 
   return (
-    <>
+    <div className="fixed inset-0 z-50 pointer-events-none">
       {/* Click outside backdrop */}
-      <div onClick={onClose} className="fixed inset-0 z-40 bg-transparent pointer-events-auto" />
-      <div className="fixed bottom-16 sm:bottom-24 left-4 sm:left-8 z-50 animate-fade-in pointer-events-auto">
+      <div onClick={onClose} className="fixed inset-0 bg-transparent pointer-events-auto" />
+      <div className="absolute bottom-16 sm:bottom-24 left-2 sm:left-8 animate-fade-in pointer-events-auto">
         {/* Modal Card - Floating in bottom-left corner above dock */}
-        <div className="relative w-[380px] sm:w-[420px] max-w-[calc(100vw-2rem)] bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-6 shadow-2xl text-white select-none transition-all">
+        <div className="relative w-[360px] sm:w-[420px] max-w-[calc(100vw-1rem)] bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-4 sm:p-6 shadow-2xl text-white select-none transition-all">
         {/* Header */}
-        <div className="flex items-center justify-between mb-5 px-1">
-          <h2 className="text-xl font-bold tracking-tight text-white">White Noises</h2>
+        <div className="flex items-center justify-between mb-4 sm:mb-5 px-1">
+          <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white">White Noises</h2>
 
           <div className="flex items-center gap-3">
             {/* Toggle Switch Pill */}
@@ -95,8 +95,8 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
           </div>
         </div>
 
-        {/* 5-Column Grid with Built-In Mini Volume Slider per Sound Tile */}
-        <div className="grid grid-cols-5 gap-3.5 justify-items-center py-1 max-h-[380px] overflow-y-auto custom-scrollbar pr-1">
+        {/* Adaptive Grid with Built-In Mini Volume Slider per Sound Tile */}
+        <div className="grid grid-cols-3 min-[380px]:grid-cols-4 sm:grid-cols-5 gap-2.5 sm:gap-3.5 justify-items-center py-1 max-h-[360px] overflow-y-auto custom-scrollbar pr-1">
           {WHITE_NOISE_SOUNDS.map((sound) => {
             const isPlaying = activeSoundIds.includes(sound.id) && isMasterOn;
             const currentVol = isPlaying ? (soundVolumes[sound.id] ?? 70) : 0;
@@ -104,7 +104,7 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
             return (
               <div
                 key={sound.id}
-                className={`relative flex flex-col items-center justify-between w-[64px] h-[72px] rounded-2xl p-2 transition-all select-none ${
+                className={`relative flex flex-col items-center justify-between w-[56px] sm:w-[64px] h-[66px] sm:h-[72px] rounded-2xl p-1.5 sm:p-2 transition-all select-none ${
                   isPlaying
                     ? 'bg-[#161B26] border border-[#232B3E] ring-1 ring-white/30 shadow-md scale-[1.02]'
                     : 'bg-[#121620] hover:bg-[#161B26] border border-[#1E2430]'
@@ -163,6 +163,6 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
         )}
         </div>
       </div>
-    </>
+    </div>
   );
 };

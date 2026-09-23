@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Trophy, Flame, Crown, Award, Globe, Laptop, Stethoscope, TrendingUp, Star, Clock, Lock, ArrowUpRight, ArrowDownRight, Minus, Target } from 'lucide-react';
 import { useLeaderboardStore } from '@/store/useLeaderboardStore';
-import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 import { LevelBadge } from '@/components/gamification/LevelBadge';
 import { ProfileFrame } from '@/components/gamification/ProfileFrame';
 import { getLevelFromXP, getLevelDef, getRankColor, calculateDynamicSaturation, getRankTier } from '@/utils/levelUtils';
@@ -129,7 +128,7 @@ export function LeaderboardPage() {
     : DEFAULT_LEADERBOARD_ROWS;
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6 pt-4 sm:pt-6 p-4 md:p-6 pb-24 font-sans text-white">
+    <div className="max-w-7xl w-full min-w-0 mx-auto space-y-6 pt-4 sm:pt-6 p-4 md:p-6 pb-24 font-sans text-white overflow-x-hidden">
       {/* Hero Banner Header Card */}
       <div className="relative overflow-hidden rounded-2xl bg-[#0B0E14] border border-[#1E2430] p-6 sm:p-8 shadow-2xl">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
@@ -143,30 +142,28 @@ export function LeaderboardPage() {
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
               Stream Leaderboards
             </h1>
-
-            <p className="text-xs sm:text-sm text-white/50 font-normal leading-relaxed">
-              Compete with top students across Engineering, Medical, Commerce, and Competitive study streams.
-              Complete focus sessions and host rooms to climb ranks.
+            <p className="text-xs sm:text-sm text-neutral-300 font-medium leading-relaxed">
+              Track global study momentum and compete with peers across Engineering, Medical, Commerce, and Competitive cohorts.
             </p>
           </div>
 
-          {/* Center Pedestal Graphic Element */}
-          <div className="flex justify-center items-center py-2 lg:py-0">
-            <img
-              src={CLOUDINARY_ASSETS.leaderboardUi}
-              alt="Stream Leaderboard Pedestal 1-2-3"
-              className="w-52 sm:w-64 h-auto max-h-36 object-contain drop-shadow-lg"
-            />
-          </div>
-
-          {/* Right Quick Stats Box */}
-          <div className="flex items-center gap-4 bg-[#161B26] border border-[#232B3E] p-4 rounded-2xl shrink-0">
-            <div className="w-10 h-10 rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center border border-amber-400/30">
-              <Award className="w-5 h-5 text-amber-400" />
+          {/* Right Live Stream Stats Grid */}
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 w-full sm:w-auto shrink-0">
+            <div className="bg-[#121620] border border-[#1E2430] rounded-2xl p-4 flex flex-col items-center justify-center min-w-[120px] shadow-lg">
+              <div className="flex items-center gap-1.5 text-amber-400 mb-1">
+                <Flame className="w-4 h-4 fill-amber-400" />
+                <span className="text-xs font-bold uppercase tracking-wider">Top Stream</span>
+              </div>
+              <p className="text-base sm:text-lg font-extrabold text-white">Engineering</p>
+              <p className="text-[11px] text-white/50 font-medium">1,420h logged</p>
             </div>
-            <div>
-              <p className="text-[11px] text-white/40 font-bold uppercase tracking-wider">Active Competitors</p>
-              <p className="text-2xl font-extrabold text-white font-mono">
+
+            <div className="bg-[#121620] border border-[#1E2430] rounded-2xl p-4 flex flex-col items-center justify-center min-w-[120px] shadow-lg">
+              <div className="flex items-center gap-1.5 text-blue-400 mb-1">
+                <Globe className="w-4 h-4" />
+                <span className="text-xs font-bold uppercase tracking-wider">Active Cohort</span>
+              </div>
+              <p className="text-base sm:text-lg font-extrabold text-white">
                 {(totalParticipants || 8245).toLocaleString()}
               </p>
               <p className="text-[11px] text-white/50 font-medium">Students</p>
@@ -176,7 +173,7 @@ export function LeaderboardPage() {
       </div>
 
       {/* Filter Controls Row */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 w-full min-w-0">
         {/* Left Timeframe Selector */}
         <div className="inline-flex p-1 bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl gap-1 overflow-x-auto max-w-full scrollbar-none shrink-0">
           {[
@@ -199,7 +196,7 @@ export function LeaderboardPage() {
         </div>
 
         {/* Right Stream Filter Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none max-w-full min-w-0">
           {STREAMS.map((s) => {
             const Icon = s.icon;
             const isSelected = stream === s.id;
@@ -408,7 +405,7 @@ export function LeaderboardPage() {
           <div>
             <p className="text-[11px] text-white/40 font-semibold uppercase tracking-wider">Your Rank</p>
             <p className="text-2xl font-extrabold text-white font-mono">1</p>
-            <p className="text-xs text-white/50 font-normal">Keep it up! 🔥</p>
+            <p className="text-xs text-white/50 font-normal">Top of the cohort</p>
           </div>
         </div>
 
@@ -444,7 +441,7 @@ export function LeaderboardPage() {
           <div>
             <p className="text-[11px] text-white/40 font-semibold uppercase tracking-wider">Current Streak</p>
             <p className="text-2xl font-extrabold text-white font-mono">7 days</p>
-            <p className="text-xs text-emerald-400 font-semibold">Amazing consistency! 🚀</p>
+            <p className="text-xs text-emerald-400 font-semibold">Active focus streak</p>
           </div>
         </div>
       </div>

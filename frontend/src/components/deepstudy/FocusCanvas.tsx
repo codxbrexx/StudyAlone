@@ -220,6 +220,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
           onToggleClockIn={handleToggleClockIn}
           onOpenOwnProfile={() => setIsOwnProfileModalOpen(true)}
           onOpenSettings={() => setIsSettingsModalOpen(true)}
+          onOpenPlansModal={() => setIsPlusModalOpen(true)}
         />
       </div>
 
@@ -449,7 +450,11 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         onLogout={onLogout}
       />
 
-      <ChatPanel isOpen={isChatPanelOpen} onClose={() => setIsChatPanelOpen(false)} />
+      <ChatPanel
+        isOpen={isChatPanelOpen}
+        onClose={() => setIsChatPanelOpen(false)}
+        onOpenLeaderboard={() => setIsLeaderboardOpen(true)}
+      />
     </div>
   );
 };

@@ -47,12 +47,7 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed top-0 left-0 right-0 z-40 w-full max-w-full mx-auto flex items-center justify-between py-3 px-4 md:py-4 md:px-16 lg:px-24 bg-transparent md:bg-[#FAF9F5] md:border-b md:border-[#E6E4DF] md:shadow-xs pointer-events-none"
-      >
+      <header className="fixed top-0 left-0 right-0 z-40 w-full max-w-full mx-auto flex items-center justify-between py-3 px-4 md:py-4 md:px-16 lg:px-24 bg-transparent md:bg-[#FAF9F5] md:border-b md:border-[#E6E4DF] md:shadow-xs pointer-events-none">
         <div className="flex items-center justify-between w-full h-full">
           {/* ── Logo: Matching glassmorphic pill on small devices with symmetric alignment ── */}
           <a
@@ -115,7 +110,7 @@ const Header: React.FC = () => {
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       {/* ── Smooth Mobile Navigation Drawer ── */}
       <AnimatePresence>

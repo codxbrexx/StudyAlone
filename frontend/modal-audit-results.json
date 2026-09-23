@@ -1,0 +1,367 @@
+[
+  {
+    "viewport": "Desktop (1440x900)",
+    "found": true,
+    "label": "Focus Scene Picker",
+    "width": 768,
+    "height": 607,
+    "top": 147,
+    "bottom": 754,
+    "isWidthExceeded": false,
+    "isHeightExceeded": false,
+    "isTopCutoff": false,
+    "isBottomCutoff": false,
+    "hasCloseBtn": true,
+    "closeBtnPos": {
+      "top": 164,
+      "right": 1079,
+      "visible": true
+    },
+    "scrollableChildren": [
+      {
+        "selector": "div.grid.grid-cols-1",
+        "scrollHeight": 2532,
+        "clientHeight": 380,
+        "scrollbarWidth": "none"
+      }
+    ]
+  },
+  {
+    "viewport": "Desktop (1440x900)",
+    "found": false,
+    "label": "White Noises"
+  },
+  {
+    "viewport": "Desktop (1440x900)",
+    "found": false,
+    "label": "Focus Tasks"
+  },
+  {
+    "viewport": "Desktop (1440x900)",
+    "found": true,
+    "label": "Notes Workspace",
+    "width": 768,
+    "height": 600,
+    "top": 150,
+    "bottom": 750,
+    "isWidthExceeded": false,
+    "isHeightExceeded": false,
+    "isTopCutoff": false,
+    "isBottomCutoff": false,
+    "hasCloseBtn": true,
+    "closeBtnPos": {
+      "top": 0,
+      "right": 0,
+      "visible": true
+    },
+    "scrollableChildren": []
+  },
+  {
+    "viewport": "Desktop (1440x900)",
+    "found": true,
+    "label": "Learning Journal",
+    "width": 768,
+    "height": 417,
+    "top": 241,
+    "bottom": 659,
+    "isWidthExceeded": false,
+    "isHeightExceeded": false,
+    "isTopCutoff": false,
+    "isBottomCutoff": false,
+    "hasCloseBtn": true,
+    "closeBtnPos": {
+      "top": 263,
+      "right": 1079,
+      "visible": true
+    },
+    "scrollableChildren": []
+  },
+  {
+    "viewport": "Desktop (1440x900)",
+    "label": "AI Study Synthesizer",
+    "found": false,
+    "error": "Button not visible"
+  },
+  {
+    "viewport": "Desktop (1440x900)",
+    "label": "Leaderboard Rankings",
+    "found": false,
+    "error": "Button not visible"
+  },
+  {
+    "viewport": "Desktop (1440x900)",
+    "label": "Activities Summary",
+    "found": false,
+    "error": "Button not visible"
+  },
+  {
+    "viewport": "Desktop (1440x900)",
+    "found": true,
+    "label": "Focus Rooms",
+    "width": 1024,
+    "height": 656,
+    "top": 122,
+    "bottom": 778,
+    "isWidthExceeded": false,
+    "isHeightExceeded": false,
+    "isTopCutoff": false,
+    "isBottomCutoff": false,
+    "hasCloseBtn": true,
+    "closeBtnPos": {
+      "top": 156,
+      "right": 1199,
+      "visible": true
+    },
+    "scrollableChildren": []
+  },
+  {
+    "viewport": "Mobile Standard (375x667)",
+    "found": true,
+    "label": "Focus Scene Picker",
+    "width": 355,
+    "height": 579,
+    "top": 44,
+    "bottom": 623,
+    "isWidthExceeded": false,
+    "isHeightExceeded": false,
+    "isTopCutoff": false,
+    "isBottomCutoff": false,
+    "hasCloseBtn": true,
+    "closeBtnPos": {
+      "top": 57,
+      "right": 350,
+      "visible": true
+    },
+    "scrollableChildren": [
+      {
+        "selector": "div.grid.grid-cols-1",
+        "scrollHeight": 4505,
+        "clientHeight": 380,
+        "scrollbarWidth": "none"
+      }
+    ]
+  },
+  {
+    "viewport": "Mobile Standard (375x667)",
+    "found": false,
+    "label": "White Noises"
+  },
+  {
+    "viewport": "Mobile Standard (375x667)",
+    "found": false,
+    "label": "Focus Tasks"
+  },
+  {
+    "viewport": "Mobile Standard (375x667)",
+    "found": true,
+    "label": "Notes Workspace",
+    "width": 343,
+    "height": 600,
+    "top": 34,
+    "bottom": 634,
+    "isWidthExceeded": false,
+    "isHeightExceeded": false,
+    "isTopCutoff": false,
+    "isBottomCutoff": false,
+    "hasCloseBtn": true,
+    "closeBtnPos": {
+      "top": 51,
+      "right": 333,
+      "visible": true
+    },
+    "scrollableChildren": []
+  },
+  {
+    "viewport": "Mobile Standard (375x667)",
+    "found": true,
+    "label": "Learning Journal",
+    "width": 355,
+    "height": 385,
+    "top": 141,
+    "bottom": 526,
+    "isWidthExceeded": false,
+    "isHeightExceeded": false,
+    "isTopCutoff": false,
+    "isBottomCutoff": false,
+    "hasCloseBtn": true,
+    "closeBtnPos": {
+      "top": 156,
+      "right": 350,
+      "visible": true
+    },
+    "scrollableChildren": []
+  },
+  {
+    "viewport": "Mobile Standard (375x667)",
+    "label": "AI Study Synthesizer",
+    "found": false,
+    "error": "Button not visible"
+  },
+  {
+    "viewport": "Mobile Standard (375x667)",
+    "label": "Leaderboard Rankings",
+    "found": false,
+    "error": "Button not visible"
+  },
+  {
+    "viewport": "Mobile Standard (375x667)",
+    "label": "Activities Summary",
+    "found": false,
+    "error": "Button not visible"
+  },
+  {
+    "viewport": "Mobile Standard (375x667)",
+    "found": true,
+    "label": "Focus Rooms",
+    "width": 355,
+    "height": 643,
+    "top": 12,
+    "bottom": 655,
+    "isWidthExceeded": false,
+    "isHeightExceeded": false,
+    "isTopCutoff": false,
+    "isBottomCutoff": false,
+    "hasCloseBtn": true,
+    "closeBtnPos": {
+      "top": 28,
+      "right": 350,
+      "visible": true
+    },
+    "scrollableChildren": [
+      {
+        "selector": "div.flex-1.min-h-0",
+        "scrollHeight": 498,
+        "clientHeight": 417,
+        "scrollbarWidth": "auto"
+      }
+    ]
+  },
+  {
+    "viewport": "Mobile Compact (320x568)",
+    "found": true,
+    "label": "Focus Scene Picker",
+    "width": 300,
+    "height": 544,
+    "top": 12,
+    "bottom": 556,
+    "isWidthExceeded": false,
+    "isHeightExceeded": false,
+    "isTopCutoff": false,
+    "isBottomCutoff": false,
+    "hasCloseBtn": true,
+    "closeBtnPos": {
+      "top": 25,
+      "right": 313,
+      "visible": true
+    },
+    "scrollableChildren": [
+      {
+        "selector": "div.p-3.5.sm:p-6",
+        "scrollHeight": 520,
+        "clientHeight": 485,
+        "scrollbarWidth": "auto"
+      },
+      {
+        "selector": "div.grid.grid-cols-1",
+        "scrollHeight": 3793,
+        "clientHeight": 380,
+        "scrollbarWidth": "none"
+      }
+    ]
+  },
+  {
+    "viewport": "Mobile Compact (320x568)",
+    "found": false,
+    "label": "White Noises"
+  },
+  {
+    "viewport": "Mobile Compact (320x568)",
+    "found": false,
+    "label": "Focus Tasks"
+  },
+  {
+    "viewport": "Mobile Compact (320x568)",
+    "found": true,
+    "label": "Notes Workspace",
+    "width": 288,
+    "height": 523,
+    "top": 23,
+    "bottom": 545,
+    "isWidthExceeded": false,
+    "isHeightExceeded": false,
+    "isTopCutoff": false,
+    "isBottomCutoff": false,
+    "hasCloseBtn": true,
+    "closeBtnPos": {
+      "top": 40,
+      "right": 278,
+      "visible": true
+    },
+    "scrollableChildren": []
+  },
+  {
+    "viewport": "Mobile Compact (320x568)",
+    "found": true,
+    "label": "Learning Journal",
+    "width": 300,
+    "height": 385,
+    "top": 92,
+    "bottom": 477,
+    "isWidthExceeded": false,
+    "isHeightExceeded": false,
+    "isTopCutoff": false,
+    "isBottomCutoff": false,
+    "hasCloseBtn": true,
+    "closeBtnPos": {
+      "top": 107,
+      "right": 295,
+      "visible": true
+    },
+    "scrollableChildren": []
+  },
+  {
+    "viewport": "Mobile Compact (320x568)",
+    "label": "AI Study Synthesizer",
+    "found": false,
+    "error": "Button not visible"
+  },
+  {
+    "viewport": "Mobile Compact (320x568)",
+    "label": "Leaderboard Rankings",
+    "found": false,
+    "error": "Button not visible"
+  },
+  {
+    "viewport": "Mobile Compact (320x568)",
+    "label": "Activities Summary",
+    "found": false,
+    "error": "Button not visible"
+  },
+  {
+    "viewport": "Mobile Compact (320x568)",
+    "found": true,
+    "label": "Focus Rooms",
+    "width": 300,
+    "height": 544,
+    "top": 12,
+    "bottom": 556,
+    "isWidthExceeded": false,
+    "isHeightExceeded": false,
+    "isTopCutoff": false,
+    "isBottomCutoff": false,
+    "hasCloseBtn": true,
+    "closeBtnPos": {
+      "top": 28,
+      "right": 295,
+      "visible": true
+    },
+    "scrollableChildren": [
+      {
+        "selector": "div.flex-1.min-h-0",
+        "scrollHeight": 498,
+        "clientHeight": 258,
+        "scrollbarWidth": "auto"
+      }
+    ]
+  }
+]

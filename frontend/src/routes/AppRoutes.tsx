@@ -2,7 +2,13 @@ import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate, useParams } from 'react-router-dom';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { PublicOnlyRoute } from '@/components/PublicOnlyRoute';
-import { Layout } from '@/components/Layout';
+// Lazy: Layout pulls in the whole authenticated app shell (Sidebar, TopBar,
+// FocusCanvas, NotesModal + Quill editor, room store, badge/room widgets…).
+// None of that is reachable from the public landing page, so keeping it out of
+// the eager bundle removes ~370KB (recharts, dragged in only via a shared
+// eventemitter3 dependency with Quill) and ~25KB of Quill CSS from every
+// anonymous visitor's first load.
+const Layout = lazy(() => import('@/components/Layout').then((m) => ({ default: m.Layout })));
 import { LoadingPage } from '@/components/ui/LoadingPage';
 
 import { LandingPageModern } from '@/pages/LandingPageModern';
@@ -70,6 +76,12 @@ const Profile = lazy(() =>
 const EditProfilePage = lazy(() =>
   import('@/pages/EditProfilePage').then((m) => ({ default: m.EditProfilePage }))
 );
+const FocusWidgetPage = lazy(() =>
+  import('@/pages/FocusWidgetPage').then((m) => ({ default: m.FocusWidgetPage }))
+);
+const HubsPage = lazy(() =>
+  import('@/pages/HubsPage').then((m) => ({ default: m.HubsPage }))
+);
 
 // Admin Control Panel
 const AdminShell = lazy(() =>
@@ -107,6 +119,9 @@ export const AppRoutes: React.FC = () => {
   return (
     <Suspense fallback={<LoadingPage />}>
       <Routes>
+        {/* PUBLIC STANDALONE ROUTES (no Layout, no auth required) */}
+        <Route path="/widget" element={<FocusWidgetPage />} />
+
         {/* PUBLIC ONLY ROUTES */}
         <Route element={<PublicOnlyRoute />}>
           <Route path="/" element={<LandingPageModern />} />
@@ -137,6 +152,7 @@ export const AppRoutes: React.FC = () => {
             <Route path="/study" element={<StudyPage />} />
             <Route path="/notes" element={<NotesPage />} />
             <Route path="/journal" element={<JournalPage />} />
+            <Route path="/hubs" element={<HubsPage />} />
             <Route path="/progression" element={<ProgressionPage />} />
             <Route path="/achievements" element={<ProgressionPage />} />
             <Route path="/callback" element={<SpotifyCallback />} />

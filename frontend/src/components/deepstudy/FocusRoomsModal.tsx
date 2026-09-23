@@ -45,9 +45,9 @@ export const FocusRoomsModal: React.FC<FocusRoomsModalProps> = ({ isOpen, onClos
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 py-8 sm:py-12 overflow-y-auto font-sans text-white select-none animate-in fade-in duration-200">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 overflow-hidden font-sans text-white select-none animate-in fade-in duration-200">
         <div onClick={onClose} className="fixed inset-0 bg-transparent" />
-        <div className="relative z-10 w-full max-w-5xl my-auto">
+        <div className="relative z-10 w-full max-w-5xl max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] flex flex-col my-auto overflow-hidden">
           <FocusTogetherTable
             rooms={rooms}
             onJoin={handlePromptJoin}

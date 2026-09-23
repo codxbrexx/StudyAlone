@@ -94,7 +94,7 @@ export function Login() {
           {/* Headlines with Solid Colors */}
           <div className="max-w-xl mb-4 sm:mb-6">
             <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-normal leading-[1.1] tracking-tight text-[#191918]">
-              Master your focus
+              Log in & master your focus
             </h1>
             <p className="font-serif italic text-base sm:text-lg text-[#666560] mt-2">
               Your AI-powered partner for deep work & study plans
@@ -195,6 +195,9 @@ export function Login() {
             {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
+                <label htmlFor="email" className="block text-xs font-semibold text-[#191918] mb-1.5 text-left">
+                  Email
+                </label>
                 <Input
                   id="email"
                   type="email"
@@ -207,6 +210,9 @@ export function Login() {
               </div>
 
               <div>
+                <label htmlFor="password" className="block text-xs font-semibold text-[#191918] mb-1.5 text-left">
+                  Password
+                </label>
                 <div className="relative">
                   <Input
                     id="password"
@@ -231,6 +237,18 @@ export function Login() {
                     )}
                   </button>
                 </div>
+                <div className="flex items-center justify-end mt-1.5">
+                  <a
+                    href="#forgot-password"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      toast.info('Password reset instructions will be sent to your email.');
+                    }}
+                    className="text-xs text-[#666560] hover:text-[#191918] transition-colors"
+                  >
+                    Forgot password?
+                  </a>
+                </div>
               </div>
 
               {/* Main Solid CTA Button */}
@@ -245,7 +263,7 @@ export function Login() {
                     Signing in...
                   </>
                 ) : (
-                  'Continue with email'
+                  'Sign in'
                 )}
               </button>
             </form>

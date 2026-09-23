@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import api from '../services/api';
 import { toast } from 'sonner';
 import { useBadgeStore } from './useBadgeStore';
+import offlineSyncService from '../services/mobile/offlineSyncService';
+import haptics from '../services/mobile/hapticsService';
 
 export interface PomodoroSession {
   id?: string;
@@ -146,13 +148,13 @@ export const useHistoryStore = create<HistoryState>((set) => ({
       return newId;
     }
 
-    try {
-      const typeMapping: Record<string, string> = {
-        pomodoro: 'focus',
-        'short-break': 'shortBreak',
-        'long-break': 'longBreak',
-      };
+    const typeMapping: Record<string, string> = {
+      pomodoro: 'focus',
+      'short-break': 'shortBreak',
+      'long-break': 'longBreak',
+    };
 
+    try {
       const backendSession = {
         type: typeMapping[session.type] || session.type,
         startTime: session.startTime,
@@ -185,10 +187,23 @@ export const useHistoryStore = create<HistoryState>((set) => ({
       if (newSession.type === 'focus' && sessionId) {
         set({ pendingDebriefSessionId: sessionId });
       }
+      haptics.notificationSuccess();
       return sessionId;
     } catch (error) {
       console.error(error);
-      toast.error('Failed to save session');
+      if (typeof window !== 'undefined' && !window.navigator.onLine) {
+        offlineSyncService.queueSession({
+          task: session.taskId,
+          type: (typeMapping[session.type] || session.type) as any,
+          startTime: session.startTime.toISOString(),
+          endTime: session.endTime.toISOString(),
+          duration: session.duration * 60,
+          mood: session.mood,
+        });
+        toast.info('Offline: Focus session saved locally, will sync automatically');
+      } else {
+        toast.error('Failed to save session');
+      }
     }
   },
 

@@ -49,9 +49,18 @@ export const NotesPage: React.FC = () => {
   const [viewMode, setViewMode] = useState<'edit' | 'preview'>('edit');
   const [localTitle, setLocalTitle] = useState('');
   const [localContent, setLocalContent] = useState('');
-  const [prevNoteId, setPrevNoteId] = useState<string | null>(null);
-  if (activeNote?._id !== prevNoteId) {
-    setPrevNoteId(activeNote?._id || null);
+
+  // Bug fix: this used to run in the render body as
+  // `if (activeNote?._id !== prevNoteId) { setPrevNoteId(...); ... }`.
+  // `activeNote?._id` is `undefined` (not `null`) when no note is selected,
+  // so on an empty store (e.g. the initial fetch failing) that comparison was
+  // `undefined !== null` — true on every single render — and each render kept
+  // scheduling another setState, which React's re-render limit eventually
+  // caught as "Too many re-renders" and crashed the whole page. A plain
+  // useEffect keyed on the note's id runs once per actual selection change
+  // instead of once per render.
+  const activeNoteId = activeNote?._id ?? null;
+  useEffect(() => {
     if (activeNote) {
       setLocalTitle(activeNote.title || '');
       // Strip html tags if legacy html content format exists
@@ -63,7 +72,10 @@ export const NotesPage: React.FC = () => {
       setLocalTitle('');
       setLocalContent('');
     }
-  }
+    // Only re-sync when the SELECTED note changes, not on every keystroke
+    // that updates activeNote's own content via updateNote().
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeNoteId]);
 
   const handleAiSummary = async () => {
     if (!hasAiEntitlement) {

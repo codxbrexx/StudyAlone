@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import type { FocusScene } from '../../../styles/DeepStudyTokens';
 import { PrimaryButton } from '../PrimaryButton';
 import { IconButton } from '../IconButton';
+import { useHaptics } from '../../../hooks/useHaptics';
 
 interface TimerDisplayProps {
   isMinimalDisplayMode: boolean;
@@ -50,6 +51,13 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
   const [pipWindow, setPipWindow] = useState<Window | null>(null);
   const [pipContainer, setPipContainer] = useState<HTMLElement | null>(null);
   const [realTime, setRealTime] = useState<Date>(new Date());
+
+  const { impactMedium } = useHaptics();
+
+  const handleToggleTimer = () => {
+    impactMedium();
+    toggleTimer();
+  };
 
   useEffect(() => {
     if (!pipWindow) return;
@@ -286,32 +294,37 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
         <div className="flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-[11px] font-semibold text-white/80">
           <button
             onClick={() => subtractTime(300)}
-            className="bg-white/10 hover:bg-white/20 border border-white/10 px-2 sm:px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
+            aria-label="Subtract 5 minutes"
+            className="relative bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md backdrop-blur-md transition-colors cursor-pointer before:absolute before:-inset-2 before:content-['']"
           >
             -5
           </button>
           <button
             onClick={() => subtractTime(60)}
-            className="bg-white/10 hover:bg-white/20 border border-white/10 px-2 sm:px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
+            aria-label="Subtract 1 minute"
+            className="relative bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md backdrop-blur-md transition-colors cursor-pointer before:absolute before:-inset-2 before:content-['']"
           >
             -1
           </button>
           <div className="w-px h-3 bg-white/20 mx-0.5 sm:mx-1" />
           <button
             onClick={() => addTime(60)}
-            className="bg-white/10 hover:bg-white/20 border border-white/10 px-2 sm:px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
+            aria-label="Add 1 minute"
+            className="relative bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md backdrop-blur-md transition-colors cursor-pointer before:absolute before:-inset-2 before:content-['']"
           >
             +1
           </button>
           <button
             onClick={() => addTime(300)}
-            className="bg-white/10 hover:bg-white/20 border border-white/10 px-2 sm:px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
+            aria-label="Add 5 minutes"
+            className="relative bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md backdrop-blur-md transition-colors cursor-pointer before:absolute before:-inset-2 before:content-['']"
           >
             +5
           </button>
           <button
             onClick={() => addTime(600)}
-            className="bg-white/10 hover:bg-white/20 border border-white/10 px-2 sm:px-2.5 py-0.5 rounded-md backdrop-blur-md transition-colors cursor-pointer"
+            aria-label="Add 10 minutes"
+            className="relative bg-white/10 hover:bg-white/20 border border-white/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md backdrop-blur-md transition-colors cursor-pointer before:absolute before:-inset-2 before:content-['']"
           >
             +10
           </button>
@@ -342,7 +355,7 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
           />
 
           {/* Center: Large White Start/Pause Button */}
-          <PrimaryButton size="lg" onClick={toggleTimer} className="min-w-[120px] sm:min-w-[160px]">
+          <PrimaryButton size="lg" onClick={handleToggleTimer} className="min-w-[120px] sm:min-w-[160px]">
             {isActive ? 'Pause' : 'Start'}
           </PrimaryButton>
 
@@ -386,7 +399,7 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({
       
       {/* Start / Pause Button */}
       <button 
-        onClick={toggleTimer} 
+        onClick={handleToggleTimer} 
         className="z-10 px-10 py-2.5 rounded-full text-slate-900 bg-white hover:bg-gray-100 font-bold shadow-lg transition-transform hover:scale-105 active:scale-95"
       >
         {isActive ? 'Pause' : 'Start'}

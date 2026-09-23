@@ -135,3 +135,78 @@ describe('useTimerStore chrome extension deep sync', () => {
     expect(state.countdownDeadline).toBeLessThan(laterDeadline);
   });
 });
+
+describe('useTimerStore completion and auto-reset to 25 min', () => {
+  it('resets to 25 minutes (1500s) when tick reaches 0', () => {
+    useTimerStore.setState({
+      mode: 'pomodoro',
+      timeLeft: 0,
+      totalDuration: 1500,
+      isActive: true,
+      countdownDeadline: 0,
+    } as any);
+
+    useTimerStore.getState().tick();
+
+    const state = useTimerStore.getState();
+    expect(state.isActive).toBe(false);
+    expect(state.timeLeft).toBe(1500);
+    expect(state.totalDuration).toBe(1500);
+    expect(state.countdownDeadline).toBeNull();
+  });
+
+  it('automatically resets to 25 minutes and starts running when toggleTimer is called at 0', () => {
+    useTimerStore.setState({
+      mode: 'pomodoro',
+      timeLeft: 0,
+      totalDuration: 1500,
+      isActive: false,
+      countdownDeadline: null,
+    } as any);
+
+    useTimerStore.getState().toggleTimer();
+
+    const state = useTimerStore.getState();
+    expect(state.isActive).toBe(true);
+    expect(state.timeLeft).toBe(1500);
+    expect(state.totalDuration).toBe(1500);
+    expect(state.countdownDeadline).toBeGreaterThan(Date.now());
+  });
+
+  it('automatically resets to 25 minutes and starts running when setIsActive(true) is called at 0', () => {
+    useTimerStore.setState({
+      mode: 'pomodoro',
+      timeLeft: 0,
+      totalDuration: 1500,
+      isActive: false,
+      countdownDeadline: null,
+    } as any);
+
+    useTimerStore.getState().setIsActive(true);
+
+    const state = useTimerStore.getState();
+    expect(state.isActive).toBe(true);
+    expect(state.timeLeft).toBe(1500);
+    expect(state.totalDuration).toBe(1500);
+    expect(state.countdownDeadline).toBeGreaterThan(Date.now());
+  });
+
+  it('resets to default 25 minutes when resetTimer is called', () => {
+    useTimerStore.setState({
+      mode: 'pomodoro',
+      timeLeft: 0,
+      totalDuration: 0,
+      isActive: false,
+      countdownDeadline: null,
+    } as any);
+
+    useTimerStore.getState().resetTimer();
+
+    const state = useTimerStore.getState();
+    expect(state.isActive).toBe(false);
+    expect(state.timeLeft).toBe(1500);
+    expect(state.totalDuration).toBe(1500);
+    expect(state.countdownDeadline).toBeNull();
+  });
+});
+

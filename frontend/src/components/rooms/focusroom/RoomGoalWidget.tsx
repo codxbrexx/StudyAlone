@@ -83,18 +83,18 @@ export const RoomGoalWidget: React.FC<RoomGoalWidgetProps> = ({ canControl }) =>
 
         {/* Goal Celebration Banner */}
         {goalCelebration && (
-          <div className="bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-amber-500/20 border border-amber-500/40 rounded-xl p-2.5 flex items-center justify-between text-amber-200 animate-fade-in shadow-lg">
+          <div className="bg-white/10 border border-white/20 rounded-xl p-2.5 flex items-center justify-between text-white animate-fade-in shadow-md">
             <div className="flex items-center gap-2">
-              <Trophy className="w-5 h-5 text-amber-400 shrink-0 animate-bounce" />
+              <Trophy className="w-4 h-4 text-white/90 shrink-0" />
               <div>
-                <p className="text-xs font-bold text-amber-300">Room Goal Crushed! 🎉</p>
-                <p className="text-[10px] text-amber-300/80">+{goalCelebration.bonusXP} XP Synergy Bonus Awarded!</p>
+                <p className="text-xs font-bold text-white">Room Goal Achieved!</p>
+                <p className="text-[10px] text-white/70">+{goalCelebration.bonusXP} XP Synergy Bonus Awarded!</p>
               </div>
             </div>
             <button
               type="button"
               onClick={clearGoalCelebration}
-              className="text-amber-400/60 hover:text-amber-300 p-1 rounded-md transition-colors"
+              className="text-white/50 hover:text-white p-1 rounded-md transition-colors cursor-pointer"
               title="Dismiss"
             >
               <X className="w-4 h-4" />
@@ -175,9 +175,7 @@ export const RoomGoalWidget: React.FC<RoomGoalWidgetProps> = ({ canControl }) =>
             <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden p-[1px]">
               <div
                 className={`h-full rounded-full transition-all duration-500 ${
-                  isAchieved
-                    ? 'bg-gradient-to-r from-amber-400 via-orange-400 to-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.5)]'
-                    : 'bg-gradient-to-r from-violet-500 via-purple-500 to-indigo-400'
+                  isAchieved ? 'bg-emerald-400' : 'bg-white/80'
                 }`}
                 style={{ width: `${percentage}%` }}
               />
@@ -185,7 +183,7 @@ export const RoomGoalWidget: React.FC<RoomGoalWidgetProps> = ({ canControl }) =>
 
             <div className="flex justify-between items-center text-[10px] text-white/40 pt-0.5">
               <span>Room total: {activeRoom?.totalFocusMinutes || 0}m</span>
-              <span>{isAchieved ? 'Milestone Complete! 🔥' : `${Math.max(0, goal.targetMinutes - (goal.currentMinutes || 0))}m left`}</span>
+              <span>{isAchieved ? 'Milestone Complete' : `${Math.max(0, goal.targetMinutes - (goal.currentMinutes || 0))}m left`}</span>
             </div>
           </div>
         )}

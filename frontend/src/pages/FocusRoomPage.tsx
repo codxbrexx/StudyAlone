@@ -25,20 +25,18 @@ export function FocusRoomPage() {
     if (roomId) {
       await joinRoom(roomId);
     }
-    navigate('/dashboard');
     setHasAcceptedJoin(true);
   };
 
   const handleDeclineJoin = () => {
-    navigate('/dashboard');
     navigate('/rooms');
   };
 
   useEffect(() => {
-    if (hasAcceptedJoin) {
-      navigate('/dashboard');
+    if (isAlreadyJoined) {
+      setHasAcceptedJoin(true);
     }
-  }, [hasAcceptedJoin, navigate]);
+  }, [isAlreadyJoined]);
 
   // If user has not clicked "Join" on the invitation card yet, show JoinRoomInvitation overlay!
   if (!hasAcceptedJoin) {

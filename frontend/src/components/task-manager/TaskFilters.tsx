@@ -87,7 +87,7 @@ export function TaskFilters({
               className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                 filter === opt.id
                   ? 'bg-white/15 text-white shadow-sm border border-white/20'
-                  : 'text-white/40 hover:text-white hover:bg-white/5'
+                  : 'text-white/60 hover:text-white hover:bg-white/5'
               }`}
             >
               {opt.dot && <span className={`w-1.5 h-1.5 rounded-full ${opt.dot}`} />}
@@ -110,8 +110,8 @@ export function TaskFilters({
               </option>
             ))}
           </select>
-          <Tag className="w-3 h-3 text-white/40 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <Filter className="w-3 h-3 text-white/40 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Tag className="w-3 h-3 text-white/60 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Filter className="w-3 h-3 text-white/60 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
       </div>
     </div>

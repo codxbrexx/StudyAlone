@@ -90,15 +90,12 @@ export function RetrospectiveModal() {
             transition={{ type: 'spring', stiffness: 280, damping: 24 }}
             className="relative w-full max-w-lg bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl overflow-hidden"
           >
-            {/* Gradient accent stripe */}
-            <div className="h-1 w-full bg-gradient-to-r from-violet-600 via-purple-500 to-indigo-500" />
-
             <div className="p-6 space-y-5">
               {/* Header */}
               <div className="flex items-start justify-between">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-400 text-[10px] font-bold uppercase tracking-wider mb-2">
-                    <CheckCircle2 className="h-3 w-3" />
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-white/80 text-[10px] font-bold uppercase tracking-wider mb-2">
+                    <CheckCircle2 className="h-3 w-3 text-white/70" />
                     Session Complete
                   </div>
                   <h2 className="text-lg font-bold text-white">How did that go?</h2>
@@ -241,7 +238,7 @@ export function RetrospectiveModal() {
                 <button
                   onClick={handleSubmit}
                   disabled={submitting}
-                  className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-sm font-bold hover:opacity-90 disabled:opacity-50 transition-all flex items-center justify-center gap-2"
+                  className="flex-1 py-2.5 rounded-xl bg-white text-black text-sm font-bold hover:bg-white/90 disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <BookMarked className="h-4 w-4" />
                   {submitting ? 'Saving...' : 'Save to Journal'}

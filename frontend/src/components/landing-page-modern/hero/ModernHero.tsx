@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext';
 import { Users, Brain, Loader2, Clock, BarChart3, Target } from 'lucide-react';
@@ -95,11 +94,7 @@ export const ModernHero = () => {
             {/* LEFT column — headline, sub, CTAs */}
             <div className="flex flex-col justify-center w-full lg:w-[46%] pb-8 sm:pb-12 lg:pb-20">
               {/* Headline — Solid Indigo */}
-              <motion.div
-                initial={{ opacity: 0, y: 32 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.05 }}
-              >
+              <div>
                 <h2
                   className="font-serif font-black tracking-tight text-3xl xs:text-4xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]"
                   style={{ color: '#0f172a', lineHeight: 0.98 }}
@@ -110,25 +105,15 @@ export const ModernHero = () => {
                     Productivity
                   </span>
                 </h2>
-              </motion.div>
+              </div>
 
               {/* Sub-text */}
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.18 }}
-                className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg leading-relaxed text-slate-600 max-w-[360px] sm:max-w-[420px]"
-              >
+              <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg leading-relaxed text-slate-600 max-w-[360px] sm:max-w-[420px]">
                 We engineer immersive focus experiences through real-time study rooms, spatial audio, and adaptive AI learning.
-              </motion.p>
+              </p>
 
               {/* CTA Buttons */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.28 }}
-                className="mt-6 sm:mt-8 mb-6 flex flex-col sm:flex-row w-full sm:w-auto gap-3.5"
-              >
+              <div className="mt-6 sm:mt-8 mb-6 flex flex-col sm:flex-row w-full sm:w-auto gap-3.5">
                 <InteractiveHoverButton
                   onClick={() => navigate('/register')}
                   text="Get Started Free"
@@ -149,7 +134,7 @@ export const ModernHero = () => {
                     'Try Guest Mode'
                   )}
                 </button>
-              </motion.div>
+              </div>
 
               {/* Mobile & Tablet Feature Strip (<1024px) */}
               <div className="flex lg:hidden items-center gap-3 overflow-x-auto pb-4 pt-2 no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
@@ -181,14 +166,11 @@ export const ModernHero = () => {
               className="hidden lg:flex flex-col justify-center gap-3.5"
               style={{ width: '280px', paddingBottom: '80px' }}
             >
-              {sideCards.map((card, i) => {
+              {sideCards.map((card) => {
                 const Icon = card.icon;
                 return (
-                  <motion.div
+                  <div
                     key={card.title}
-                    initial={{ opacity: 0, x: 50 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.3 + i * 0.12 }}
                     className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.04)] hover:border-indigo-300 transition-colors duration-200"
                   >
                     <div className={`shrink-0 p-2.5 rounded-xl border ${card.bgColor}`}>
@@ -202,7 +184,7 @@ export const ModernHero = () => {
                         {card.description}
                       </p>
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })}
             </div>

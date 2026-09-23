@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { toast } from 'sonner';
 import { useNoteStore } from '@/store/useNoteStore';
@@ -22,6 +22,8 @@ import {
   History,
   X,
   Send,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 
 interface BottomDockProps {
@@ -98,6 +100,30 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   const isNotesModalOpen = useNoteStore((s) => s.isNotesModalOpen);
   const setIsNotesModalOpen = useNoteStore((s) => s.setIsNotesModalOpen);
 
+  const dockRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateScrollAffordance = () => {
+    const el = dockRef.current;
+    if (!el) return;
+    const hasOverflow = el.scrollWidth > el.clientWidth + 4;
+    setCanScrollLeft(el.scrollLeft > 6);
+    setCanScrollRight(hasOverflow && el.scrollLeft + el.clientWidth < el.scrollWidth - 6);
+  };
+
+  useEffect(() => {
+    const el = dockRef.current;
+    if (!el) return;
+    updateScrollAffordance();
+    el.addEventListener('scroll', updateScrollAffordance, { passive: true });
+    window.addEventListener('resize', updateScrollAffordance);
+    return () => {
+      el.removeEventListener('scroll', updateScrollAffordance);
+      window.removeEventListener('resize', updateScrollAffordance);
+    };
+  }, []);
+
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
     if (!draft.trim()) return;
@@ -131,8 +157,27 @@ export const BottomDock: React.FC<BottomDockProps> = ({
 
       {/* Unified Bottom Center Dock: All dashboard icons centered, sorted by workflow/use-case */}
       {!isMinimalDisplayMode && (
-        <div className="pointer-events-auto flex items-center justify-center w-full">
-          <div className="flex items-center gap-1.5 sm:gap-2 bg-black/25 hover:bg-black/30 backdrop-blur-md border border-white/10 px-2.5 sm:px-4 py-2 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.37)] transition-all overflow-x-auto max-w-[96vw] scrollbar-hide no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        <div className="pointer-events-auto flex items-center justify-center w-full px-1 sm:px-2">
+          <div className="relative max-w-[96vw] flex items-center">
+            {/* Left Edge Gradient Fade & Scroll Affordance (Mobile/Tablet) */}
+            {canScrollLeft && (
+              <>
+                <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-black/80 to-transparent rounded-l-full z-10" />
+                <button
+                  type="button"
+                  onClick={() => dockRef.current?.scrollBy({ left: -160, behavior: 'smooth' })}
+                  aria-label="Scroll dock left"
+                  className="absolute left-1 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-black/80 hover:bg-black border border-white/20 text-white/90 flex items-center justify-center cursor-pointer shadow-lg z-20 transition-all"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
+              </>
+            )}
+
+            <div
+              ref={dockRef}
+              className="flex items-center gap-1.5 sm:gap-2 bg-black/25 hover:bg-black/30 backdrop-blur-md border border-white/10 px-2.5 sm:px-4 py-2 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.37)] transition-all overflow-x-auto scrollbar-hide no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            >
             {/* === CATEGORY 1: Atmosphere & Ambience Setup === */}
             {/* Focus Scene Picker */}
             <IconButton
@@ -239,21 +284,21 @@ export const BottomDock: React.FC<BottomDockProps> = ({
               onClick={() => setIsFriendsModalOpen(!isFriendsModalOpen)}
             />
 
-            {/* Leaderboard */}
+            {/* Leaderboard & Hubs */}
             {setIsLeaderboardOpen && (
               <IconButton
                 icon={<Trophy className="w-5 h-5 sm:w-6 sm:h-6" />}
-                label="Leaderboard"
+                label="Leaderboard & Hubs"
                 isActive={isLeaderboardOpen}
                 className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
                 onClick={() => setIsLeaderboardOpen(!isLeaderboardOpen)}
               />
             )}
 
-            {/* Global Chat */}
+            {/* Friends Chat */}
             <IconButton
               icon={<MessageSquare className="w-5 h-5 sm:w-6 sm:h-6" />}
-              label="Global Chat"
+              label="Friends Chat"
               isActive={isChatPanelOpen}
               className="w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0"
               onClick={() => setIsChatPanelOpen(!isChatPanelOpen)}
@@ -322,6 +367,22 @@ export const BottomDock: React.FC<BottomDockProps> = ({
                 }
               }}
             />
+          </div>
+
+            {/* Right Edge Gradient Fade & Scroll Affordance (Mobile/Tablet) */}
+            {canScrollRight && (
+              <>
+                <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-black/80 to-transparent rounded-r-full z-10" />
+                <button
+                  type="button"
+                  onClick={() => dockRef.current?.scrollBy({ left: 160, behavior: 'smooth' })}
+                  aria-label="Scroll dock right"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-black/80 hover:bg-black border border-white/20 text-white/90 flex items-center justify-center cursor-pointer shadow-lg z-20 transition-all animate-pulse hover:animate-none"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </>
+            )}
           </div>
         </div>
       )}

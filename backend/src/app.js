@@ -4,6 +4,12 @@ const cookieParser = require("cookie-parser");
 const crypto = require("crypto");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 const logger = require("./utils/logger");
+const eventLoopMonitor = require("./infrastructure/observability/eventLoopMonitor");
+const { snapshotAll: circuitSnapshots } = require("./infrastructure/resilience/circuitBreaker");
+
+// Started at module load so the histogram has samples by the time the first
+// /health/ready request arrives.
+eventLoopMonitor.start();
 
 // Route imports
 const authRoutes = require("./routes/authRoutes");
@@ -27,6 +33,7 @@ const noteRoutes = require('./routes/noteRoutes');
 const tagRoutes = require('./routes/tagRoutes');
 const subscriptionRoutes = require('./routes/subscriptionRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
+const chatRoutes = require('./routes/chatRoutes');
 
 const app = express();
 app.set("trust proxy", 1);
@@ -135,10 +142,12 @@ app.use('/api/notes', noteRoutes);
 app.use('/api/tags', tagRoutes);
 app.use('/api/subscription', subscriptionRoutes);
 app.use('/api/payments', paymentRoutes);
+app.use('/api/chat', chatRoutes);
 
 app.get(["/favicon.ico", "/favicon.png"], (req, res) => res.status(204).end());
 
-app.get("/api/health", (req, res) => {
+// Shallow liveness probe (ALB / Docker / K8s)
+app.get(["/health", "/api/health"], (req, res) => {
   const mongoose = require("mongoose");
   const dbStatus = mongoose.connection.readyState === 1 ? "connected" : "disconnected";
   res.status(200).json({
@@ -150,6 +159,59 @@ app.get("/api/health", (req, res) => {
     memoryUsageMB: Math.round(process.memoryUsage().heapUsed / 1024 / 1024),
     timestamp: new Date().toISOString(),
   });
+});
+
+// Deep readiness probe checking MongoDB, Redis/Cache, event loop lag and
+// downstream circuit breaker state. An orchestrator should pull a node from
+// rotation the moment any of these turns unhealthy, well before it starts
+// timing out real requests.
+app.get(["/health/ready", "/api/health/ready"], async (req, res) => {
+  const mongoose = require("mongoose");
+  const cache = require("./infrastructure/cache/cacheClient");
+  const isDbReady = mongoose.connection.readyState === 1;
+  const memUsage = process.memoryUsage();
+
+  const [cachePing, loopSnapshot] = await Promise.all([
+    cache.ping(),
+    Promise.resolve(eventLoopMonitor.snapshot()),
+  ]);
+  eventLoopMonitor.reset();
+
+  const loopHealthy = eventLoopMonitor.isHealthy();
+  // A cache outage degrades performance (every read falls through to Mongo)
+  // but the app still functions, so it lowers readiness without failing it
+  // outright — unlike the database, which is a hard dependency.
+  const cacheHealthy = cachePing.ok;
+
+  const isReady = isDbReady && loopHealthy;
+  const isDegraded = isReady && !cacheHealthy;
+
+  const payload = {
+    status: !isReady ? "not_ready" : isDegraded ? "degraded" : "ready",
+    checks: {
+      database: isDbReady ? "healthy" : "unavailable",
+      cache: cache.isRedis ? "redis_cluster" : "in_memory_fallback",
+      cacheReachable: cacheHealthy,
+      cacheDegradedOps: cache.degradedOps,
+      eventLoop: {
+        healthy: loopHealthy,
+        ...loopSnapshot,
+      },
+      memory: {
+        heapUsedMB: Math.round(memUsage.heapUsed / 1024 / 1024),
+        heapTotalMB: Math.round(memUsage.heapTotal / 1024 / 1024),
+        rssMB: Math.round(memUsage.rss / 1024 / 1024),
+      },
+      circuits: circuitSnapshots(),
+    },
+    uptimeSeconds: Math.floor(process.uptime()),
+    timestamp: new Date().toISOString(),
+  };
+
+  // 503 only for the hard failure (DB down or loop saturated) so the load
+  // balancer stops routing traffic here; "degraded" still returns 200 because
+  // the node can serve requests, just more slowly.
+  res.status(isReady ? 200 : 503).json(payload);
 });
 
 app.get("/", (req, res) => {

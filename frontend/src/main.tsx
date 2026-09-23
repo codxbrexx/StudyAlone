@@ -1,16 +1,26 @@
+import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App.tsx';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 
-// NOTE: React StrictMode intentionally double-mounts components in development.
-// This causes google.accounts.id.initialize() to fire twice, producing a GSI
-// warning. GoogleOAuthProvider is placed outside StrictMode to prevent this.
+// NOTE: React StrictMode intentionally double-invokes renders and effects in
+// development. This causes google.accounts.id.initialize() to fire twice,
+// producing a GSI warning — so GoogleOAuthProvider is placed outside
+// StrictMode's boundary, while everything inside <App /> still gets the
+// double-invoke safety net. This comment used to describe that architecture
+// without <StrictMode> actually being present anywhere in the tree — added
+// it for real (see UI_UX_AUDIT_AND_FIXES.md): it would have surfaced the
+// render-phase setState loop in NotesPage and the Rules-of-Hooks violation
+// in LeaderboardModal during local development, well before a production
+// build or an audit tool had to find them.
 createRoot(document.getElementById('root')!).render(
   <GoogleOAuthProvider
     clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID || 'PLACEHOLDER_CLIENT_ID'}
   >
-    <App />
+    <StrictMode>
+      <App />
+    </StrictMode>
   </GoogleOAuthProvider>
 );
 

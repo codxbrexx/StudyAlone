@@ -31,7 +31,7 @@ export const BottomMobileNav = () => {
               {isActive && (
                 <motion.div
                   layoutId="bottomNavIndicator"
-                  className="absolute inset-x-1 top-1.5 bottom-1.5 bg-gradient-to-tr from-[#6E36E4] to-[#9E65FF] rounded-xl shadow-[0_4px_14px_rgba(110,54,228,0.4)] border border-purple-400/20"
+                  className="absolute inset-x-1 top-1.5 bottom-1.5 bg-white rounded-xl shadow-sm border border-white/20"
                   initial={{ opacity: 0, scale: 0.85 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{
@@ -45,7 +45,7 @@ export const BottomMobileNav = () => {
               <div
                 className={cn(
                   'relative z-10 flex flex-col items-center gap-0.5 transition-colors duration-200',
-                  isActive ? 'text-white font-bold' : 'text-white/40 hover:text-white/70'
+                  isActive ? 'text-black font-bold' : 'text-white/50 hover:text-white/80'
                 )}
               >
                 <item.icon
@@ -55,7 +55,7 @@ export const BottomMobileNav = () => {
                   )}
                   strokeWidth={isActive ? 2.5 : 2}
                 />
-                <span className="text-[9px] font-bold tracking-tight truncate max-w-full text-center px-0.5">
+                <span className="text-[8px] min-[360px]:text-[9px] font-bold tracking-tight truncate max-w-full text-center px-0.5">
                   {item.label}
                 </span>
               </div>

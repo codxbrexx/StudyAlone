@@ -63,6 +63,10 @@ vi.mock('@/components/gamification/GamificationCard', () => ({
   GamificationCard: () => <div>GamificationCard</div>,
 }));
 
+vi.mock('@/components/DashboardNavBar', () => ({
+  DashboardNavBar: () => <div data-testid="dashboard-navbar">DashboardNavBar</div>,
+}));
+
 describe('Dashboard', () => {
   beforeEach(() => {
     vi.clearAllMocks();

@@ -1,29 +1,56 @@
 version: '3.8'
 
 services:
+  redis:
+    image: redis:7-alpine
+    container_name: studyalone-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+
+  mongodb:
+    image: mongo:7.0
+    container_name: studyalone-mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: focusmaster-backend
+    container_name: studyalone-backend
     restart: always
     ports:
       - "5000:5000"
     environment:
       - PORT=5000
       - NODE_ENV=production
-      - MONGO_URI=${MONGO_URI}
-      - JWT_SECRET=${JWT_SECRET}
-      - FRONTEND_URL=${FRONTEND_URL}
+      - MONGO_URI=${MONGO_URI:-mongodb://mongodb:27017/deepstudy}
+      - REDIS_URL=redis://redis:6379
+      - JWT_SECRET=${JWT_SECRET:-studyalone-secret-key-32chars-minimum}
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost}
       - GEMINI_API_KEY=${GEMINI_API_KEY}
+    depends_on:
+      - redis
+      - mongodb
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: focusmaster-frontend
+    container_name: studyalone-frontend
     restart: always
     ports:
       - "80:80"
     depends_on:
       - backend
+
+volumes:
+  redis-data:
+  mongo-data:
