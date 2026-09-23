@@ -99,6 +99,11 @@ const loginGuest = asyncHandler(async (req, res) => {
 const googleLogin = asyncHandler(async (req, res) => {
   const { token } = req.body;
 
+  if (!token) {
+    res.status(400);
+    throw new Error("No Google authentication token was provided.");
+  }
+
   try {
     const ticket = await client.verifyIdToken({
       idToken: token,
