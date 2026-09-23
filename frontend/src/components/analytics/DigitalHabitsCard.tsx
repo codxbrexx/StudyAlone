@@ -49,10 +49,10 @@ export function DigitalHabitsCard({ sessions }: DigitalHabitsCardProps) {
   }, [sessions]);
 
   return (
-    <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-5 shadow-sm space-y-4 font-sans text-white">
+    <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-5 shadow-sm space-y-4 font-sans text-white">
       {/* Header */}
-      <div className="flex items-center gap-2 border-b border-[#1E2430] pb-3">
-        <div className="p-2 rounded-xl bg-[#161B26] text-neutral-300 border border-[#232B3E]">
+      <div className="flex items-center gap-2 border-b border-[#343435] pb-3">
+        <div className="p-2 rounded-xl bg-[#282829] text-neutral-300 border border-[#343435]">
           <Globe className="w-4 h-4" />
         </div>
         <div>
@@ -65,7 +65,7 @@ export function DigitalHabitsCard({ sessions }: DigitalHabitsCardProps) {
 
       {/* Metrics */}
       <div className="grid grid-cols-3 gap-3">
-        <div className="bg-[#0D1117] border border-[#1E2430] rounded-xl p-3 space-y-1 hover:border-[#2D3748] transition-colors">
+        <div className="bg-[#282829] border border-[#343435] rounded-xl p-3 space-y-1 hover:border-[#4a4a4c] transition-colors">
           <div className="flex items-center gap-1.5 text-emerald-400">
             <TrendingUp className="w-3.5 h-3.5" />
             <span className="text-[10px] font-bold uppercase tracking-wider">Efficiency</span>
@@ -77,7 +77,7 @@ export function DigitalHabitsCard({ sessions }: DigitalHabitsCardProps) {
           <div className="text-[10px] text-neutral-500">Focus vs total time</div>
         </div>
 
-        <div className="bg-[#0D1117] border border-[#1E2430] rounded-xl p-3 space-y-1 hover:border-[#2D3748] transition-colors">
+        <div className="bg-[#282829] border border-[#343435] rounded-xl p-3 space-y-1 hover:border-[#4a4a4c] transition-colors">
           <div className="flex items-center gap-1.5 text-amber-400">
             <Zap className="w-3.5 h-3.5" />
             <span className="text-[10px] font-bold uppercase tracking-wider">Peak Hour</span>
@@ -90,7 +90,7 @@ export function DigitalHabitsCard({ sessions }: DigitalHabitsCardProps) {
           </div>
         </div>
 
-        <div className="bg-[#0D1117] border border-[#1E2430] rounded-xl p-3 space-y-1 hover:border-[#2D3748] transition-colors">
+        <div className="bg-[#282829] border border-[#343435] rounded-xl p-3 space-y-1 hover:border-[#4a4a4c] transition-colors">
           <div className="flex items-center gap-1.5 text-sky-400">
             <Clock className="w-3.5 h-3.5" />
             <span className="text-[10px] font-bold uppercase tracking-wider">Avg Session</span>
@@ -106,7 +106,7 @@ export function DigitalHabitsCard({ sessions }: DigitalHabitsCardProps) {
       </div>
 
       {/* Extension CTA */}
-      <div className="flex items-center justify-between pt-1 border-t border-[#1E2430]">
+      <div className="flex items-center justify-between pt-1 border-t border-[#343435]">
         <div className="space-y-0.5">
           <p className="text-xs font-semibold text-neutral-300">Companion Extension</p>
           <p className="text-[10px] text-neutral-500">
@@ -118,7 +118,7 @@ export function DigitalHabitsCard({ sessions }: DigitalHabitsCardProps) {
           href="https://chromewebstore.google.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="bg-[#161B26] hover:bg-[#202736] border border-[#232B3E] hover:border-[#2D3748] text-neutral-300 text-[10px] font-bold px-3 py-1.5 rounded-lg transition-all shrink-0 cursor-pointer"
+          className="bg-[#282829] hover:bg-[#343435] border border-[#343435] hover:border-[#4a4a4c] text-neutral-300 text-[10px] font-bold px-3 py-1.5 rounded-lg transition-all shrink-0 cursor-pointer"
         >
           Install
         </a>

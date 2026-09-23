@@ -84,7 +84,7 @@ export const Layout = () => {
     <TooltipProvider>
       <Sonner />
       <BadgeUnlockModal />
-      <div className="min-h-screen flex w-full font-sans bg-[#08080a] text-white relative">
+      <div className="min-h-screen flex w-full font-sans bg-[#1e1e1f] text-white relative">
         {sidebarOpen && (deviceType === 'mobile' || deviceType === 'tablet' || isScreenSmall) && (
           <div
             className="fixed inset-0 bg-black/80 z-30 lg:hidden"
@@ -111,7 +111,7 @@ export const Layout = () => {
           >
             <TopBar onMenuClick={() => setSidebarOpen(true)} />
           </div>
-          <main className="flex-1 p-4 md:p-6 pb-24 lg:pb-6 overflow-x-hidden overflow-y-auto bg-[#0b0b0d]">
+          <main className="flex-1 p-4 md:p-6 pb-24 lg:pb-6 overflow-x-hidden overflow-y-auto bg-[#1e1e1f]">
             <div className="max-w-7xl w-full min-w-0 mx-auto h-full flex flex-col">
               <div className="flex-1 min-w-0 w-full">
                 <Outlet />

@@ -113,7 +113,7 @@ export function Dashboard() {
   );
 
   return (
-    <div className="min-h-screen w-full flex flex-col bg-[#0B0E14] text-white">
+    <div className="min-h-screen w-full flex flex-col bg-[#1e1e1f] text-white">
       <DashboardNavBar />
       <motion.div
         variants={container}

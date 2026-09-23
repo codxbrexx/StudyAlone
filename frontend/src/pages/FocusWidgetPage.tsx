@@ -45,7 +45,7 @@ export function FocusWidgetPage() {
 
   return (
     <div
-      className="min-h-screen min-h-dvh w-full flex flex-col items-center justify-center bg-[#0B0E14] select-none"
+      className="min-h-screen min-h-dvh w-full flex flex-col items-center justify-center bg-[#1e1e1f] select-none"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
       {/* App Label */}

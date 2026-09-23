@@ -55,12 +55,12 @@ export const ModalShell: React.FC<ModalShellProps> = ({
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
             onClick={(e) => e.stopPropagation()}
-            className={`relative w-full ${maxWidth} max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] flex flex-col bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl z-10 text-white font-sans overflow-hidden ${className}`}
+            className={`relative w-full ${maxWidth} max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] flex flex-col bg-[#1e1e1f] border border-[#343435] rounded-2xl shadow-2xl z-10 text-white font-sans overflow-hidden ${className}`}
             style={{ maxWidth: maxWidth === 'max-w-3xl' ? '48rem' : undefined }}
           >
             {/* Header */}
             {(title || headerRight) && (
-              <div className="flex items-center justify-between px-3.5 sm:px-6 py-3 sm:py-4 border-b border-[#1E2430] shrink-0">
+              <div className="flex items-center justify-between px-3.5 sm:px-6 py-3 sm:py-4 border-b border-[#343435] shrink-0">
                 <div className="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2 sm:gap-3 truncate">
                   {title}
                 </div>

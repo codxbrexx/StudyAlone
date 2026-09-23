@@ -29,10 +29,10 @@ export function FocusActivityChart({ data }: FocusActivityChartProps) {
 
   return (
     <motion.div variants={item} className="lg:col-span-2 h-full font-sans text-white">
-      <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-6 shadow-sm h-full flex flex-col justify-between space-y-4">
-        <div className="flex items-center justify-between border-b border-[#1E2430] pb-3">
+      <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 shadow-sm h-full flex flex-col justify-between space-y-4">
+        <div className="flex items-center justify-between border-b border-[#343435] pb-3">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-[#161B26] text-neutral-300 border border-[#232B3E]">
+            <div className="p-2 rounded-xl bg-[#282829] text-neutral-300 border border-[#343435]">
               <Activity className="w-4 h-4" />
             </div>
             <div>
@@ -58,7 +58,7 @@ export function FocusActivityChart({ data }: FocusActivityChartProps) {
               <CartesianGrid
                 strokeDasharray="3 3"
                 vertical={false}
-                stroke="#1E2430"
+                stroke="#343435"
               />
               <XAxis
                 dataKey="day"

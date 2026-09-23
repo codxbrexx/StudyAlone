@@ -25,12 +25,12 @@ export function AnalyticsStats({
     <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 font-sans text-white">
       {/* Sessions Today & Goal */}
       <motion.div variants={item}>
-        <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-4 sm:p-6 shadow-sm space-y-3 sm:space-y-4 hover:border-[#2D3748] transition-colors">
+        <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-4 sm:p-6 shadow-sm space-y-3 sm:space-y-4 hover:border-[#4a4a4c] transition-colors">
           <div className="flex items-center justify-between">
-            <div className="p-2 sm:p-2.5 bg-[#161B26] text-neutral-300 rounded-xl border border-[#232B3E]">
+            <div className="p-2 sm:p-2.5 bg-[#282829] text-neutral-300 rounded-xl border border-[#343435]">
               <Target className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full border bg-[#161B26] text-neutral-300 border-[#232B3E]">
+            <span className="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full border bg-[#282829] text-neutral-300 border-[#343435]">
               {completionRate}% Goal
             </span>
           </div>
@@ -43,7 +43,7 @@ export function AnalyticsStats({
               <span className="font-semibold text-neutral-300">Goal: {dailyGoal}</span>
             </div>
           </div>
-          <div className="w-full h-1.5 sm:h-2 bg-[#161B26] rounded-full overflow-hidden">
+          <div className="w-full h-1.5 sm:h-2 bg-[#282829] rounded-full overflow-hidden">
             <div
               className="h-full bg-neutral-300 transition-all duration-1000"
               style={{ width: `${Math.min(completionRate, 100)}%` }}
@@ -54,12 +54,12 @@ export function AnalyticsStats({
 
       {/* Day Streak */}
       <motion.div variants={item}>
-        <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-4 sm:p-6 shadow-sm space-y-3 sm:space-y-4 hover:border-[#2D3748] transition-colors">
+        <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-4 sm:p-6 shadow-sm space-y-3 sm:space-y-4 hover:border-[#4a4a4c] transition-colors">
           <div className="flex items-center justify-between">
-            <div className="p-2 sm:p-2.5 bg-[#161B26] text-neutral-300 rounded-xl border border-[#232B3E]">
+            <div className="p-2 sm:p-2.5 bg-[#282829] text-neutral-300 rounded-xl border border-[#343435]">
               <Zap className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-[#161B26] text-neutral-300 border border-[#232B3E]">
+            <span className="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-[#282829] text-neutral-300 border-[#343435]">
               Best Streak
             </span>
           </div>
@@ -69,7 +69,7 @@ export function AnalyticsStats({
             </div>
             <div className="text-xs text-neutral-400 font-medium mt-1">Consecutive Activity</div>
           </div>
-          <div className="w-full h-1.5 sm:h-2 bg-[#161B26] rounded-full overflow-hidden">
+          <div className="w-full h-1.5 sm:h-2 bg-[#282829] rounded-full overflow-hidden">
             <div
               className="h-full bg-neutral-300 transition-all duration-1000"
               style={{ width: `${Math.min((longestStreak / 30) * 100, 100)}%` }}
@@ -80,12 +80,12 @@ export function AnalyticsStats({
 
       {/* Total Work Hours */}
       <motion.div variants={item}>
-        <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-4 sm:p-6 shadow-sm space-y-3 sm:space-y-4 hover:border-[#2D3748] transition-colors">
+        <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-4 sm:p-6 shadow-sm space-y-3 sm:space-y-4 hover:border-[#4a4a4c] transition-colors">
           <div className="flex items-center justify-between">
-            <div className="p-2 sm:p-2.5 bg-[#161B26] text-neutral-300 rounded-xl border border-[#232B3E]">
+            <div className="p-2 sm:p-2.5 bg-[#282829] text-neutral-300 rounded-xl border border-[#343435]">
               <Activity className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-[#161B26] text-neutral-300 border border-[#232B3E]">
+            <span className="text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-full bg-[#282829] text-neutral-300 border border-[#343435]">
               Logged Time
             </span>
           </div>
@@ -95,7 +95,7 @@ export function AnalyticsStats({
             </div>
             <div className="text-xs text-neutral-400 font-medium mt-1">Total Work Hours</div>
           </div>
-          <div className="w-full h-1.5 sm:h-2 bg-[#161B26] rounded-full overflow-hidden">
+          <div className="w-full h-1.5 sm:h-2 bg-[#282829] rounded-full overflow-hidden">
             <div
               className="h-full bg-neutral-300 transition-all duration-1000"
               style={{ width: '75%' }}

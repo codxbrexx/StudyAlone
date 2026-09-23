@@ -77,12 +77,12 @@ export function StatsOverview({
     >
       {stats.map((stat, idx) => (
         <motion.div key={idx} transition={{ type: 'spring', stiffness: 300, damping: 24 }}>
-          <Card className="bg-card border border-border/50 transition-all duration-300 h-full overflow-hidden relative shadow-sm">
+          <Card className="bg-[#1e1e1f] border border-[#343435] transition-all duration-300 h-full overflow-hidden relative shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between pb-2 sm:pb-4 space-y-0 relative z-10 px-3.5 sm:px-6 pt-3.5 sm:pt-6">
-              <CardTitle className="text-xs sm:text-sm font-semibold text-muted-foreground uppercase tracking-wider truncate mr-1">
+              <CardTitle className="text-xs sm:text-sm font-semibold text-neutral-400 uppercase tracking-wider truncate mr-1">
                 {stat.title}
               </CardTitle>
-              <div className={`p-1.5 sm:p-2.5 rounded-xl bg-secondary shrink-0`}>
+              <div className="p-1.5 sm:p-2.5 rounded-xl bg-[#282829] border border-[#343435] shrink-0">
                 <stat.icon className={`h-4 w-4 sm:h-5 sm:w-5 ${stat.color}`} />
               </div>
             </CardHeader>

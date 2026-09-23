@@ -148,7 +148,7 @@ export function Analytics() {
   const longestStreak = getLongestStreak();
 
   const fallback = (
-    <div className="h-[300px] flex items-center justify-center bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-sm">
+    <div className="h-[300px] flex items-center justify-center bg-[#1e1e1f] border border-[#343435] rounded-2xl shadow-sm">
       <LoadingSpinner />
     </div>
   );
@@ -161,9 +161,9 @@ export function Analytics() {
       className="max-w-7xl mx-auto space-y-6 pt-4 sm:pt-6 p-4 md:p-6 pb-24 font-sans text-white"
     >
       {/* Hero Banner */}
-      <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#161B26] text-neutral-300 border border-[#232B3E] text-xs font-semibold">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#282829] text-neutral-300 border border-[#343435] text-xs font-semibold">
             <TrendingUp className="w-3.5 h-3.5 text-neutral-300" />
             <span>Productivity Intelligence</span>
           </div>
@@ -183,13 +183,13 @@ export function Analytics() {
               exportSessionsCSV(sessions, clockEntries);
               toast.success('Session history exported as CSV');
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#161B26] border border-[#232B3E] text-neutral-300 text-xs font-semibold hover:border-[#2D3748] hover:text-white transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#282829] border border-[#343435] text-neutral-300 text-xs font-semibold hover:border-[#4a4a4c] hover:text-white transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             Export CSV
           </button>
 
-          <div className="bg-[#161B26] p-1.5 rounded-xl border border-[#232B3E] flex items-center gap-1 shrink-0">
+          <div className="bg-[#282829] p-1.5 rounded-xl border border-[#343435] flex items-center gap-1 shrink-0">
             {(['Week', 'Month', 'Year'] as const).map((period) => (
               <button
                 key={period}
@@ -197,7 +197,7 @@ export function Analytics() {
                 className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                   selectedPeriod === period
                     ? 'bg-white text-black shadow-sm'
-                    : 'text-neutral-400 hover:text-white hover:bg-[#202736]'
+                    : 'text-neutral-400 hover:text-white hover:bg-[#343435]'
                 }`}
               >
                 {period}

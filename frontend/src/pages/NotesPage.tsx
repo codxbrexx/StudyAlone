@@ -192,7 +192,7 @@ export const NotesPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto space-y-6 pt-4 sm:pt-6 p-4 md:p-6 pb-24 font-sans text-white">
       {/* Hero Banner Header Card */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#0B0E14] border border-[#1E2430] p-6 sm:p-8 shadow-2xl">
+      <div className="relative overflow-hidden rounded-2xl bg-[#1e1e1f] border border-[#343435] p-6 sm:p-8 shadow-2xl">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-semibold">
@@ -218,9 +218,9 @@ export const NotesPage: React.FC = () => {
       </div>
 
       {/* Main Notes Hub Card */}
-      <div className="w-full h-[calc(100dvh-18rem)] min-h-130 bg-[#0B0E14] text-white flex font-sans overflow-hidden border border-[#1E2430] rounded-2xl shadow-2xl">
+      <div className="w-full h-[calc(100dvh-18rem)] min-h-130 bg-[#1e1e1f] text-white flex font-sans overflow-hidden border border-[#343435] rounded-2xl shadow-2xl">
         {/* Left Pane - Folder & Notes Browser */}
-        <div className="w-80 border-r border-[#1E2430] bg-[#0E121A] flex flex-col shrink-0">
+        <div className="w-80 border-r border-[#343435] bg-[#282829] flex flex-col shrink-0">
           {/* Header */}
           <div className="p-4 border-b border-white/10 space-y-3">
             <div className="flex items-center justify-between">
@@ -520,8 +520,8 @@ export const NotesPage: React.FC = () => {
       {/* Upgrade Required Modal for AI Features */}
       {showUpgradeModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
-          <div className="relative w-full max-w-md bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-6 shadow-2xl text-white font-sans">
-            <div className="flex items-center justify-between pb-4 border-b border-[#1E2430]">
+          <div className="relative w-full max-w-md bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 shadow-2xl text-white font-sans">
+            <div className="flex items-center justify-between pb-4 border-b border-[#343435]">
               <div className="flex items-center gap-2 text-amber-400">
                 <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
                   <Zap className="w-4 h-4 text-amber-400" />
@@ -531,7 +531,7 @@ export const NotesPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowUpgradeModal(false)}
-                className="p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-[#1E2430] transition-colors cursor-pointer"
+                className="p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-[#282829] transition-colors cursor-pointer"
               >
                 <CloseIcon className="w-4 h-4" />
               </button>
@@ -542,7 +542,7 @@ export const NotesPage: React.FC = () => {
                 AI Note Summarization, Exam Takeaways, and RAG document assistance require a{' '}
                 <strong className="text-white">Pro AI</strong> or <strong className="text-white">Lifetime</strong> membership.
               </p>
-              <div className="p-3 rounded-xl bg-[#121620] border border-[#1E2430] space-y-2">
+              <div className="p-3 rounded-xl bg-[#282829] border border-[#343435] space-y-2">
                 <div className="flex items-center gap-2 text-white font-semibold">
                   <Check className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Instant revision summaries &amp; key takeaways</span>
@@ -558,11 +558,11 @@ export const NotesPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#1E2430]">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#343435]">
               <button
                 type="button"
                 onClick={() => setShowUpgradeModal(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#121620] border border-[#1E2430] hover:bg-[#1E2430] text-neutral-300 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#282829] border border-[#343435] hover:bg-[#343435] text-neutral-300 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -585,8 +585,8 @@ export const NotesPage: React.FC = () => {
       {/* AI Summary Results Modal */}
       {aiSummaryResult && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
-          <div className="relative w-full max-w-xl bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-6 shadow-2xl text-white font-sans">
-            <div className="flex items-center justify-between pb-3 border-b border-[#1E2430]">
+          <div className="relative w-full max-w-xl bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 shadow-2xl text-white font-sans">
+            <div className="flex items-center justify-between pb-3 border-b border-[#343435]">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-purple-400" />
                 <h3 className="text-base font-bold text-white">AI Key Takeaways</h3>
@@ -594,7 +594,7 @@ export const NotesPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setAiSummaryResult(null)}
-                className="p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-[#1E2430] transition-colors cursor-pointer"
+                className="p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-[#282829] transition-colors cursor-pointer"
               >
                 <CloseIcon className="w-4 h-4" />
               </button>
@@ -604,11 +604,11 @@ export const NotesPage: React.FC = () => {
               {aiSummaryResult}
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#1E2430]">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#343435]">
               <button
                 type="button"
                 onClick={() => setAiSummaryResult(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#121620] border border-[#1E2430] hover:bg-[#1E2430] text-neutral-300 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#282829] border border-[#343435] hover:bg-[#343435] text-neutral-300 transition-colors cursor-pointer"
               >
                 Dismiss
               </button>

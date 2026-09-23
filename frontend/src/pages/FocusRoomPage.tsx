@@ -41,7 +41,7 @@ export function FocusRoomPage() {
   // If user has not clicked "Join" on the invitation card yet, show JoinRoomInvitation overlay!
   if (!hasAcceptedJoin) {
     return (
-      <div className="fixed inset-0 z-50 w-screen h-[100dvh] overflow-hidden bg-[#07090c]">
+      <div className="fixed inset-0 z-50 w-screen h-[100dvh] overflow-hidden bg-[#1e1e1f]">
         {/* Background ambient preview */}
         <div
           className="absolute inset-0 bg-cover bg-center filter blur-lg scale-105 opacity-60"
@@ -61,7 +61,7 @@ export function FocusRoomPage() {
 
   if (!targetedRoom) {
     return (
-      <div className="fixed inset-0 z-50 bg-[#07090c] flex flex-col items-center justify-center space-y-3 font-sans text-white">
+      <div className="fixed inset-0 z-50 bg-[#1e1e1f] flex flex-col items-center justify-center space-y-3 font-sans text-white">
         <div className="w-8 h-8 border-2 border-purple-500 border-t-transparent rounded-full animate-spin" />
         <p className="text-xs text-white/60 font-medium">Loading room details...</p>
       </div>

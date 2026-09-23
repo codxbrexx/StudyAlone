@@ -62,7 +62,7 @@ export const RoomControlBar: React.FC<RoomControlBarProps> = ({
       <UniversalBottomNav isInRoom={true} />
       {/* Mobile Overflow Popover Menu */}
       {isMoreOpen && (
-        <div className="sm:hidden bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-3 shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2 text-white">
+        <div className="sm:hidden bg-[#1e1e1f] border border-[#343435] rounded-2xl p-3 shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2 text-white">
           <button
             type="button"
             onClick={() => {

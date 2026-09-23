@@ -73,16 +73,16 @@ export const FrameOfTheDay: React.FC = () => {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-[#0B0E14] border border-[#1E2430] p-5 sm:p-7 shadow-2xl space-y-4">
+    <div className="relative overflow-hidden rounded-3xl bg-[#1e1e1f] border border-[#343435] p-5 sm:p-7 shadow-2xl space-y-4">
       {/* Top Banner: Tag & Countdown */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E2430] pb-3 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#343435] pb-3 text-xs">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#181126] text-purple-300 text-[11px] font-extrabold uppercase tracking-wider border border-purple-800/60">
           <Sparkles className="w-3.5 h-3.5 text-purple-400" />
           <span>Cosmetic Highlight · Frame of the Day</span>
         </div>
 
         {/* Midnight UTC Countdown */}
-        <div className="flex items-center gap-2 text-neutral-400 font-mono text-xs bg-[#121620] px-3 py-1 rounded-xl border border-[#1E2430]">
+        <div className="flex items-center gap-2 text-neutral-400 font-mono text-xs bg-[#282829] px-3 py-1 rounded-xl border border-[#343435]">
           <Clock className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
           <span>Next Rotation:</span>
           <span className="font-bold text-white">
@@ -105,12 +105,12 @@ export const FrameOfTheDay: React.FC = () => {
                     className="w-full h-full rounded-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full bg-[#1E2430] rounded-full flex items-center justify-center text-sm font-extrabold text-white">
+                  <div className="w-full h-full bg-[#282829] rounded-full flex items-center justify-center text-sm font-extrabold text-white">
                     {userInitials}
                   </div>
                 )
               ) : (
-                <div className="w-full h-full bg-[#161B26] rounded-full flex flex-col items-center justify-center text-[10px] font-bold text-neutral-400">
+                <div className="w-full h-full bg-[#282829] rounded-full flex flex-col items-center justify-center text-[10px] font-bold text-neutral-400">
                   <User className="w-5 h-5 mb-0.5 text-neutral-500" />
                   <span>Preview</span>
                 </div>
@@ -123,7 +123,7 @@ export const FrameOfTheDay: React.FC = () => {
               <h3 className="text-xl font-extrabold text-white tracking-tight">
                 {frame.name}
               </h3>
-              <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#161B26] border border-[#1E2430] text-purple-300 font-extrabold uppercase tracking-wider font-mono">
+              <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#282829] border border-[#343435] text-purple-300 font-extrabold uppercase tracking-wider font-mono">
                 {frame.tier}
               </span>
             </div>
@@ -134,7 +134,7 @@ export const FrameOfTheDay: React.FC = () => {
 
             <div className="flex items-center justify-center sm:justify-start gap-2 pt-1 text-[11px]">
               <span className="text-neutral-500 font-medium">Requirement:</span>
-              <span className="text-neutral-300 font-semibold bg-[#121620] px-2 py-0.5 rounded-lg border border-[#1E2430]">
+              <span className="text-neutral-300 font-semibold bg-[#282829] px-2 py-0.5 rounded-lg border border-[#343435]">
                 {getRequirementText()}
               </span>
             </div>
@@ -149,7 +149,7 @@ export const FrameOfTheDay: React.FC = () => {
             className={`w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 border transition-all cursor-pointer ${
               tryOnAvatar
                 ? 'bg-[#1D1B26] text-purple-300 border-purple-500/60 shadow-inner'
-                : 'bg-[#121620] text-neutral-300 border-[#1E2430] hover:text-white hover:border-neutral-600'
+                : 'bg-[#282829] text-neutral-300 border-[#343435] hover:text-white hover:border-[#4a4a4c]'
             }`}
           >
             <Eye className="w-4 h-4" />
@@ -181,7 +181,7 @@ export const FrameOfTheDay: React.FC = () => {
             </button>
           ) : (
             <div className="flex items-center gap-2 w-full sm:w-auto justify-center">
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#121620] border border-[#1E2430] text-neutral-400 text-xs font-medium">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#282829] border border-[#343435] text-neutral-400 text-xs font-medium">
                 <Lock className="w-3.5 h-3.5 text-neutral-500" />
                 <span>Locked</span>
               </div>

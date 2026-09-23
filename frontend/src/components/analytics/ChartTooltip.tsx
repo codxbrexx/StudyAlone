@@ -7,7 +7,7 @@ export type CustomTooltipProps = {
 export function ChartTooltip({ active, payload, label }: CustomTooltipProps) {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-[#161B26] border border-[#232B3E] p-3 rounded-xl shadow-xl font-sans text-white">
+      <div className="bg-[#1e1e1f] border border-[#343435] p-3 rounded-xl shadow-xl font-sans text-white">
         <p className="font-semibold text-xs text-neutral-300 mb-1">{label}</p>
         {payload.map((entry: any, index: number) => (
           <div key={index} className="flex items-center gap-2 text-xs text-neutral-400">

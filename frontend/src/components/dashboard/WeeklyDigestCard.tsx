@@ -36,7 +36,7 @@ export function WeeklyDigestCard() {
   if (digestLoading && !weeklyDigest) {
     return (
       <motion.div variants={item}>
-        <Card className="bg-card border border-border/50 shadow-sm">
+        <Card className="bg-[#1e1e1f] border border-[#343435] text-white shadow-sm">
           <CardContent className="p-6 flex justify-center items-center py-10">
             <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
           </CardContent>
@@ -51,9 +51,9 @@ export function WeeklyDigestCard() {
 
   return (
     <motion.div variants={item}>
-      <Card className="bg-card border border-border/50 shadow-sm overflow-hidden">
+      <Card className="bg-[#1e1e1f] border border-[#343435] text-white shadow-sm overflow-hidden">
         <CardHeader className="p-4 sm:p-6 pb-3 flex flex-row items-center justify-between">
-          <CardTitle className="flex items-center gap-2 text-lg font-medium">
+          <CardTitle className="flex items-center gap-2 text-lg font-medium text-white">
             AI Weekly Digest
           </CardTitle>
 
@@ -64,67 +64,67 @@ export function WeeklyDigestCard() {
         </CardHeader>
 
         <CardContent className="p-4 sm:p-6 pt-0 space-y-4">
-          <div className="bg-muted/30 border border-border/40 rounded-xl p-3.5 sm:p-4">
-            <h3 className="text-base font-semibold text-foreground tracking-tight">
+          <div className="bg-[#282829] border border-[#343435] rounded-xl p-3.5 sm:p-4">
+            <h3 className="text-base font-semibold text-white tracking-tight">
               "{weeklyDigest.headline}"
             </h3>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div className="bg-muted/20 border border-border/30 rounded-lg p-2.5 flex items-center gap-2">
+            <div className="bg-[#282829] border border-[#343435] rounded-lg p-2.5 flex items-center gap-2">
               <Clock className="h-4 w-4 text-blue-500 shrink-0" />
               <div>
-                <p className="text-xs text-muted-foreground">Focus Hours</p>
-                <p className="text-sm font-bold text-foreground">{weeklyDigest.weeklyFocusHours} hrs</p>
+                <p className="text-xs text-neutral-400">Focus Hours</p>
+                <p className="text-sm font-bold text-white">{weeklyDigest.weeklyFocusHours} hrs</p>
               </div>
             </div>
 
-            <div className="bg-muted/20 border border-border/30 rounded-lg p-2.5 flex items-center gap-2">
+            <div className="bg-[#282829] border border-[#343435] rounded-lg p-2.5 flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
               <div>
-                <p className="text-xs text-muted-foreground">Sessions</p>
-                <p className="text-sm font-bold text-foreground">{weeklyDigest.sessionsCompleted}</p>
+                <p className="text-xs text-neutral-400">Sessions</p>
+                <p className="text-sm font-bold text-white">{weeklyDigest.sessionsCompleted}</p>
               </div>
             </div>
 
-            <div className="bg-muted/20 border border-border/30 rounded-lg p-2.5 flex items-center gap-2">
+            <div className="bg-[#282829] border border-[#343435] rounded-lg p-2.5 flex items-center gap-2">
               <Flame className="h-4 w-4 text-amber-500 shrink-0" />
               <div>
-                <p className="text-xs text-muted-foreground">Streak</p>
-                <p className="text-sm font-bold text-foreground">{weeklyDigest.streakDays} Days</p>
+                <p className="text-xs text-neutral-400">Streak</p>
+                <p className="text-sm font-bold text-white">{weeklyDigest.streakDays} Days</p>
               </div>
             </div>
 
-            <div className="bg-muted/20 border border-border/30 rounded-lg p-2.5 flex items-center gap-2">
+            <div className="bg-[#282829] border border-[#343435] rounded-lg p-2.5 flex items-center gap-2">
               <Calendar className="h-4 w-4 text-purple-500 shrink-0" />
               <div>
-                <p className="text-xs text-muted-foreground">Readiness</p>
-                <p className="text-sm font-bold text-foreground">{weeklyDigest.examReadinessScore}%</p>
+                <p className="text-xs text-neutral-400">Readiness</p>
+                <p className="text-sm font-bold text-white">{weeklyDigest.examReadinessScore}%</p>
               </div>
             </div>
           </div>
 
           <div className="space-y-2">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
               Key Highlights
             </h4>
             <div className="space-y-1.5">
               {weeklyDigest.keyHighlights.map((highlight, idx) => (
-                <div key={idx} className="flex items-start gap-2 text-sm text-foreground/80">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary mt-2 shrink-0" />
+                <div key={idx} className="flex items-start gap-2 text-sm text-neutral-200">
+                  <span className="h-1.5 w-1.5 rounded-full bg-white mt-2 shrink-0" />
                   <span>{highlight}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="bg-indigo-500/5 border border-indigo-500/20 rounded-xl p-3.5 flex items-start gap-3">
-            <ArrowRight className="h-4 w-4 text-indigo-500 mt-0.5 shrink-0" />
+          <div className="bg-[#282829] border border-indigo-500/20 rounded-xl p-3.5 flex items-start gap-3">
+            <ArrowRight className="h-4 w-4 text-indigo-400 mt-0.5 shrink-0" />
             <div>
-              <p className="text-xs font-semibold text-indigo-500 uppercase tracking-wider">
+              <p className="text-xs font-semibold text-indigo-400 uppercase tracking-wider">
                 Next Week Focus
               </p>
-              <p className="text-sm text-foreground/90 font-medium mt-0.5">
+              <p className="text-sm text-neutral-200 font-medium mt-0.5">
                 {weeklyDigest.nextWeekAction}
               </p>
             </div>

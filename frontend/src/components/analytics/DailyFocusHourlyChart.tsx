@@ -75,11 +75,11 @@ export function DailyFocusHourlyChart({
   });
 
   return (
-    <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-5 shadow-sm space-y-4 font-sans text-white">
+    <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-5 shadow-sm space-y-4 font-sans text-white">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-[#1E2430] pb-3">
+      <div className="flex items-center justify-between border-b border-[#343435] pb-3">
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-[#161B26] text-neutral-300 border border-[#232B3E]">
+          <div className="p-2 rounded-xl bg-[#282829] text-neutral-300 border border-[#343435]">
             <BarChart3 className="w-4 h-4" />
           </div>
           <div>
@@ -93,7 +93,7 @@ export function DailyFocusHourlyChart({
           <button
             id="daily-chart-prev-day"
             onClick={handlePrev}
-            className="p-1.5 rounded-lg bg-[#161B26] border border-[#232B3E] text-neutral-400 hover:text-white hover:border-[#2D3748] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg bg-[#282829] border border-[#343435] text-neutral-400 hover:text-white hover:border-[#4a4a4c] transition-colors cursor-pointer"
             title="Previous Day"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
@@ -106,7 +106,7 @@ export function DailyFocusHourlyChart({
           <button
             id="daily-chart-next-day"
             onClick={handleNext}
-            className="p-1.5 rounded-lg bg-[#161B26] border border-[#232B3E] text-neutral-400 hover:text-white hover:border-[#2D3748] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg bg-[#282829] border border-[#343435] text-neutral-400 hover:text-white hover:border-[#4a4a4c] transition-colors cursor-pointer"
             title="Next Day"
           >
             <ChevronRight className="w-3.5 h-3.5" />
@@ -116,7 +116,7 @@ export function DailyFocusHourlyChart({
             <button
               id="daily-chart-today"
               onClick={handleToday}
-              className="px-2.5 py-1 rounded-lg bg-[#161B26] border border-[#232B3E] text-[10px] font-bold text-neutral-400 hover:text-white hover:border-[#2D3748] transition-colors cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-[#282829] border border-[#343435] text-[10px] font-bold text-neutral-400 hover:text-white hover:border-[#4a4a4c] transition-colors cursor-pointer"
             >
               Today
             </button>
@@ -143,7 +143,7 @@ export function DailyFocusHourlyChart({
 
         <div className="flex-1 min-w-0 space-y-1.5">
           {/* Bars */}
-          <div className="h-24 flex items-end justify-between gap-px pt-2 border-b border-[#1E2430] px-0.5">
+          <div className="h-24 flex items-end justify-between gap-px pt-2 border-b border-[#343435] px-0.5">
             {hourlyMinutes.map((mins, h) => {
               const heightPct =
                 mins > 0 ? Math.max((mins / maxMins) * 100, 8) : 0;
@@ -157,12 +157,12 @@ export function DailyFocusHourlyChart({
                     className={`w-full max-w-[5px] rounded-t transition-all duration-200 ${
                       mins > 0
                         ? 'bg-emerald-500 group-hover:bg-emerald-400'
-                        : 'bg-[#1E2430] h-px'
+                        : 'bg-[#343435] h-px'
                     }`}
                   />
                   {/* Hover tooltip */}
                   {mins > 0 && (
-                    <div className="absolute -top-8 left-1/2 -translate-x-1/2 hidden group-hover:block bg-[#0B0E14] border border-[#232B3E] text-white text-[9px] px-1.5 py-0.5 rounded font-mono whitespace-nowrap z-20 shadow-lg">
+                    <div className="absolute -top-8 left-1/2 -translate-x-1/2 hidden group-hover:block bg-[#1e1e1f] border border-[#343435] text-white text-[9px] px-1.5 py-0.5 rounded font-mono whitespace-nowrap z-20 shadow-lg">
                       {String(h).padStart(2, '0')}:00 - {mins}m
                     </div>
                   )}

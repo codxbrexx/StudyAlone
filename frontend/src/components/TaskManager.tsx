@@ -133,9 +133,9 @@ export function TaskManager() {
   return (
     <div className="min-h-[85vh] flex flex-col justify-start max-w-3xl mx-auto p-4 sm:p-6 pt-6 sm:pt-10 pb-24 font-sans text-white">
       {/* Unified Main Card Container */}
-      <div className="w-full bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl p-6 sm:p-8 space-y-6">
+      <div className="w-full bg-[#1e1e1f] border border-[#343435] rounded-2xl shadow-2xl p-6 sm:p-8 space-y-6">
         {/* Header Row */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/10 pb-5">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-[#343435] pb-5">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-semibold">
               <ListTodo className="w-3.5 h-3.5" />
@@ -160,7 +160,7 @@ export function TaskManager() {
 
         {/* Main Capsule Tab Switcher matching the reference scene image */}
         <div className="flex justify-center">
-          <div className="flex items-center bg-white/5 p-1 rounded-xl border border-white/10 shadow-inner">
+          <div className="flex items-center bg-[#282829] p-1 rounded-xl border border-[#343435] shadow-inner">
             <button
               type="button"
               onClick={() => {
@@ -176,7 +176,7 @@ export function TaskManager() {
         </div>
 
         {/* Sub Tabs with underline indicator matching the image */}
-        <div className="flex justify-center border-b border-white/10 pb-3 gap-6 sm:gap-12 text-xs font-semibold overflow-x-auto scrollbar-none">
+        <div className="flex justify-center border-b border-[#343435] pb-3 gap-6 sm:gap-12 text-xs font-semibold overflow-x-auto scrollbar-none">
           {(['all', 'high', 'medium', 'low'] as const).map((p) => (
             <button
               key={p}
@@ -240,7 +240,7 @@ export function TaskManager() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="text-center py-10 bg-white/[0.02] border border-white/10 rounded-2xl p-6 space-y-3"
+                className="text-center py-10 bg-[#282829]/50 border border-[#343435] rounded-2xl p-6 space-y-3"
               >
                 <ListTodo className="w-10 h-10 mx-auto text-white/20" />
                 <div className="space-y-1">
@@ -287,7 +287,7 @@ export function TaskManager() {
 
         {/* Completed Tasks Section */}
         {completedTasks.length > 0 && (
-          <div className="space-y-3 pt-4 border-t border-white/10">
+          <div className="space-y-3 pt-4 border-t border-[#343435]">
             <div className="flex items-center justify-between">
               <button
                 onClick={() => setShowCompleted(!showCompleted)}
@@ -324,7 +324,7 @@ export function TaskManager() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 0.65 }}
                       exit={{ opacity: 0 }}
-                      className="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 font-sans text-xs text-white/70 hover:opacity-100 transition-all"
+                      className="flex items-center justify-between p-3 rounded-xl bg-[#282829]/60 hover:bg-[#282829] border border-[#343435] font-sans text-xs text-white/70 hover:opacity-100 transition-all"
                     >
                       <div className="flex items-center gap-2.5 min-w-0 flex-1">
                         <button

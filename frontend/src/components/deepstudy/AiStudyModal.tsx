@@ -172,7 +172,7 @@ export const AiStudyModal: React.FC<AiStudyModalProps> = ({ isOpen, onClose }) =
             >
               {/* Documents Upload Section */}
               <div className="lg:col-span-1 space-y-4">
-                <div className="bg-[#0B0E14] border border-white/10 rounded-2xl p-4 space-y-3.5 shadow-sm">
+                <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-4 space-y-3.5 shadow-sm">
                   <div className="flex items-center gap-2 border-b border-white/5 pb-2.5">
                     <FileText className="h-4 w-4 text-white/70" />
                     <h4 className="text-xs font-semibold text-white">Study Notes & PDFs</h4>

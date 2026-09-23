@@ -84,11 +84,11 @@ function HubCard({ hub }: { hub: HubData }) {
   const pct = Math.min(100, Math.round((hub.collectiveMinutes / Math.max(1, hub.goalMinutes)) * 100));
 
   return (
-    <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5 hover:bg-white/[0.05] hover:border-white/[0.12] transition-all duration-200">
+    <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-5 hover:border-[#4a4a4c] transition-all duration-200">
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 flex items-center justify-center rounded-xl bg-white/[0.06] border border-white/10 shrink-0">
+          <div className="w-9 h-9 flex items-center justify-center rounded-xl bg-[#282829] border border-[#343435] shrink-0">
             <Icon className="w-[18px] h-[18px] text-white/80" />
           </div>
           <div>
@@ -205,7 +205,7 @@ export function HubsPage() {
     : 0;
 
   return (
-    <div className="min-h-screen bg-[#0B0E14] text-white px-4 sm:px-8 py-8 max-w-5xl mx-auto">
+    <div className="min-h-screen bg-[#1e1e1f] text-white px-4 sm:px-8 py-8 max-w-5xl mx-auto">
       {/* Page header */}
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-white mb-1">Campus Study Hubs</h1>
@@ -216,7 +216,7 @@ export function HubsPage() {
 
       {/* Global stats bar */}
       {global && (
-        <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-4 mb-6">
+        <div className="bg-[#282829] border border-[#343435] rounded-2xl p-4 mb-6">
           <div className="flex flex-wrap items-center gap-6 mb-3">
             <div>
               <p className="text-white/40 text-[11px] uppercase tracking-widest font-medium mb-0.5">

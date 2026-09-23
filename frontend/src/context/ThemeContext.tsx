@@ -22,16 +22,14 @@ const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
 export function ThemeProvider({
   children,
-  defaultTheme = 'light',
+  defaultTheme = 'dark',
   storageKey = 'vite-ui-theme',
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(
-    () => defaultTheme
+    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme
   );
 
   useEffect(() => {
-    // Clear any previously stored theme so light mode is always enforced
-    localStorage.removeItem(storageKey);
     const root = window.document.documentElement;
 
     root.classList.remove('light', 'dark', 'blue', 'green', 'purple');

@@ -32,10 +32,10 @@ export function RoomCard({ room, onJoin, variant = 'dark' }: RoomCardProps) {
           isActiveRoom
             ? isLight
               ? 'bg-white border-slate-900 ring-1 ring-slate-900 shadow-sm'
-              : 'bg-[#161B26] border-[#232B3E] shadow-md'
+              : 'bg-[#282829] border-[#343435] shadow-md'
             : isLight
             ? 'bg-white border-slate-200 hover:border-slate-400 text-slate-900 shadow-2xs'
-            : 'bg-[#0B0E14] border-[#1E2430] hover:border-[#2E384D] text-white'
+            : 'bg-[#1e1e1f] border-[#343435] hover:border-[#4a4a4c] text-white'
         }`}
       >
         {/* Top Active Indicator Strip */}
@@ -150,7 +150,7 @@ export function RoomCard({ room, onJoin, variant = 'dark' }: RoomCardProps) {
               {remainingCount > 0 && (
                 <span
                   className={`text-[9px] font-semibold px-1.5 py-0.5 rounded-full ${
-                    isLight ? 'bg-slate-100 text-slate-600' : 'bg-[#161B26] border border-[#1E2430] text-neutral-300'
+                    isLight ? 'bg-slate-100 text-slate-600' : 'bg-[#282829] border border-[#343435] text-neutral-300'
                   }`}
                 >
                   +{remainingCount}

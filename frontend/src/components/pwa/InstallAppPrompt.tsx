@@ -79,12 +79,12 @@ export const InstallAppPrompt: React.FC = () => {
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
 
-    // Show prompt only for tablet or mobile devices after return visit or completed session
+    // On iOS Safari (which doesn't support beforeinstallprompt), show manual instructions after return visit
     const autoShowTimer = setTimeout(() => {
-      if (isMobileOrTablet() && isReturningOrActiveUser()) {
+      if (isIOSDevice && isMobileOrTablet() && isReturningOrActiveUser()) {
         setIsVisible(true);
       }
-    }, 2500);
+    }, 3000);
 
     const handleResize = () => {
       if (!isMobileOrTablet()) {
@@ -140,10 +140,10 @@ export const InstallAppPrompt: React.FC = () => {
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
         className="fixed top-3 sm:top-4 left-3 right-3 sm:left-auto sm:right-6 sm:max-w-sm z-50 select-none pointer-events-auto lg:hidden"
       >
-        <div className="relative rounded-2xl bg-[#0B0E14] border border-[#1E2430] p-2 sm:p-2.5 shadow-[0_12px_36px_rgba(0,0,0,0.6)] text-white">
+        <div className="relative rounded-2xl bg-[#1e1e1f] border border-[#343435] p-2 sm:p-2.5 shadow-[0_12px_36px_rgba(0,0,0,0.6)] text-white">
           <div className="flex items-center gap-2.5 sm:gap-3">
             {/* App Icon */}
-            <div className="w-8.5 h-8.5 sm:w-9 sm:h-9 rounded-xl bg-[#181a22] border border-white/10 p-1 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+            <div className="w-8.5 h-8.5 sm:w-9 sm:h-9 rounded-xl bg-[#282829] border border-[#343435] p-1 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
               <img
                 src="/icon-192.png"
                 alt="StudyAlone"

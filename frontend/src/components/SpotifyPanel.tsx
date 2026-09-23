@@ -155,7 +155,7 @@ export function SpotifyPanel() {
       className="max-w-6xl mx-auto space-y-6 p-4 md:p-6 pb-24 font-sans text-white"
     >
       {/* Hero Header Card */}
-      <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-semibold">
             <Music className="w-3.5 h-3.5 text-emerald-400" />
@@ -185,7 +185,7 @@ export function SpotifyPanel() {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.98 }}
-            className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-10 sm:p-16 shadow-2xl text-center flex flex-col items-center justify-center max-w-xl mx-auto space-y-5"
+            className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-10 sm:p-16 shadow-2xl text-center flex flex-col items-center justify-center max-w-xl mx-auto space-y-5"
           >
             <div className="w-20 h-20 rounded-2xl bg-emerald-500/20 text-[#1DB954] border border-emerald-500/30 flex items-center justify-center">
               <Music className="w-10 h-10" />
@@ -215,7 +215,7 @@ export function SpotifyPanel() {
             className="space-y-6"
           >
             {/* Player Card */}
-            <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl p-6 sm:p-8">
+            <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl shadow-2xl p-6 sm:p-8">
               <div className="flex flex-col md:flex-row items-center gap-8">
                 {/* Album Art */}
                 <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl overflow-hidden bg-white/5 border border-white/10 shadow-xl shrink-0 flex items-center justify-center">
@@ -302,7 +302,7 @@ export function SpotifyPanel() {
             </div>
 
             {/* Playlists Notice */}
-            <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-6 shadow-2xl text-center space-y-2">
+            <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 shadow-2xl text-center space-y-2">
               <ListMusic className="w-6 h-6 text-white/80 mx-auto" />
               <h4 className="text-sm font-bold text-white">Custom Focus Playlists Sync</h4>
               <p className="text-xs text-white/50 font-normal max-w-md mx-auto">

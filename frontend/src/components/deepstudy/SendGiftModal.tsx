@@ -152,7 +152,7 @@ export const SendGiftModal: React.FC<SendGiftModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 15 }}
           transition={{ duration: 0.2 }}
-          className="relative w-full max-w-lg bg-[#0B0E14] border border-[#1E2430] rounded-3xl p-6 shadow-2xl text-white font-sans select-none overflow-hidden space-y-4 z-10"
+          className="relative w-full max-w-lg bg-[#1e1e1f] border border-[#343435] rounded-3xl p-6 shadow-2xl text-white font-sans select-none overflow-hidden space-y-4 z-10"
         >
           {/* Header */}
           <div className="text-center relative">

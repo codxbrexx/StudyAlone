@@ -32,8 +32,8 @@ export function StudyAssistant() {
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#0b0b0d] border border-white/10 rounded-2xl shadow-2xl overflow-hidden font-sans text-white">
-      <div className="p-4 sm:p-5 border-b border-white/10 flex items-center gap-2.5 bg-white/[0.02]">
+    <div className="flex flex-col h-full bg-[#1e1e1f] border border-[#343435] rounded-2xl shadow-2xl overflow-hidden font-sans text-white">
+      <div className="p-4 sm:p-5 border-b border-[#343435] flex items-center gap-2.5 bg-white/[0.02]">
         <div className="w-8 h-8 rounded-xl bg-white/10 text-white flex items-center justify-center border border-white/10">
           <Bot className="h-4 w-4" />
         </div>

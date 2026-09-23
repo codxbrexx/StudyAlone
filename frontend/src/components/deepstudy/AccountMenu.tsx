@@ -146,7 +146,7 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
   return (
     <div
       ref={menuRef}
-      className="fixed top-14 right-2 sm:top-16 sm:right-6 z-50 w-72 max-w-[calc(100vw-1rem)] max-h-[calc(100vh-4.5rem)] overflow-y-auto bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl text-white font-sans select-none"
+      className="fixed top-14 right-2 sm:top-16 sm:right-6 z-50 w-72 max-w-[calc(100vw-1rem)] max-h-[calc(100vh-4.5rem)] overflow-y-auto bg-[#1e1e1f] border border-[#343435] rounded-2xl shadow-2xl text-white font-sans select-none"
     >
       {/* Menu Header */}
       <div className="flex items-center justify-between px-4 py-3.5 border-b border-white/10">

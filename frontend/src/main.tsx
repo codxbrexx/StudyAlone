@@ -15,6 +15,10 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 // in LeaderboardModal during local development, well before a production
 // build or an audit tool had to find them.
 createRoot(document.getElementById('root')!).render(
+  // GoogleOAuthProvider MUST be outside StrictMode.
+  // StrictMode double-invokes effects in development, which causes
+  // google.accounts.id.initialize() to fire twice → "[GSI_LOGGER]: initialize()
+  // is called multiple times" warning. Keeping it outside avoids this entirely.
   <GoogleOAuthProvider
     clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID || 'PLACEHOLDER_CLIENT_ID'}
   >

@@ -213,7 +213,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={{ duration: 0.2 }}
-            className="relative w-full max-w-3xl bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-3.5 sm:p-6 shadow-2xl text-white font-sans select-none overflow-hidden space-y-3 sm:space-y-4 z-10"
+            className="relative w-full max-w-3xl bg-[#1e1e1f] border border-[#343435] rounded-2xl p-3.5 sm:p-6 shadow-2xl text-white font-sans select-none overflow-hidden space-y-3 sm:space-y-4 z-10"
             style={{ maxWidth: '48rem' }}
           >
             {/* Top-level Tab Switcher: Live Rankings vs Campus Hubs */}

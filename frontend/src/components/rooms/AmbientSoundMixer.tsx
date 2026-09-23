@@ -23,9 +23,9 @@ export function AmbientSoundMixer({ preset = 'none' }: AmbientSoundMixerProps) {
   };
 
   return (
-    <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl p-5 shadow-2xl space-y-4 text-white font-sans">
+    <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-5 shadow-2xl space-y-4 text-white font-sans">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#343435]">
         <div>
           <div className="flex items-center gap-2">
             <Music className="w-4 h-4 text-white/70" />
@@ -38,7 +38,7 @@ export function AmbientSoundMixer({ preset = 'none' }: AmbientSoundMixerProps) {
 
         <button
           onClick={togglePlay}
-          className="border border-white/10 bg-white/5 hover:bg-white/10 text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer self-start sm:self-auto"
+          className="border border-[#343435] bg-[#282829] hover:bg-[#343435] text-white px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer self-start sm:self-auto"
         >
           {isPlaying ? (
             <>
@@ -67,7 +67,7 @@ export function AmbientSoundMixer({ preset = 'none' }: AmbientSoundMixerProps) {
               className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-1 text-center font-semibold text-xs transition-all cursor-pointer ${
                 isSelected
                   ? 'bg-white text-black border-white font-bold shadow-lg'
-                  : 'bg-white/5 hover:bg-white/10 border-white/10 text-white/70'
+                  : 'bg-[#282829] hover:bg-[#343435] border-[#343435] text-white/70'
               }`}
             >
               <Icon className={`w-4 h-4 ${isSelected ? 'text-black' : 'text-white/60'}`} />

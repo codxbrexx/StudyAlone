@@ -136,10 +136,10 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.94, y: 15 }}
           transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="relative w-full max-w-3xl bg-[#0B0E14] border border-[#1E2430] rounded-3xl p-6 sm:p-8 shadow-2xl text-white font-sans select-none space-y-6 overflow-y-auto max-h-[90vh] scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden z-10"
+          className="relative w-full max-w-3xl bg-[#1e1e1f] border border-[#343435] rounded-3xl p-6 sm:p-8 shadow-2xl text-white font-sans select-none space-y-6 overflow-y-auto max-h-[90vh] scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden z-10"
         >
           {/* Header Row */}
-          <div className="flex items-center justify-between pb-2 border-b border-white/10">
+          <div className="flex items-center justify-between pb-2 border-b border-[#343435]">
             <div className="flex items-center gap-3">
               <User className="w-5 h-5 text-white/90" />
               <h2 className="text-lg font-extrabold text-white tracking-tight">Edit Profile</h2>
@@ -170,9 +170,9 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
           </div>
 
           {/* Top Banner: Avatar Upload + Quick Credentials Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 bg-white/[0.03] border border-white/10 rounded-2xl p-5 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 bg-[#282829] border border-[#343435] rounded-2xl p-5 items-center">
             {/* Avatar Column */}
-            <div className="flex flex-col items-center justify-center space-y-2 border-b md:border-b-0 md:border-r border-white/10 pb-4 md:pb-0 md:pr-4">
+            <div className="flex flex-col items-center justify-center space-y-2 border-b md:border-b-0 md:border-r border-[#343435] pb-4 md:pb-0 md:pr-4">
               <div className="relative group">
                 <div className="w-24 h-24 rounded-full border-2 border-white/20 overflow-hidden bg-[#1a2026] flex items-center justify-center shadow-xl">
                   {avatar ? (
@@ -215,7 +215,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
             {/* Credentials Column (Crew code & Email) */}
             <div className="md:col-span-2 space-y-4">
               {/* Crew code Card */}
-              <div className="bg-black/40 border border-white/10 rounded-xl p-3.5 flex items-center justify-between">
+              <div className="bg-[#1e1e1f] border border-[#343435] rounded-xl p-3.5 flex items-center justify-between">
                 <div>
                   <span className="text-white/60 text-xs font-semibold block">Crew Code</span>
                   <span className="font-mono text-sm text-white font-bold tracking-wider">{crewCode}</span>
@@ -231,7 +231,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
               </div>
 
               {/* Email Card */}
-              <div className="bg-black/40 border border-white/10 rounded-xl p-3.5 flex items-center justify-between">
+              <div className="bg-[#1e1e1f] border border-[#343435] rounded-xl p-3.5 flex items-center justify-between">
                 <div>
                   <span className="text-white/60 text-xs font-semibold block">Account Email</span>
                   <span className="font-mono text-sm text-white font-medium">{user?.email || 'mozammilali2022@gmail.com'}</span>
@@ -256,7 +256,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-[#000000] border border-white/20 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/50 font-medium transition-colors"
+                className="w-full bg-[#282829] border border-[#343435] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/50 font-medium transition-colors"
               />
             </div>
 
@@ -266,10 +266,10 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
               <select
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
-                className="w-full bg-[#000000] border border-white/20 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/50 font-medium cursor-pointer"
+                className="w-full bg-[#282829] border border-[#343435] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-white/50 font-medium cursor-pointer"
               >
                 {COUNTRIES.map((c) => (
-                  <option key={c} value={c} className="bg-[#111418] text-white">
+                  <option key={c} value={c} className="bg-[#1e1e1f] text-white">
                     {c}
                   </option>
                 ))}
@@ -288,7 +288,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                 value={bio}
                 onChange={(e) => setBio(e.target.value.slice(0, 200))}
                 placeholder="Drop your goals or random fun facts..."
-                className="w-full bg-[#000000] border border-white/20 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-white/50 font-medium h-28 resize-none transition-colors"
+                className="w-full bg-[#282829] border border-[#343435] rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 focus:outline-none focus:border-white/50 font-medium h-28 resize-none transition-colors"
               />
             </div>
 
@@ -302,11 +302,11 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
           </div>
 
           {/* Action Row */}
-          <div className="pt-4 border-t border-white/10 flex items-center gap-4">
+          <div className="pt-4 border-t border-[#343435] flex items-center gap-4">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 bg-transparent border border-white/20 hover:bg-white/10 text-white font-bold py-3 rounded-2xl transition-all cursor-pointer text-sm"
+              className="flex-1 bg-transparent border border-[#343435] hover:bg-white/10 text-white font-bold py-3 rounded-2xl transition-all cursor-pointer text-sm"
             >
               Cancel
             </button>

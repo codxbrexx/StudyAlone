@@ -150,7 +150,7 @@ export function TopBar({ onMenuClick }: TopBarProps) {
         <div className="relative" ref={streakRef}>
           <button
             onClick={() => setIsStreakPopoverOpen(!isStreakPopoverOpen)}
-            className="h-9 px-3 flex items-center gap-1.5 bg-[#0B0E14] hover:bg-[#151922] border border-[#1E2430] rounded-xl text-xs font-semibold text-white transition-colors cursor-pointer shadow-sm"
+            className="h-9 px-3 flex items-center gap-1.5 bg-[#1e1e1f] hover:bg-[#282829] border border-[#343435] rounded-xl text-xs font-semibold text-white transition-colors cursor-pointer shadow-sm"
             title="Current Streak"
           >
             <Flame className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
@@ -169,7 +169,7 @@ export function TopBar({ onMenuClick }: TopBarProps) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -6, scale: 0.96 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute right-0 top-11 z-50 w-64 bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-4 sm:p-5 text-white shadow-2xl select-none font-sans space-y-3"
+                  className="absolute right-0 top-11 z-50 w-64 bg-[#1e1e1f] border border-[#343435] rounded-2xl p-4 sm:p-5 text-white shadow-2xl select-none font-sans space-y-3"
                 >
                   <p className="text-xs font-semibold text-neutral-400">You are on a</p>
                   <div className="flex items-center justify-between">
@@ -182,7 +182,7 @@ export function TopBar({ onMenuClick }: TopBarProps) {
                     <Flame className="w-12 h-12 text-amber-500 fill-amber-500 drop-shadow-md" />
                   </div>
 
-                  <div className="bg-[#161B26] border border-[#232B3E] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold mt-2">
+                  <div className="bg-[#282829] border border-[#343435] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold mt-2">
                     <span className="text-neutral-400">Best Streak</span>
                     <div className="flex items-center gap-1.5 text-white">
                       <Trophy className="w-3.5 h-3.5 text-amber-400" />
@@ -251,7 +251,7 @@ export function TopBar({ onMenuClick }: TopBarProps) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -6, scale: 0.97 }}
               transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-              className="absolute right-0 top-[calc(100%+8px)] w-64 max-h-[calc(100vh-5rem)] overflow-y-auto rounded-2xl border border-[#1E2430] bg-[#0B0E14] shadow-2xl z-50"
+              className="absolute right-0 top-[calc(100%+8px)] w-64 max-h-[calc(100vh-5rem)] overflow-y-auto rounded-2xl border border-[#343435] bg-[#1e1e1f] shadow-2xl z-50"
               onClick={(e) => e.stopPropagation()}
             >
               {/* User card header */}

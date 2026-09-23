@@ -94,7 +94,7 @@ export function StudySynthesizer({ documentCount }: StudySynthesizerProps) {
   return (
     <div className="space-y-6 font-sans">
       {/* ── Control Bar ── */}
-      <div className="bg-[#0B0E14] border border-white/10 rounded-2xl p-5 shadow-sm space-y-4">
+      <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-5 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/15 text-[11px] font-semibold">
@@ -152,7 +152,7 @@ export function StudySynthesizer({ documentCount }: StudySynthesizerProps) {
 
       {/* ── Empty State / Blueprint Features ── */}
       {!synthesis && !loading && (
-        <div className="bg-[#0B0E14] border border-white/10 rounded-2xl p-8 text-center space-y-6">
+        <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-8 text-center space-y-6">
           <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 text-white/70 flex items-center justify-center mx-auto">
             <Brain className="w-6 h-6" />
           </div>

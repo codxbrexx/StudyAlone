@@ -262,7 +262,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.93, y: 15 }}
           transition={{ duration: 0.2 }}
-          className="relative w-full max-w-3xl bg-[#0B0E14] border border-[#1E2430] rounded-3xl p-6 sm:p-7 shadow-2xl text-white font-sans select-none overflow-y-auto max-h-[90vh] space-y-6 scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden z-10"
+          className="relative w-full max-w-3xl bg-[#1e1e1f] border border-[#343435] rounded-3xl p-6 sm:p-7 shadow-2xl text-white font-sans select-none overflow-y-auto max-h-[90vh] space-y-6 scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden z-10"
         >
           {/* Header Row */}
           <div className="flex items-center justify-between">
@@ -334,7 +334,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                     className="w-full h-full rounded-full object-cover bg-black shadow-lg"
                   />
                 ) : (
-                  <div className="w-full h-full rounded-full bg-[#161B26] border border-[#1E2430] flex items-center justify-center text-white font-extrabold text-2xl tracking-wider shadow-lg">
+                  <div className="w-full h-full rounded-full bg-[#282829] border border-[#343435] flex items-center justify-center text-white font-extrabold text-2xl tracking-wider shadow-lg">
                     {initials}
                   </div>
                 )}
@@ -394,7 +394,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                   className={`text-xs font-extrabold px-3 py-1 rounded-full border transition-all cursor-pointer flex items-center gap-1.5 shadow-sm ${
                     isFriend
                       ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40'
-                      : 'bg-[#161B26] hover:bg-[#222938] text-white border-[#1E2430]'
+                      : 'bg-[#282829] hover:bg-[#343435] text-white border-[#343435]'
                   }`}
                 >
                   {isFriendLoading ? (
@@ -423,7 +423,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
               {/* 1. Current Streak */}
-              <div className="relative overflow-hidden bg-[#121620] border border-[#1E2430] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
+              <div className="relative overflow-hidden bg-[#282829] border border-[#343435] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
                 <div className="flex items-start justify-between">
                   <span className="text-xs font-bold tracking-wide text-neutral-300">Current Streak</span>
                   <Flame className="w-5 h-5 text-amber-400" />
@@ -435,7 +435,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               </div>
 
               {/* 2. Best Streak */}
-              <div className="relative overflow-hidden bg-[#121620] border border-[#1E2430] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
+              <div className="relative overflow-hidden bg-[#282829] border border-[#343435] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
                 <div className="flex items-start justify-between">
                   <span className="text-xs font-bold tracking-wide text-neutral-300">Best Streak</span>
                   <Flame className="w-5 h-5 text-orange-400" />
@@ -447,7 +447,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               </div>
 
               {/* 3. Total Hours */}
-              <div className="relative overflow-hidden bg-[#121620] border border-[#1E2430] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
+              <div className="relative overflow-hidden bg-[#282829] border border-[#343435] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
                 <div className="flex items-start justify-between">
                   <span className="text-xs font-bold tracking-wide text-neutral-300">Total hours</span>
                   <Clock className="w-5 h-5 text-emerald-400" />
@@ -461,7 +461,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               </div>
 
               {/* 4. Pomodoros Completed */}
-              <div className="relative overflow-hidden bg-[#121620] border border-[#1E2430] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
+              <div className="relative overflow-hidden bg-[#282829] border border-[#343435] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
                 <div className="flex items-start justify-between">
                   <span className="text-xs font-bold tracking-wide text-neutral-300">Pomodoros Completed</span>
                   <CheckCircle2 className="w-5 h-5 text-purple-400" />
@@ -472,7 +472,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               </div>
 
               {/* 5. This Week */}
-              <div className="relative overflow-hidden bg-[#121620] border border-[#1E2430] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
+              <div className="relative overflow-hidden bg-[#282829] border border-[#343435] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
                 <div className="flex items-start justify-between">
                   <span className="text-xs font-bold tracking-wide text-neutral-300">This Week</span>
                   <Calendar className="w-5 h-5 text-blue-400" />
@@ -484,7 +484,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               </div>
 
               {/* 6. Daily Average */}
-              <div className="relative overflow-hidden bg-[#121620] border border-[#1E2430] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
+              <div className="relative overflow-hidden bg-[#282829] border border-[#343435] hover:border-neutral-700 p-4 rounded-2xl text-white shadow-md flex flex-col justify-between h-32 transition-all">
                 <div className="flex items-start justify-between">
                   <span className="text-xs font-bold tracking-wide text-neutral-300">Daily average</span>
                   <TrendingUp className="w-5 h-5 text-cyan-400" />

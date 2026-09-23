@@ -121,7 +121,7 @@ export function Profile() {
       />
 
       {/* Outer Card Shell matching the modal design */}
-      <div className="bg-[#0b0c0e] border border-white/10 rounded-3xl p-6 md:p-8 shadow-2xl space-y-7">
+      <div className="bg-[#1e1e1f] border border-[#343435] rounded-3xl p-6 md:p-8 shadow-2xl space-y-7">
         {/* Top Bar: Profile Title & Action Pills */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div className="flex items-center gap-3">
@@ -207,7 +207,7 @@ export function Profile() {
               : 'StudyAlone Free';
 
           return (
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#12151e] via-[#0b0d13] to-[#181320] border border-white/15 p-6 md:p-7 shadow-2xl space-y-5">
+            <div className="relative overflow-hidden rounded-3xl bg-[#282829] border border-[#343435] p-6 md:p-7 shadow-2xl space-y-5">
               {/* Ambient radial glow */}
               <div className="absolute top-0 right-0 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
               <div className="absolute bottom-0 left-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none -ml-16 -mb-16" />
@@ -246,7 +246,7 @@ export function Profile() {
               {/* Card Details Grid */}
               <div className="relative grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Duration & Early Bird Term */}
-                <div className="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-3">
+                <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-white/60 uppercase tracking-wider flex items-center gap-1.5">
                       <Calendar className="w-3.5 h-3.5 text-amber-400" />
@@ -271,7 +271,7 @@ export function Profile() {
                 </div>
 
                 {/* Unlocked Benefits & Next Build */}
-                <div className="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-3">
+                <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-white/60 uppercase tracking-wider">Included in Your Plus Plan</span>
                     <span className="text-[10px] font-extrabold text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-full border border-emerald-500/30">

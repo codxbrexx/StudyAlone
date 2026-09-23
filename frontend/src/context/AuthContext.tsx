@@ -69,6 +69,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const checkAuth = async () => {
       const isGuest = localStorage.getItem('isGuest') === 'true';
+      const hasToken = Boolean(localStorage.getItem('auth_token'));
+      const wasAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+
+      // If user has no credentials, no guest flag, and never logged in, finish initialization
+      // without firing an unauthenticated network probe that triggers a 401 in DevTools.
+      if (!isGuest && !hasToken && !wasAuthenticated) {
+        setUser(null);
+        setIsAuthenticated(false);
+        setIsLoading(false);
+        return;
+      }
 
       try {
         const { data } = await api.get('/auth/profile');

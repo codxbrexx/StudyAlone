@@ -33,7 +33,7 @@ export const JoinRoomInvitation: React.FC<JoinRoomInvitationProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 select-none font-sans animate-in fade-in duration-200">
-      <div className="w-full max-w-[520px] bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-8 text-white relative space-y-6">
+      <div className="w-full max-w-[520px] bg-[#1e1e1f] border border-[#343435] rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-8 text-white relative space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between">
           <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">

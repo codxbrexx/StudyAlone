@@ -20,8 +20,8 @@ export function WeeklyIntensityChart({ data }: WeeklyIntensityChartProps) {
 
   return (
     <motion.div variants={item} className="h-full font-sans text-white">
-      <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-6 shadow-sm h-full flex flex-col justify-between space-y-4">
-        <div className="border-b border-[#1E2430] pb-3">
+      <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 shadow-sm h-full flex flex-col justify-between space-y-4">
+        <div className="border-b border-[#343435] pb-3">
           <h3 className="text-base font-bold text-white">Weekly Focus Intensity</h3>
           <p className="text-xs text-neutral-400 font-medium">Completed session volume per day</p>
         </div>
@@ -38,7 +38,7 @@ export function WeeklyIntensityChart({ data }: WeeklyIntensityChartProps) {
               <CartesianGrid
                 strokeDasharray="3 3"
                 vertical={false}
-                stroke="#1E2430"
+                stroke="#343435"
               />
               <XAxis
                 dataKey="day"
@@ -47,7 +47,7 @@ export function WeeklyIntensityChart({ data }: WeeklyIntensityChartProps) {
                 tick={{ fill: '#94A3B8', fontSize: 12, fontWeight: 600 }}
                 dy={10}
               />
-              <Tooltip cursor={{ fill: '#161B26' }} content={<ChartTooltip />} />
+              <Tooltip cursor={{ fill: '#282829' }} content={<ChartTooltip />} />
               <Bar
                 dataKey="count"
                 radius={[6, 6, 6, 6]}

@@ -23,7 +23,7 @@ export const LockedFeature: React.FC<LockedFeatureProps> = ({
 
   return (
     <div
-      className={`rounded-2xl bg-[#0B0E14] border border-[#1E2430] p-6 sm:p-8 text-center text-white shadow-2xl flex flex-col items-center justify-center space-y-4 ${className}`}
+      className={`rounded-2xl bg-[#1e1e1f] border border-[#343435] p-6 sm:p-8 text-center text-white shadow-2xl flex flex-col items-center justify-center space-y-4 ${className}`}
     >
       <div className="w-12 h-12 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-300">
         <Lock className="w-6 h-6" />

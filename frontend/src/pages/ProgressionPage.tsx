@@ -46,7 +46,7 @@ export function ProgressionPage() {
   return (
     <div className="max-w-7xl mx-auto space-y-8 pt-4 sm:pt-6 p-4 md:p-6 pb-24 font-sans text-white">
       {/* Hero Header: Level Status & XP Progress */}
-      <div className="relative overflow-hidden rounded-3xl bg-[#0B0E14] border border-[#1E2430] p-6 sm:p-8 shadow-2xl space-y-6">
+      <div className="relative overflow-hidden rounded-3xl bg-[#1e1e1f] border border-[#343435] p-6 sm:p-8 shadow-2xl space-y-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
           {/* User Level Identity */}
           <div className="flex items-center gap-5 text-center md:text-left">
@@ -229,10 +229,10 @@ export function ProgressionPage() {
                   key={frame.id}
                   className={`rounded-2xl border p-5 transition-all duration-300 flex flex-col justify-between ${
                     isEquipped
-                      ? 'bg-[#161B26] border-purple-400/50 shadow-[0_0_20px_rgba(168,85,247,0.2)]'
+                      ? 'bg-[#282829] border-purple-400/50 shadow-[0_0_20px_rgba(168,85,247,0.2)]'
                       : isUnlocked
-                      ? 'bg-[#0E121A] border-[#1E2430] hover:border-[#2E384D]'
-                      : 'bg-[#0B0E14] border-[#1E2430]/50 opacity-60'
+                      ? 'bg-[#282829] border-[#343435] hover:border-[#4a4a4c]'
+                      : 'bg-[#1e1e1f] border-[#343435]/50 opacity-60'
                   }`}
                 >
                   <div className="flex items-start gap-4">
@@ -315,10 +315,10 @@ export function ProgressionPage() {
                   key={lvl.level}
                   className={`rounded-2xl border p-4 transition-all ${
                     isCurrent
-                      ? 'bg-[#161B26] border-white/30 shadow-[0_0_20px_rgba(255,255,255,0.1)] ring-1 ring-white/30'
+                      ? 'bg-[#282829] border-white/30 shadow-[0_0_20px_rgba(255,255,255,0.1)] ring-1 ring-white/30'
                       : isPast
-                      ? 'bg-[#0E121A] border-[#1E2430] opacity-75'
-                      : 'bg-[#0B0E14] border-[#1E2430]/40 opacity-50'
+                      ? 'bg-[#282829] border-[#343435] opacity-75'
+                      : 'bg-[#1e1e1f] border-[#343435]/40 opacity-50'
                   }`}
                 >
                   <div className="flex items-center justify-between">

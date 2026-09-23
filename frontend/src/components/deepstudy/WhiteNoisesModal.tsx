@@ -61,7 +61,7 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
       <div onClick={onClose} className="fixed inset-0 bg-transparent pointer-events-auto" />
       <div className="absolute bottom-16 sm:bottom-24 left-2 sm:left-8 animate-fade-in pointer-events-auto">
         {/* Modal Card - Floating in bottom-left corner above dock */}
-        <div className="relative w-[360px] sm:w-[420px] max-w-[calc(100vw-1rem)] bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-4 sm:p-6 shadow-2xl text-white select-none transition-all">
+        <div className="relative w-[360px] sm:w-[420px] max-w-[calc(100vw-1rem)] bg-[#1e1e1f] border border-[#343435] rounded-2xl p-4 sm:p-6 shadow-2xl text-white select-none transition-all">
         {/* Header */}
         <div className="flex items-center justify-between mb-4 sm:mb-5 px-1">
           <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white">White Noises</h2>
@@ -72,7 +72,7 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
               type="button"
               onClick={toggleMaster}
               className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                isMasterOn ? 'bg-blue-500' : 'bg-[#1E2430]'
+                isMasterOn ? 'bg-blue-500' : 'bg-[#343435]'
               }`}
               title={isMasterOn ? 'Mute white noise' : 'Enable white noise'}
             >
@@ -106,8 +106,8 @@ export const WhiteNoisesModal: React.FC<WhiteNoisesModalProps> = ({
                 key={sound.id}
                 className={`relative flex flex-col items-center justify-between w-[56px] sm:w-[64px] h-[66px] sm:h-[72px] rounded-2xl p-1.5 sm:p-2 transition-all select-none ${
                   isPlaying
-                    ? 'bg-[#161B26] border border-[#232B3E] ring-1 ring-white/30 shadow-md scale-[1.02]'
-                    : 'bg-[#121620] hover:bg-[#161B26] border border-[#1E2430]'
+                    ? 'bg-[#282829] border border-[#343435] ring-1 ring-white/30 shadow-md scale-[1.02]'
+                    : 'bg-[#282829] hover:bg-[#343435] border border-[#343435]'
                 }`}
               >
                 {/* Top Emoji Icon Area - Clickable */}

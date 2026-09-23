@@ -73,24 +73,24 @@ export function StudyPage() {
   ] as const;
 
   return (
-    <div className="animate-fade-in space-y-6 max-w-7xl w-full min-w-0 mx-auto p-3.5 sm:p-6 pb-24 font-sans text-slate-900 overflow-x-hidden">
+    <div className="animate-fade-in space-y-6 max-w-7xl w-full min-w-0 mx-auto p-3.5 sm:p-6 pb-24 font-sans text-white overflow-x-hidden">
       {/* Hero Header Banner */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-2xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#282829] text-purple-300 border border-[#343435] text-xs font-semibold">
             <span>AI Study Hub</span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-white">
             AI Study Assistant &amp; Adaptive Intelligence
           </h1>
-          <p className="text-xs text-slate-500 font-medium max-w-2xl">
+          <p className="text-xs text-neutral-400 font-medium max-w-2xl">
             Switch between your stream study plan, context-aware PDF notes Q&A, and cognitive AI study syntheses with Pomodoro task integration.
           </p>
         </div>
       </div>
 
       {/* Sub-Navigation Tabs */}
-      <div className="bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200/60 flex items-center gap-1 overflow-x-auto max-w-full scrollbar-none">
+      <div className="bg-[#282829] p-1.5 rounded-2xl border border-[#343435] flex items-center gap-1 overflow-x-auto max-w-full scrollbar-none">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -100,16 +100,16 @@ export function StudyPage() {
               onClick={() => setActiveTab(tab.id as TabType)}
               className={`flex-1 min-w-0 sm:min-w-[140px] py-2.5 px-3 sm:px-4 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer shrink-0 sm:shrink ${
                 isActive
-                  ? 'bg-white text-slate-900 shadow-sm border border-slate-200/60 font-bold'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
+                  ? 'bg-[#1e1e1f] text-white shadow-sm border border-[#343435] font-bold'
+                  : 'text-neutral-400 hover:text-white hover:bg-[#343435]/50'
               }`}
             >
-              <Icon className={`w-4 h-4 ${isActive ? 'text-slate-900' : 'text-slate-400'}`} />
+              <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-neutral-400'}`} />
               <span className="truncate">{tab.label}</span>
               {tab.count !== null && (
                 <span
                   className={`px-2 py-0.5 rounded-full text-[10px] ${
-                    isActive ? 'bg-slate-100 text-slate-800 font-medium' : 'bg-slate-200 text-slate-600'
+                    isActive ? 'bg-[#343435] text-white font-medium' : 'bg-white/10 text-neutral-400'
                   }`}
                 >
                   {tab.count}
@@ -148,10 +148,10 @@ export function StudyPage() {
           >
             {/* Left Column: Documents Upload */}
             <div className="lg:col-span-1 space-y-6">
-              <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-2xs space-y-4">
-                <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-                  <FileText className="h-4 w-4 text-slate-700" />
-                  <h3 className="text-base font-bold text-slate-900">Study Notes &amp; Index</h3>
+              <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 shadow-2xl space-y-4">
+                <div className="flex items-center gap-2 border-b border-[#343435] pb-3">
+                  <FileText className="h-4 w-4 text-purple-400" />
+                  <h3 className="text-base font-bold text-white">Study Notes &amp; Index</h3>
                 </div>
 
                 <div className="relative">
@@ -165,44 +165,44 @@ export function StudyPage() {
                   />
                   <label
                     htmlFor="pdf-upload"
-                    className={`flex flex-col items-center justify-center w-full h-36 border-2 border-dashed rounded-xl cursor-pointer bg-slate-50 border-slate-200/80 hover:bg-slate-100 hover:border-slate-400 transition-all ${
+                    className={`flex flex-col items-center justify-center w-full h-36 border-2 border-dashed rounded-xl cursor-pointer bg-[#282829] border-[#343435] hover:bg-[#343435] hover:border-white/30 transition-all ${
                       uploading ? 'opacity-50 pointer-events-none' : ''
                     }`}
                   >
                     <div className="flex flex-col items-center justify-center pt-5 pb-6">
                       {uploading ? (
-                        <Loader2 className="w-8 h-8 mb-2 text-slate-700 animate-spin" />
+                        <Loader2 className="w-8 h-8 mb-2 text-white animate-spin" />
                       ) : (
-                        <UploadCloud className="w-8 h-8 mb-2 text-slate-700" />
+                        <UploadCloud className="w-8 h-8 mb-2 text-white" />
                       )}
-                      <p className="mb-1 text-xs text-slate-600 font-medium">
-                        <span className="font-bold text-slate-900">Click to upload</span> or drag PDF
+                      <p className="mb-1 text-xs text-neutral-300 font-medium">
+                        <span className="font-bold text-white">Click to upload</span> or drag PDF
                       </p>
-                      <p className="text-[10px] text-slate-400 font-semibold">PDF Document (Max 5MB)</p>
+                      <p className="text-[10px] text-neutral-500 font-semibold">PDF Document (Max 5MB)</p>
                     </div>
                   </label>
                 </div>
 
                 <div className="space-y-2 pt-2">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-400">
                     Uploaded Notes ({documents.length})
                   </h4>
                   {loadingDocs ? (
                     <div className="flex justify-center py-4">
-                      <Loader2 className="h-4 w-4 animate-spin text-slate-700" />
+                      <Loader2 className="h-4 w-4 animate-spin text-white" />
                     </div>
                   ) : documents.length === 0 ? (
-                    <p className="text-xs text-slate-400 text-center py-6 bg-slate-50 rounded-xl border border-slate-200/80 font-medium">
+                    <p className="text-xs text-neutral-400 text-center py-6 bg-[#282829] rounded-xl border border-[#343435] font-medium">
                       No documents uploaded yet. Upload a PDF to start asking questions!
                     </p>
                   ) : (
                     <div className="space-y-2 max-h-[300px] overflow-y-auto pr-1">
                       {documents.map((doc) => (
-                        <div key={doc._id} className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200/80">
-                          <FileText className="h-4 w-4 text-slate-700 shrink-0" />
+                        <div key={doc._id} className="flex items-center gap-3 p-3 bg-[#282829] rounded-xl border border-[#343435]">
+                          <FileText className="h-4 w-4 text-purple-400 shrink-0" />
                           <div className="min-w-0 flex-1">
-                            <p className="text-xs font-bold truncate text-slate-900">{doc.title}</p>
-                            <p className="text-[10px] text-slate-500 font-mono">
+                            <p className="text-xs font-bold truncate text-white">{doc.title}</p>
+                            <p className="text-[10px] text-neutral-400 font-mono">
                               {new Date(doc.uploadedAt).toLocaleDateString()} · {(doc.size / 1024 / 1024).toFixed(2)} MB
                             </p>
                           </div>
