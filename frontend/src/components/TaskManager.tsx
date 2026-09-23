@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Trash2, CheckCircle2, ListTodo, Plus, X, ChevronDown } from 'lucide-react';
+import { Trash2, CheckCircle2, Plus, X, ChevronDown } from 'lucide-react';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTaskStore, type Task } from '@/store/useTaskStore';
@@ -138,7 +138,6 @@ export function TaskManager() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-[#343435] pb-5">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-semibold">
-              <ListTodo className="w-3.5 h-3.5" />
               <span>Task & Study Queue</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">

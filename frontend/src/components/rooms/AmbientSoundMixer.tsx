@@ -54,8 +54,8 @@ export function AmbientSoundMixer({ preset = 'none' }: AmbientSoundMixerProps) {
         </button>
       </div>
 
-      {/* Soundscape Options Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
+      {/* Soundscape Options Grid — no horizontal overflow/scrollbar */}
+      <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
         {SOUNDSCAPES.map((item) => {
           const Icon = item.icon;
           const isSelected = selectedSoundscape === item.id;

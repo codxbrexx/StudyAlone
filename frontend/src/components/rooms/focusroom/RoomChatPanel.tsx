@@ -8,8 +8,6 @@ import {
   BookOpen,
   Flame,
   Crown,
-  Shield,
-  Sparkles,
   Pin,
   Target,
   Coffee,
@@ -164,7 +162,7 @@ export const RoomChatPanel: React.FC = () => {
         <div
           ref={scrollRef}
           onScroll={handleScroll}
-          className="flex-1 min-h-0 overflow-y-auto custom-scrollbar px-3 py-2 space-y-2"
+          className="flex-1 min-h-0 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-3 py-2 space-y-1.5"
         >
           {channelMessages.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-8 px-3 space-y-1">
@@ -186,7 +184,7 @@ export const RoomChatPanel: React.FC = () => {
                 return (
                   <div
                     key={msg.id}
-                    className="flex items-center gap-2 py-1 px-2 rounded-md bg-white/5 border border-white/5 text-[11px] text-white/60"
+                    className="flex items-center gap-2 py-1 px-2 rounded-md bg-white/5 border border-white/5 text-[11px] text-white/60 my-1"
                   >
                     <Flame className="w-3 h-3 text-amber-400 shrink-0" />
                     <span className="flex-1 truncate">{msg.text}</span>
@@ -197,66 +195,52 @@ export const RoomChatPanel: React.FC = () => {
 
               const isMe = msg.user._id === user?._id || msg.user._id === 'me';
               const userIsHost = isHost(msg.user._id) || msg.role === 'host';
-              const isMod = msg.role === 'moderator';
-              const isScholar = msg.role === 'scholar';
 
               return (
                 <div
                   key={msg.id}
-                  className={`group relative p-2 rounded-lg transition-colors ${
-                    msg.pinned ? 'bg-amber-500/5 border border-amber-500/20' : 'hover:bg-white/5'
-                  }`}
+                  className={`group flex flex-col ${ isMe ? 'items-end' : 'items-start' }`}
                 >
-                  <div className="flex items-center justify-between gap-1.5">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span
-                        className={`text-[12px] font-bold truncate max-w-[130px] ${
-                          isMe ? 'text-white' : 'text-white/80'
-                        }`}
-                      >
-                        {isMe ? 'You' : msg.user.name}
-                      </span>
+                  {/* Sender name — only show for received messages */}
+                  {!isMe && (
+                    <span className="text-[10px] text-white/50 font-semibold ml-1 mb-0.5 flex items-center gap-1">
+                      {msg.user.name}
+                      {userIsHost && <Crown className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />}
+                    </span>
+                  )}
 
-                      {/* Role Badges */}
-                      {userIsHost && (
-                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
-                          <Crown className="w-2.5 h-2.5 fill-amber-400" />
-                          HOST
-                        </span>
+                  {/* Message bubble */}
+                  <div
+                    className={`relative max-w-[78%] px-3 py-1.5 rounded-2xl break-words ${
+                      isMe
+                        ? 'bg-[#2563eb] text-white rounded-br-sm'
+                        : 'bg-[#2a2a2b] text-white/90 rounded-bl-sm border border-white/5'
+                    } ${ msg.pinned ? 'ring-1 ring-amber-400/50' : '' }`}
+                  >
+                    <p className="text-[12.5px] leading-snug">{msg.text}</p>
+                    {/* Timestamp + read tick inside bubble */}
+                    <div className={`flex items-center gap-0.5 justify-end mt-0.5 ${ isMe ? 'text-blue-200/70' : 'text-white/35' }`}>
+                      <span className="text-[9.5px]">{msg.timestamp}</span>
+                      {isMe && (
+                        <svg className="w-3 h-3 shrink-0" viewBox="0 0 16 11" fill="none">
+                          <path d="M1 5.5L5 9.5L10 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M6 5.5L10 9.5L15 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
                       )}
-                      {isMod && !userIsHost && (
-                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[9px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                          <Shield className="w-2.5 h-2.5" />
-                          MOD
-                        </span>
-                      )}
-                      {isScholar && !userIsHost && !isMod && (
-                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded text-[9px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                          <Sparkles className="w-2.5 h-2.5" />
-                          SCHOLAR
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex items-center gap-1 shrink-0">
-                      <span className="text-[10px] text-white/30">{msg.timestamp}</span>
-                      {/* Pin button */}
-                      <button
-                        type="button"
-                        onClick={() => pinChatMessage(msg.id)}
-                        title={msg.pinned ? 'Unpin message' : 'Pin message'}
-                        className={`opacity-0 group-hover:opacity-100 transition-opacity p-0.5 rounded hover:bg-white/10 cursor-pointer ${
-                          msg.pinned ? 'opacity-100 text-amber-400' : 'text-white/40'
-                        }`}
-                      >
-                        <Pin className="w-2.5 h-2.5" />
-                      </button>
                     </div>
                   </div>
 
-                  <p className="text-[12px] text-white/85 leading-snug break-words mt-0.5">
-                    {msg.text}
-                  </p>
+                  {/* Hover pin button */}
+                  <button
+                    type="button"
+                    onClick={() => pinChatMessage(msg.id)}
+                    title={msg.pinned ? 'Unpin' : 'Pin'}
+                    className={`opacity-0 group-hover:opacity-100 transition-opacity mt-0.5 p-0.5 rounded hover:bg-white/10 cursor-pointer ${
+                      msg.pinned ? 'opacity-100 text-amber-400' : 'text-white/30'
+                    }`}
+                  >
+                    <Pin className="w-2.5 h-2.5" />
+                  </button>
                 </div>
               );
             })
