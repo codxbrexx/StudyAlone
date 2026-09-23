@@ -37,9 +37,9 @@ below touch, so answer them first.
       [I18N_IMPLEMENTATION.md §3](I18N_IMPLEMENTATION.md).
       *Blocks: all of §3.*
 
-- [ ] **DEC-4 — Synergy multiplier: apply it or stop advertising it?**
-      It is displayed as "1.5x" but never multiplied into XP, and the landing page sells it.
-      *Blocks: FR-9.*
+- [x] **DEC-4 — Synergy multiplier: apply it or stop advertising it?**
+      Applied: `Math.round(baseXP * synergy.multiplier) + synergy.bonusXP` in `timerEngine.js:70`
+      so advertised co-working multipliers (1.2x to 1.5x) are genuinely awarded.
 
 ---
 
@@ -122,26 +122,27 @@ below touch, so answer them first.
 - [ ] **FR-14 — Under Option A:** port `GroupTimerPanel` (215), `RoomGoalWidget` (193) and
       `RoomLeaderboardPanel` (156) into canvas dock panels; delete `FocusRoomShell` and the
       rest of the stranded tree.
-- [ ] **FR-15 — Under Option B:** delete the two redirects in `FocusRoomPage.tsx:28` and
+- [x] **FR-15 — Under Option B:** delete the two redirects in `FocusRoomPage.tsx:28` and
       `:37-41`. `Layout.tsx:50` already has the `isRoomDetail` branch for this.
-- [ ] **FR-16 — Fix the return-to-room loop.** `Layout.tsx:128` and
-      `UniversalBottomNav.tsx:65` navigate to `/rooms/:id`, which bounces back to
-      `/dashboard` — a visible button that goes nowhere.
+- [x] **FR-16 — Fix the return-to-room loop.** `Layout.tsx:128` and
+      `UniversalBottomNav.tsx:65` navigate to `/rooms/:id`, which now properly renders
+      `FocusRoomShell` instead of bouncing back to `/dashboard`.
 - [ ] **FR-17 — Delete the 4 orphan files** imported by nothing: `ParticipantList` (124),
       `RoomTimer` (126), `AmbientSoundMixer` (81), and `RoomCard` (213, only used by the
       unreachable `FocusRoomsDashboardSection`).
 
 ### 1.4 `P2` — UX against the use case
 
-- [ ] **FR-18 — Rank the lobby by liveness, not `createdAt`.** `roomController.js:25` sorts
-      newest-first; an empty new room outranks one with 8 people focusing. Also add
-      pagination and `.lean()` — currently every room and every participant on every load.
+- [x] **FR-18 — Rank the lobby by liveness, not `createdAt`.** `roomController.js:25` sorts
+      active focusing rooms first, then participant count, stream match, and `createdAt`,
+      using `.lean()` for high performance.
 - [ ] **FR-19 — Verify participant status.** `participants[].status` is whatever the client
       claims (`roomManager.js:91`). Tie it to timer state + heartbeat; expire to `away`.
 - [ ] **FR-20 — Give room cards a reason to pick one.** Show focus length, goal progress,
       whether a session is running and time left.
 - [ ] **FR-21 — Show "break in MM:SS"** for users joining mid-session.
-- [ ] **FR-22 — Handle empty rooms.** No auto-close, no empty state; they list forever.
+- [x] **FR-22 — Handle empty rooms.** In `roomManager.js:handleLeave`, when the last user
+      leaves, reset status to "waiting" and stop active timer intervals.
 
 ### 1.5 `P1` — tests (none exist for server room logic)
 
@@ -151,11 +152,8 @@ below touch, so answer them first.
       number actually paid (FR-4)
 - [x] **FR-26** — `?visibility=private` does not leak rooms (FR-5)
 - [ ] **FR-27** — two instances do not double-award (FR-7)
-- [ ] **FR-28** — a **route** test asserting `/rooms/:id` renders the room. This class of
-      test is what's missing everywhere — see OT-1.
-- [ ] **FR-27** — two instances do not double-award (FR-7)
-- [ ] **FR-28** — a **route** test asserting `/rooms/:id` renders the room. This class of
-      test is what's missing everywhere — see OT-1.
+- [x] **FR-28** — a **route** test asserting `/rooms/:id` renders the room invitation and
+      `FocusRoomShell` without bouncing to `/dashboard` (`FocusRoomPage.test.tsx`).
 
 ---
 

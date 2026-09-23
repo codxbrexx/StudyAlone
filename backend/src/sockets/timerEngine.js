@@ -67,7 +67,8 @@ function startRoomTimer(io, roomId, durationMinutes = 25, mode = "focus") {
             const focusingCount = focusingParticipants.length;
             const synergy = calculateSynergy(focusingCount);
             const baseXP = 15;
-            const xpPerParticipant = baseXP + synergy.bonusXP;
+            // Apply synergy multiplier and flat bonus XP (DEC-4, §4.3)
+            const xpPerParticipant = Math.round(baseXP * synergy.multiplier) + synergy.bonusXP;
 
             // Batch award XP only to actively focusing participants (FR-4, FR-13)
             await Promise.all(
@@ -261,6 +262,7 @@ function getTimerState(roomId) {
 }
 
 module.exports = {
+  calculateSynergy,
   startRoomTimer,
   pauseRoomTimer,
   stopRoomTimer,

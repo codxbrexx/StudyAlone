@@ -1,7 +1,7 @@
 const FocusRoom = require("../models/FocusRoom");
 const User = require("../models/User");
 const RoomMessage = require("../models/RoomMessage");
-const { startRoomTimer, pauseRoomTimer, resetRoomTimer, getTimerState } = require("./timerEngine");
+const { startRoomTimer, pauseRoomTimer, resetRoomTimer, stopRoomTimer, getTimerState } = require("./timerEngine");
 
 function assertMember(socket, roomId) {
   if (!socket.currentRoomId || socket.currentRoomId.toString() !== (roomId || "").toString()) {
@@ -31,10 +31,25 @@ async function handleLeave(io, socket, user) {
   socket.currentRoomId = null;
 
   try {
+    let updatedRoom = null;
     if (user && !user.isGuest && user._id) {
-      await FocusRoom.findByIdAndUpdate(roomId, {
-        $pull: { participants: { user: user._id } },
-      });
+      updatedRoom = await FocusRoom.findByIdAndUpdate(
+        roomId,
+        { $pull: { participants: { user: user._id } } },
+        { returnDocument: "after" }
+      );
+    } else {
+      updatedRoom = await FocusRoom.findById(roomId);
+    }
+
+    // FR-22 & FOCUS_ROOM_REVIEW.md §5.5: Empty room recovery
+    // If no participants remain in the room, reset status to "waiting" and stop active timer
+    if (updatedRoom && (!updatedRoom.participants || updatedRoom.participants.length === 0)) {
+      if (updatedRoom.status !== "waiting") {
+        updatedRoom.status = "waiting";
+        await updatedRoom.save();
+      }
+      stopRoomTimer(io, roomId);
     }
 
     io.to(roomId).emit("room:user-left", {

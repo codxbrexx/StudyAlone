@@ -34,7 +34,30 @@ const getRooms = asyncHandler(async (req, res) => {
   const rooms = await FocusRoom.find(filter)
     .populate("host", "name picture")
     .populate("participants.user", "name picture")
-    .sort({ createdAt: -1 });
+    .lean();
+
+  // Rank by liveness (FR-18, FOCUS_ROOM_REVIEW.md §5.1):
+  // 1. Active sessions (focusing > break > waiting)
+  // 2. Active participant count (descending)
+  // 3. Preferred stream matching
+  // 4. Creation date fallback
+  rooms.sort((a, b) => {
+    const statusWeight = (s) => (s === "focusing" ? 3 : s === "break" ? 2 : 1);
+    const weightDiff = statusWeight(b.status) - statusWeight(a.status);
+    if (weightDiff !== 0) return weightDiff;
+
+    const pA = (a.participants || []).length;
+    const pB = (b.participants || []).length;
+    if (pB !== pA) return pB - pA;
+
+    if (stream && stream !== "all") {
+      const matchA = a.stream === stream ? 1 : 0;
+      const matchB = b.stream === stream ? 1 : 0;
+      if (matchB !== matchA) return matchB - matchA;
+    }
+
+    return new Date(b.createdAt) - new Date(a.createdAt);
+  });
 
   res.status(200).json(rooms);
 });

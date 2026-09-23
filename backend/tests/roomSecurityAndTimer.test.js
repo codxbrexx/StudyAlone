@@ -6,6 +6,7 @@ const User = require("../src/models/User");
 const FocusRoom = require("../src/models/FocusRoom");
 const jwt = require("jsonwebtoken");
 const {
+  calculateSynergy,
   startRoomTimer,
   pauseRoomTimer,
   stopRoomTimer,
@@ -388,6 +389,112 @@ describe("Focus Room Security & Timer Engine Tests (FR-1 to FR-6, FR-9, FR-11, F
       const memberP = updatedRoom.participants.find((p) => p.user.toString() === memberUser._id.toString());
       expect(hostP.xpEarned).toBeGreaterThan(0);
       expect(memberP.xpEarned).toBe(0);
+    });
+  });
+
+  describe("DEC-4 & §4.3: Synergy Multiplier Calculation", () => {
+    it("should calculate correct multipliers and bonus XP for different squad sizes", () => {
+      const solo = calculateSynergy(1);
+      expect(solo.multiplier).toBe(1.0);
+      expect(solo.bonusXP).toBe(0);
+
+      const duo = calculateSynergy(2);
+      expect(duo.multiplier).toBe(1.2);
+      expect(duo.bonusXP).toBe(3);
+
+      const trio = calculateSynergy(3);
+      expect(trio.multiplier).toBe(1.35);
+      expect(trio.bonusXP).toBe(5);
+
+      const squad = calculateSynergy(5);
+      expect(squad.multiplier).toBe(1.5);
+      expect(squad.bonusXP).toBe(10);
+
+      // Verify formula: Math.round(15 * multiplier) + bonusXP
+      const baseXP = 15;
+      const squadTotalXP = Math.round(baseXP * squad.multiplier) + squad.bonusXP;
+      expect(squadTotalXP).toBe(33); // 23 + 10 = 33
+    });
+  });
+
+  describe("FR-18 & §5.1: Lobby Liveness Ranking", () => {
+    it("should rank active focusing rooms above empty waiting rooms in GET /api/rooms", async () => {
+      // Create empty waiting room
+      const emptyRoom = await FocusRoom.create({
+        name: "Empty Waiting Room",
+        slug: "empty-waiting-room",
+        host: hostUser._id,
+        status: "waiting",
+        participants: [],
+      });
+
+      // Create active focusing room with participants
+      const activeRoom = await FocusRoom.create({
+        name: "Active Focusing Room",
+        slug: "active-focusing-room",
+        host: memberUser._id,
+        status: "focusing",
+        participants: [{ user: memberUser._id, status: "focusing" }],
+      });
+
+      const res = await request(app)
+        .get("/api/rooms")
+        .set("Authorization", `Bearer ${hostToken}`);
+
+      expect(res.status).toBe(200);
+      expect(Array.isArray(res.body)).toBe(true);
+
+      const activeIndex = res.body.findIndex((r) => r._id === activeRoom._id.toString());
+      const emptyIndex = res.body.findIndex((r) => r._id === emptyRoom._id.toString());
+
+      // Active focusing room must be ranked before empty waiting room
+      expect(activeIndex).toBeGreaterThanOrEqual(0);
+      expect(emptyIndex).toBeGreaterThanOrEqual(0);
+      expect(activeIndex).toBeLessThan(emptyIndex);
+    });
+  });
+
+  describe("FR-22 & §5.5: Empty Room Recovery on Last Leave", () => {
+    it("should reset room status to waiting and terminate timer when the last participant leaves", async () => {
+      const room = await FocusRoom.create({
+        name: "Single User Room",
+        slug: "single-user-room",
+        host: hostUser._id,
+        status: "focusing",
+        participants: [{ user: hostUser._id, status: "focusing" }],
+      });
+
+      const mockIo = {
+        to: () => ({ emit: jest.fn() }),
+      };
+
+      // Start timer for this room
+      startRoomTimer(mockIo, room._id.toString(), 25, "focus");
+      expect(getTimerState(room._id.toString())).toBeTruthy();
+
+      const handlers = {};
+      const mockSocket = {
+        currentRoomId: room._id.toString(),
+        user: hostUser,
+        on: (event, fn) => {
+          handlers[event] = fn;
+        },
+        emit: jest.fn(),
+        leave: jest.fn(),
+      };
+
+      registerRoomHandlers(mockIo, mockSocket);
+
+      // User leaves the room
+      await handlers["room:leave"]();
+
+      // Verify participant removed and room status reset to "waiting"
+      const updatedRoom = await FocusRoom.findById(room._id);
+      expect(updatedRoom.participants.length).toBe(0);
+      expect(updatedRoom.status).toBe("waiting");
+
+      // Verify timer stopped
+      expect(getTimerState(room._id.toString())).toBeNull();
     });
   });
 });
