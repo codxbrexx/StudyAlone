@@ -1,6 +1,6 @@
-# FocusMaster Frontend
+# StudyAlone Frontend
 
-This is the React-based frontend for **FocusMaster**, built with TypeScript, Vite, and Tailwind CSS.
+This is the React-based frontend for **StudyAlone**, built with TypeScript, Vite, and Tailwind CSS.
 
 ## 🚀 Features
 
@@ -12,7 +12,7 @@ This is the React-based frontend for **FocusMaster**, built with TypeScript, Vit
 
 ## 🛠️ Tech Stack
 
-- **Framework**: React 18
+- **Framework**: React 19
 - **Build Tool**: Vite
 - **Styling**: Tailwind CSS + Shadcn/ui
 - **State Management**: Zustand, React Query

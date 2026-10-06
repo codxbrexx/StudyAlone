@@ -50,6 +50,14 @@ interface AuthContextType {
   updateUser: (updatedData: Partial<User>) => void;
 }
 
+// Prime the per-user stores after a successful auth. Failures are non-fatal.
+const loadUserData = () =>
+  Promise.all([
+    useSettingsStore.getState().fetchSettings().catch(() => {}),
+    useTaskStore.getState().fetchTasks().catch(() => {}),
+    useHistoryStore.getState().fetchHistory().catch(() => {}),
+  ]);
+
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -104,11 +112,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         localStorage.setItem('local_user_data', JSON.stringify(mergedUser));
         setIsAuthenticated(true);
 
-        await Promise.all([
-          useSettingsStore.getState().fetchSettings().catch(() => {}),
-          useTaskStore.getState().fetchTasks().catch(() => {}),
-          useHistoryStore.getState().fetchHistory().catch(() => {}),
-        ]);
+        await loadUserData();
       } catch (error: any) {
         const status = error?.response?.status;
 
@@ -130,11 +134,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setUser(fallbackUser);
           setIsAuthenticated(true);
 
-          await Promise.all([
-            useSettingsStore.getState().fetchSettings().catch(() => {}),
-            useTaskStore.getState().fetchTasks().catch(() => {}),
-            useHistoryStore.getState().fetchHistory().catch(() => {}),
-          ]);
+          await loadUserData();
         } else if (status === 401) {
           // Explicit 401 = token is invalid or expired → force logout
           localStorage.removeItem('isAuthenticated');
@@ -184,11 +184,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(data);
     setIsAuthenticated(true);
 
-    await Promise.all([
-      useSettingsStore.getState().fetchSettings().catch(() => {}),
-      useTaskStore.getState().fetchTasks().catch(() => {}),
-      useHistoryStore.getState().fetchHistory().catch(() => {}),
-    ]);
+    await loadUserData();
 
     toast.success('Welcome back!');
   };
@@ -202,11 +198,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(data);
     setIsAuthenticated(true);
 
-    await Promise.all([
-      useSettingsStore.getState().fetchSettings().catch(() => {}),
-      useTaskStore.getState().fetchTasks().catch(() => {}),
-      useHistoryStore.getState().fetchHistory().catch(() => {}),
-    ]);
+    await loadUserData();
 
     toast.success('Signed in with Google!');
   };
@@ -220,11 +212,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(data);
     setIsAuthenticated(true);
 
-    await Promise.all([
-      useSettingsStore.getState().fetchSettings().catch(() => {}),
-      useTaskStore.getState().fetchTasks().catch(() => {}),
-      useHistoryStore.getState().fetchHistory().catch(() => {}),
-    ]);
+    await loadUserData();
 
     toast.success('Account created!');
   };
@@ -259,11 +247,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(data);
       setIsAuthenticated(true);
 
-      await Promise.all([
-        useSettingsStore.getState().fetchSettings().catch(() => {}),
-        useTaskStore.getState().fetchTasks().catch(() => {}),
-        useHistoryStore.getState().fetchHistory().catch(() => {}),
-      ]);
+      await loadUserData();
 
       toast.success('Welcome! You are now using a guest account.');
       return data;

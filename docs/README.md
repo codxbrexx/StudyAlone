@@ -6,17 +6,10 @@ Welcome to the StudyAlone documentation. This folder contains comprehensive guid
 
 ### API Documentation
 - [API Reference](./api/README.md) - Complete API endpoint documentation
-- [Authentication](./api/authentication.md) - Auth endpoints and JWT flows
-- [Sessions](./api/sessions.md) - Pomodoro session management
-- [Tasks](./api/tasks.md) - Task management endpoints
-- [Analytics](./api/analytics.md) - Analytics and statistics
-- [Admin](./api/admin.md) - Admin panel endpoints
 
 ### Architecture
 - [System Overview](./architecture/system-overview.md) - High-level architecture
 - [Database Schema](./architecture/database-schema.md) - MongoDB collections and relationships
-- [Frontend Architecture](./architecture/frontend.md) - React app structure
-- [Backend Architecture](./architecture/backend.md) - Express API structure
 
 ### Development Guides
 - [Getting Started](./guides/getting-started.md) - Setup and installation
@@ -27,9 +20,9 @@ Welcome to the StudyAlone documentation. This folder contains comprehensive guid
 
 ## Quick Links
 
-- [Main README](../README.md)
-- [Contributing Guidelines](../CONTRIBUTING.md)
-- [Code of Conduct](../CODE_OF_CONDUCT.md)
+- [Project README](../project_plan/README.md)
+- [Backend README](../backend/README.md)
+- [Frontend README](../frontend/README.md)
 
 ## How to Use This Documentation
 

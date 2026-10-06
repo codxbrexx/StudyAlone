@@ -201,10 +201,10 @@ For detailed architectural schematics, database entity-relationship models, secu
 - [QA Manual & Architecture](./QA.md)
 - [Pre-Production QA Certification Report](./PRE_PRODUCTION_QA_REPORT.md)
 - [Comprehensive Security Audit & Remediation Report](./SECURITY_AUDIT_REPORT.md)
-- [Chrome Web Store Extension Guide](./extension/EXTENSION_GUIDE.md)
-- [System Architecture Specification](./docs/architecture/system-overview.md)
-- [Database Entity Schemas](./docs/architecture/database-schema.md)
-- [API Reference Manual](./docs/api/README.md)
+- [Chrome Web Store Extension Guide](../extension/EXTENSION_GUIDE.md)
+- [System Architecture Specification](../docs/architecture/system-overview.md)
+- [Database Entity Schemas](../docs/architecture/database-schema.md)
+- [API Reference Manual](../docs/api/README.md)
 
 ---
 

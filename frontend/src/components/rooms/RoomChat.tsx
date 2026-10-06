@@ -4,8 +4,6 @@ import {
   Users,
   Send,
   Crown,
-  Shield,
-  Sparkles,
   Flame,
   Hash,
   BookOpen,

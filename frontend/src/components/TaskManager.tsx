@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Trash2, CheckCircle2, Plus, X, ChevronDown } from 'lucide-react';
+import { Trash2, CheckCircle2, Plus, X, ChevronDown, ListTodo } from 'lucide-react';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTaskStore, type Task } from '@/store/useTaskStore';

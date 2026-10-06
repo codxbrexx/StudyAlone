@@ -56,10 +56,10 @@ export const Layout = () => {
   if (isFocusView) {
     const initials = user?.name
       ? user.name
-          .split(' ')
-          .map((n) => n[0])
-          .join('')
-          .toUpperCase()
+        .split(' ')
+        .map((n) => n[0])
+        .join('')
+        .toUpperCase()
       : 'DS';
 
     return (
@@ -95,9 +95,8 @@ export const Layout = () => {
         <Sidebar open={sidebarOpen} onOpenChange={setSidebarOpen} />
 
         <div
-          className={`flex-1 min-w-0 max-w-full flex flex-col transition-all duration-300 ml-0 overflow-x-hidden ${
-            sidebarOpen ? 'lg:ml-[216px]' : 'lg:ml-16'
-          }`}
+          className={`flex-1 min-w-0 max-w-full flex flex-col transition-all duration-300 ml-0 overflow-x-hidden ${sidebarOpen ? 'lg:ml-[216px]' : 'lg:ml-16'
+            }`}
         >
           {/* Top Promotional Strip */}
           <EarlyBirdClaimBanner />
