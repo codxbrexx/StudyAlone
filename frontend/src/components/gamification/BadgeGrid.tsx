@@ -45,12 +45,12 @@ const RARITY_THEMES: Record<
   }
 > = {
   common: {
-    card: 'bg-[#0E121A]',
-    border: 'border-[#1E2430]',
+    card: 'bg-[#1e1e1f]',
+    border: 'border-[#343435]',
     text: 'text-neutral-300',
     glow: 'hover:border-neutral-500',
-    iconBg: 'bg-[#161B26] border-[#222938]',
-    badgePill: 'bg-[#161B26] text-neutral-400 border-[#222938]',
+    iconBg: 'bg-[#282829] border-[#343435]',
+    badgePill: 'bg-[#282829] text-neutral-300 border-[#343435]',
   },
   uncommon: {
     card: 'bg-[#0B1526]',
@@ -118,7 +118,7 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
         {[1, 2, 3, 4, 5, 6].map((i) => (
           <div
             key={i}
-            className="h-36 rounded-2xl bg-[#0E121A] border border-[#1E2430] animate-pulse"
+            className="h-36 rounded-2xl bg-[#1e1e1f] border border-[#343435] animate-pulse"
           />
         ))}
       </div>
@@ -130,7 +130,7 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
       {/* Filters Header */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         {/* Status Pills */}
-        <div className="inline-flex p-1 bg-[#0B0E14] border border-[#1E2430] rounded-2xl gap-1 self-start">
+        <div className="inline-flex p-1 bg-[#1e1e1f] border border-[#343435] rounded-2xl gap-1 self-start">
           <button
             onClick={() => setStatusFilter('all')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
@@ -177,7 +177,7 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border ${
                   isActive
                     ? 'bg-neutral-800 text-white border-neutral-600 shadow-sm'
-                    : 'bg-[#0E121A] text-neutral-400 border-[#1E2430] hover:text-white hover:border-neutral-700'
+                    : 'bg-[#1e1e1f] text-neutral-400 border-[#343435] hover:text-white hover:border-neutral-700'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -190,8 +190,8 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
 
       {/* Badges Grid */}
       {filteredBadges.length === 0 ? (
-        <div className="rounded-3xl bg-[#0B0E14] border border-[#1E2430] p-12 text-center space-y-3">
-          <div className="w-12 h-12 rounded-2xl bg-[#161B26] border border-[#1E2430] flex items-center justify-center mx-auto text-neutral-400">
+        <div className="rounded-3xl bg-[#1e1e1f] border border-[#343435] p-12 text-center space-y-3">
+          <div className="w-12 h-12 rounded-2xl bg-[#282829] border border-[#343435] flex items-center justify-center mx-auto text-neutral-400">
             <Sparkles className="w-6 h-6" />
           </div>
           <h3 className="text-base font-bold text-white">No badges found</h3>
@@ -215,7 +215,7 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
                 className={`relative rounded-3xl border p-4 sm:p-5 transition-all duration-200 cursor-pointer flex flex-col justify-between overflow-hidden group ${
                   badge.unlocked
                     ? `${theme.card} ${theme.border} ${theme.glow}`
-                    : 'bg-[#0B0E14] border-[#1E2430] opacity-75 hover:opacity-100 hover:border-neutral-700'
+                    : 'bg-[#1e1e1f] border-[#343435] opacity-75 hover:opacity-100 hover:border-neutral-700'
                 }`}
               >
                 {/* Header Info */}
@@ -225,7 +225,7 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
                     className={`w-13 h-13 rounded-2xl flex items-center justify-center text-2xl shrink-0 border relative transition-transform group-hover:scale-105 ${
                       badge.unlocked
                         ? `${theme.iconBg}`
-                        : 'border-[#1E2430] bg-[#121620] grayscale'
+                        : 'border-[#343435] bg-[#282829] grayscale'
                     }`}
                   >
                     <span>{badge.icon}</span>
@@ -256,7 +256,7 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
                 </div>
 
                 {/* Footer: Progress or Unlocked Timestamp */}
-                <div className="mt-4 pt-3 border-t border-[#1E2430]/60">
+                <div className="mt-4 pt-3 border-t border-[#343435]">
                   {badge.unlocked ? (
                     <div className="flex items-center justify-between text-[10px]">
                       <span className="flex items-center gap-1 text-emerald-400 font-semibold">
@@ -277,7 +277,7 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
                           {progress.current} / {progress.target} ({progress.percentage}%)
                         </span>
                       </div>
-                      <div className="w-full bg-[#161B26] border border-[#1E2430] h-2 rounded-full overflow-hidden">
+                      <div className="w-full bg-[#1e1e1f] border border-[#343435] h-2 rounded-full overflow-hidden">
                         <div
                           className="h-full bg-gradient-to-r from-amber-500 to-emerald-500 rounded-full transition-all duration-500"
                           style={{ width: `${Math.min(100, progress.percentage)}%` }}
@@ -305,7 +305,7 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="relative w-full max-w-md rounded-3xl bg-[#0B0E14] border border-[#1E2430] p-6 text-white shadow-2xl space-y-5"
+              className="relative w-full max-w-md rounded-3xl bg-[#1e1e1f] border border-[#343435] p-6 text-white shadow-2xl space-y-5"
             >
               {/* Close Button */}
               <button
@@ -319,7 +319,7 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
               <div className="flex items-center gap-4">
                 <div
                   className={`w-16 h-16 rounded-2xl border-2 flex items-center justify-center text-3xl shadow-lg ${
-                    RARITY_THEMES[inspectedBadge.rarity || 'common']?.iconBg || 'bg-[#161B26]'
+                    RARITY_THEMES[inspectedBadge.rarity || 'common']?.iconBg || 'bg-[#282829]'
                   }`}
                 >
                   <span>{inspectedBadge.icon}</span>
@@ -333,7 +333,7 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
                     >
                       {inspectedBadge.rarity || 'common'}
                     </span>
-                    <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#161B26] border border-[#1E2430] text-neutral-400">
+                    <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#282829] border border-[#343435] text-neutral-400">
                       Tier: {inspectedBadge.tier}
                     </span>
                   </div>
@@ -342,12 +342,12 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
               </div>
 
               {/* Description */}
-              <div className="rounded-2xl bg-[#121620] border border-[#1E2430] p-4 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+              <div className="rounded-2xl bg-[#282829] border border-[#343435] p-4 text-xs sm:text-sm text-neutral-300 leading-relaxed">
                 {inspectedBadge.description}
               </div>
 
               {/* Progress or Unlock Stats */}
-              <div className="rounded-2xl bg-[#121620] border border-[#1E2430] p-4 space-y-3">
+              <div className="rounded-2xl bg-[#282829] border border-[#343435] p-4 space-y-3">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-neutral-400 font-semibold">Status:</span>
                   {inspectedBadge.unlocked ? (
@@ -364,7 +364,7 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
                 </div>
 
                 {inspectedBadge.unlocked && inspectedBadge.earnedAt && (
-                  <div className="flex items-center justify-between text-xs pt-1 border-t border-[#1E2430]">
+                  <div className="flex items-center justify-between text-xs pt-1 border-t border-[#343435]">
                     <span className="text-neutral-400 font-semibold">Earned Date:</span>
                     <span className="text-white font-mono">
                       {new Date(inspectedBadge.earnedAt).toLocaleString()}
@@ -373,7 +373,7 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
                 )}
 
                 {!inspectedBadge.unlocked && inspectedBadge.progress && (
-                  <div className="space-y-2 pt-1 border-t border-[#1E2430]">
+                  <div className="space-y-2 pt-1 border-t border-[#343435]">
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-neutral-400 font-semibold">Completion:</span>
                       <span className="text-white font-mono font-bold">
@@ -381,7 +381,7 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
                         {inspectedBadge.progress.percentage}%)
                       </span>
                     </div>
-                    <div className="w-full bg-[#161B26] border border-[#1E2430] h-2.5 rounded-full overflow-hidden">
+                    <div className="w-full bg-[#1e1e1f] border border-[#343435] h-2.5 rounded-full overflow-hidden">
                       <div
                         className="h-full bg-gradient-to-r from-amber-500 to-emerald-500 rounded-full"
                         style={{

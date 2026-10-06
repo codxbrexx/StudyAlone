@@ -15,7 +15,7 @@ export const GamificationCard: React.FC = () => {
 
   if (isLoading && !xpSummary) {
     return (
-      <div className="rounded-2xl bg-[#0B0E14] border border-[#1E2430] p-5 h-36 animate-pulse" />
+      <div className="rounded-2xl bg-[#1e1e1f] border border-[#343435] p-5 h-36 animate-pulse" />
     );
   }
 
@@ -28,7 +28,7 @@ export const GamificationCard: React.FC = () => {
   const badgesCount = xpSummary?.earnedBadgesCount || 0;
 
   return (
-    <div className="rounded-2xl bg-[#0B0E14] border border-[#1E2430] p-5 shadow-sm text-white space-y-4 font-sans">
+    <div className="rounded-2xl bg-[#1e1e1f] border border-[#343435] p-5 shadow-sm text-white space-y-4 font-sans">
       {/* Top Row: Level & Title */}
       <div className="flex items-center justify-between gap-3">
         <div className="space-y-0.5 min-w-0">
@@ -56,7 +56,7 @@ export const GamificationCard: React.FC = () => {
           <span>{totalXP - currentLevelXP} / {nextLevelXP - currentLevelXP} XP to Level {level + 1}</span>
           <span className="font-bold text-white">{percent}%</span>
         </div>
-        <div className="w-full h-2 rounded-full bg-[#161B26] overflow-hidden relative">
+        <div className="w-full h-2 rounded-full bg-[#282829] overflow-hidden relative">
           <div
             className="h-full rounded-full bg-gradient-to-r from-neutral-400 via-neutral-200 to-white transition-all duration-500"
             style={{ width: `${Math.max(4, percent)}%` }}
@@ -65,7 +65,7 @@ export const GamificationCard: React.FC = () => {
       </div>
 
       {/* Quick Metrics */}
-      <div className="pt-2.5 border-t border-[#1E2430] flex items-center justify-between text-xs">
+      <div className="pt-2.5 border-t border-[#343435] flex items-center justify-between text-xs">
         <div className="flex items-center gap-1.5 text-neutral-300 font-medium">
           <Flame className="w-4 h-4 fill-amber-400 text-amber-400" />
           <span>{streak} Day Streak</span>

@@ -112,14 +112,14 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
         damping: 30,
       }}
       className={cn(
-        'h-screen fixed left-0 top-0 z-40 flex flex-col font-sans border-r border-[#1e2333] bg-[#121520] shadow-xl text-slate-200 select-none',
+        'h-screen fixed left-0 top-0 z-40 flex flex-col font-sans border-r border-[#343435] bg-[#1e1e1f] shadow-xl text-slate-200 select-none',
         isMobile && 'w-full max-w-[240px]'
       )}
     >
       {/* Header / Brand */}
       <div
         className={cn(
-          'h-14 flex items-center border-b border-[#1c2132] px-4 shrink-0 transition-all duration-200',
+          'h-14 flex items-center border-b border-[#343435] px-4 shrink-0 transition-all duration-200',
           open ? 'justify-between' : 'justify-center'
         )}
       >
@@ -132,7 +132,7 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
         >
           {/* Logo with clean gradient border matching the design */}
           <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-sky-400 p-[1.5px] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(99,102,241,0.25)]">
-            <div className="w-full h-full bg-[#121520] rounded-[10px] flex items-center justify-center overflow-hidden">
+            <div className="w-full h-full bg-[#1e1e1f] rounded-[10px] flex items-center justify-center overflow-hidden">
               <img
                 src={CLOUDINARY_ASSETS.iconLight}
                 alt="StudyAlone"
@@ -187,14 +187,14 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
       </div>
 
       {/* Bottom Streak Widget (matching user screenshot) */}
-      <div className="border-t border-[#1c2132] p-2.5 shrink-0">
+      <div className="border-t border-[#343435] p-2.5 shrink-0">
         <div
           onClick={() => {
             navigate('/rooms');
             if (isMobile) onOpenChange(false);
           }}
           className={cn(
-            'rounded-xl transition-all cursor-pointer group bg-[#181c2b]/70 border border-[#22283a] hover:border-indigo-500/40 hover:bg-[#1b2032]',
+            'rounded-xl transition-all cursor-pointer group bg-[#282829] border border-[#343435] hover:border-indigo-500/40 hover:bg-[#323234]',
             open ? 'p-3' : 'p-2 flex flex-col items-center justify-center'
           )}
           title={`${currentStreak} day streak — Join a focus room for 30m to build your streak!`}
@@ -223,7 +223,7 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
         </div>
 
         {/* Small Settings link */}
-        <div className="mt-1 pt-1 border-t border-[#1c2132]/60">
+        <div className="mt-1 pt-1 border-t border-[#343435]/60">
           <SidebarItem
             item={{ path: '/settings', label: 'Settings', icon: SettingsIcon }}
             isOpen={open}
@@ -237,7 +237,7 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
         <button
           aria-label={open ? 'Close Sidebar' : 'Open Sidebar'}
           onClick={() => onOpenChange(!open)}
-          className="absolute top-1/2 -translate-y-1/2 -right-3 w-6 h-6 flex items-center justify-center bg-[#181c2b] border border-[#282f42] rounded-full shadow-md text-slate-400 hover:text-white hover:bg-[#202538] transition-all z-50 cursor-pointer"
+          className="absolute top-1/2 -translate-y-1/2 -right-3 w-6 h-6 flex items-center justify-center bg-[#282829] border border-[#343435] rounded-full shadow-md text-slate-400 hover:text-white hover:bg-[#323234] transition-all z-50 cursor-pointer"
         >
           {open ? (
             <ChevronLeft className="w-3.5 h-3.5" />

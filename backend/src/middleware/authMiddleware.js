@@ -2,19 +2,15 @@ const jwt = require("jsonwebtoken");
 const asyncHandler = require("express-async-handler");
 const User = require("../models/User");
 
+// Cookie first, Authorization: Bearer header as fallback.
+const extractToken = (req) => {
+  if (req.cookies?.jwt) return req.cookies.jwt;
+  const header = req.headers.authorization;
+  return header && header.startsWith("Bearer") ? header.split(" ")[1] : undefined;
+};
+
 const protect = asyncHandler(async (req, res, next) => {
-  let token;
-
-  token = req.cookies.jwt;
-
-  // Check Authorization header as fallback
-  if (
-    !token &&
-    req.headers.authorization &&
-    req.headers.authorization.startsWith("Bearer")
-  ) {
-    token = req.headers.authorization.split(" ")[1];
-  }
+  const token = extractToken(req);
 
   if (token) {
     try {
@@ -49,10 +45,7 @@ const protect = asyncHandler(async (req, res, next) => {
 });
 
 const optionalAuth = asyncHandler(async (req, res, next) => {
-  let token = req.cookies.jwt;
-  if (!token && req.headers.authorization && req.headers.authorization.startsWith("Bearer")) {
-    token = req.headers.authorization.split(" ")[1];
-  }
+  const token = extractToken(req);
 
   if (token) {
     try {

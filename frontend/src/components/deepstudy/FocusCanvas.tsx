@@ -29,6 +29,8 @@ import { BackgroundRenderer } from './focuscanvas/BackgroundRenderer';
 import { TopUtilityBar } from './focuscanvas/TopUtilityBar';
 import { TimerDisplay } from './focuscanvas/TimerDisplay';
 import { BottomDock } from './focuscanvas/BottomDock';
+import { CardSidebar, type SidebarSection } from '../sidebar/CardSidebar';
+import { useNoteStore } from '@/store/useNoteStore';
 import { useRoomStore } from '../../store/useRoomStore';
 import { FloatingParticipantsList } from '../rooms/focusroom/FloatingParticipantsList';
 import { RoomChat } from '../rooms/focusroom/RoomChat';
@@ -119,7 +121,6 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState<boolean>(false);
   const [isTaskModalOpen, setIsTaskModalOpen] = useState<boolean>(false);
   const [isFocusRoomsModalOpen, setIsFocusRoomsModalOpen] = useState<boolean>(false);
-  const [isRainSoundPlaying, setIsRainSoundPlaying] = useState<boolean>(false);
   const [isWhiteNoisesOpen, setIsWhiteNoisesOpen] = useState<boolean>(false);
   const [isJournalModalOpen, setIsJournalModalOpen] = useState<boolean>(false);
   const [isAiStudyModalOpen, setIsAiStudyModalOpen] = useState<boolean>(false);
@@ -133,6 +134,59 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState<boolean>(false);
   const [sceneBlur, setSceneBlur] = useState<number>(0);
   const [isMinimalDisplayMode, setIsMinimalDisplayMode] = useState<boolean>(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('deepstudy_sidebar_open') === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const isNotesModalOpen = useNoteStore((s) => s.isNotesModalOpen);
+  const setIsNotesModalOpen = useNoteStore((s) => s.setIsNotesModalOpen);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('deepstudy_sidebar_open', String(isSidebarOpen));
+    } catch {}
+  }, [isSidebarOpen]);
+
+  const sidebarSections: SidebarSection[] = [
+    {
+      title: 'Study',
+      items: [
+        { id: 'tasks', label: 'Focus tasks', icon: 'tasks', active: isTaskModalOpen, onSelect: () => setIsTaskModalOpen(!isTaskModalOpen) },
+        { id: 'notes', label: 'Notes', icon: 'notes', active: isNotesModalOpen, onSelect: () => setIsNotesModalOpen(!isNotesModalOpen) },
+        { id: 'journal', label: 'Learning journal', icon: 'journal', active: isJournalModalOpen, onSelect: () => setIsJournalModalOpen(!isJournalModalOpen) },
+        { id: 'ai', label: 'AI study', icon: 'aiStudy', active: isAiStudyModalOpen, onSelect: () => setIsAiStudyModalOpen(!isAiStudyModalOpen) },
+        { id: 'calendar', label: 'Calendar', icon: 'calendar', active: isCalendarModalOpen, onSelect: () => setIsCalendarModalOpen(!isCalendarModalOpen) },
+      ],
+    },
+    {
+      title: 'Community',
+      items: [
+        { id: 'rooms', label: 'Focus rooms', icon: 'rooms', active: isFocusRoomsModalOpen, onSelect: () => setIsFocusRoomsModalOpen(!isFocusRoomsModalOpen) },
+        { id: 'friends', label: 'Focus friends', icon: 'friends', active: isFriendsModalOpen, onSelect: () => setIsFriendsModalOpen(!isFriendsModalOpen) },
+        { id: 'chat', label: 'Friends chat', icon: 'chat', active: isChatPanelOpen, onSelect: () => setIsChatPanelOpen(!isChatPanelOpen) },
+        { id: 'leaderboard', label: 'Leaderboard', icon: 'leaderboard', active: isLeaderboardOpen, onSelect: () => setIsLeaderboardOpen(!isLeaderboardOpen) },
+        { id: 'groups', label: 'Groups', icon: 'groups', to: '/hubs' },
+      ],
+    },
+    {
+      title: 'Analysis',
+      items: [
+        { id: 'activity', label: 'Room & activity summary', icon: 'activity', active: isActivitiesModalOpen, onSelect: () => setIsActivitiesModalOpen(!isActivitiesModalOpen) },
+        { id: 'analytics', label: 'Analytics', icon: 'analytics', to: '/analytics' },
+      ],
+    },
+    {
+      title: 'Preferences',
+      items: [
+        { id: 'profile', label: 'Profile', icon: 'profile', onSelect: () => setIsOwnProfileModalOpen(true) },
+        { id: 'settings', label: 'Settings', icon: 'settings', onSelect: () => setIsSettingsModalOpen(true) },
+        { id: 'plans', label: 'Plans', icon: 'plans', onSelect: () => setIsPlusModalOpen(true) },
+      ],
+    },
+  ];
   const [isRealTimeMode, setIsRealTimeMode] = useState<boolean>(false);
   const [currentTime, setCurrentTime] = useState<Date>(new Date());
 
@@ -221,8 +275,12 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
           onOpenOwnProfile={() => setIsOwnProfileModalOpen(true)}
           onOpenSettings={() => setIsSettingsModalOpen(true)}
           onOpenPlansModal={() => setIsPlusModalOpen(true)}
+          isSidebarOpen={isSidebarOpen}
+          onToggleSidebar={() => setIsSidebarOpen((v) => !v)}
         />
       </div>
+
+      <CardSidebar open={isSidebarOpen} onOpenChange={setIsSidebarOpen} sections={sidebarSections} />
 
       {/* Main Timer Display */}
       <main className="relative z-20 flex-1 min-h-0 flex flex-col items-center justify-center">
@@ -275,33 +333,17 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         isMinimalDisplayMode={isMinimalDisplayMode}
         isTaskModalOpen={isTaskModalOpen}
         setIsTaskModalOpen={setIsTaskModalOpen}
-        isRainSoundPlaying={isRainSoundPlaying}
-        setIsRainSoundPlaying={setIsRainSoundPlaying}
         isWhiteNoisesOpen={isWhiteNoisesOpen}
         setIsWhiteNoisesOpen={setIsWhiteNoisesOpen}
         isMediaPanelOpen={isMediaPanelOpen}
         setIsMediaPanelOpen={setIsMediaPanelOpen}
         isScenePickerOpen={isScenePickerOpen}
         setIsScenePickerOpen={setIsScenePickerOpen}
-        isFriendsModalOpen={isFriendsModalOpen}
-        setIsFriendsModalOpen={setIsFriendsModalOpen}
-        isChatPanelOpen={isChatPanelOpen}
-        setIsChatPanelOpen={setIsChatPanelOpen}
         isDeepFocus={isDeepFocus}
         setIsDeepFocus={setIsDeepFocus}
         isRealTimeMode={isRealTimeMode}
         setIsRealTimeMode={setIsRealTimeMode}
         activeRoom={activeRoom}
-        isActivitiesModalOpen={isActivitiesModalOpen}
-        setIsActivitiesModalOpen={setIsActivitiesModalOpen}
-        isLeaderboardOpen={isLeaderboardOpen}
-        setIsLeaderboardOpen={setIsLeaderboardOpen}
-        isFocusRoomsModalOpen={isFocusRoomsModalOpen}
-        setIsFocusRoomsModalOpen={setIsFocusRoomsModalOpen}
-        isJournalModalOpen={isJournalModalOpen}
-        setIsJournalModalOpen={setIsJournalModalOpen}
-        isAiStudyModalOpen={isAiStudyModalOpen}
-        setIsAiStudyModalOpen={setIsAiStudyModalOpen}
         isClockedIn={isClockedIn}
         onToggleClockIn={handleToggleClockIn}
       />

@@ -29,12 +29,12 @@ export function FocusRoomsDashboardSection() {
   return (
     <div className="lg:col-span-3 space-y-4 font-sans text-white">
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-5 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#1e1e1f] border border-[#343435] rounded-2xl p-5 shadow-sm">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <h3 className="text-base font-bold text-white tracking-tight flex items-center gap-2">
               <span>Live Focus Rooms</span>
-              <span className="bg-[#161B26] text-neutral-300 border border-[#232B3E] px-2 py-0.5 rounded-full text-[11px] font-semibold">
+              <span className="bg-[#282829] text-neutral-300 border border-[#343435] px-2 py-0.5 rounded-full text-[11px] font-semibold">
                 Card View
               </span>
             </h3>
@@ -45,7 +45,7 @@ export function FocusRoomsDashboardSection() {
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          <div className="hidden md:flex items-center gap-1.5 text-xs text-neutral-300 font-medium bg-[#161B26] border border-[#232B3E] px-3 py-1.5 rounded-xl">
+          <div className="hidden md:flex items-center gap-1.5 text-xs text-neutral-300 font-medium bg-[#282829] border border-[#343435] px-3 py-1.5 rounded-xl">
             <Users className="w-3.5 h-3.5 text-neutral-400" />
             <span>{totalFocusers} Co-workers Online</span>
           </div>
@@ -60,7 +60,7 @@ export function FocusRoomsDashboardSection() {
 
           <button
             onClick={() => navigate('/rooms')}
-            className="bg-[#161B26] border border-[#232B3E] text-neutral-300 hover:text-white hover:bg-[#202736] font-semibold px-4 py-2 rounded-xl text-xs transition-colors flex items-center gap-1 cursor-pointer"
+            className="bg-[#282829] border border-[#343435] text-neutral-300 hover:text-white hover:bg-[#323234] font-semibold px-4 py-2 rounded-xl text-xs transition-colors flex items-center gap-1 cursor-pointer"
           >
             <span>View All</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -70,9 +70,9 @@ export function FocusRoomsDashboardSection() {
 
       {/* Active Joined Banner (If user is currently in a room) */}
       {activeRoom && (
-        <div className="p-4 rounded-2xl bg-[#121620] border border-[#1E2430] flex items-center justify-between gap-4">
+        <div className="p-4 rounded-2xl bg-[#1e1e1f] border border-[#343435] flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#161B26] border border-[#232B3E] text-white flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-9 h-9 rounded-xl bg-[#282829] border border-[#343435] text-white flex items-center justify-center shrink-0 shadow-sm">
               <Users className="w-4 h-4 text-neutral-300" />
             </div>
             <div>

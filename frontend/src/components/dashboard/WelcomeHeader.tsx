@@ -44,7 +44,7 @@ export function WelcomeHeader({ user, settings, randomQuote, points }: WelcomeHe
         hidden: { y: 20, opacity: 0 },
         show: { y: 0, opacity: 1, transition: { type: 'spring', stiffness: 300, damping: 24 } },
       }}
-      className="relative overflow-hidden rounded-[20px] sm:rounded-3xl bg-card border border-border/50 p-5 sm:p-8 lg:p-10 transition-all duration-300 shadow-sm"
+      className="relative overflow-hidden rounded-[20px] sm:rounded-3xl bg-[#1e1e1f] border border-[#343435] p-5 sm:p-8 lg:p-10 transition-all duration-300 shadow-sm"
     >
       <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
         <div className="space-y-4 max-w-2xl">

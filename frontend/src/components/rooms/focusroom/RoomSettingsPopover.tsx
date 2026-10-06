@@ -56,7 +56,7 @@ export const RoomSettingsPopover: React.FC<RoomSettingsPopoverProps> = ({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 10, scale: 0.95 }}
         transition={{ duration: 0.15, ease: 'easeOut' }}
-        className="fixed top-16 right-3 sm:top-20 sm:right-8 z-50 w-[360px] max-w-[calc(100vw-1.5rem)] bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-5 shadow-2xl text-white font-sans text-xs select-none space-y-4"
+        className="fixed top-16 right-3 sm:top-20 sm:right-8 z-50 w-[360px] max-w-[calc(100vw-1.5rem)] bg-[#1e1e1f] border border-[#343435] rounded-2xl p-5 shadow-2xl text-white font-sans text-xs select-none space-y-4"
       >
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-white/10">

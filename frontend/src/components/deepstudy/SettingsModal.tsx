@@ -94,7 +94,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
           transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="relative w-full max-w-3xl bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl text-white font-sans select-none space-y-4 sm:space-y-5 max-h-[90vh] overflow-y-auto custom-scrollbar z-10"
+          className="relative w-full max-w-3xl bg-[#1e1e1f] border border-[#343435] rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl text-white font-sans select-none space-y-4 sm:space-y-5 max-h-[90vh] overflow-y-auto custom-scrollbar z-10"
         >
           {/* Top Bar: Title & Close Button */}
           <div className="flex items-center justify-between pb-1">

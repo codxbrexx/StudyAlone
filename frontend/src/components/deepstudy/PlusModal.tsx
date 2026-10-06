@@ -156,7 +156,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 12 }}
           transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-          className="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-[#0B0E14] border border-[#1E2430] rounded-2xl sm:rounded-3xl shadow-2xl font-sans text-white my-auto p-6 sm:p-10"
+          className="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto scrollbar-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-[#1e1e1f] border border-[#343435] rounded-2xl sm:rounded-3xl shadow-2xl font-sans text-white my-auto p-6 sm:p-10"
         >
           {/* Close Button */}
           <button

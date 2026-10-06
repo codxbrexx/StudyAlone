@@ -279,7 +279,7 @@ Now that you have FocusMaster running:
 2. Read the [Development Workflow](./development-workflow.md)
 3. Check out the [Architecture Overview](../architecture/system-overview.md)
 4. Review [Testing Guide](./testing.md)
-5. Start contributing! See [Contributing Guidelines](../../CONTRIBUTING.md)
+5. Start contributing! See the [Development Workflow](./development-workflow.md)
 
 ---
 

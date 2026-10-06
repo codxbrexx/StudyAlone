@@ -179,12 +179,12 @@ export function FocusHeatmap({
   if (isLoading) {
     return (
       <Card
-        className={`bg-[#0B0E14] border border-[#1E2430] shadow-sm ${className}`}
+        className={`bg-[#1e1e1f] border border-[#343435] shadow-sm ${className}`}
       >
         <CardContent className="h-48 flex items-center justify-center">
           <div className="flex flex-col gap-2 w-full max-w-md animate-pulse">
-            <div className="h-4 w-32 rounded mb-4 bg-[#161B26]" />
-            <div className="h-28 w-full rounded-lg bg-[#161B26]" />
+            <div className="h-4 w-32 rounded mb-4 bg-[#282829]" />
+            <div className="h-28 w-full rounded-lg bg-[#282829]" />
           </div>
         </CardContent>
       </Card>
@@ -193,9 +193,9 @@ export function FocusHeatmap({
 
   return (
     <Card
-      className={`bg-[#0B0E14] border border-[#1E2430] shadow-sm font-sans text-white ${className}`}
+      className={`bg-[#1e1e1f] border border-[#343435] shadow-sm font-sans text-white ${className}`}
     >
-      <CardHeader className="p-4 sm:p-6 pb-4 border-b border-[#1E2430]">
+      <CardHeader className="p-4 sm:p-6 pb-4 border-b border-[#343435]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <CardTitle className="flex items-center gap-2 text-base font-bold text-white">
@@ -210,16 +210,16 @@ export function FocusHeatmap({
           {/* Stats & Modern Legend */}
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center gap-3 text-xs font-semibold">
-              <span className="px-2.5 py-1 rounded-full border bg-[#161B26] text-neutral-300 border-[#232B3E]">
+              <span className="px-2.5 py-1 rounded-full border bg-[#282829] text-neutral-300 border-[#343435]">
                 <strong className="text-white">{totalActiveDays}</strong> Active Days
               </span>
-              <span className="px-2.5 py-1 rounded-full border bg-[#161B26] text-neutral-300 border-[#232B3E]">
+              <span className="px-2.5 py-1 rounded-full border bg-[#282829] text-neutral-300 border-[#343435]">
                 <strong className="text-white">{totalFocusCount}</strong> Sessions Logged
               </span>
             </div>
 
             {/* Modern Legend */}
-            <div className="flex items-center gap-2 text-[10px] px-3 py-1.5 rounded-full border bg-[#161B26] text-neutral-400 border-[#232B3E]">
+            <div className="flex items-center gap-2 text-[10px] px-3 py-1.5 rounded-full border bg-[#282829] text-neutral-400 border-[#343435]">
               <span>Less</span>
               <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(0)}`} />
               <div className={`w-2.5 h-2.5 rounded-[2px] ${getIntensityClass(1)}`} />
@@ -281,7 +281,7 @@ export function FocusHeatmap({
                             </TooltipTrigger>
                             <TooltipContent
                               side="top"
-                              className="bg-[#161B26] border-[#232B3E] text-white text-xs py-1 px-2.5 shadow-xl font-sans"
+                              className="bg-[#282829] border-[#343435] text-white text-xs py-1 px-2.5 shadow-xl font-sans"
                             >
                               <span className="font-bold text-[#39D353]">
                                 {count} sessions

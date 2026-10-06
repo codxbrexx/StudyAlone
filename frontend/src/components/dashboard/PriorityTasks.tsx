@@ -29,8 +29,8 @@ export function PriorityTasks({ tasks }: PriorityTasksProps) {
       }}
       className="lg:col-span-2 h-full"
     >
-      <Card className="h-full bg-card border border-border/50 shadow-sm flex flex-col">
-        <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 sm:p-6 pb-4 border-b border-border/40">
+      <Card className="h-full bg-[#1e1e1f] border border-[#343435] shadow-sm flex flex-col text-white">
+        <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 sm:p-6 pb-4 border-b border-[#343435]">
           <div className="space-y-1">
             <CardTitle className="text-lg flex items-center gap-2">
               <LayoutDashboard className="h-5 w-5 text-primary" />

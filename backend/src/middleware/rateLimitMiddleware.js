@@ -50,7 +50,12 @@ function lazyLimiter(prefix, config) {
 
   return function rateLimitMiddleware(req, res, next) {
     if (!limiter) {
-      limiter = rateLimit({ ...config, store: buildStore(prefix) });
+      // Lazy creation is intentional (see above), so silence the "created in request handler" check.
+      limiter = rateLimit({
+        ...config,
+        store: buildStore(prefix),
+        validate: { creationStack: false },
+      });
       console.log(
         `[RateLimit] "${prefix}" limiter initialised (store: ${
           cache.usingRedis ? "redis" : "memory"

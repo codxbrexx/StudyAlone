@@ -188,7 +188,7 @@ export const TimerModal: React.FC<TimerModalProps> = ({
                 {isDropdownOpen ? <ChevronUp className="w-3.5 h-3.5 text-white/70" /> : <ChevronDown className="w-3.5 h-3.5 text-white/70" />}
               </button>
               {isDropdownOpen && (
-                <div className="absolute top-11 right-0 w-[270px] bg-[#0B0E14] border border-[#1E2430] rounded-2xl py-2 shadow-2xl z-50 text-xs space-y-1 overflow-hidden">
+                <div className="absolute top-11 right-0 w-[270px] bg-[#1e1e1f] border border-[#343435] rounded-2xl py-2 shadow-2xl z-50 text-xs space-y-1 overflow-hidden">
                   {presets.map((preset) => (
                     <div
                       key={preset.id}

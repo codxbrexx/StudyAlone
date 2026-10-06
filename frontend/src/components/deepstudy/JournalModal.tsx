@@ -220,7 +220,7 @@ export const JournalModal: React.FC<JournalModalProps> = ({ isOpen, onClose }) =
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               onSubmit={handleCreateEntry}
-              className="p-4 rounded-2xl bg-[#0B0E14] border border-white/10 space-y-3.5 shadow-sm overflow-hidden"
+              className="p-4 rounded-2xl bg-[#1e1e1f] border border-[#343435] space-y-3.5 shadow-sm overflow-hidden"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-white flex items-center gap-1.5">

@@ -50,11 +50,11 @@ export const RealTimeClockModal: React.FC<RealTimeClockModalProps> = ({ isOpen, 
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.98 }}
         transition={{ duration: 0.2 }}
-        className="fixed inset-0 z-50 flex flex-col items-center justify-between p-8 sm:p-12 select-none font-sans text-white bg-[#0B0E14]"
+        className="fixed inset-0 z-50 flex flex-col items-center justify-between p-8 sm:p-12 select-none font-sans text-white bg-[#1e1e1f]"
       >
         {/* Top Control Bar */}
         <div className="w-full flex items-center justify-between z-20">
-          <div className="flex items-center gap-2 text-white/70 font-semibold text-xs bg-[#161B26] px-4 py-2 rounded-full border border-[#232B3E]">
+          <div className="flex items-center gap-2 text-white/70 font-semibold text-xs bg-[#282829] px-4 py-2 rounded-full border border-[#343435]">
             <Clock className="w-4 h-4 text-white" />
             <span>Real-Time Wall Clock</span>
           </div>

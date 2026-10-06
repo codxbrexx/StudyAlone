@@ -95,8 +95,8 @@ export function CalendarEventDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="w-[95vw] sm:max-w-[500px] max-h-[90dvh] overflow-y-auto bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl p-6 font-sans text-white">
-        <DialogHeader className="border-b border-white/10 pb-3">
+      <DialogContent className="w-[95vw] sm:max-w-[500px] max-h-[90dvh] overflow-y-auto bg-[#1e1e1f] border border-[#343435] rounded-2xl shadow-2xl p-6 font-sans text-white">
+        <DialogHeader className="border-b border-[#343435] pb-3">
           <DialogTitle className="text-lg font-bold flex items-center justify-between">
             <span className="flex items-center gap-2 text-white">
               <CalendarIcon className="w-5 h-5 text-white/80" />
@@ -121,7 +121,7 @@ export function CalendarEventDialog({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Team Sprint Review"
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm font-semibold text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 transition-colors"
+              className="w-full bg-[#282829] border border-[#343435] rounded-xl px-4 py-2.5 text-sm font-semibold text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 transition-colors"
               autoFocus
               required
             />
@@ -136,7 +136,7 @@ export function CalendarEventDialog({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full bg-[#141417] border border-white/10 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-white/30"
+                className="w-full bg-[#282829] border border-[#343435] rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-white/30"
               >
                 <option value="Sprint">Sprint</option>
                 <option value="Review">Review</option>
@@ -146,7 +146,7 @@ export function CalendarEventDialog({
               </select>
             </div>
 
-            <div className="flex items-center gap-2.5 h-10 px-3 bg-white/5 rounded-xl border border-white/10 justify-between">
+            <div className="flex items-center gap-2.5 h-10 px-3 bg-[#282829] rounded-xl border border-[#343435] justify-between">
               <span className="text-xs font-semibold text-white/70">All Day Event</span>
               <input
                 type="checkbox"
@@ -168,7 +168,7 @@ export function CalendarEventDialog({
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="w-full bg-[#141417] border border-white/10 rounded-xl px-3 py-2 text-xs font-semibold text-white"
+                  className="w-full bg-[#282829] border border-[#343435] rounded-xl px-3 py-2 text-xs font-semibold text-white"
                   required
                 />
                 {!isAllDay && (
@@ -176,7 +176,7 @@ export function CalendarEventDialog({
                     type="time"
                     value={startTime}
                     onChange={(e) => setStartTime(e.target.value)}
-                    className="w-full bg-[#141417] border border-white/10 rounded-xl px-3 py-2 text-xs font-semibold text-white"
+                    className="w-full bg-[#282829] border border-[#343435] rounded-xl px-3 py-2 text-xs font-semibold text-white"
                     required
                   />
                 )}
@@ -192,7 +192,7 @@ export function CalendarEventDialog({
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="w-full bg-[#141417] border border-white/10 rounded-xl px-3 py-2 text-xs font-semibold text-white"
+                  className="w-full bg-[#282829] border border-[#343435] rounded-xl px-3 py-2 text-xs font-semibold text-white"
                   required
                 />
                 {!isAllDay && (
@@ -200,7 +200,7 @@ export function CalendarEventDialog({
                     type="time"
                     value={endTime}
                     onChange={(e) => setEndTime(e.target.value)}
-                    className="w-full bg-[#141417] border border-white/10 rounded-xl px-3 py-2 text-xs font-semibold text-white"
+                    className="w-full bg-[#282829] border border-[#343435] rounded-xl px-3 py-2 text-xs font-semibold text-white"
                     required
                   />
                 )}
@@ -224,11 +224,11 @@ export function CalendarEventDialog({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Event agenda or key objectives..."
-              className="w-full bg-white/5 border border-white/10 rounded-xl p-3 min-h-[70px] text-xs font-medium text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 resize-none transition-colors"
+              className="w-full bg-[#282829] border border-[#343435] rounded-xl p-3 min-h-[70px] text-xs font-medium text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 resize-none transition-colors"
             />
           </div>
 
-          <DialogFooter className="flex items-center justify-between gap-3 pt-4 border-t border-white/10">
+          <DialogFooter className="flex items-center justify-between gap-3 pt-4 border-t border-[#343435]">
             {existingEvent && onDelete ? (
               <button
                 type="button"

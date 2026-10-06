@@ -371,11 +371,11 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
       />
 
       {/* Slide-over Drawer Panel */}
-      <div className="fixed top-0 right-0 z-50 w-full sm:w-[420px] h-full bg-[#0B0E14] border-l border-[#1E2430] text-white font-sans flex flex-col overflow-hidden shadow-2xl transition-all duration-300">
+      <div className="fixed top-0 right-0 z-50 w-full sm:w-[420px] h-full bg-[#1e1e1f] border-l border-[#343435] text-white font-sans flex flex-col overflow-hidden shadow-2xl transition-all duration-300">
         {/* ================= GUEST STATE ================= */}
         {isGuest ? (
           <div className="h-full flex flex-col">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#1E2430] shrink-0">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#343435] shrink-0">
               <div className="flex items-center gap-2.5">
                 <MessageSquare className="w-5 h-5 text-white/80" />
                 <h3 className="text-sm font-bold text-white tracking-wide">Friends Chat</h3>
@@ -422,7 +422,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
           /* ================= CONVERSATION VIEW ================= */
           <div className="h-full flex flex-col">
             {/* Thread Header */}
-            <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#1E2430] shrink-0 bg-[#0E121A]">
+            <div className="flex items-center justify-between px-4 py-3.5 border-b border-[#343435] shrink-0 bg-[#282829]">
               <div className="flex items-center gap-3">
                 <button
                   onClick={handleBackToFriends}
@@ -439,7 +439,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
                     className="w-8 h-8 rounded-full object-cover border border-white/10 bg-white/5"
                   />
                   <span
-                    className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[#0B0E14] ${
+                    className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[#1e1e1f] ${
                       activeFriend.isOnline ? 'bg-emerald-400' : 'bg-white/30'
                     }`}
                   />
@@ -564,7 +564,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
             {/* Input Bar */}
             <form
               onSubmit={handleSendMessage}
-              className="flex items-center gap-2 px-4 py-3 border-t border-[#1E2430] bg-[#0B0E14] shrink-0"
+              className="flex items-center gap-2 px-4 py-3 border-t border-[#343435] bg-[#1e1e1f] shrink-0"
             >
               <input
                 type="text"
@@ -588,7 +588,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
           /* ================= FRIENDS ROSTER VIEW ================= */
           <div className="h-full flex flex-col">
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#1E2430] shrink-0">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#343435] shrink-0">
               <div className="flex items-center gap-2.5">
                 <Users className="w-4 h-4 text-white/70" />
                 <h3 className="text-sm font-bold text-white tracking-wide">Friends Chat</h3>
@@ -682,7 +682,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
                           className="w-10 h-10 rounded-full object-cover border border-white/10 bg-white/5"
                         />
                         <span
-                          className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-[#0B0E14] ${
+                          className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-[#1e1e1f] ${
                             friend.isOnline ? 'bg-emerald-400' : 'bg-white/30'
                           }`}
                         />
@@ -739,7 +739,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
             </div>
 
             {/* Bottom info footer */}
-            <div className="px-4 py-2.5 border-t border-[#1E2430] bg-white/[0.02] flex items-center justify-between text-[11px] text-white/40 shrink-0">
+            <div className="px-4 py-2.5 border-t border-[#343435] bg-[#282829]/40 flex items-center justify-between text-[11px] text-white/40 shrink-0">
               <span className="flex items-center gap-1.5">
                 <Circle className="w-2 h-2 fill-emerald-400 text-emerald-400" />
                 Friends Only

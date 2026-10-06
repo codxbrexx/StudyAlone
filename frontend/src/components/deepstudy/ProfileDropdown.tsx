@@ -67,7 +67,7 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 8, scale: 0.96 }}
           transition={{ duration: 0.14, ease: 'easeOut' }}
-          className="fixed top-14 right-2 sm:top-20 sm:right-8 z-50 w-72 max-w-[calc(100vw-1rem)] max-h-[calc(100vh-4.5rem)] overflow-y-auto bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-3 shadow-2xl text-white font-sans text-xs select-none"
+          className="fixed top-14 right-2 sm:top-20 sm:right-8 z-50 w-72 max-w-[calc(100vw-1rem)] max-h-[calc(100vh-4.5rem)] overflow-y-auto bg-[#1e1e1f] border border-[#343435] rounded-2xl p-3 shadow-2xl text-white font-sans text-xs select-none"
         >
           {/* ── Header ─────────────────────────────────────────── */}
           <div className="flex items-center justify-between px-2 pb-2.5 mb-1 border-b border-white/[0.07]">

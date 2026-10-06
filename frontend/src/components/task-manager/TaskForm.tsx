@@ -38,8 +38,8 @@ export function TaskForm({
       transition={{ duration: 0.2 }}
       className="overflow-hidden font-sans text-white my-3"
     >
-      <div className="bg-white/[0.04] border border-white/15 rounded-2xl p-5 space-y-4 shadow-xl">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+      <div className="bg-[#282829] border border-[#343435] rounded-2xl p-5 space-y-4 shadow-xl">
+        <div className="flex items-center justify-between border-b border-[#343435] pb-3">
           <div className="flex items-center gap-2">
             {editingTaskId ? (
               <Pencil className="w-4 h-4 text-purple-400" />
@@ -70,7 +70,7 @@ export function TaskForm({
               placeholder="What are you studying or working on?"
               value={taskForm.title}
               onChange={(e) => setTaskForm({ ...taskForm, title: e.target.value })}
-              className="w-full bg-white/5 border border-white/10 focus:border-purple-500/50 rounded-xl px-3.5 py-2.5 text-xs font-medium text-white placeholder:text-white/30 focus:outline-none transition-colors"
+              className="w-full bg-[#1e1e1f] border border-[#343435] focus:border-purple-500/50 rounded-xl px-3.5 py-2.5 text-xs font-medium text-white placeholder:text-white/30 focus:outline-none transition-colors"
               autoFocus
             />
           </div>
@@ -107,7 +107,7 @@ export function TaskForm({
               <label className="text-[11px] font-semibold text-white/60 uppercase tracking-wider">
                 Priority
               </label>
-              <div className="grid grid-cols-3 gap-1 bg-white/5 p-1 rounded-xl border border-white/10">
+              <div className="grid grid-cols-3 gap-1 bg-[#1e1e1f] p-1 rounded-xl border border-[#343435]">
                 {(['low', 'medium', 'high'] as const).map((p) => {
                   const isPriSelected = taskForm.priority === p;
                   const colorMap = {
@@ -141,7 +141,7 @@ export function TaskForm({
               <label className="text-[11px] font-semibold text-white/60 uppercase tracking-wider">
                 Sessions (Pomodoros)
               </label>
-              <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-1">
+              <div className="flex items-center gap-2 bg-[#1e1e1f] border border-[#343435] rounded-xl px-3 py-1">
                 <button
                   type="button"
                   onClick={() =>
@@ -182,17 +182,17 @@ export function TaskForm({
                 type="date"
                 value={taskForm.deadline}
                 onChange={(e) => setTaskForm({ ...taskForm, deadline: e.target.value })}
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-xs font-medium text-white focus:outline-none focus:border-white/20 cursor-pointer"
+                className="w-full bg-[#1e1e1f] border border-[#343435] rounded-xl px-3 py-2 text-xs font-medium text-white focus:outline-none focus:border-white/20 cursor-pointer"
               />
             </div>
           </div>
 
           {/* Form Actions */}
-          <div className="flex justify-end items-center gap-2 pt-3 border-t border-white/10">
+          <div className="flex justify-end items-center gap-2 pt-3 border-t border-[#343435]">
             <button
               type="button"
               onClick={onCancel}
-              className="bg-white/5 border border-white/10 text-white/70 hover:text-white hover:bg-white/10 font-medium px-4 py-2 rounded-xl text-xs transition-colors cursor-pointer"
+              className="bg-[#1e1e1f] border border-[#343435] text-white/70 hover:text-white hover:bg-white/10 font-medium px-4 py-2 rounded-xl text-xs transition-colors cursor-pointer"
             >
               Cancel
             </button>

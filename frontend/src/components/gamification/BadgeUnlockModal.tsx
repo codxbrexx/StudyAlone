@@ -80,7 +80,7 @@ export const BadgeUnlockModal: React.FC<BadgeUnlockModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
           transition={{ type: 'spring', stiffness: 350, damping: 26 }}
-          className="relative w-full max-w-md rounded-3xl bg-[#0B0E14] border border-[#1E2430] p-6 sm:p-8 text-center text-white shadow-2xl space-y-6 overflow-hidden"
+          className="relative w-full max-w-md rounded-3xl bg-[#1e1e1f] border border-[#343435] p-6 sm:p-8 text-center text-white shadow-2xl space-y-6 overflow-hidden"
         >
           {/* Top Decorative Sparkles */}
           <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-24 bg-gradient-to-b from-white/10 to-transparent rounded-full blur-xl pointer-events-none" />
@@ -134,7 +134,7 @@ export const BadgeUnlockModal: React.FC<BadgeUnlockModalProps> = ({
           </div>
 
           {/* Reward Confirmation Banner */}
-          <div className="bg-[#121620] border border-[#1E2430] rounded-2xl p-3.5 flex items-center justify-between text-xs text-neutral-300">
+          <div className="bg-[#282829] border border-[#343435] rounded-2xl p-3.5 flex items-center justify-between text-xs text-neutral-300">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-amber-400" />
               <span className="font-semibold text-white">Achievement Unlocked</span>

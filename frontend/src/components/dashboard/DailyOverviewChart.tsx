@@ -25,7 +25,7 @@ export function DailyOverviewChart({
       }}
       className="space-y-6"
     >
-      <Card className="bg-card border border-border shadow-sm h-full">
+      <Card className="bg-[#1e1e1f] border border-[#343435] shadow-sm h-full text-white">
         <CardHeader className="p-4 sm:p-6 pb-2">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Activity className="h-5 w-5 text-primary" />

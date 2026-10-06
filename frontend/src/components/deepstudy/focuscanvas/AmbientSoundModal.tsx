@@ -94,9 +94,9 @@ export const AmbientSoundModal: React.FC<AmbientSoundModalProps> = ({
 
   return (
     <div onClick={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
-      <div onClick={(e) => e.stopPropagation()} className="relative w-full max-w-2xl bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl overflow-hidden text-white font-sans">
+      <div onClick={(e) => e.stopPropagation()} className="relative w-full max-w-2xl bg-[#1e1e1f] border border-[#343435] rounded-2xl shadow-2xl overflow-hidden text-white font-sans">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#1E2430] bg-[#121620]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#343435] bg-[#282829]">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
               <Music className="w-4 h-4" />
@@ -115,7 +115,7 @@ export const AmbientSoundModal: React.FC<AmbientSoundModalProps> = ({
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                 isMasterOn
                   ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                  : 'bg-[#1E2430] border-transparent text-neutral-400'
+                  : 'bg-[#343435] border-transparent text-neutral-400'
               }`}
             >
               {isMasterOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
@@ -125,7 +125,7 @@ export const AmbientSoundModal: React.FC<AmbientSoundModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-[#1E2430] transition-colors cursor-pointer"
+              className="p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-[#343435] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -133,7 +133,7 @@ export const AmbientSoundModal: React.FC<AmbientSoundModalProps> = ({
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex items-center gap-2 px-6 pt-4 border-b border-[#1E2430] bg-[#0B0E14]">
+        <div className="flex items-center gap-2 px-6 pt-4 border-b border-[#343435] bg-[#1e1e1f]">
           <button
             type="button"
             onClick={() => setActiveTab('sounds')}
@@ -189,8 +189,8 @@ export const AmbientSoundModal: React.FC<AmbientSoundModalProps> = ({
                       key={sound.id}
                       className={`relative flex flex-col justify-between p-3 rounded-xl border transition-all select-none ${
                         isPlaying
-                          ? 'bg-[#161B26] border-indigo-500/50 shadow-md ring-1 ring-indigo-500/30'
-                          : 'bg-[#121620] border-[#1E2430] hover:border-neutral-700'
+                          ? 'bg-[#282829] border-indigo-500/50 shadow-md ring-1 ring-indigo-500/30'
+                          : 'bg-[#282829] border-[#343435] hover:border-neutral-600'
                       }`}
                     >
                       <button
@@ -223,7 +223,7 @@ export const AmbientSoundModal: React.FC<AmbientSoundModalProps> = ({
                           value={currentVol}
                           onChange={(e) => handleSliderChange(sound, Number(e.target.value))}
                           disabled={locked}
-                          className="w-full mt-2 h-1 bg-[#1E2430] rounded-lg appearance-none cursor-pointer accent-indigo-400 disabled:opacity-40"
+                          className="w-full mt-2 h-1 bg-[#343435] rounded-lg appearance-none cursor-pointer accent-indigo-400 disabled:opacity-40"
                         />
                       </div>
                     </div>
@@ -232,7 +232,7 @@ export const AmbientSoundModal: React.FC<AmbientSoundModalProps> = ({
               </div>
 
               {activeSoundIds.length > 0 && (
-                <div className="flex items-center justify-between pt-3 border-t border-[#1E2430] text-xs">
+                <div className="flex items-center justify-between pt-3 border-t border-[#343435] text-xs">
                   <span className="text-neutral-400">
                     Playing: {activeSoundIds.length} active sound{activeSoundIds.length > 1 ? 's' : ''}
                   </span>
@@ -268,11 +268,11 @@ export const AmbientSoundModal: React.FC<AmbientSoundModalProps> = ({
                 className={`flex items-center justify-between p-4 rounded-xl border border-dashed transition-colors ${
                   hasCustomScenes
                     ? 'border-indigo-500/40 bg-indigo-500/5 cursor-pointer hover:bg-indigo-500/10'
-                    : 'border-[#1E2430] bg-[#121620] cursor-pointer hover:border-amber-500/40'
+                    : 'border-[#343435] bg-[#282829] cursor-pointer hover:border-amber-500/40'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-[#1E2430] flex items-center justify-center text-neutral-300">
+                  <div className="w-10 h-10 rounded-lg bg-[#343435] flex items-center justify-center text-neutral-300">
                     <UploadCloud className="w-5 h-5" />
                   </div>
                   <div>
@@ -304,7 +304,7 @@ export const AmbientSoundModal: React.FC<AmbientSoundModalProps> = ({
                       className={`relative aspect-video rounded-xl overflow-hidden border-2 text-left transition-all group cursor-pointer ${
                         isSelected
                           ? 'border-indigo-500 ring-1 ring-indigo-500/50 shadow-lg'
-                          : 'border-[#1E2430] hover:border-neutral-600'
+                          : 'border-[#343435] hover:border-neutral-600'
                       }`}
                     >
                       <img

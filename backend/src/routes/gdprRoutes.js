@@ -11,8 +11,8 @@ const Feedback = require('../models/Feedback');
 
 // Helper for optional auth
 const getUserIdFromToken = (req) => {
-  let token = req.cookies.jwt;
-  if (!token && req.headers.authorization && req.headers.authorization.startsWith("Bearer")) {
+  let token = req.cookies?.jwt;
+  if (!token && req.headers?.authorization && req.headers.authorization.startsWith("Bearer")) {
     token = req.headers.authorization.split(" ")[1];
   }
   if (token) {
@@ -28,14 +28,19 @@ const getUserIdFromToken = (req) => {
 
 // POST /api/gdpr/log-consent - Logs user cookie preferences
 router.post('/log-consent', asyncHandler(async (req, res) => {
-  const { preferences } = req.body;
-  const userId = getUserIdFromToken(req);
+  const { preferences } = req.body || {};
+  let userId = null;
+  try {
+    userId = getUserIdFromToken(req);
+  } catch (err) {
+    userId = null;
+  }
   
   const consent = new ConsentLog({
     userId: userId || null,
-    ipAddress: req.ip,
-    userAgent: req.get('user-agent'),
-    preferences,
+    ipAddress: req.ip || req.headers?.['x-forwarded-for'] || req.socket?.remoteAddress || '',
+    userAgent: req.get('user-agent') || '',
+    preferences: preferences || { essential: true },
     timestamp: new Date(),
   });
   

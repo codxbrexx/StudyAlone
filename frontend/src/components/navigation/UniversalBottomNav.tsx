@@ -56,7 +56,7 @@ export const UniversalBottomNav: React.FC<UniversalBottomNavProps> = ({
   return (
     <nav
       aria-label="Bottom Navigation Dock"
-      className={`flex items-center gap-1 bg-[#090D14]/85 backdrop-blur-2xl border border-white/10 rounded-full px-2 py-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.5)] ${className}`}
+      className={`flex items-center gap-1 bg-[#1e1e1f]/95 backdrop-blur-2xl border border-[#343435] rounded-full px-2 py-1.5 shadow-[0_8px_32px_rgba(0,0,0,0.5)] ${className}`}
     >
       {/* Active Room Indicator Pill (if active room exists and not currently in that room) */}
       {activeRoom && !isInRoom && (

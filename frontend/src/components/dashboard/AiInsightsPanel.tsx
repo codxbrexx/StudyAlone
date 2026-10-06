@@ -38,7 +38,7 @@ function ScoreRing({ score }: { score: number }) {
           cy="50"
           r={radius}
           fill="none"
-          stroke="#f1f5f9"
+          stroke="#343435"
           strokeWidth="7"
         />
         <circle
@@ -55,8 +55,8 @@ function ScoreRing({ score }: { score: number }) {
         />
       </svg>
       <div className="absolute flex flex-col items-center">
-        <span className="text-2xl font-bold font-mono text-slate-900">{score}</span>
-        <span className="text-[10px] text-slate-400 font-semibold">/ 100</span>
+        <span className="text-2xl font-bold font-mono text-white">{score}</span>
+        <span className="text-[10px] text-neutral-400 font-semibold">/ 100</span>
       </div>
     </div>
   );
@@ -73,22 +73,22 @@ function ScoreBreakdownBar({
 }) {
   const getBarColor = () => {
     if (score >= 80) return 'bg-emerald-500';
-    if (score >= 60) return 'bg-[#6E36E4]';
+    if (score >= 60) return 'bg-purple-500';
     if (score >= 40) return 'bg-amber-500';
     return 'bg-red-500';
   };
 
   return (
     <div className="flex items-center gap-2 text-xs">
-      <Icon className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-      <span className="text-slate-500 font-medium w-24 shrink-0">{label}</span>
-      <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+      <Icon className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
+      <span className="text-neutral-300 font-medium w-24 shrink-0">{label}</span>
+      <div className="flex-1 h-2 bg-[#343435] rounded-full overflow-hidden">
         <div
           className={`h-full rounded-full transition-all duration-700 ease-out ${getBarColor()}`}
           style={{ width: `${Math.min(score, 100)}%` }}
         />
       </div>
-      <span className="font-mono font-bold text-slate-800 w-7 text-right">{score}</span>
+      <span className="font-mono font-bold text-white w-7 text-right">{score}</span>
     </div>
   );
 }
@@ -107,12 +107,12 @@ export function AiInsightsPanel() {
   if (isLoading) {
     return (
       <motion.div variants={item}>
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-2xs">
+        <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 shadow-2xl">
           <div className="flex items-center gap-3 animate-pulse">
-            <div className="h-10 w-10 rounded-full bg-slate-100" />
+            <div className="h-10 w-10 rounded-full bg-[#282829]" />
             <div className="space-y-2 flex-1">
-              <div className="h-4 w-32 bg-slate-100 rounded" />
-              <div className="h-3 w-48 bg-slate-100/60 rounded" />
+              <div className="h-4 w-32 bg-[#282829] rounded" />
+              <div className="h-3 w-48 bg-[#282829]/60 rounded" />
             </div>
           </div>
         </div>
@@ -123,11 +123,11 @@ export function AiInsightsPanel() {
   if (error && !insights) {
     return (
       <motion.div variants={item}>
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-6 text-center shadow-2xs space-y-3 font-sans text-slate-900">
-          <p className="text-xs text-slate-500 font-medium">AI insights unavailable right now.</p>
+        <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 text-center shadow-2xl space-y-3 font-sans text-white">
+          <p className="text-xs text-neutral-400 font-medium">AI insights unavailable right now.</p>
           <button
             onClick={fetchAiInsights}
-            className="text-xs text-[#6E36E4] font-bold hover:underline inline-flex items-center gap-1 mx-auto cursor-pointer"
+            className="text-xs text-purple-400 font-bold hover:underline inline-flex items-center gap-1 mx-auto cursor-pointer"
           >
             <RefreshCw className="h-3 w-3" /> Try again
           </button>
@@ -158,14 +158,14 @@ export function AiInsightsPanel() {
   };
 
   return (
-    <motion.div variants={item} className="font-sans text-slate-900">
-      <div className="bg-white border border-slate-200/80 rounded-2xl shadow-2xs p-6 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+    <motion.div variants={item} className="font-sans text-white">
+      <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl shadow-2xl p-6 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#343435] pb-4">
           <div className="flex items-center gap-3">
             <div>
-              <h3 className="text-base font-bold text-slate-900">AI Productivity Diagnostics</h3>
+              <h3 className="text-base font-bold text-white">AI Productivity Diagnostics</h3>
               {activeStreamName && (
-                <span className="text-[11px] font-bold text-[#6E36E4]">
+                <span className="text-[11px] font-bold text-purple-400">
                   Stream: {activeStreamName}
                 </span>
               )}
@@ -174,14 +174,14 @@ export function AiInsightsPanel() {
 
           <div className="flex items-center gap-2">
             {examReadinessScore !== undefined && (
-              <span className="px-2.5 py-1 text-xs font-bold rounded-xl bg-blue-50 text-blue-700 border border-blue-100">
+              <span className="px-2.5 py-1 text-xs font-bold rounded-xl bg-blue-500/15 text-blue-300 border border-blue-500/30">
                 Exam Readiness: {examReadinessScore}%
               </span>
             )}
             {burnoutRisk && (
               <span
                 className={`px-2.5 py-1 text-xs font-bold rounded-xl border capitalize ${
-                  burnoutBadgeColors[burnoutRisk.toLowerCase()] || 'bg-slate-100 text-slate-600'
+                  burnoutBadgeColors[burnoutRisk.toLowerCase()] || 'bg-[#282829] text-neutral-300 border-[#343435]'
                 }`}
               >
                 {burnoutRisk} Burnout Risk
@@ -189,7 +189,7 @@ export function AiInsightsPanel() {
             )}
             <button
               onClick={fetchAiInsights}
-              className="text-xs text-slate-600 hover:text-slate-900 font-semibold flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/80 hover:bg-slate-100 cursor-pointer transition-colors"
+              className="text-xs text-neutral-300 hover:text-white font-semibold flex items-center gap-1.5 bg-[#282829] px-3 py-1.5 rounded-xl border border-[#343435] hover:bg-[#343435] cursor-pointer transition-colors"
             >
               <RefreshCw className="h-3 w-3" />
               Refresh
@@ -199,13 +199,13 @@ export function AiInsightsPanel() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Productivity Score Ring */}
-          <div className="flex flex-col items-center justify-center p-4 bg-slate-50/80 rounded-2xl border border-slate-100 space-y-3">
+          <div className="flex flex-col items-center justify-center p-4 bg-[#282829] rounded-2xl border border-[#343435] space-y-3">
             <ScoreRing score={productivityScore ?? 0} />
-            <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+            <span className="text-xs font-bold text-neutral-300 uppercase tracking-wider">
               Productivity Score
             </span>
 
-            <div className="w-full space-y-2.5 pt-2 border-t border-slate-200/60">
+            <div className="w-full space-y-2.5 pt-2 border-t border-[#343435]">
               <ScoreBreakdownBar
                 label="Consistency"
                 score={scoreBreakdown?.consistency?.score ?? 0}
@@ -231,15 +231,15 @@ export function AiInsightsPanel() {
 
           {/* AI Key Insights */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-              <Lightbulb className="h-4 w-4 text-amber-500" />
+            <h4 className="text-xs font-bold text-neutral-300 uppercase tracking-wider flex items-center gap-1.5">
+              <Lightbulb className="h-4 w-4 text-amber-400" />
               Key AI Diagnostics
             </h4>
             <div className="space-y-2.5">
               {(aiInsights || []).map((insight, i) => (
                 <div
                   key={i}
-                  className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-medium text-slate-700 leading-relaxed"
+                  className="p-3.5 rounded-xl bg-[#282829] border border-[#343435] text-xs font-medium text-neutral-200 leading-relaxed"
                 >
                   {insight}
                 </div>
@@ -249,33 +249,33 @@ export function AiInsightsPanel() {
 
           {/* AI Recommendations */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-              <TrendingUp className="h-4 w-4 text-emerald-500" />
+            <h4 className="text-xs font-bold text-neutral-300 uppercase tracking-wider flex items-center gap-1.5">
+              <TrendingUp className="h-4 w-4 text-emerald-400" />
               Strategic Recommendations
             </h4>
             <div className="space-y-2.5">
               {(recommendations || []).map((rec, i) => (
                 <div
                   key={i}
-                  className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100 text-xs font-medium text-emerald-900 leading-relaxed"
+                  className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs font-medium text-emerald-300 leading-relaxed"
                 >
                   {rec}
                 </div>
               ))}
 
               {summary && (
-                <div className="p-3.5 rounded-xl bg-purple-50/60 border border-purple-100 space-y-1">
-                  <p className="text-[11px] text-[#6E36E4] font-bold uppercase tracking-wider">✨ Daily AI Summary</p>
-                  <p className="text-xs text-slate-700 font-medium">{summary}</p>
+                <div className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/20 space-y-1">
+                  <p className="text-[11px] text-purple-300 font-bold uppercase tracking-wider">✨ Daily AI Summary</p>
+                  <p className="text-xs text-neutral-200 font-medium">{summary}</p>
                 </div>
               )}
 
               {prepAdvice && (
-                <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100 space-y-1">
-                  <p className="text-[11px] text-blue-700 font-bold uppercase tracking-wider flex items-center gap-1">
+                <div className="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/20 space-y-1">
+                  <p className="text-[11px] text-blue-300 font-bold uppercase tracking-wider flex items-center gap-1">
                     <BookOpen className="h-3 w-3" /> Exam Prep Advice
                   </p>
-                  <p className="text-xs text-slate-700 font-medium">{prepAdvice}</p>
+                  <p className="text-xs text-neutral-200 font-medium">{prepAdvice}</p>
                 </div>
               )}
             </div>

@@ -27,7 +27,7 @@ const App = () => {
   return (
     <DeviceProvider>
       <QueryClientProvider client={queryClient}>
-        <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
+        <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
           <AuthProvider>
             <GlobalTimer />
             <CookieConsentBanner />

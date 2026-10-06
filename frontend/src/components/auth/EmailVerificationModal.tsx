@@ -197,7 +197,7 @@ export function EmailVerificationModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-            className="relative w-full max-w-sm bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-7 shadow-2xl text-white font-sans text-center overflow-hidden"
+            className="relative w-full max-w-sm bg-[#1e1e1f] border border-[#343435] rounded-2xl p-7 shadow-2xl text-white font-sans text-center overflow-hidden"
           >
             {/* Close Button */}
             {!isVerified && (

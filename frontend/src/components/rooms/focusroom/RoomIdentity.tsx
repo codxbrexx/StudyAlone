@@ -44,7 +44,7 @@ export const RoomIdentity: React.FC<RoomIdentityProps> = ({ room, onLeaveRoom, o
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.15 }}
-            className="absolute top-12 right-0 z-50 w-[340px] bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-4 shadow-2xl text-white select-none"
+            className="absolute top-12 right-0 z-50 w-[340px] bg-[#1e1e1f] border border-[#343435] rounded-2xl p-4 shadow-2xl text-white select-none"
           >
             {/* Header */}
             <div className="flex items-center justify-between mb-5">

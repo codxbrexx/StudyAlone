@@ -41,7 +41,7 @@ export const FocusTogetherTable: React.FC<FocusTogetherTableProps> = ({
   });
 
   return (
-    <div className="w-full max-w-full lg:max-w-5xl max-h-full flex flex-col mx-auto bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl overflow-hidden font-sans text-white p-3.5 sm:p-6 md:p-8 space-y-4 sm:space-y-6">
+    <div className="w-full max-w-full lg:max-w-5xl max-h-full flex flex-col mx-auto bg-[#1e1e1f] border border-[#343435] rounded-2xl shadow-2xl overflow-hidden font-sans text-white p-3.5 sm:p-6 md:p-8 space-y-4 sm:space-y-6">
       {/* Header */}
       <div className="flex items-start justify-between gap-4 shrink-0">
         <div className="space-y-1">
@@ -85,7 +85,7 @@ export const FocusTogetherTable: React.FC<FocusTogetherTableProps> = ({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search rooms or hosts..."
-            className="w-full bg-[#161B26] border border-[#232B3E] focus:border-white/40 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder:text-neutral-400 focus:outline-none transition-all font-medium"
+            className="w-full bg-[#282829] border border-[#343435] focus:border-white/40 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder:text-neutral-400 focus:outline-none transition-all font-medium"
           />
         </div>
 
@@ -144,7 +144,7 @@ export const FocusTogetherTable: React.FC<FocusTogetherTableProps> = ({
                 return (
                   <tr
                     key={room._id}
-                    className="bg-[#121620] hover:bg-[#161B26] transition-all rounded-xl border border-[#1E2430] group"
+                    className="bg-[#282829] hover:bg-[#343435] transition-all rounded-xl border border-[#343435] group"
                   >
                     {/* Name */}
                     <td className="py-3.5 px-4 rounded-l-xl font-bold text-sm text-white tracking-tight">

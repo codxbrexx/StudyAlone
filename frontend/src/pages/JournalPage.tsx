@@ -68,7 +68,7 @@ function JournalCard({ entry }: { entry: JournalEntry }) {
       layout
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="relative bg-[#0B0E14] border border-white/10 hover:border-white/20 rounded-2xl p-5 transition-all shadow-sm"
+      className="relative bg-[#1e1e1f] border border-[#343435] hover:border-[#4a4a4c] rounded-2xl p-5 transition-all shadow-sm"
     >
       {/* Milestone ribbon */}
       {entry.milestone && (
@@ -206,7 +206,7 @@ export function JournalPage() {
   return (
     <div className="animate-fade-in max-w-3xl mx-auto p-4 md:p-6 pb-24 space-y-6 font-sans">
       {/* Hero Header */}
-      <div className="bg-[#0B0E14] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 sm:p-8 shadow-sm">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-white/80 border border-white/15 text-xs font-semibold uppercase tracking-wider">
@@ -244,7 +244,7 @@ export function JournalPage() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="bg-[#0B0E14] p-1.5 rounded-2xl border border-white/10 flex items-center gap-1 overflow-x-auto">
+      <div className="bg-[#1e1e1f] p-1.5 rounded-2xl border border-[#343435] flex items-center gap-1 overflow-x-auto">
         {FILTER_OPTIONS.map((opt) => (
           <button
             key={opt.id}
@@ -300,7 +300,7 @@ export function JournalPage() {
               <button
                 disabled={page <= 1}
                 onClick={() => setPage((p) => p - 1)}
-                className="px-4 py-2 rounded-xl border border-[#1E2430] text-sm text-slate-400 disabled:opacity-30 hover:bg-white/5 transition-all"
+                className="px-4 py-2 rounded-xl border border-[#343435] text-sm text-slate-400 disabled:opacity-30 hover:bg-white/5 transition-all"
               >
                 Previous
               </button>
@@ -310,7 +310,7 @@ export function JournalPage() {
               <button
                 disabled={page >= (data?.totalPages ?? 1)}
                 onClick={() => setPage((p) => p + 1)}
-                className="px-4 py-2 rounded-xl border border-[#1E2430] text-sm text-slate-400 disabled:opacity-30 hover:bg-white/5 transition-all"
+                className="px-4 py-2 rounded-xl border border-[#343435] text-sm text-slate-400 disabled:opacity-30 hover:bg-white/5 transition-all"
               >
                 Next
               </button>

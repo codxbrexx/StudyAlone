@@ -11,6 +11,7 @@ import { useHistoryStore } from '@/store/useHistoryStore';
 import { useBadgeStore } from '@/store/useBadgeStore';
 import { computeStreak } from '@/utils/streakUtils';
 import { ProfileDropdown } from '../ProfileDropdown';
+import { ICONS } from '@/constants/icons';
 import { RoomSettingsPopover } from '../../rooms/focusroom/RoomSettingsPopover';
 import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 import { LevelBadge } from '@/components/gamification/LevelBadge';
@@ -31,6 +32,8 @@ interface TopUtilityBarProps {
   onOpenOwnProfile?: () => void;
   onOpenSettings?: () => void;
   onOpenPlansModal?: () => void;
+  isSidebarOpen?: boolean;
+  onToggleSidebar?: () => void;
 }
 
 export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
@@ -46,6 +49,8 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   onOpenOwnProfile,
   onOpenSettings,
   onOpenPlansModal,
+  isSidebarOpen = false,
+  onToggleSidebar,
 }) => {
   const activeRoom = useRoomStore((s) => s.activeRoom);
   const leaveRoom = useRoomStore((s) => s.leaveRoom);
@@ -120,6 +125,22 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
         <div className="hidden sm:flex items-center font-bold tracking-tight text-xl text-white drop-shadow-md">
           <span className="font-heading text-[1.2em] xs:text-[1.2em] sm:text-[1.5em] md:text-[1.8em] font-bold tracking-tight transition-colors notranslate text-white opacity-80">Study Alone</span>
         </div>
+        {onToggleSidebar && (
+          <button
+            type="button"
+            onClick={onToggleSidebar}
+            aria-label={isSidebarOpen ? 'Hide workspace' : 'Show workspace'}
+            aria-expanded={isSidebarOpen}
+            title={isSidebarOpen ? 'Hide workspace' : 'Show workspace'}
+            className={`ml-1 sm:ml-2 flex items-center justify-center w-9 h-9 rounded-xl border backdrop-blur-md shadow-sm cursor-pointer transition-all active:scale-95 ${
+              isSidebarOpen
+                ? 'bg-white/15 border-white/20 text-white'
+                : 'bg-black/25 border-white/10 text-white/80 hover:bg-black/35 hover:text-white'
+            }`}
+          >
+            <ICONS.sidebar className="w-4 h-4" strokeWidth={1.9} aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       {/* Desktop Top-Right Utility Cluster */}
@@ -144,7 +165,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.95 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute right-0 top-11 w-48 bg-[#0B0E14] border border-[#1E2430] rounded-xl shadow-2xl py-1 z-50 text-white font-sans overflow-hidden"
+                  className="absolute right-0 top-11 w-48 bg-[#1e1e1f] border border-[#343435] rounded-xl shadow-2xl py-1 z-50 text-white font-sans overflow-hidden"
                 >
                   <div className="px-3 py-2 border-b border-white/5 flex items-center gap-2 text-xs text-white/70">
                     <Users className="w-3.5 h-3.5" />
@@ -170,7 +191,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
         {/* Streak pill button */}
         <button
           onClick={() => setIsStreakPopoverOpen(!isStreakPopoverOpen)}
-          className="h-9 px-3 flex items-center gap-1.5 bg-[#0B0E14] hover:bg-[#151922] border border-[#1E2430] rounded-xl text-xs font-semibold text-white transition-colors cursor-pointer shadow-sm"
+          className="h-9 px-3 flex items-center gap-1.5 bg-[#1e1e1f] hover:bg-[#282829] border border-[#343435] rounded-xl text-xs font-semibold text-white transition-colors cursor-pointer shadow-sm"
         >
           <Flame className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
           <span>{currentStreak}</span>
@@ -189,7 +210,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -10, scale: 0.96 }}
                 transition={{ duration: 0.15 }}
-                className="fixed top-16 left-4 right-4 sm:left-auto sm:right-48 z-50 w-auto sm:w-64 max-w-xs mx-auto sm:mx-0 bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-4 sm:p-5 text-white shadow-2xl select-none font-sans space-y-3"
+                className="fixed top-16 left-4 right-4 sm:left-auto sm:right-48 z-50 w-auto sm:w-64 max-w-xs mx-auto sm:mx-0 bg-[#1e1e1f] border border-[#343435] rounded-2xl p-4 sm:p-5 text-white shadow-2xl select-none font-sans space-y-3"
               >
                 <p className="text-xs font-semibold text-white/70">You are on a</p>
                 <div className="flex items-center justify-between">
@@ -202,7 +223,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                   <Flame className="w-12 h-12 text-amber-500 fill-amber-500 drop-shadow-md" />
                 </div>
 
-                <div className="bg-[#131722] border border-[#1E2430] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold mt-2">
+                <div className="bg-[#282829] border border-[#343435] rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold mt-2">
                   <span className="text-white/70">Best Streak</span>
                   <div className="flex items-center gap-1.5 text-white">
                     <Trophy className="w-3.5 h-3.5 text-amber-400" />
@@ -277,7 +298,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
         <button
           type="button"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="flex items-center justify-center w-9 h-9 rounded-xl bg-[#0B0E14] hover:bg-[#151922] border border-[#1E2430] text-white shadow-sm cursor-pointer transition-all active:scale-95"
+          className="flex items-center justify-center w-9 h-9 rounded-xl bg-[#1e1e1f] hover:bg-[#282829] border border-[#343435] text-white shadow-sm cursor-pointer transition-all active:scale-95"
           aria-label="Open utilities menu"
         >
           {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -298,7 +319,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.96 }}
                 transition={{ duration: 0.15, ease: 'easeOut' }}
-                className="absolute right-0 top-12 z-50 w-72 max-w-[calc(100vw-1.5rem)] max-h-[calc(100vh-4.5rem)] overflow-y-auto bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl p-4 text-white font-sans select-none space-y-3"
+                className="absolute right-0 top-12 z-50 w-72 max-w-[calc(100vw-1.5rem)] max-h-[calc(100vh-4.5rem)] overflow-y-auto bg-[#1e1e1f] border border-[#343435] rounded-2xl shadow-2xl p-4 text-white font-sans select-none space-y-3"
               >
                 {/* 1. User Profile Section */}
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">

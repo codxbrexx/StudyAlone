@@ -43,6 +43,27 @@ function intFromEnv(name, fallback) {
 const DEFAULT_MAX_POOL = isServerless ? 10 : 50;
 const DEFAULT_MIN_POOL = isServerless ? 0 : 10;
 
+/**
+ * zstd and snappy are optional native add-ons of the driver. Requesting a
+ * compressor that is not installed makes the first command the server
+ * negotiates it for throw MongoMissingDependencyError (every query then 500s,
+ * including login). zlib ships with Node, so it is always safe.
+ */
+const OPTIONAL_COMPRESSORS = { zstd: "@mongodb-js/zstd", snappy: "snappy" };
+const COMPRESSORS = [
+  ...Object.entries(OPTIONAL_COMPRESSORS)
+    .filter(([, mod]) => {
+      try {
+        require.resolve(mod);
+        return true;
+      } catch {
+        return false;
+      }
+    })
+    .map(([name]) => name),
+  "zlib",
+];
+
 const MONGOOSE_OPTS = {
   serverApi: {
     version: "1",
@@ -60,7 +81,7 @@ const MONGOOSE_OPTS = {
   heartbeatFrequencyMS: 10000,
   // Compress the wire protocol: leaderboard and analytics reads move enough
   // documents that this measurably reduces egress cost and latency.
-  compressors: ["zstd", "snappy", "zlib"],
+  compressors: COMPRESSORS,
   // Writes must be durable on a majority before we acknowledge, so a primary
   // failover cannot lose an acknowledged study session or payment record.
   writeConcern: { w: "majority" },

@@ -88,7 +88,7 @@ export function RetrospectiveModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-            className="relative w-full max-w-lg bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl overflow-hidden"
+            className="relative w-full max-w-lg bg-[#1e1e1f] border border-[#343435] rounded-2xl shadow-2xl overflow-hidden"
           >
             <div className="p-6 space-y-5">
               {/* Header */}
@@ -124,7 +124,7 @@ export function RetrospectiveModal() {
                     }}
                     placeholder="Mastered the Carnot cycle. Ready to tackle entropy tomorrow..."
                     rows={3}
-                    className="w-full bg-[#141821] border border-[#1E2430] rounded-xl px-4 py-3 text-sm text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-1 focus:ring-violet-500/50 focus:border-violet-500/40 resize-none transition-all"
+                    className="w-full bg-[#282829] border border-[#343435] rounded-xl px-4 py-3 text-sm text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-1 focus:ring-violet-500/50 focus:border-violet-500/40 resize-none transition-all"
                   />
                   <span className="absolute bottom-2 right-3 text-[10px] text-slate-600 font-mono">
                     {reflection.length}/280
@@ -195,7 +195,7 @@ export function RetrospectiveModal() {
                   <select
                     value={linkedDocumentId}
                     onChange={(e) => setLinkedDocumentId(e.target.value)}
-                    className="w-full bg-[#141821] border border-[#1E2430] rounded-xl px-4 py-2.5 text-sm text-slate-300 focus:outline-none focus:ring-1 focus:ring-emerald-500/50 focus:border-emerald-500/40 transition-all appearance-none cursor-pointer"
+                    className="w-full bg-[#282829] border border-[#343435] rounded-xl px-4 py-2.5 text-sm text-slate-300 focus:outline-none focus:ring-1 focus:ring-emerald-500/50 focus:border-emerald-500/40 transition-all appearance-none cursor-pointer"
                   >
                     <option value="">No document linked</option>
                     {documents.map((doc) => (
@@ -213,7 +213,7 @@ export function RetrospectiveModal() {
                 className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border transition-all duration-200 ${
                   milestone
                     ? 'bg-amber-500/10 border-amber-500/30 text-amber-400'
-                    : 'bg-[#141821] border-[#1E2430] text-slate-400 hover:border-amber-500/20 hover:text-amber-400/70'
+                    : 'bg-[#282829] border-[#343435] text-slate-400 hover:border-amber-500/20 hover:text-amber-400/70'
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -231,7 +231,7 @@ export function RetrospectiveModal() {
               <div className="flex items-center gap-3 pt-1">
                 <button
                   onClick={handleSkip}
-                  className="flex-1 py-2.5 rounded-xl border border-[#1E2430] text-slate-400 text-sm font-semibold hover:bg-white/5 hover:text-slate-200 transition-all"
+                  className="flex-1 py-2.5 rounded-xl border border-[#343435] text-slate-400 text-sm font-semibold hover:bg-white/5 hover:text-slate-200 transition-all"
                 >
                   Skip
                 </button>

@@ -24,8 +24,8 @@ export function CategoryDistributionChart({ data, colors }: CategoryDistribution
 
   return (
     <motion.div variants={item} className="h-full font-sans text-white">
-      <div className="bg-[#0B0E14] border border-[#1E2430] rounded-2xl p-6 shadow-sm h-full flex flex-col justify-between space-y-4">
-        <div className="border-b border-[#1E2430] pb-3">
+      <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 shadow-sm h-full flex flex-col justify-between space-y-4">
+        <div className="border-b border-[#343435] pb-3">
           <h3 className="text-base font-bold text-white">Category Breakdown</h3>
           <p className="text-xs text-neutral-400 font-medium">Distribution of tagged focus time</p>
         </div>
@@ -33,7 +33,7 @@ export function CategoryDistributionChart({ data, colors }: CategoryDistribution
         <div className="h-full flex items-center justify-center pb-4">
           {data.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-[230px] text-neutral-400">
-              <div className="p-3 rounded-xl bg-[#161B26] border border-[#232B3E] mb-2 text-neutral-300">
+              <div className="p-3 rounded-xl bg-[#282829] border border-[#343435] mb-2 text-neutral-300">
                 <Target className="h-6 w-6" />
               </div>
               <p className="font-semibold text-xs text-neutral-200">No Category Data Yet</p>
@@ -51,7 +51,7 @@ export function CategoryDistributionChart({ data, colors }: CategoryDistribution
                     outerRadius={85}
                     paddingAngle={4}
                     dataKey="value"
-                    stroke="#0B0E14"
+                    stroke="#1e1e1f"
                     strokeWidth={2}
                   >
                     {data.map((_entry, index) => (

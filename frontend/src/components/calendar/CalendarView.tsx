@@ -216,7 +216,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
   return (
     <div
       className={cn(
-        'w-full bg-[#0B0E14] border border-[#1E2430] rounded-2xl shadow-2xl p-4 sm:p-6 font-sans text-white select-none',
+        'w-full bg-[#1e1e1f] border border-[#343435] rounded-2xl shadow-2xl p-4 sm:p-6 font-sans text-white select-none',
         className
       )}
     >
@@ -323,7 +323,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
                       ? 'bg-white/20 border-white text-white shadow-lg'
                       : isToday
                       ? 'bg-white/10 border-white/30 text-white'
-                      : 'bg-black/30 border-white/5 hover:border-white/20 hover:bg-white/5 text-white/80'
+                      : 'bg-[#282829] border-[#343435] hover:border-white/20 hover:bg-[#343435] text-white/80'
                   )}
                 >
                   <div className="flex justify-between items-center w-full">
@@ -378,7 +378,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
             key={selectedDate.toISOString()}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-4 pt-4 border-t border-white/10 bg-black/40 rounded-2xl p-4 space-y-3"
+            className="mt-4 pt-4 border-t border-[#343435] bg-[#282829] border border-[#343435] rounded-2xl p-4 space-y-3"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">

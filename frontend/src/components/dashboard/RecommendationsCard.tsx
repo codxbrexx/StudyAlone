@@ -29,9 +29,9 @@ const typeIcons: Record<string, LucideIcon> = {
 };
 
 const priorityStyles: Record<string, string> = {
-  high: 'bg-amber-50 border-amber-200/80 text-amber-900',
-  medium: 'bg-blue-50 border-blue-200/80 text-blue-900',
-  low: 'bg-emerald-50 border-emerald-200/80 text-emerald-900',
+  high: 'bg-amber-500/15 border-amber-500/30 text-amber-200',
+  medium: 'bg-blue-500/15 border-blue-500/30 text-blue-200',
+  low: 'bg-emerald-500/15 border-emerald-500/30 text-emerald-200',
 };
 
 export function RecommendationsCard() {
@@ -46,10 +46,10 @@ export function RecommendationsCard() {
   if (recsLoading && recommendations.length === 0) {
     return (
       <motion.div variants={item}>
-        <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-2xs">
+        <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 shadow-2xl">
           <div className="space-y-3 animate-pulse">
-            <div className="h-4 w-32 bg-slate-100 rounded" />
-            <div className="h-12 bg-slate-100/60 rounded-xl" />
+            <div className="h-4 w-32 bg-[#282829] rounded" />
+            <div className="h-12 bg-[#282829]/60 rounded-xl" />
           </div>
         </div>
       </motion.div>
@@ -59,11 +59,11 @@ export function RecommendationsCard() {
   if (recommendations.length === 0) return null;
 
   return (
-    <motion.div variants={item} className="font-sans text-slate-900">
-      <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-2xs space-y-4">
-        <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-          <TrendingUp className="h-4 w-4 text-[#6E36E4]" />
-          <h3 className="text-base font-bold text-slate-900">Smart AI Nudges</h3>
+    <motion.div variants={item} className="font-sans text-white">
+      <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 shadow-2xl space-y-4">
+        <div className="flex items-center gap-2 border-b border-[#343435] pb-3">
+          <TrendingUp className="h-4 w-4 text-purple-400" />
+          <h3 className="text-base font-bold text-white">Smart AI Nudges</h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -74,7 +74,7 @@ export function RecommendationsCard() {
                 key={i}
                 className={`flex items-start gap-3 p-3.5 rounded-xl border ${priorityStyles[rec.priority] || priorityStyles.medium}`}
               >
-                <Icon className="h-4 w-4 mt-0.5 shrink-0 text-[#6E36E4]" />
+                <Icon className="h-4 w-4 mt-0.5 shrink-0 text-purple-300" />
                 <p className="text-xs font-semibold leading-relaxed">{rec.message}</p>
               </div>
             );
