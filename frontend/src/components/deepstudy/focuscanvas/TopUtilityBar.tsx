@@ -11,6 +11,7 @@ import { useHistoryStore } from '@/store/useHistoryStore';
 import { useBadgeStore } from '@/store/useBadgeStore';
 import { computeStreak } from '@/utils/streakUtils';
 import { ProfileDropdown } from '../ProfileDropdown';
+import { ICONS } from '@/constants/icons';
 import { RoomSettingsPopover } from '../../rooms/focusroom/RoomSettingsPopover';
 import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 import { LevelBadge } from '@/components/gamification/LevelBadge';
@@ -31,6 +32,8 @@ interface TopUtilityBarProps {
   onOpenOwnProfile?: () => void;
   onOpenSettings?: () => void;
   onOpenPlansModal?: () => void;
+  isSidebarOpen?: boolean;
+  onToggleSidebar?: () => void;
 }
 
 export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
@@ -46,6 +49,8 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   onOpenOwnProfile,
   onOpenSettings,
   onOpenPlansModal,
+  isSidebarOpen = false,
+  onToggleSidebar,
 }) => {
   const activeRoom = useRoomStore((s) => s.activeRoom);
   const leaveRoom = useRoomStore((s) => s.leaveRoom);
@@ -120,6 +125,22 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
         <div className="hidden sm:flex items-center font-bold tracking-tight text-xl text-white drop-shadow-md">
           <span className="font-heading text-[1.2em] xs:text-[1.2em] sm:text-[1.5em] md:text-[1.8em] font-bold tracking-tight transition-colors notranslate text-white opacity-80">Study Alone</span>
         </div>
+        {onToggleSidebar && (
+          <button
+            type="button"
+            onClick={onToggleSidebar}
+            aria-label={isSidebarOpen ? 'Hide workspace' : 'Show workspace'}
+            aria-expanded={isSidebarOpen}
+            title={isSidebarOpen ? 'Hide workspace' : 'Show workspace'}
+            className={`ml-1 sm:ml-2 flex items-center justify-center w-9 h-9 rounded-xl border backdrop-blur-md shadow-sm cursor-pointer transition-all active:scale-95 ${
+              isSidebarOpen
+                ? 'bg-white/15 border-white/20 text-white'
+                : 'bg-black/25 border-white/10 text-white/80 hover:bg-black/35 hover:text-white'
+            }`}
+          >
+            <ICONS.sidebar className="w-4 h-4" strokeWidth={1.9} aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       {/* Desktop Top-Right Utility Cluster */}
