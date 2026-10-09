@@ -29,7 +29,7 @@ interface ScenePickerModalProps {
   onOpenPlusModal?: () => void;
 }
 
-export const WEATHER_OPTIONS = [
+const WEATHER_OPTIONS = [
   { id: 'none', label: 'None', icon: XCircle },
   { id: 'rain', label: 'Rain', icon: CloudRain },
   { id: 'heavy-rain', label: 'Heavy Rain', icon: CloudLightning },

@@ -62,11 +62,15 @@ export const DownloadSection: React.FC = () => {
     let interval: ReturnType<typeof setInterval> | null = null;
     if (extIsRunning && extTimeLeft > 0) {
       interval = setInterval(() => {
-        setExtTimeLeft((prev) => prev - 1);
+        setExtTimeLeft((prev) => {
+          if (prev <= 1) {
+            setExtIsRunning(false);
+            toast.success('Extension timer finished!');
+            return 0;
+          }
+          return prev - 1;
+        });
       }, 1000);
-    } else if (extTimeLeft === 0 && extIsRunning) {
-      setExtIsRunning(false);
-      toast.success('Extension timer finished!');
     }
     return () => {
       if (interval) clearInterval(interval);

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { useHistoryStore } from '@/store/useHistoryStore';
@@ -34,9 +34,17 @@ export function Profile() {
   const [copiedLink, setCopiedLink] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
-  useEffect(() => {
-    fetchXpSummary();
-  }, [fetchXpSummary]);
+  // Subscription expiry display
+  const expiryDateDisplay = useMemo(() => {
+    const oneYearFromUser = user?.subscription?.currentPeriodEnd
+      ? new Date(user.subscription.currentPeriodEnd)
+      : new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+    return oneYearFromUser.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+  }, [user?.subscription?.currentPeriodEnd]);
 
   // Stats Calculations
   const pomodoroSessions = sessions.filter((s) => s.type === 'pomodoro');
@@ -191,14 +199,6 @@ export function Profile() {
 
         {/* --- SUBSCRIPTION & MEMBERSHIP CARD --- */}
         {(() => {
-          const oneYearFromUser = user?.subscription?.currentPeriodEnd
-            ? new Date(user.subscription.currentPeriodEnd)
-            : new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
-          const expiryDateDisplay = oneYearFromUser.toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-          });
           const tierTitle =
             plan === 'pro'
               ? 'StudyAlone Pro AI'

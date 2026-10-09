@@ -19,7 +19,7 @@ export interface NavItem {
   icon: React.ComponentType<{ className?: string }>;
 }
 
-export const MAIN_NAV_ITEMS: NavItem[] = [
+const MAIN_NAV_ITEMS: NavItem[] = [
   { id: 'focus', path: '/dashboard', label: 'Focus', icon: Timer },
   { id: 'tasks', path: '/tasks', label: 'Tasks', icon: ListTodo },
   { id: 'rooms', path: '/rooms', label: 'Rooms', icon: Users },

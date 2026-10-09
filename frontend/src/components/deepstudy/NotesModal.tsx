@@ -91,6 +91,18 @@ export const NotesModal: React.FC = () => {
     }
   }, [activeNote?._id]);
 
+  const handleCreate = useCallback(async () => {
+    const note = await createNote({
+      title: 'Untitled',
+      content: '',
+    });
+    if (note) {
+      setEditorContent('');
+      setMobileView('editor');
+      toast.success('New note created');
+    }
+  }, [createNote, setMobileView]);
+
   // Keyboard shortcuts
   useEffect(() => {
     if (!isNotesModalOpen) return;
@@ -107,7 +119,7 @@ export const NotesModal: React.FC = () => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isNotesModalOpen]);
+  }, [isNotesModalOpen, handleCreate, setIsNotesModalOpen]);
 
   const scheduleAutoSave = useCallback(
     (id: string, data: Partial<Note>) => {
@@ -126,18 +138,6 @@ export const NotesModal: React.FC = () => {
       const firstLine = text ? text.substring(0, 30) : 'Untitled';
       const newTitle = (!activeNote.title || activeNote.title === 'Untitled') ? firstLine : activeNote.title;
       scheduleAutoSave(activeNote._id, { content: html, title: newTitle });
-    }
-  };
-
-  const handleCreate = async () => {
-    const note = await createNote({
-      title: 'Untitled',
-      content: '',
-    });
-    if (note) {
-      setEditorContent('');
-      setMobileView('editor');
-      toast.success('New note created');
     }
   };
 
