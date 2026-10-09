@@ -43,6 +43,9 @@ interface HistoryState {
     focusQuality?: number;
     linkedDocumentId?: string | null;
     milestone?: boolean;
+    subject?: string;
+    tags?: string[];
+    keyInsights?: string;
   }) => Promise<void>;
 
   // Clock In/Out

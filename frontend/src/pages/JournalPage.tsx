@@ -1,17 +1,26 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  BookMarked,
+  BookHeart,
   Flame,
   Star,
-  FileText,
   Clock,
-  Filter,
-  ChevronDown,
-  ChevronUp,
-  ListTodo,
+  Search,
+  X,
+  Tag,
+  Lightbulb,
+  Trophy,
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  SlidersHorizontal,
+  Zap,
+  Brain,
+  FileText,
+  CalendarDays,
   Loader2,
   Sparkles,
+  BarChart3,
 } from 'lucide-react';
 import api from '@/services/api';
 import { toast } from 'sonner';
@@ -25,6 +34,9 @@ interface JournalEntry {
   energyRating?: number;
   focusQuality?: number;
   milestone?: boolean;
+  subject?: string;
+  tags?: string[];
+  keyInsights?: string;
   linkedDocumentId?: { _id: string; title: string } | null;
   task?: { _id: string; title: string } | null;
 }
@@ -38,110 +50,193 @@ interface JournalResponse {
 
 type FilterMode = 'all' | 'milestones' | 'week' | 'month';
 
-const FILTER_OPTIONS: { id: FilterMode; label: string }[] = [
-  { id: 'all', label: 'All Entries' },
-  { id: 'milestones', label: 'Breakthroughs' },
-  { id: 'week', label: 'This Week' },
-  { id: 'month', label: 'This Month' },
+const FILTER_TABS: { id: FilterMode; label: string; icon: typeof Flame }[] = [
+  { id: 'all',        label: 'All',           icon: BookHeart  },
+  { id: 'milestones', label: 'Breakthroughs', icon: Flame      },
+  { id: 'week',       label: 'This Week',     icon: CalendarDays },
+  { id: 'month',      label: 'This Month',    icon: BarChart3  },
 ];
 
-function StarRow({ value }: { value: number; color?: string }) {
+// ── Format helpers ────────────────────────────────────────────────────────────
+function fmtDate(iso: string) {
+  return new Date(iso).toLocaleDateString('en-US', {
+    weekday: 'short', month: 'short', day: 'numeric',
+  });
+}
+function fmtTime(iso: string) {
+  return new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+}
+function fmtDuration(secs: number) {
+  const h = Math.floor(secs / 3600);
+  const m = Math.round((secs % 3600) / 60);
+  if (h) return `${h}h ${m}m`;
+  return `${m}m`;
+}
+
+// ── Star display ──────────────────────────────────────────────────────────────
+function StarDisplay({ value, color }: { value: number; color: string }) {
   return (
-    <div className="flex gap-0.5">
+    <span className="flex items-center gap-0.5">
       {[1, 2, 3, 4, 5].map((n) => (
         <Star
           key={n}
-          className={`h-3 w-3 ${n <= value ? 'text-white/90 fill-current' : 'text-white/20'}`}
+          className={`w-3 h-3 ${n <= value ? color : 'text-white/10'}`}
+          style={n <= value ? { fill: 'currentColor' } : {}}
+          strokeWidth={n <= value ? 0 : 1.5}
         />
       ))}
-    </div>
+    </span>
   );
 }
 
-function JournalCard({ entry }: { entry: JournalEntry }) {
+// ── Single journal card ───────────────────────────────────────────────────────
+function JournalCard({ entry, onTagClick }: { entry: JournalEntry; onTagClick: (t: string) => void }) {
   const [expanded, setExpanded] = useState(false);
-  const date = new Date(entry.startTime);
-  const durationMins = Math.round(entry.duration / 60);
 
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className="relative bg-[#1e1e1f] border border-[#343435] hover:border-[#4a4a4c] rounded-2xl p-5 transition-all shadow-sm"
+      exit={{ opacity: 0, y: -8 }}
+      className="relative rounded-2xl overflow-hidden group"
+      style={{
+        background: '#1a1a1c',
+        border: entry.milestone
+          ? '1px solid rgba(251,191,36,0.25)'
+          : '1px solid rgba(255,255,255,0.07)',
+        boxShadow: entry.milestone
+          ? '0 0 24px rgba(251,191,36,0.06)'
+          : 'none',
+      }}
     >
-      {/* Milestone ribbon */}
+      {/* Breakthrough top gradient */}
       {entry.milestone && (
-        <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-white text-[10px] font-semibold uppercase tracking-wider mb-2">
-          <Flame className="h-3 w-3 text-white/80" />
-          Breakthrough
-        </div>
+        <div
+          className="absolute top-0 inset-x-0 h-[2px]"
+          style={{ background: 'linear-gradient(90deg, #f59e0b, #fb923c, #fbbf24)' }}
+        />
       )}
 
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex-1 space-y-3">
-          {/* Meta row */}
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-semibold text-white">
-              {date.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short' })}
+      <div className="p-5">
+        {/* ── Row 1: Milestone badge + date/time ── */}
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <div className="flex items-center gap-2 flex-wrap">
+            {entry.milestone && (
+              <span
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider"
+                style={{ background: 'rgba(251,191,36,0.12)', border: '1px solid rgba(251,191,36,0.25)', color: '#fbbf24' }}
+              >
+                <Flame className="w-3 h-3" />
+                Breakthrough
+              </span>
+            )}
+            {entry.subject && (
+              <span
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold"
+                style={{ background: 'rgba(99,102,241,0.12)', border: '1px solid rgba(99,102,241,0.2)', color: '#a5b4fc' }}
+              >
+                <BookOpen className="w-2.5 h-2.5" />
+                {entry.subject}
+              </span>
+            )}
+          </div>
+          <div className="text-right shrink-0">
+            <p className="text-[12px] font-semibold" style={{ color: 'rgba(255,255,255,0.55)' }}>
+              {fmtDate(entry.startTime)}
+            </p>
+            <p className="text-[10px]" style={{ color: 'rgba(255,255,255,0.25)' }}>
+              {fmtTime(entry.startTime)}
+            </p>
+          </div>
+        </div>
+
+        {/* ── Reflection ── */}
+        {entry.reflection && (
+          <div className="mb-3">
+            <p
+              className={`text-[13px] leading-relaxed ${!expanded ? 'line-clamp-3' : ''}`}
+              style={{ color: 'rgba(255,255,255,0.75)' }}
+            >
+              {entry.reflection}
+            </p>
+            {entry.reflection.length > 140 && (
+              <button
+                onClick={() => setExpanded(!expanded)}
+                className="text-[11px] font-semibold mt-1 transition-colors cursor-pointer"
+                style={{ color: 'rgba(99,102,241,0.7)' }}
+              >
+                {expanded ? '↑ Show less' : '↓ Read more'}
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* ── Key insights ── */}
+        {entry.keyInsights && (
+          <div
+            className="mb-3 px-3 py-2.5 rounded-xl"
+            style={{ background: 'rgba(251,191,36,0.06)', border: '1px solid rgba(251,191,36,0.12)' }}
+          >
+            <div className="flex items-start gap-2">
+              <Lightbulb className="w-3.5 h-3.5 mt-0.5 shrink-0 text-amber-400" />
+              <p
+                className={`text-[12px] font-mono leading-relaxed ${!expanded ? 'line-clamp-2' : ''}`}
+                style={{ color: 'rgba(251,191,36,0.85)' }}
+              >
+                {entry.keyInsights}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* ── Footer: stats + tags ── */}
+        <div className="flex items-center justify-between gap-3 mt-2">
+          {/* Stats */}
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="flex items-center gap-1 text-[11px]" style={{ color: 'rgba(255,255,255,0.3)' }}>
+              <Clock className="w-3 h-3" />
+              {fmtDuration(entry.duration)}
             </span>
-            <span className="text-[10px] text-white/40 font-mono">
-              {date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
-            </span>
-            <span className="inline-flex items-center gap-1 text-[10px] text-white/50 bg-white/5 px-2 py-0.5 rounded-md">
-              <Clock className="h-2.5 w-2.5 text-white/40" />
-              {durationMins}m
-            </span>
-            {entry.task && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-white/70 text-[10px] font-medium">
-                <ListTodo className="h-2.5 w-2.5 text-white/40" />
-                {entry.task.title}
+            {entry.energyRating != null && entry.energyRating > 0 && (
+              <span className="flex items-center gap-1">
+                <Zap className="w-3 h-3 text-amber-400" />
+                <StarDisplay value={entry.energyRating} color="text-amber-400" />
+              </span>
+            )}
+            {entry.focusQuality != null && entry.focusQuality > 0 && (
+              <span className="flex items-center gap-1">
+                <Brain className="w-3 h-3 text-violet-400" />
+                <StarDisplay value={entry.focusQuality} color="text-violet-400" />
               </span>
             )}
             {entry.linkedDocumentId && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-white/70 text-[10px] font-medium">
-                <FileText className="h-2.5 w-2.5 text-white/40" />
+              <span className="flex items-center gap-1 text-[11px]" style={{ color: 'rgba(52,211,153,0.7)' }}>
+                <FileText className="w-3 h-3" />
                 {entry.linkedDocumentId.title}
+              </span>
+            )}
+            {entry.task && (
+              <span className="flex items-center gap-1 text-[11px]" style={{ color: 'rgba(255,255,255,0.3)' }}>
+                ↗ {entry.task.title}
               </span>
             )}
           </div>
 
-          {/* Star ratings */}
-          {(entry.energyRating || entry.focusQuality) && (
-            <div className="flex gap-4">
-              {entry.energyRating && (
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] text-white/40 font-medium">Energy</span>
-                  <StarRow value={entry.energyRating} />
-                </div>
-              )}
-              {entry.focusQuality && (
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[10px] text-white/40 font-medium">Focus</span>
-                  <StarRow value={entry.focusQuality} />
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Reflection */}
-          {entry.reflection && (
-            <div className="space-y-1">
-              <p className={`text-sm text-white/80 leading-relaxed ${!expanded ? 'line-clamp-2' : ''}`}>
-                {entry.reflection}
-              </p>
-              {entry.reflection.length > 100 && (
+          {/* Tags */}
+          {entry.tags && entry.tags.length > 0 && (
+            <div className="flex items-center gap-1 flex-wrap justify-end">
+              {entry.tags.map((t) => (
                 <button
-                  onClick={() => setExpanded(!expanded)}
-                  className="inline-flex items-center gap-0.5 text-[10px] text-white/70 hover:text-white font-medium transition-colors cursor-pointer"
+                  key={t}
+                  type="button"
+                  onClick={() => onTagClick(t)}
+                  className="px-2 py-0.5 rounded-lg text-[10px] font-semibold cursor-pointer transition-all hover:opacity-80"
+                  style={{ background: 'rgba(99,102,241,0.12)', color: 'rgba(165,180,252,0.8)' }}
                 >
-                  {expanded ? (
-                    <><ChevronUp className="h-3 w-3" />Show less</>
-                  ) : (
-                    <><ChevronDown className="h-3 w-3" />Read more</>
-                  )}
+                  #{t}
                 </button>
-              )}
+              ))}
             </div>
           )}
         </div>
@@ -150,13 +245,57 @@ function JournalCard({ entry }: { entry: JournalEntry }) {
   );
 }
 
-async function fetchJournal(filter: FilterMode, page: number): Promise<JournalResponse> {
+// ── Timeline group (day) ──────────────────────────────────────────────────────
+function TimelineDay({ date, entries, onTagClick }: {
+  date: string;
+  entries: JournalEntry[];
+  onTagClick: (t: string) => void;
+}) {
+  return (
+    <div className="relative">
+      {/* Day label */}
+      <div className="flex items-center gap-3 mb-3">
+        <div
+          className="px-3 py-1 rounded-full text-[11px] font-bold shrink-0"
+          style={{
+            background: 'rgba(255,255,255,0.05)',
+            border: '1px solid rgba(255,255,255,0.08)',
+            color: 'rgba(255,255,255,0.45)',
+          }}
+        >
+          {date}
+        </div>
+        <div className="flex-1 h-px" style={{ background: 'rgba(255,255,255,0.05)' }} />
+        <span className="text-[10px] shrink-0" style={{ color: 'rgba(255,255,255,0.2)' }}>
+          {entries.length} session{entries.length > 1 ? 's' : ''}
+        </span>
+      </div>
+
+      {/* Cards */}
+      <div className="space-y-3 pl-0">
+        {entries.map((e) => (
+          <JournalCard key={e._id} entry={e} onTagClick={onTagClick} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ── Fetch helper ──────────────────────────────────────────────────────────────
+async function fetchJournal(
+  filter: FilterMode,
+  page: number,
+  search: string,
+  tag: string,
+): Promise<JournalResponse> {
   const params = new URLSearchParams({ page: String(page) });
   if (filter === 'milestones') params.set('milestones', 'true');
+  if (search.trim()) params.set('search', search.trim());
+  if (tag) params.set('tag', tag);
 
-  const { data } = await api.get<JournalResponse>(`/sessions/journal?${params.toString()}`);
+  const { data } = await api.get<JournalResponse>(`/sessions/journal?${params}`);
 
-  // Client-side date filter for week/month
+  // Client-side date cut-off for week/month
   if (filter === 'week' || filter === 'month') {
     const cutoff = new Date();
     cutoff.setDate(cutoff.getDate() - (filter === 'week' ? 7 : 30));
@@ -167,152 +306,299 @@ async function fetchJournal(filter: FilterMode, page: number): Promise<JournalRe
   return data;
 }
 
+// ── Group entries by day ──────────────────────────────────────────────────────
+function groupByDay(entries: JournalEntry[]) {
+  const groups: Record<string, JournalEntry[]> = {};
+  entries.forEach((e) => {
+    const day = new Date(e.startTime).toLocaleDateString('en-US', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+    });
+    if (!groups[day]) groups[day] = [];
+    groups[day].push(e);
+  });
+  return Object.entries(groups);
+}
+
+// ── Page ──────────────────────────────────────────────────────────────────────
 export function JournalPage() {
   const [filter, setFilter] = useState<FilterMode>('all');
-  const [page, setPage] = useState(1);
-  const [data, setData] = useState<JournalResponse | null>(null);
+  const [page, setPage]     = useState(1);
+  const [search, setSearch] = useState('');
+  const [activeTag, setActiveTag] = useState('');
+  const [data, setData]     = useState<JournalResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [showSearch, setShowSearch] = useState(false);
+  const searchRef = useRef<HTMLInputElement>(null);
 
-  const loadEntries = useCallback(async () => {
+  const load = useCallback(async () => {
     setLoading(true);
     try {
-      const result = await fetchJournal(filter, page);
+      const result = await fetchJournal(filter, page, search, activeTag);
       setData(result);
     } catch {
       toast.error('Failed to load journal entries');
     } finally {
       setLoading(false);
     }
-  }, [filter, page]);
+  }, [filter, page, search, activeTag]);
 
-  useEffect(() => {
-    loadEntries();
-  }, [loadEntries]);
+  useEffect(() => { load(); }, [load]);
 
-  // Reset page when filter changes
-  const handleFilterChange = (f: FilterMode) => {
-    setFilter(f);
+  const changeFilter = (f: FilterMode) => { setFilter(f); setPage(1); };
+  const handleTagClick = (t: string) => {
+    setActiveTag((prev) => (prev === t ? '' : t));
     setPage(1);
   };
 
-  const totalEntries = data?.total ?? 0;
-  const milestoneCount = (data?.entries ?? []).filter((e) => e.milestone).length;
+  // Stats
+  const allEntries    = data?.entries ?? [];
+  const totalEntries  = data?.total ?? 0;
+  const milestones    = allEntries.filter((e) => e.milestone).length;
+  const avgEnergy = (() => {
+    const s = allEntries.filter((e) => e.energyRating);
+    return s.length ? (s.reduce((a, e) => a + (e.energyRating ?? 0), 0) / s.length).toFixed(1) : null;
+  })();
   const avgFocus = (() => {
-    const scored = (data?.entries ?? []).filter((e) => e.focusQuality);
-    if (!scored.length) return null;
-    return (scored.reduce((s, e) => s + (e.focusQuality ?? 0), 0) / scored.length).toFixed(1);
+    const s = allEntries.filter((e) => e.focusQuality);
+    return s.length ? (s.reduce((a, e) => a + (e.focusQuality ?? 0), 0) / s.length).toFixed(1) : null;
   })();
 
+  const grouped = groupByDay(allEntries);
+
   return (
-    <div className="animate-fade-in max-w-3xl mx-auto p-4 md:p-6 pb-24 space-y-6 font-sans">
-      {/* Hero Header */}
-      <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 sm:p-8 shadow-sm">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-white/80 border border-white/15 text-xs font-semibold uppercase tracking-wider">
-              <BookMarked className="h-3.5 w-3.5 text-white/70" />
-              Learning Journal
-            </div>
-            <h1 className="text-2xl font-bold text-white">Your Study Memoir</h1>
-            <p className="text-xs text-white/50 font-medium max-w-md">
-              Every session you reflect on builds a personal archive of your intellectual growth.
-            </p>
-          </div>
+    <div className="animate-fade-in max-w-2xl mx-auto px-4 py-6 space-y-5">
 
-          {/* Stats Strip */}
-          <div className="flex items-center gap-4 flex-shrink-0">
-            <div className="text-center">
-              <p className="text-2xl font-bold text-white">{totalEntries}</p>
-              <p className="text-[10px] text-white/40 font-medium uppercase tracking-wider">Entries</p>
+      {/* ── Hero card ── */}
+      <div
+        className="rounded-2xl p-6 relative overflow-hidden"
+        style={{ background: '#1a1a1c', border: '1px solid rgba(255,255,255,0.07)' }}
+      >
+        {/* Decorative gradient */}
+        <div
+          className="absolute inset-0 opacity-40"
+          style={{ background: 'radial-gradient(ellipse at 80% 0%, rgba(99,102,241,0.15), transparent 60%)' }}
+        />
+        <div className="relative">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <div
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider mb-3"
+                style={{ background: 'rgba(99,102,241,0.12)', border: '1px solid rgba(99,102,241,0.25)', color: '#a5b4fc' }}
+              >
+                <BookHeart className="w-3 h-3" />
+                Learning Journal
+              </div>
+              <h1 className="text-[22px] font-bold text-white">Your Study Memoir</h1>
+              <p className="text-[12px] mt-1 max-w-xs" style={{ color: 'rgba(255,255,255,0.4)' }}>
+                Every session you reflect on builds a searchable personal knowledge archive.
+              </p>
             </div>
-            <div className="w-px h-10 bg-white/10" />
-            <div className="text-center">
-              <p className="text-2xl font-bold text-white">{milestoneCount}</p>
-              <p className="text-[10px] text-white/40 font-medium uppercase tracking-wider">Breakthroughs</p>
+
+            {/* Stats */}
+            <div className="flex items-center gap-5 shrink-0">
+              <div className="text-center">
+                <p className="text-[22px] font-black text-white">{totalEntries}</p>
+                <p className="text-[9px] uppercase tracking-wider font-bold" style={{ color: 'rgba(255,255,255,0.3)' }}>Sessions</p>
+              </div>
+              <div className="w-px h-8" style={{ background: 'rgba(255,255,255,0.08)' }} />
+              <div className="text-center">
+                <p className="text-[22px] font-black" style={{ color: '#fbbf24' }}>{milestones}</p>
+                <p className="text-[9px] uppercase tracking-wider font-bold" style={{ color: 'rgba(255,255,255,0.3)' }}>Breakthroughs</p>
+              </div>
+              {avgFocus && (
+                <>
+                  <div className="w-px h-8" style={{ background: 'rgba(255,255,255,0.08)' }} />
+                  <div className="text-center">
+                    <p className="text-[22px] font-black" style={{ color: '#a78bfa' }}>
+                      {avgFocus}<span className="text-[14px] opacity-50">/5</span>
+                    </p>
+                    <p className="text-[9px] uppercase tracking-wider font-bold" style={{ color: 'rgba(255,255,255,0.3)' }}>Avg Focus</p>
+                  </div>
+                </>
+              )}
             </div>
-            {avgFocus && (
-              <>
-                <div className="w-px h-10 bg-white/10" />
-                <div className="text-center">
-                  <p className="text-2xl font-bold text-white">{avgFocus}<span className="text-base text-white/50">/5</span></p>
-                  <p className="text-[10px] text-white/40 font-medium uppercase tracking-wider">Avg Focus</p>
-                </div>
-              </>
-            )}
           </div>
         </div>
       </div>
 
-      {/* Filter Tabs */}
-      <div className="bg-[#1e1e1f] p-1.5 rounded-2xl border border-[#343435] flex items-center gap-1 overflow-x-auto">
-        {FILTER_OPTIONS.map((opt) => (
+      {/* ── Filter + Search bar ── */}
+      <div
+        className="rounded-2xl overflow-hidden"
+        style={{ background: '#1a1a1c', border: '1px solid rgba(255,255,255,0.07)' }}
+      >
+        {/* Tabs */}
+        <div className="flex items-center gap-1 p-1.5">
+          {FILTER_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const active = filter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => changeFilter(tab.id)}
+                className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-[12px] font-semibold transition-all cursor-pointer"
+                style={{
+                  background: active ? 'rgba(255,255,255,0.9)' : 'transparent',
+                  color: active ? '#000' : 'rgba(255,255,255,0.4)',
+                }}
+              >
+                <Icon className="w-3 h-3" />
+                <span className="hidden sm:inline">{tab.label}</span>
+              </button>
+            );
+          })}
           <button
-            key={opt.id}
-            onClick={() => handleFilterChange(opt.id)}
-            className={`flex-shrink-0 px-4 py-2 rounded-xl text-xs font-medium transition-all cursor-pointer ${
-              filter === opt.id
-                ? 'bg-white text-black font-semibold shadow-sm'
-                : 'text-white/60 hover:text-white hover:bg-white/5'
-            }`}
+            onClick={() => {
+              setShowSearch((v) => !v);
+              setTimeout(() => searchRef.current?.focus(), 80);
+            }}
+            className="w-9 h-9 rounded-xl flex items-center justify-center transition-all cursor-pointer"
+            style={{
+              background: showSearch || search ? 'rgba(99,102,241,0.15)' : 'transparent',
+              color: showSearch || search ? '#a5b4fc' : 'rgba(255,255,255,0.3)',
+            }}
           >
-            {opt.id === 'milestones' && <Flame className="inline h-3 w-3 mr-1 text-white/70" />}
-            {opt.label}
+            <SlidersHorizontal className="w-3.5 h-3.5" />
           </button>
-        ))}
-        <span className="ml-auto text-[10px] text-white/40 font-medium flex items-center gap-1 pr-2 flex-shrink-0">
-          <Filter className="h-3 w-3" />
-          {totalEntries} results
-        </span>
+        </div>
+
+        {/* Search + Tag area */}
+        <AnimatePresence>
+          {showSearch && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="overflow-hidden"
+            >
+              <div className="px-3 pb-3 pt-0 space-y-2">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5" style={{ color: 'rgba(255,255,255,0.25)' }} />
+                  <input
+                    ref={searchRef}
+                    value={search}
+                    onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+                    placeholder="Search reflections, subjects, tags, insights..."
+                    className="w-full pl-9 pr-9 py-2.5 rounded-xl text-[13px] outline-none transition-all"
+                    style={{
+                      background: '#202022',
+                      border: '1px solid rgba(255,255,255,0.09)',
+                      color: 'rgba(255,255,255,0.8)',
+                    }}
+                  />
+                  {search && (
+                    <button
+                      onClick={() => { setSearch(''); setPage(1); }}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
+                      style={{ color: 'rgba(255,255,255,0.25)' }}
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+                {activeTag && (
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px]" style={{ color: 'rgba(255,255,255,0.35)' }}>Filtering by tag:</span>
+                    <button
+                      onClick={() => setActiveTag('')}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold cursor-pointer"
+                      style={{ background: 'rgba(99,102,241,0.15)', color: '#a5b4fc' }}
+                    >
+                      <Tag className="w-2.5 h-2.5" />
+                      #{activeTag}
+                      <X className="w-2.5 h-2.5 ml-0.5" />
+                    </button>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
-      {/* Entries */}
-      {loading ? (
-        <div className="flex justify-center py-16">
-          <Loader2 className="h-6 w-6 animate-spin text-white/60" />
+      {/* Active tag pill (when search closed) */}
+      {activeTag && !showSearch && (
+        <div className="flex items-center gap-2">
+          <span className="text-[11px]" style={{ color: 'rgba(255,255,255,0.35)' }}>Tag filter:</span>
+          <button
+            onClick={() => setActiveTag('')}
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer"
+            style={{ background: 'rgba(99,102,241,0.12)', border: '1px solid rgba(99,102,241,0.2)', color: '#a5b4fc' }}
+          >
+            <Tag className="w-2.5 h-2.5" />#{activeTag}
+            <X className="w-2.5 h-2.5" />
+          </button>
         </div>
-      ) : (data?.entries ?? []).length === 0 ? (
+      )}
+
+      {/* ── Content ── */}
+      {loading ? (
+        <div className="flex justify-center py-20">
+          <Loader2 className="w-6 h-6 animate-spin" style={{ color: 'rgba(255,255,255,0.3)' }} />
+        </div>
+      ) : allEntries.length === 0 ? (
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col items-center justify-center py-20 text-center space-y-4"
+          className="flex flex-col items-center justify-center py-20 text-center gap-4"
         >
-          <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
-            <Sparkles className="h-6 w-6 text-white/50" />
+          <div
+            className="w-14 h-14 rounded-2xl flex items-center justify-center"
+            style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' }}
+          >
+            {search || activeTag
+              ? <Search className="w-6 h-6" style={{ color: 'rgba(255,255,255,0.25)' }} />
+              : <Sparkles className="w-6 h-6" style={{ color: 'rgba(255,255,255,0.25)' }} />}
           </div>
           <div>
-            <h3 className="text-base font-bold text-slate-200">Your journal is empty</h3>
-            <p className="text-sm text-slate-500 max-w-xs mt-1">
-              Complete a focus session and add a reflection to start building your learning journal.
+            <h3 className="text-[15px] font-bold" style={{ color: 'rgba(255,255,255,0.6)' }}>
+              {search || activeTag ? 'No results found' : 'Your journal is empty'}
+            </h3>
+            <p className="text-[13px] mt-1 max-w-xs mx-auto" style={{ color: 'rgba(255,255,255,0.3)' }}>
+              {search || activeTag
+                ? 'Try a different search or clear the filter'
+                : 'Complete a focus session and add a reflection to start building your memoir'}
             </p>
           </div>
+          {(search || activeTag) && (
+            <button
+              onClick={() => { setSearch(''); setActiveTag(''); }}
+              className="px-4 py-2 rounded-xl text-[12px] font-semibold cursor-pointer transition-all"
+              style={{ background: 'rgba(255,255,255,0.07)', color: 'rgba(255,255,255,0.5)' }}
+            >
+              Clear filters
+            </button>
+          )}
         </motion.div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-6">
           <AnimatePresence mode="popLayout">
-            {(data?.entries ?? []).map((entry) => (
-              <JournalCard key={entry._id} entry={entry} />
+            {grouped.map(([day, entries]) => (
+              <TimelineDay key={day} date={day} entries={entries} onTagClick={handleTagClick} />
             ))}
           </AnimatePresence>
 
           {/* Pagination */}
           {(data?.totalPages ?? 1) > 1 && (
-            <div className="flex items-center justify-center gap-3 pt-4">
+            <div className="flex items-center justify-center gap-3 pt-2">
               <button
                 disabled={page <= 1}
                 onClick={() => setPage((p) => p - 1)}
-                className="px-4 py-2 rounded-xl border border-[#343435] text-sm text-slate-400 disabled:opacity-30 hover:bg-white/5 transition-all"
+                className="w-9 h-9 rounded-xl flex items-center justify-center transition-all disabled:opacity-20 cursor-pointer"
+                style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.5)' }}
               >
-                Previous
+                <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="text-xs text-slate-500 font-mono">
-                Page {page} of {data?.totalPages}
+              <span className="text-[12px] font-medium" style={{ color: 'rgba(255,255,255,0.35)' }}>
+                {page} / {data?.totalPages}
               </span>
               <button
                 disabled={page >= (data?.totalPages ?? 1)}
                 onClick={() => setPage((p) => p + 1)}
-                className="px-4 py-2 rounded-xl border border-[#343435] text-sm text-slate-400 disabled:opacity-30 hover:bg-white/5 transition-all"
+                className="w-9 h-9 rounded-xl flex items-center justify-center transition-all disabled:opacity-20 cursor-pointer"
+                style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.5)' }}
               >
-                Next
+                <ChevronRight className="w-4 h-4" />
               </button>
             </div>
           )}
