@@ -331,6 +331,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
 
       <BottomDock
         isMinimalDisplayMode={isMinimalDisplayMode}
+        isSidebarOpen={isSidebarOpen}
+        onToggleSidebar={() => setIsSidebarOpen((v) => !v)}
         isTaskModalOpen={isTaskModalOpen}
         setIsTaskModalOpen={setIsTaskModalOpen}
         isWhiteNoisesOpen={isWhiteNoisesOpen}

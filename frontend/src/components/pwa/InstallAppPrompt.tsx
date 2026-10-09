@@ -81,7 +81,7 @@ export const InstallAppPrompt: React.FC = () => {
 
     // On iOS Safari (which doesn't support beforeinstallprompt), show manual instructions after return visit
     const autoShowTimer = setTimeout(() => {
-      if (isIOSDevice && isMobileOrTablet() && isReturningOrActiveUser()) {
+      if (isIOS && isMobileOrTablet() && isReturningOrActiveUser()) {
         setIsVisible(true);
       }
     }, 3000);

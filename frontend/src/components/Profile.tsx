@@ -34,6 +34,10 @@ export function Profile() {
   const [copiedLink, setCopiedLink] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
+  useEffect(() => {
+    fetchXpSummary();
+  }, [fetchXpSummary]);
+
   // Subscription expiry display
   const expiryDateDisplay = useMemo(() => {
     const oneYearFromUser = user?.subscription?.currentPeriodEnd

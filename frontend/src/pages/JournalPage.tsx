@@ -9,7 +9,6 @@ import {
   X,
   Tag,
   Lightbulb,
-  Trophy,
   BookOpen,
   ChevronLeft,
   ChevronRight,
@@ -354,10 +353,6 @@ export function JournalPage() {
   const allEntries    = data?.entries ?? [];
   const totalEntries  = data?.total ?? 0;
   const milestones    = allEntries.filter((e) => e.milestone).length;
-  const avgEnergy = (() => {
-    const s = allEntries.filter((e) => e.energyRating);
-    return s.length ? (s.reduce((a, e) => a + (e.energyRating ?? 0), 0) / s.length).toFixed(1) : null;
-  })();
   const avgFocus = (() => {
     const s = allEntries.filter((e) => e.focusQuality);
     return s.length ? (s.reduce((a, e) => a + (e.focusQuality ?? 0), 0) / s.length).toFixed(1) : null;

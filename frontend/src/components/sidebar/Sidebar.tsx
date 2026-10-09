@@ -119,12 +119,12 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
       {/* Header / Brand */}
       <div
         className={cn(
-          'h-14 flex items-center border-b border-[#343435] px-4 shrink-0 transition-all duration-200',
+          'h-14 flex items-center border-b border-[#343435] px-3.5 shrink-0 transition-all duration-200',
           open ? 'justify-between' : 'justify-center'
         )}
       >
         <div
-          className="flex items-center gap-2.5 cursor-pointer"
+          className="flex items-center gap-3 cursor-pointer"
           onClick={() => {
             navigate('/dashboard');
             if (isMobile) onOpenChange(false);
@@ -230,22 +230,34 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
             onClick={() => isMobile && onOpenChange(false)}
           />
         </div>
-      </div>
 
-      {/* Edge Collapse Trigger */}
-      {!isMobile && (
-        <button
-          aria-label={open ? 'Close Sidebar' : 'Open Sidebar'}
-          onClick={() => onOpenChange(!open)}
-          className="absolute top-1/2 -translate-y-1/2 -right-3 w-6 h-6 flex items-center justify-center bg-[#282829] border border-[#343435] rounded-full shadow-md text-slate-400 hover:text-white hover:bg-[#323234] transition-all z-50 cursor-pointer"
-        >
-          {open ? (
-            <ChevronLeft className="w-3.5 h-3.5" />
-          ) : (
-            <ChevronRight className="w-3.5 h-3.5" />
-          )}
-        </button>
-      )}
+        {/* Bottom bar collapse trigger */}
+        <div className="mt-1 pt-1 border-t border-[#343435]/60">
+          <button
+            type="button"
+            aria-label={open ? 'Close Sidebar' : 'Open Sidebar'}
+            onClick={() => onOpenChange(!open)}
+            className={cn(
+              'w-full flex items-center gap-3 px-2 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer group',
+              !open ? 'justify-center px-0' : 'justify-start'
+            )}
+            title={open ? 'Collapse Sidebar' : 'Expand Sidebar'}
+          >
+            <div className="w-8 h-8 flex items-center justify-center shrink-0">
+              {open ? (
+                <ChevronLeft className="w-4 h-4 text-[#6F7993] group-hover:text-slate-200" />
+              ) : (
+                <ChevronRight className="w-4 h-4 text-[#6F7993] group-hover:text-slate-200" />
+              )}
+            </div>
+            {open && (
+              <span className="text-[13px] text-[#8E97AF] group-hover:text-white truncate">
+                Collapse Sidebar
+              </span>
+            )}
+          </button>
+        </div>
+      </div>
     </motion.aside>
   );
 };
