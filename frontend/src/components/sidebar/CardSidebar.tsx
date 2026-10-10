@@ -38,7 +38,7 @@ interface CardSidebarProps {
 
 const itemClass = (active: boolean) =>
   cn(
-    'relative w-full flex items-center gap-3 rounded-xl px-2.5 py-2 text-left text-[13px] font-sans transition-all cursor-pointer group select-none',
+    'relative w-full flex items-center gap-3 rounded-xl px-2.5 py-1 text-left text-[13px] font-sans transition-all cursor-pointer group select-none',
     active
       ? 'bg-white/[0.08] text-white font-semibold'
       : 'text-[#8E97AF] hover:text-white hover:bg-white/[0.05] font-medium'
@@ -112,7 +112,7 @@ export const CardSidebar = ({ open, onOpenChange, sections, onOpenSettings }: Ca
         aria-label="Sidebar navigation"
         aria-hidden={!open}
         className={cn(
-          'fixed left-0 top-0 bottom-0 z-40 flex w-[260px] max-w-[calc(100vw-24px)] flex-col font-sans select-none bg-[#1e1e1f] text-slate-200 border-r border-[#343435] shadow-2xl transition-all duration-300 ease-out',
+          'fixed left-0 top-0 bottom-0 z-40 flex w-[260px] max-w-[calc(100vw-24px)] flex-col font-sans select-none bg-[#1e1e1f] text-slate-200 rounded-2xl border-r border-[#343435] transition-all duration-300 ease-out',
           open
             ? 'translate-x-0 opacity-100 pointer-events-auto'
             : '-translate-x-full opacity-0 pointer-events-none'
@@ -126,19 +126,14 @@ export const CardSidebar = ({ open, onOpenChange, sections, onOpenSettings }: Ca
               navigate('/dashboard');
             }}
           >
-            {/* Logo with clean gradient border matching the design */}
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-sky-400 p-[1.5px] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(99,102,241,0.25)] group-hover:scale-105 transition-transform">
-              <div className="w-full h-full bg-[#1e1e1f] rounded-[10px] flex items-center justify-center overflow-hidden">
-                <img
-                  src={CLOUDINARY_ASSETS.iconLight}
-                  alt="StudyAlone"
-                  className="w-5 h-5 object-contain"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).style.display = 'none';
-                  }}
-                />
-              </div>
-            </div>
+            <img
+              src={CLOUDINARY_ASSETS.iconLight}
+              alt="StudyAlone"
+              className="w-6 h-6 object-contain shrink-0"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).style.display = 'none';
+              }}
+            />
 
             <span className="font-bold text-[15px] tracking-tight text-white font-sans">
               StudyAlone

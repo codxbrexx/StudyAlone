@@ -364,6 +364,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         onToggleSidebar={() => setIsSidebarOpen((v) => !v)}
         isTaskModalOpen={isTaskModalOpen}
         setIsTaskModalOpen={setIsTaskModalOpen}
+        isNotesModalOpen={isNotesModalOpen}
+        setIsNotesModalOpen={setIsNotesModalOpen}
         isWhiteNoisesOpen={isWhiteNoisesOpen}
         setIsWhiteNoisesOpen={setIsWhiteNoisesOpen}
         isMediaPanelOpen={isMediaPanelOpen}

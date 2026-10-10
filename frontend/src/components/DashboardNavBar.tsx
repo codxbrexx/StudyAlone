@@ -208,7 +208,7 @@ export function DashboardNavBar() {
           <img
             src={CLOUDINARY_ASSETS.iconLight}
             alt="StudyAlone"
-            className="w-7 h-7 rounded-lg object-contain"
+            className="w-7 h-7 object-contain"
           />
           <span className="hidden sm:block text-sm font-bold tracking-tight text-white/90">
             StudyAlone
