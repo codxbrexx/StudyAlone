@@ -1,14 +1,10 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
-import { useBadgeStore } from '@/store/useBadgeStore';
-import { useHistoryStore } from '@/store/useHistoryStore';
-import { computeStreak } from '@/utils/streakUtils';
-import { ReportBugDialog } from '@/components/ReportBugDialog';
 import { ICONS, type IconName } from '@/constants/icons';
 import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 import { cn } from '@/lib/utils';
-import { Flame, ChevronLeft, Settings } from 'lucide-react';
+import { ChevronLeft, Settings } from 'lucide-react';
 
 /**
  * Slide-out workspace sidebar matching the project's standard sidebar design.
@@ -37,6 +33,7 @@ interface CardSidebarProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   sections: SidebarSection[];
+  onOpenSettings?: () => void;
 }
 
 const itemClass = (active: boolean) =>
@@ -70,31 +67,9 @@ const SectionTitle = ({ children }: { children: string }) => (
   </p>
 );
 
-export const CardSidebar = ({ open, onOpenChange, sections }: CardSidebarProps) => {
+export const CardSidebar = ({ open, onOpenChange, sections, onOpenSettings }: CardSidebarProps) => {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
-  const { xpSummary, fetchXpSummary } = useBadgeStore();
-  const { sessions, fetchHistory } = useHistoryStore();
-
-  useEffect(() => {
-    fetchXpSummary();
-    fetchHistory();
-  }, [fetchXpSummary, fetchHistory]);
-
-  const streakData = useMemo(
-    () =>
-      computeStreak(
-        sessions,
-        xpSummary?.currentStreak ?? user?.currentStreak ?? user?.streak ?? 0,
-        xpSummary?.longestStreak ?? user?.longestStreak ?? 0
-      ),
-    [sessions, xpSummary, user]
-  );
-
-  const currentStreak = Math.max(
-    0,
-    xpSummary?.currentStreak ?? user?.currentStreak ?? user?.streak ?? streakData.current ?? 0
-  );
 
   // Escape key closes the slide
   useEffect(() => {
@@ -124,10 +99,10 @@ export const CardSidebar = ({ open, onOpenChange, sections }: CardSidebarProps) 
 
   return (
     <>
-      {/* Backdrop for small screens only */}
+      {/* Backdrop for small screens only (clean transparent, preserving dashboard background) */}
       {open && (
         <div
-          className="fixed inset-0 z-30 bg-black/60 md:hidden backdrop-blur-xs transition-opacity"
+          className="fixed inset-0 z-30 bg-transparent md:hidden transition-opacity"
           onClick={() => onOpenChange(false)}
           aria-hidden="true"
         />
@@ -208,16 +183,6 @@ export const CardSidebar = ({ open, onOpenChange, sections }: CardSidebarProps) 
 
           <SectionTitle>Account</SectionTitle>
           <ul className="space-y-0.5">
-            <li>
-              <ReportBugDialog>
-                <div>
-                  <button type="button" className={itemClass(false)}>
-                    <ItemIcon name="feedback" active={false} />
-                    <span className="flex-1 truncate">Feedback</span>
-                  </button>
-                </div>
-              </ReportBugDialog>
-            </li>
             {user?.role === 'admin' && (
               <li>
                 <button
@@ -235,7 +200,10 @@ export const CardSidebar = ({ open, onOpenChange, sections }: CardSidebarProps) 
             <li>
               <button
                 type="button"
-                onClick={() => navigate('/settings')}
+                onClick={() => {
+                  if (onOpenSettings) onOpenSettings();
+                  else navigate('/settings');
+                }}
                 className={itemClass(false)}
               >
                 <span className={iconTileClass(false)}>
@@ -257,34 +225,8 @@ export const CardSidebar = ({ open, onOpenChange, sections }: CardSidebarProps) 
           </ul>
         </nav>
 
-        {/* Bottom Streak Widget & Bottom Bar Collapse Trigger */}
-        <div className="border-t border-[#343435] p-2.5 shrink-0 space-y-2">
-          <div
-            onClick={() => {
-              navigate('/rooms');
-            }}
-            className="rounded-xl transition-all cursor-pointer group bg-[#282829] border border-[#343435] hover:border-indigo-500/40 hover:bg-[#323234] p-3"
-            title={`${currentStreak} day streak — Join a focus room for 30m to build your streak!`}
-          >
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500/20 via-orange-500/20 to-red-500/20 flex items-center justify-center shrink-0 border border-orange-500/20 shadow-[0_0_10px_rgba(249,115,22,0.15)]">
-                <Flame className="w-4.5 h-4.5 text-orange-500 fill-orange-500 drop-shadow-[0_0_6px_rgba(249,115,22,0.5)]" />
-              </div>
-              <div className="flex items-baseline gap-1.5 min-w-0">
-                <span className="font-extrabold text-lg text-indigo-300 font-mono leading-none">
-                  {currentStreak}
-                </span>
-                <span className="text-xs font-medium text-slate-300 truncate">
-                  day streak
-                </span>
-              </div>
-            </div>
-            <p className="text-[11px] text-slate-400 group-hover:text-slate-300 leading-tight mt-2 transition-colors">
-              Join a focus room for 30m to build your streak!
-            </p>
-          </div>
-
-          {/* Bottom open/close toggle */}
+        {/* Bottom Bar Collapse Trigger */}
+        <div className="border-t border-[#343435] p-2.5 shrink-0">
           <button
             type="button"
             onClick={() => onOpenChange(false)}

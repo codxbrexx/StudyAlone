@@ -32,6 +32,7 @@ import api from '@/services/api';
 interface LeaderboardModalProps {
   isOpen: boolean;
   onClose: () => void;
+  initialTab?: 'rankings' | 'hubs';
 }
 
 const TrendBadge = ({ trend }: { trend?: Trend }) => {
@@ -93,7 +94,11 @@ function MiniProgressBar({ value, max }: { value: number; max: number }) {
   );
 }
 
-export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onClose }) => {
+export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({
+  isOpen,
+  onClose,
+  initialTab = 'rankings',
+}) => {
   const {
     scope,
     timeframe,
@@ -112,21 +117,19 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
   const [giftTargetUser, setGiftTargetUser] = useState<LeaderboardUser | null>(null);
   const [selectedProfileUser, setSelectedProfileUser] = useState<LeaderboardUser | null>(null);
   const navigate = useNavigate();
-  // Bug fix: useAuth() used to be called AFTER the `if (!isOpen) return null;`
-  // early return below. Hooks must run unconditionally in the same order on
-  // every render (Rules of Hooks) — while closed, this component skipped the
-  // useAuth() hook entirely; the moment it opened, that call appeared out of
-  // nowhere and every hook after it shifted into the wrong slot. React's
-  // internal hook list is order-indexed, not name-indexed, so this silently
-  // corrupts state for any hook declared later than this one, and React logs
-  // "change in the order of Hooks" the first time a closed instance opens.
   const { user } = useAuth();
 
-  const [activeTab, setActiveTab] = useState<'rankings' | 'hubs'>('rankings');
+  const [activeTab, setActiveTab] = useState<'rankings' | 'hubs'>(initialTab);
   const [hubs, setHubs] = useState<HubData[]>([]);
   const [hubsGlobal, setHubsGlobal] = useState<GlobalHubData | null>(null);
   const [hubsLoading, setHubsLoading] = useState(false);
   const [activeStream, setActiveStream] = useState<string>('engineering');
+
+  useEffect(() => {
+    if (isOpen && initialTab) {
+      setActiveTab(initialTab);
+    }
+  }, [isOpen, initialTab]);
 
   useEffect(() => {
     if (isOpen) {
@@ -641,7 +644,7 @@ export const LeaderboardModal: React.FC<LeaderboardModalProps> = ({ isOpen, onCl
                 className="fixed inset-0 z-50 flex items-center justify-center p-4"
               >
                 <div
-                  className="fixed inset-0 bg-black/70"
+                  className="fixed inset-0 bg-transparent"
                   onClick={() => setIsRulesModalOpen(false)}
                 />
                 <div className="relative w-full max-w-sm bg-[#16181d] border border-white/10 rounded-2xl p-5 shadow-2xl text-white font-sans space-y-4 z-10">

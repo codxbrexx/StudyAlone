@@ -2,6 +2,28 @@ const express = require("express");
 const router = express.Router();
 const ErrorLog = require("../models/ErrorLog");
 const AuditLog = require("../models/AuditLog");
+const User = require("../models/User");
+
+/**
+ * Sweep expired subscriptions
+ * Downgrades users whose paid plan period (plus/pro) has passed.
+ */
+async function sweepExpiredSubscriptions() {
+  const now = new Date();
+  const result = await User.updateMany(
+    {
+      "subscription.plan": { $in: ["plus", "pro"] },
+      "subscription.currentPeriodEnd": { $ne: null, $lt: now },
+    },
+    {
+      $set: {
+        "subscription.plan": "free",
+        "subscription.status": "expired",
+      },
+    }
+  );
+  return result.modifiedCount || 0;
+}
 
 /**
  * POST /api/cron/cleanup
@@ -13,6 +35,7 @@ const AuditLog = require("../models/AuditLog");
  * vercel.json ("crons" field) — daily at 02:00 UTC.
  *
  * System error logs older than 90 days are pruned, and audit logs older than 90 days are archived.
+ * Expired paid subscriptions are swept and downgraded to free tier (OT-5).
  * User sessions, focus time, and user-generated data are NEVER deleted.
  */
 router.post("/cleanup", async (req, res) => {
@@ -38,8 +61,8 @@ router.post("/cleanup", async (req, res) => {
       .json({ message: "CRON_SECRET is not configured. Set it in Vercel." });
   }
 
-  // Cleanup logic (prunes system error logs and archives audit logs ONLY)
-  console.log("[Cron] Starting automated system log cleanup…");
+  // Cleanup logic
+  console.log("[Cron] Starting automated system log cleanup & subscription sweep…");
 
   const ninetyDaysAgo = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
 
@@ -72,9 +95,21 @@ router.post("/cleanup", async (req, res) => {
     results.auditLogError = err.message;
   }
 
-  console.log("[Cron] Cleanup complete:", results);
+  try {
+    // Sweep expired subscriptions (OT-5)
+    const downgradedCount = await sweepExpiredSubscriptions();
+    results.expiredSubscriptionsDowngraded = downgradedCount;
+    console.log(
+      `  ✓ Downgraded ${downgradedCount} expired subscriptions to free tier`,
+    );
+  } catch (err) {
+    console.error("  ✗ Subscription sweep failed:", err.message);
+    results.subscriptionSweepError = err.message;
+  }
 
-  const hasErrors = results.errorLogError || results.auditLogError;
+  console.log("[Cron] Maintenance complete:", results);
+
+  const hasErrors = results.errorLogError || results.auditLogError || results.subscriptionSweepError;
   return res.status(hasErrors ? 207 : 200).json({
     success: !hasErrors,
     timestamp: new Date().toISOString(),
@@ -82,4 +117,5 @@ router.post("/cleanup", async (req, res) => {
   });
 });
 
+router.sweepExpiredSubscriptions = sweepExpiredSubscriptions;
 module.exports = router;

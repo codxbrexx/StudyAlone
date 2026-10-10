@@ -85,7 +85,16 @@ function can(user, entitlementKey) {
   if (user.role === "admin") return true;
 
   const plan = user.subscription?.plan || "free";
-  const status = user.subscription?.status || "active";
+  let status = user.subscription?.status || "active";
+
+  // If subscription period has ended and plan is not lifetime, treat as expired (OT-5)
+  if (
+    plan !== "lifetime" &&
+    user.subscription?.currentPeriodEnd &&
+    new Date(user.subscription.currentPeriodEnd) <= new Date()
+  ) {
+    status = "expired";
+  }
 
   // If subscription is canceled/expired and not lifetime, fallback to free
   let effectivePlan =
@@ -112,7 +121,16 @@ function getQuota(user, quotaKey) {
   if (user.role === "admin") return Infinity;
 
   const plan = user.subscription?.plan || "free";
-  const status = user.subscription?.status || "active";
+  let status = user.subscription?.status || "active";
+
+  // If subscription period has ended and plan is not lifetime, treat as expired (OT-5)
+  if (
+    plan !== "lifetime" &&
+    user.subscription?.currentPeriodEnd &&
+    new Date(user.subscription.currentPeriodEnd) <= new Date()
+  ) {
+    status = "expired";
+  }
 
   let effectivePlan =
     plan === "lifetime" || status === "active" || status === "trialing"

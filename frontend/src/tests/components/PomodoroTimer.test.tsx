@@ -7,6 +7,7 @@ import { useSettingsStore } from '@/store/useSettingsStore';
 import { useTaskStore } from '@/store/useTaskStore';
 import { useHistoryStore } from '@/store/useHistoryStore';
 import { useAiStore } from '@/store/useAiStore';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 // Mock stores
 vi.mock('@/store/useTimerStore', () => ({
@@ -102,11 +103,21 @@ describe('PomodoroTimer', () => {
     });
   });
 
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        retry: false,
+      },
+    },
+  });
+
   const renderTimer = () => {
     return render(
-      <BrowserRouter>
-        <PomodoroTimer />
-      </BrowserRouter>
+      <QueryClientProvider client={queryClient}>
+        <BrowserRouter>
+          <PomodoroTimer />
+        </BrowserRouter>
+      </QueryClientProvider>
     );
   };
 

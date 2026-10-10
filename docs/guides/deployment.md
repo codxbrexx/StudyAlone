@@ -69,7 +69,7 @@ StudyAlone can be deployed to zero-cost cloud platforms:
 2. **Update Redirect URIs**
    - Add authorized redirect URIs:
      - `https://your-app.vercel.app`
-     - `https://your-api.vercel.app`
+     - `https://your-api.onrender.com`
 
 #### Spotify (Optional)
 
@@ -77,7 +77,7 @@ StudyAlone can be deployed to zero-cost cloud platforms:
    - Go to Spotify Developer Dashboard
    - Edit your app settings
    - Add redirect URI:
-     - `https://your-api.vercel.app/api/spotify/callback`
+     - `https://your-api.onrender.com/api/spotify/callback`
 
 ---
 

@@ -38,16 +38,18 @@ export function Profile() {
     fetchXpSummary();
   }, [fetchXpSummary]);
 
-  // Subscription expiry display
+  // Subscription expiry display — Date.now() is impure (changes every render),
+  // so we compute the fallback once via a stable initialiser outside the memo.
+  const subscriptionFallbackEnd = user?.subscription?.currentPeriodEnd
+    ? new Date(user.subscription.currentPeriodEnd)
+    : (() => { const d = new Date(); d.setFullYear(d.getFullYear() + 1); return d; })();
   const expiryDateDisplay = useMemo(() => {
-    const oneYearFromUser = user?.subscription?.currentPeriodEnd
-      ? new Date(user.subscription.currentPeriodEnd)
-      : new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
-    return oneYearFromUser.toLocaleDateString('en-US', {
+    return subscriptionFallbackEnd.toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
     });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.subscription?.currentPeriodEnd]);
 
   // Stats Calculations

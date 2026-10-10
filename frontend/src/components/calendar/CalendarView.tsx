@@ -24,6 +24,14 @@ import {
 import { CalendarEventDialog } from './CalendarEventDialog';
 import { toast } from 'sonner';
 
+// Demo fallback dates computed once at module load — Date.now() is impure
+// during render so these must live outside the component (PR-3 / purity fix).
+const _NOW      = Date.now();
+const _DAY_MS   = 86_400_000;
+const _DEMO_NOW = new Date().toISOString();
+const _DEMO_2D  = new Date(_NOW + _DAY_MS * 2).toISOString();
+const _DEMO_1D  = new Date(_NOW + _DAY_MS).toISOString();
+
 interface CalendarViewProps {
   isCompact?: boolean;
   className?: string;
@@ -45,8 +53,8 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
         _id: 'c-demo-1',
         title: 'Organic Chemistry Midterm Sprint',
         category: 'Sprint',
-        dueDate: new Date().toISOString(),
-        deadline: new Date(Date.now() + 86400000 * 2).toISOString(),
+        dueDate: _DEMO_NOW,
+        deadline: _DEMO_2D,
         isAllDay: false,
         description: 'Focus on reaction mechanisms & active recall flashcards.',
       },
@@ -54,8 +62,8 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
         _id: 'c-demo-2',
         title: 'Deep Work: React State Architecture',
         category: 'Deep Work',
-        dueDate: new Date().toISOString(),
-        deadline: new Date().toISOString(),
+        dueDate: _DEMO_NOW,
+        deadline: _DEMO_NOW,
         isAllDay: true,
         description: 'Refactoring Zustand stores and component triggers.',
       },
@@ -63,8 +71,8 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
         _id: 'c-demo-3',
         title: 'Project Codebase Review',
         category: 'Review',
-        dueDate: new Date(Date.now() + 86400000).toISOString(),
-        deadline: new Date(Date.now() + 86400000).toISOString(),
+        dueDate: _DEMO_1D,
+        deadline: _DEMO_1D,
         isAllDay: false,
         description: 'Review PRs and update graphify knowledge graph.',
       },

@@ -80,5 +80,45 @@ describe("Subscription & Entitlement Endpoints", () => {
     expect(entRes.body.entitlements["ai.schedule"]).toBe(true);
     expect(entRes.body.entitlements["tasks.unlimited"]).toBe(true);
   });
+
+  it("should treat expired subscription as free in entitlements", async () => {
+    // User with pro plan but currentPeriodEnd in the past
+    await User.findByIdAndUpdate(userId, {
+      subscription: {
+        plan: "pro",
+        status: "active",
+        currentPeriodEnd: new Date(Date.now() - 3600 * 1000), // 1 hour ago
+      },
+    });
+
+    const entRes = await request(app)
+      .get("/api/subscription/entitlements")
+      .set("Authorization", `Bearer ${token}`);
+
+    expect(entRes.statusCode).toBe(200);
+    expect(entRes.body.entitlements["ai.schedule"]).toBe(false);
+    expect(entRes.body.entitlements["tasks.unlimited"]).toBe(false);
+  });
+
+  it("should downgrade expired subscriptions via sweepExpiredSubscriptions", async () => {
+    const cronRoutes = require("../src/routes/cronRoutes");
+
+    // Set user as pro with expired date
+    await User.findByIdAndUpdate(userId, {
+      subscription: {
+        plan: "pro",
+        status: "active",
+        currentPeriodEnd: new Date(Date.now() - 24 * 3600 * 1000),
+      },
+    });
+
+    const count = await cronRoutes.sweepExpiredSubscriptions();
+    expect(count).toBe(1);
+
+    const updatedUser = await User.findById(userId);
+    expect(updatedUser.subscription.plan).toBe("free");
+    expect(updatedUser.subscription.status).toBe("expired");
+  });
 });
+
 
