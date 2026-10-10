@@ -25,13 +25,20 @@ export interface ClockEntry {
   breakTime: number; // in seconds
 }
 
+// Several top bars and modals each call fetchHistory() on mount so history is
+// ready regardless of which one renders first. Without a cooldown, switching
+// between the focus canvas and a standard page (each with its own top bar)
+// re-fetches the full session/clock history on every navigation.
+const FETCH_COOLDOWN_MS = 15_000;
+
 interface HistoryState {
   sessions: PomodoroSession[];
   clockEntries: ClockEntry[];
   isLoading: boolean;
+  lastFetchedAt: number | null;
   pendingDebriefSessionId: string | null;
 
-  fetchHistory: () => Promise<void>;
+  fetchHistory: (options?: { force?: boolean }) => Promise<void>;
   addSession: (session: PomodoroSession) => Promise<string | undefined>;
   updateSession: (id: string, updates: Partial<PomodoroSession>) => Promise<void>;
   deleteSession: (id: string) => Promise<void>;
@@ -56,10 +63,11 @@ interface HistoryState {
   updateClockEntry: (id: string, updates: Partial<ClockEntry>) => Promise<void>; // Used for Clock Out
 }
 
-export const useHistoryStore = create<HistoryState>((set) => ({
+export const useHistoryStore = create<HistoryState>((set, get) => ({
   sessions: [],
   clockEntries: [],
   isLoading: false,
+  lastFetchedAt: null,
   pendingDebriefSessionId: null,
 
   setPendingDebrief: (id) => set({ pendingDebriefSessionId: id }),
@@ -76,7 +84,13 @@ export const useHistoryStore = create<HistoryState>((set) => ({
     }
   },
 
-  fetchHistory: async () => {
+  fetchHistory: async (options) => {
+    const { isLoading, lastFetchedAt } = get();
+    const force = options?.force ?? false;
+    if (!force && (isLoading || (lastFetchedAt !== null && Date.now() - lastFetchedAt < FETCH_COOLDOWN_MS))) {
+      return;
+    }
+
     set({ isLoading: true });
     try {
       const isGuest = localStorage.getItem('isGuest') === 'true';
@@ -96,6 +110,7 @@ export const useHistoryStore = create<HistoryState>((set) => ({
             clockIn: new Date(l.clockIn),
             clockOut: l.clockOut ? new Date(l.clockOut) : undefined,
           })),
+          lastFetchedAt: Date.now(),
         });
         set({ isLoading: false });
         return;
@@ -126,6 +141,7 @@ export const useHistoryStore = create<HistoryState>((set) => ({
           date: new Date(l.startTime).toLocaleDateString('en-CA'),
           breakTime: l.breakTime || 0,
         })),
+        lastFetchedAt: Date.now(),
       });
     } catch (error) {
       console.error('Failed to fetch history', error);
