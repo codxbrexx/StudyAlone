@@ -11,7 +11,14 @@ interface BeforeInstallPromptEvent extends Event {
 export const InstallAppPrompt: React.FC = () => {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [isIOS, setIsIOS] = useState(false);
+  const [isIOS] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const userAgent = window.navigator.userAgent.toLowerCase();
+    return (
+      /iphone|ipad|ipod/.test(userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+    );
+  });
   const [showIOSGuide, setShowIOSGuide] = useState(false);
 
   useEffect(() => {
@@ -36,13 +43,6 @@ export const InstallAppPrompt: React.FC = () => {
         return;
       }
     } catch {}
-
-    // 4. Detect iOS device
-    const userAgent = window.navigator.userAgent.toLowerCase();
-    const isIOSDevice =
-      /iphone|ipad|ipod/.test(userAgent) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    setIsIOS(isIOSDevice);
 
     // Track visit count (DB-3: Defer prompt on first paint)
     let isFirstVisit = false;
@@ -81,7 +81,7 @@ export const InstallAppPrompt: React.FC = () => {
 
     // On iOS Safari (which doesn't support beforeinstallprompt), show manual instructions after return visit
     const autoShowTimer = setTimeout(() => {
-      if (isIOSDevice && isMobileOrTablet() && isReturningOrActiveUser()) {
+      if (isIOS && isMobileOrTablet() && isReturningOrActiveUser()) {
         setIsVisible(true);
       }
     }, 3000);

@@ -52,7 +52,6 @@ export const FloatingParticipantsList: React.FC<FloatingParticipantsListProps> =
           let activeMinutes = 0;
           if (p.joinedAt) {
             const joinedMs = new Date(p.joinedAt).getTime();
-            activeMinutes = Math.floor((Date.now() - joinedMs) / 60000);
             activeMinutes = Math.floor((now - joinedMs) / 60000);
           }
 

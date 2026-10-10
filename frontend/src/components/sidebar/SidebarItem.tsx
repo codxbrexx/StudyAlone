@@ -26,7 +26,7 @@ export const SidebarItem = ({ item, isOpen, onClick }: SidebarItemProps) => {
         <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-4 bg-indigo-500 rounded-r-full shadow-[0_0_8px_rgba(99,102,241,0.8)]" />
       )}
 
-      <div className="relative z-10 flex items-center justify-center shrink-0">
+      <div className="relative z-10 flex items-center justify-center shrink-0 w-8 h-8">
         <Icon
           className={cn(
             'w-[18px] h-[18px] transition-colors duration-150',

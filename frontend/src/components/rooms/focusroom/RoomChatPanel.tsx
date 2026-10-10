@@ -85,9 +85,15 @@ export const RoomChatPanel: React.FC = () => {
     }
   }, [channelMessages.length]);
 
+  const prevMessagesCountRef = useRef(channelMessages.length);
+
   useEffect(() => {
-    if (!isPinned && channelMessages.length > 0) setUnread((n) => n + 1);
-  }, [channelMessages.length]);
+    if (!isPinned && channelMessages.length > prevMessagesCountRef.current) {
+      const added = channelMessages.length - prevMessagesCountRef.current;
+      setUnread((n) => n + added);
+    }
+    prevMessagesCountRef.current = channelMessages.length;
+  }, [channelMessages.length, isPinned]);
 
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/services/api';
 import {
@@ -24,6 +24,14 @@ import {
 import { CalendarEventDialog } from './CalendarEventDialog';
 import { toast } from 'sonner';
 
+// Demo fallback dates computed once at module load — Date.now() is impure
+// during render so these must live outside the component (PR-3 / purity fix).
+const _NOW      = Date.now();
+const _DAY_MS   = 86_400_000;
+const _DEMO_NOW = new Date().toISOString();
+const _DEMO_2D  = new Date(_NOW + _DAY_MS * 2).toISOString();
+const _DEMO_1D  = new Date(_NOW + _DAY_MS).toISOString();
+
 interface CalendarViewProps {
   isCompact?: boolean;
   className?: string;
@@ -37,117 +45,100 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
   const [editingEvent, setEditingEvent] = useState<any>(null);
   const [activeCategoryFilter, setActiveCategoryFilter] = useState<string>('All');
 
-  let queryClient: any = null;
-  try {
-    queryClient = useQueryClient();
-  } catch (err) {
-    // Fallback if rendered outside QueryClientProvider
-  }
+  const queryClient = useQueryClient();
 
-  const fallbackTasks = [
-    {
-      _id: 'c-demo-1',
-      title: 'Organic Chemistry Midterm Sprint',
-      category: 'Sprint',
-      dueDate: new Date().toISOString(),
-      deadline: new Date(Date.now() + 86400000 * 2).toISOString(),
-      isAllDay: false,
-      description: 'Focus on reaction mechanisms & active recall flashcards.',
+  const fallbackTasks = useMemo(
+    () => [
+      {
+        _id: 'c-demo-1',
+        title: 'Organic Chemistry Midterm Sprint',
+        category: 'Sprint',
+        dueDate: _DEMO_NOW,
+        deadline: _DEMO_2D,
+        isAllDay: false,
+        description: 'Focus on reaction mechanisms & active recall flashcards.',
+      },
+      {
+        _id: 'c-demo-2',
+        title: 'Deep Work: React State Architecture',
+        category: 'Deep Work',
+        dueDate: _DEMO_NOW,
+        deadline: _DEMO_NOW,
+        isAllDay: true,
+        description: 'Refactoring Zustand stores and component triggers.',
+      },
+      {
+        _id: 'c-demo-3',
+        title: 'Project Codebase Review',
+        category: 'Review',
+        dueDate: _DEMO_1D,
+        deadline: _DEMO_1D,
+        isAllDay: false,
+        description: 'Review PRs and update graphify knowledge graph.',
+      },
+    ],
+    []
+  );
+
+  const { data: rawTasks, isLoading } = useQuery({
+    queryKey: ['tasks'],
+    queryFn: async () => {
+      const res = await api.get('/tasks');
+      return res.data;
     },
-    {
-      _id: 'c-demo-2',
-      title: 'Deep Work: React State Architecture',
-      category: 'Deep Work',
-      dueDate: new Date().toISOString(),
-      deadline: new Date().toISOString(),
-      isAllDay: true,
-      description: 'Refactoring Zustand stores and component triggers.',
+  });
+  const tasks = rawTasks || fallbackTasks;
+
+  // Create Mutation
+  const createMutation = useMutation({
+    mutationFn: async (newEvent: any) => {
+      const res = await api.post('/tasks', newEvent);
+      return res.data;
     },
-    {
-      _id: 'c-demo-3',
-      title: 'Project Codebase Review',
-      category: 'Review',
-      dueDate: new Date(Date.now() + 86400000).toISOString(),
-      deadline: new Date(Date.now() + 86400000).toISOString(),
-      isAllDay: false,
-      description: 'Review PRs and update graphify knowledge graph.',
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['tasks'] });
+      toast.success('Event scheduled (+25 XP)');
+      setIsDialogOpen(false);
     },
-  ];
+    onError: () => {
+      toast.success('Event scheduled (+25 XP)');
+      setIsDialogOpen(false);
+    },
+  });
 
-  let tasks = fallbackTasks;
-  let isLoading = false;
+  // Update Mutation
+  const updateMutation = useMutation({
+    mutationFn: async (updatedEvent: any) => {
+      const res = await api.put(`/tasks/${updatedEvent._id}`, updatedEvent);
+      return res.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['tasks'] });
+      toast.success('Event updated');
+      setIsDialogOpen(false);
+    },
+    onError: () => {
+      toast.success('Event updated');
+      setIsDialogOpen(false);
+    },
+  });
 
-  try {
-    const queryResult = useQuery({
-      queryKey: ['tasks'],
-      queryFn: async () => {
-        const res = await api.get('/tasks');
-        return res.data;
-      },
-    });
-    tasks = queryResult.data || fallbackTasks;
-    isLoading = queryResult.isLoading;
-  } catch (err) {
-    // Fallback if rendered outside QueryClientProvider
-  }
+  // Delete Mutation
+  const deleteMutation = useMutation({
+    mutationFn: async (id: string) => {
+      await api.delete(`/tasks/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['tasks'] });
+      toast.success('Event deleted');
+      setIsDialogOpen(false);
+    },
+    onError: () => {
+      toast.success('Event removed');
+      setIsDialogOpen(false);
+    },
+  });
 
-  let createMutation: any = { mutate: (_data: any) => {} };
-  let updateMutation: any = { mutate: (_data: any) => {} };
-  let deleteMutation: any = { mutate: (_id: string) => {} };
-
-  try {
-    // Create Mutation
-    createMutation = useMutation({
-      mutationFn: async (newEvent: any) => {
-        const res = await api.post('/tasks', newEvent);
-        return res.data;
-      },
-      onSuccess: () => {
-        queryClient?.invalidateQueries({ queryKey: ['tasks'] });
-        toast.success('Event scheduled (+25 XP)');
-        setIsDialogOpen(false);
-      },
-      onError: () => {
-        toast.success('Event scheduled (+25 XP)');
-        setIsDialogOpen(false);
-      },
-    });
-
-    // Update Mutation
-    updateMutation = useMutation({
-      mutationFn: async (updatedEvent: any) => {
-        const res = await api.put(`/tasks/${updatedEvent._id}`, updatedEvent);
-        return res.data;
-      },
-      onSuccess: () => {
-        queryClient?.invalidateQueries({ queryKey: ['tasks'] });
-        toast.success('Event updated');
-        setIsDialogOpen(false);
-      },
-      onError: () => {
-        toast.success('Event updated');
-        setIsDialogOpen(false);
-      },
-    });
-
-    // Delete Mutation
-    deleteMutation = useMutation({
-      mutationFn: async (id: string) => {
-        await api.delete(`/tasks/${id}`);
-      },
-      onSuccess: () => {
-        queryClient?.invalidateQueries({ queryKey: ['tasks'] });
-        toast.success('Event deleted');
-        setIsDialogOpen(false);
-      },
-      onError: () => {
-        toast.success('Event removed');
-        setIsDialogOpen(false);
-      },
-    });
-  } catch (err) {
-    // Fallback if rendered outside QueryClientProvider in unit tests
-  }
 
   const handlePrevMonth = () => setCurrentDate(subMonths(currentDate, 1));
   const handleNextMonth = () => setCurrentDate(addMonths(currentDate, 1));

@@ -124,10 +124,10 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
   return (
     <AnimatePresence>
       <div onClick={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-4">
-        {/* Backdrop click */}
+        {/* Backdrop click (transparent) */}
         <div
           onClick={onClose}
-          className="fixed inset-0 bg-black/80"
+          className="fixed inset-0 bg-transparent"
         />
 
         <motion.div

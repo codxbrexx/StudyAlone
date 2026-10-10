@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { useHistoryStore } from '@/store/useHistoryStore';
@@ -37,6 +37,20 @@ export function Profile() {
   useEffect(() => {
     fetchXpSummary();
   }, [fetchXpSummary]);
+
+  // Subscription expiry display — Date.now() is impure (changes every render),
+  // so we compute the fallback once via a stable initialiser outside the memo.
+  const subscriptionFallbackEnd = user?.subscription?.currentPeriodEnd
+    ? new Date(user.subscription.currentPeriodEnd)
+    : (() => { const d = new Date(); d.setFullYear(d.getFullYear() + 1); return d; })();
+  const expiryDateDisplay = useMemo(() => {
+    return subscriptionFallbackEnd.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.subscription?.currentPeriodEnd]);
 
   // Stats Calculations
   const pomodoroSessions = sessions.filter((s) => s.type === 'pomodoro');
@@ -191,14 +205,6 @@ export function Profile() {
 
         {/* --- SUBSCRIPTION & MEMBERSHIP CARD --- */}
         {(() => {
-          const oneYearFromUser = user?.subscription?.currentPeriodEnd
-            ? new Date(user.subscription.currentPeriodEnd)
-            : new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
-          const expiryDateDisplay = oneYearFromUser.toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-          });
           const tierTitle =
             plan === 'pro'
               ? 'StudyAlone Pro AI'

@@ -257,7 +257,6 @@ class AudioEngine {
   }
 
   private createBirdsSynth(ctx: AudioContext, output: GainNode): () => void {
-    let intervalId: any;
     const playChirp = () => {
       if (ctx.state === 'closed') return;
       const osc = ctx.createOscillator();
@@ -276,7 +275,7 @@ class AudioEngine {
       osc.stop(now + 0.15);
     };
 
-    intervalId = setInterval(() => {
+    const intervalId = setInterval(() => {
       if (Math.random() > 0.4) playChirp();
     }, 1500);
 
@@ -284,7 +283,6 @@ class AudioEngine {
   }
 
   private createBubblesSynth(ctx: AudioContext, output: GainNode): () => void {
-    let intervalId: any;
     const playPop = () => {
       if (ctx.state === 'closed') return;
       const osc = ctx.createOscillator();
@@ -302,12 +300,11 @@ class AudioEngine {
       osc.stop(now + 0.08);
     };
 
-    intervalId = setInterval(playPop, 800);
+    const intervalId = setInterval(playPop, 800);
     return () => clearInterval(intervalId);
   }
 
   private createClicksSynth(ctx: AudioContext, output: GainNode): () => void {
-    let intervalId: any;
     const playClick = () => {
       if (ctx.state === 'closed') return;
       const buffer = ctx.createBuffer(1, ctx.sampleRate * 0.02, ctx.sampleRate);
@@ -321,7 +318,7 @@ class AudioEngine {
       noise.start();
     };
 
-    intervalId = setInterval(() => {
+    const intervalId = setInterval(() => {
       if (Math.random() > 0.3) playClick();
     }, 300);
 

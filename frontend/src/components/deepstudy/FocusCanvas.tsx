@@ -115,6 +115,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const [isFriendsModalOpen, setIsFriendsModalOpen] = useState<boolean>(false);
   const [isActivitiesModalOpen, setIsActivitiesModalOpen] = useState<boolean>(false);
   const [isLeaderboardOpen, setIsLeaderboardOpen] = useState<boolean>(false);
+  const [leaderboardInitialTab, setLeaderboardInitialTab] = useState<'rankings' | 'hubs'>('rankings');
   const [isProfilePanelOpen, setIsProfilePanelOpen] = useState<boolean>(false);
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState<boolean>(false);
   const [isChatPanelOpen, setIsChatPanelOpen] = useState<boolean>(false);
@@ -167,23 +168,46 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         { id: 'rooms', label: 'Focus rooms', icon: 'rooms', active: isFocusRoomsModalOpen, onSelect: () => setIsFocusRoomsModalOpen(!isFocusRoomsModalOpen) },
         { id: 'friends', label: 'Focus friends', icon: 'friends', active: isFriendsModalOpen, onSelect: () => setIsFriendsModalOpen(!isFriendsModalOpen) },
         { id: 'chat', label: 'Friends chat', icon: 'chat', active: isChatPanelOpen, onSelect: () => setIsChatPanelOpen(!isChatPanelOpen) },
-        { id: 'leaderboard', label: 'Leaderboard', icon: 'leaderboard', active: isLeaderboardOpen, onSelect: () => setIsLeaderboardOpen(!isLeaderboardOpen) },
-        { id: 'groups', label: 'Groups', icon: 'groups', to: '/hubs' },
+        {
+          id: 'leaderboard',
+          label: 'Leaderboard',
+          icon: 'leaderboard',
+          active: isLeaderboardOpen && leaderboardInitialTab === 'rankings',
+          onSelect: () => {
+            setLeaderboardInitialTab('rankings');
+            setIsLeaderboardOpen(true);
+          },
+        },
+        {
+          id: 'groups',
+          label: 'Groups',
+          icon: 'groups',
+          active: isLeaderboardOpen && leaderboardInitialTab === 'hubs',
+          onSelect: () => {
+            setLeaderboardInitialTab('hubs');
+            setIsLeaderboardOpen(true);
+          },
+        },
       ],
     },
     {
       title: 'Analysis',
       items: [
-        { id: 'activity', label: 'Room & activity summary', icon: 'activity', active: isActivitiesModalOpen, onSelect: () => setIsActivitiesModalOpen(!isActivitiesModalOpen) },
-        { id: 'analytics', label: 'Analytics', icon: 'analytics', to: '/analytics' },
+        {
+          id: 'analytics',
+          label: 'Analysis & Activity',
+          icon: 'analytics',
+          active: isActivitiesModalOpen,
+          onSelect: () => setIsActivitiesModalOpen(!isActivitiesModalOpen),
+        },
       ],
     },
     {
       title: 'Preferences',
       items: [
-        { id: 'profile', label: 'Profile', icon: 'profile', onSelect: () => setIsOwnProfileModalOpen(true) },
-        { id: 'settings', label: 'Settings', icon: 'settings', onSelect: () => setIsSettingsModalOpen(true) },
-        { id: 'plans', label: 'Plans', icon: 'plans', onSelect: () => setIsPlusModalOpen(true) },
+        { id: 'profile', label: 'Profile', icon: 'profile', active: isOwnProfileModalOpen, onSelect: () => setIsOwnProfileModalOpen(true) },
+        { id: 'settings', label: 'Settings', icon: 'settings', active: isSettingsModalOpen, onSelect: () => setIsSettingsModalOpen(true) },
+        { id: 'plans', label: 'Plans', icon: 'plans', active: isPlusModalOpen, onSelect: () => setIsPlusModalOpen(true) },
       ],
     },
   ];
@@ -280,7 +304,12 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         />
       </div>
 
-      <CardSidebar open={isSidebarOpen} onOpenChange={setIsSidebarOpen} sections={sidebarSections} />
+      <CardSidebar
+        open={isSidebarOpen}
+        onOpenChange={setIsSidebarOpen}
+        sections={sidebarSections}
+        onOpenSettings={() => setIsSettingsModalOpen(true)}
+      />
 
       {/* Main Timer Display */}
       <main className="relative z-20 flex-1 min-h-0 flex flex-col items-center justify-center">
@@ -331,6 +360,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
 
       <BottomDock
         isMinimalDisplayMode={isMinimalDisplayMode}
+        isSidebarOpen={isSidebarOpen}
+        onToggleSidebar={() => setIsSidebarOpen((v) => !v)}
         isTaskModalOpen={isTaskModalOpen}
         setIsTaskModalOpen={setIsTaskModalOpen}
         isWhiteNoisesOpen={isWhiteNoisesOpen}
@@ -426,7 +457,11 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         onToggleClockIn={handleToggleClockIn}
       />
 
-      <LeaderboardModal isOpen={isLeaderboardOpen} onClose={() => setIsLeaderboardOpen(false)} />
+      <LeaderboardModal
+        isOpen={isLeaderboardOpen}
+        onClose={() => setIsLeaderboardOpen(false)}
+        initialTab={leaderboardInitialTab}
+      />
 
       <JournalModal
         isOpen={isJournalModalOpen}

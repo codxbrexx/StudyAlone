@@ -306,10 +306,12 @@ Needs DEC-3.
       is what CI runs, so the 1M-user architecture is opt-in infrastructure a fresh deploy
       does not get. Decide whether to require it in production and fail loudly if absent.
 
-- [ ] **OT-5 `P1` — No subscription-expiry sweep.** `User.subscription` carries
+- [x] **OT-5 `P1` — No subscription-expiry sweep.** `User.subscription` carries
       `currentPeriodEnd` and `cancelAtPeriodEnd`, but `routes/cronRoutes.js` only runs log
       cleanup — **nothing downgrades a user whose paid period ended.** Billing correctness,
       flagged in the scalability doc as out of its scope so it wouldn't be lost.
+      Implemented: period expiry check in `entitlements.js` (`can` & `getQuota`) and automated
+      daily `sweepExpiredSubscriptions()` in `routes/cronRoutes.js` with comprehensive test suite.
 
 - [ ] **OT-6 `P3` — Theme system is vestigial.** `ThemeContext.tsx:25,33` forces `light` and
       clears stored themes, while `Layout.tsx:87` hardcodes `bg-[#08080a] text-white`.
@@ -334,7 +336,7 @@ Needs DEC-3.
 From [PROJECT_STATUS_AND_REMAINING_WORK.md](PROJECT_STATUS_AND_REMAINING_WORK.md) §3.
 These are operability gaps, not feature work, and none appear in the other review docs.
 
-- [ ] **PR-1 `P0` — Real-time is absent from the Vercel deployment path.**
+- [x] **PR-1 `P0` — Real-time is absent from the Vercel deployment path.**
       `api/index.js` exports the Express app and **never calls `initSocketServer`** (that
       call exists only in `backend/src/server.js:22`). `vercel.json` has no `/socket.io/`
       route, and `@vercel/node` is serverless anyway. A split deployment *is* the intended
@@ -349,7 +351,7 @@ These are operability gaps, not feature work, and none appear in the other revie
       and no request IDs, and is barely adopted (~50 files use raw `console.*`). Today a
       production crash is invisible unless a user reports it.
 
-- [ ] **PR-3 `P1` — Fix the 11 React hooks lint errors.** `npm run lint` reports
+- [x] **PR-3 `P1` — Fix the 11 React hooks lint errors.** `npm run lint` reports
       **92 problems (73 errors)**. The dangerous ones are the same bug classes already
       fixed by hand as BUG-01/BUG-02:
       - `CalendarView.tsx:42,100,117,134` — 4 × `rules-of-hooks`; `useQueryClient()` sits
@@ -361,15 +363,15 @@ These are operability gaps, not feature work, and none appear in the other revie
       *(`NotesModal.tsx:105` also flags `immutability`, but it is probably safe at runtime
       and is **not** a confirmed explanation for OT-2.)*
 
-- [ ] **PR-4 `P1` — Add a lint job to `.github/workflows/ci.yml`.** CI runs backend tests,
+- [x] **PR-4 `P1` — Add a lint job to `.github/workflows/ci.yml`.** CI runs backend tests,
       frontend build/typecheck and Playwright — **but never lint**, which is why 73 errors
       accumulated. Do this after PR-3 so it starts green.
 
-- [ ] **PR-5 `P2` — Clear the remaining 62 lint errors.** 29 `no-unused-vars`,
+- [x] **PR-5 `P2` — Clear the remaining 62 lint errors.** 29 `no-unused-vars`,
       27 `no-empty`, 3 `prefer-const`, 2 `react-refresh/only-export-components`. Mechanical.
       Treat the 19 `exhaustive-deps` warnings as a separate, slower pass — some are deliberate.
 
-- [ ] **PR-6 `P2` — Document 17 missing env vars in `backend/.env.example`:**
+- [x] **PR-6 `P2` — Document 17 missing env vars in `backend/.env.example`:**
       all 7 `REDIS_*`, 3 `PRESENCE_*`, 3 `SOCKET_*`, `EVENT_LOOP_LAG_THRESHOLD_MS`,
       `DEFAULT_EMBEDDING_MODEL`. Compounds OT-4 — everything Feature 24 built is currently
       invisible to whoever deploys it.

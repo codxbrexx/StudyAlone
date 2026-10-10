@@ -11,7 +11,6 @@ import { useHistoryStore } from '@/store/useHistoryStore';
 import { useBadgeStore } from '@/store/useBadgeStore';
 import { computeStreak } from '@/utils/streakUtils';
 import { ProfileDropdown } from '../ProfileDropdown';
-import { ICONS } from '@/constants/icons';
 import { RoomSettingsPopover } from '../../rooms/focusroom/RoomSettingsPopover';
 import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 import { LevelBadge } from '@/components/gamification/LevelBadge';
@@ -49,8 +48,8 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   onOpenOwnProfile,
   onOpenSettings,
   onOpenPlansModal,
-  isSidebarOpen = false,
-  onToggleSidebar,
+  isSidebarOpen: _isSidebarOpen = false,
+  onToggleSidebar: _onToggleSidebar,
 }) => {
   const activeRoom = useRoomStore((s) => s.activeRoom);
   const leaveRoom = useRoomStore((s) => s.leaveRoom);
@@ -118,29 +117,24 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   return (
     <header className="relative z-30 flex items-center justify-between px-3 sm:px-8 py-2.5 sm:py-3.5">
       {/* official logo StudyAlone */}
-      <div className="flex items-center gap-2 sm:gap-3 cursor-pointer select-none shrink-0">
-        <div className="flex items-center font-bold tracking-tight text-xl text-white drop-shadow-md">
-          <img src={CLOUDINARY_ASSETS.iconLight} alt="Study Alone Icon" className="w-8 h-8 sm:w-10 sm:h-10 object-contain drop-shadow" />
+      <div
+        className="flex items-center gap-2.5 sm:gap-3 cursor-pointer select-none shrink-0"
+        onClick={() => navigate('/dashboard')}
+      >
+        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-sky-400 p-[1.5px] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(99,102,241,0.25)]">
+          <div className="w-full h-full bg-[#1e1e1f] rounded-[10px] flex items-center justify-center overflow-hidden">
+            <img
+              src={CLOUDINARY_ASSETS.iconLight}
+              alt="Study Alone Icon"
+              className="w-5 h-5 sm:w-5.5 sm:h-5.5 object-contain drop-shadow"
+            />
+          </div>
         </div>
-        <div className="hidden sm:flex items-center font-bold tracking-tight text-xl text-white drop-shadow-md">
-          <span className="font-heading text-[1.2em] xs:text-[1.2em] sm:text-[1.5em] md:text-[1.8em] font-bold tracking-tight transition-colors notranslate text-white opacity-80">Study Alone</span>
+        <div className="hidden sm:flex items-center font-bold tracking-tight text-white drop-shadow-md">
+          <span className="font-heading text-lg sm:text-xl font-bold tracking-tight text-white/90 notranslate">
+            StudyAlone
+          </span>
         </div>
-        {onToggleSidebar && (
-          <button
-            type="button"
-            onClick={onToggleSidebar}
-            aria-label={isSidebarOpen ? 'Hide workspace' : 'Show workspace'}
-            aria-expanded={isSidebarOpen}
-            title={isSidebarOpen ? 'Hide workspace' : 'Show workspace'}
-            className={`ml-1 sm:ml-2 flex items-center justify-center w-9 h-9 rounded-xl border backdrop-blur-md shadow-sm cursor-pointer transition-all active:scale-95 ${
-              isSidebarOpen
-                ? 'bg-white/15 border-white/20 text-white'
-                : 'bg-black/25 border-white/10 text-white/80 hover:bg-black/35 hover:text-white'
-            }`}
-          >
-            <ICONS.sidebar className="w-4 h-4" strokeWidth={1.9} aria-hidden="true" />
-          </button>
-        )}
       </div>
 
       {/* Desktop Top-Right Utility Cluster */}

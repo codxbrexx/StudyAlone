@@ -147,7 +147,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
     <>
       <div
         onClick={onClose}
-        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 py-6 sm:py-10 overflow-y-auto bg-black/80 backdrop-blur-sm"
+        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 py-6 sm:py-10 overflow-y-auto bg-transparent"
       >
         {/* Modal Container */}
         <motion.div

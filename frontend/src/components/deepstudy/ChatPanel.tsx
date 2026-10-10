@@ -364,10 +364,10 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
 
   return (
     <>
-      {/* Backdrop */}
+      {/* Backdrop (clean transparent, keeping dashboard crisp) */}
       <div
         onClick={onClose}
-        className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 z-40 bg-transparent transition-opacity"
       />
 
       {/* Slide-over Drawer Panel */}

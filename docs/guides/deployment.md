@@ -69,7 +69,7 @@ StudyAlone can be deployed to zero-cost cloud platforms:
 2. **Update Redirect URIs**
    - Add authorized redirect URIs:
      - `https://your-app.vercel.app`
-     - `https://your-api.vercel.app`
+     - `https://your-api.onrender.com`
 
 #### Spotify (Optional)
 
@@ -77,13 +77,26 @@ StudyAlone can be deployed to zero-cost cloud platforms:
    - Go to Spotify Developer Dashboard
    - Edit your app settings
    - Add redirect URI:
-     - `https://your-api.vercel.app/api/spotify/callback`
+     - `https://your-api.onrender.com/api/spotify/callback`
 
 ---
 
 ### Step 3: Deploy to Vercel
 
 #### Option A: Deploy via Vercel Dashboard
+
+> **Warning — this option does not support realtime features.** Steps 5-8 below
+> deploy the backend to Vercel as serverless functions. Vercel's serverless
+> runtime cannot hold the persistent connections Socket.IO needs, and
+> `api/index.js` never starts a socket server, so **focus rooms, presence, room
+> chat, the room timer, and live leaderboard updates will not work** — they fail
+> silently, with no error shown to the user. REST endpoints (auth, tasks,
+> settings, etc.) work fine.
+>
+> For realtime to work, deploy the backend to a long-running host instead
+> (Render or Koyeb — see **Step 3.5** below) and point `VITE_SOCKET_URL` at that
+> host's URL, not the Vercel domain. If you only need the non-realtime parts of
+> the app, Option A alone is fine as-is.
 
 1. **Import Project**
    - Go to https://vercel.com/new
@@ -99,6 +112,10 @@ StudyAlone can be deployed to zero-cost cloud platforms:
 3. **Set Frontend Environment Variables**
    ```
    VITE_API_URL=https://your-backend.vercel.app/api
+   # Only set this if the backend is deployed to Render/Koyeb (Step 3.5), not Vercel.
+   # Leaving it unset on a Vercel-only backend means realtime features stay disabled,
+   # not broken — the client now shows this state instead of failing silently.
+   VITE_SOCKET_URL=https://your-backend.onrender.com
    VITE_GOOGLE_CLIENT_ID=your_google_client_id.apps.googleusercontent.com
    VITE_SENTRY_DSN=your_sentry_dsn_here  # optional, see "Error Monitoring" below
    ```

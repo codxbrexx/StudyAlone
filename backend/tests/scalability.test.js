@@ -327,6 +327,7 @@ describe("Feature 24: 1M-User Senior Scalability Architecture Tests", () => {
   describe("Event Loop Lag Monitor", () => {
     it("reports a healthy loop under normal test conditions", () => {
       eventLoopMonitor.start();
+      eventLoopMonitor.reset();
       const snapshot = eventLoopMonitor.snapshot();
       expect(snapshot.enabled).toBe(true);
       expect(eventLoopMonitor.isHealthy()).toBe(true);

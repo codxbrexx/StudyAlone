@@ -27,6 +27,8 @@ interface BottomDockProps {
   activeRoom?: FocusRoom | null;
   isClockedIn: boolean;
   onToggleClockIn: () => void;
+  isSidebarOpen?: boolean;
+  onToggleSidebar?: () => void;
 }
 
 const BUTTON_CLASS = 'w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0';
@@ -50,6 +52,8 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   activeRoom,
   isClockedIn,
   onToggleClockIn,
+  isSidebarOpen = false,
+  onToggleSidebar,
 }) => {
   const [draft, setDraft] = useState('');
   const sendChatMessage = useRoomStore((s) => s.sendChatMessage);
@@ -89,6 +93,21 @@ export const BottomDock: React.FC<BottomDockProps> = ({
       {!isMinimalDisplayMode && (
         <div className="pointer-events-auto flex items-center justify-center w-full px-1 sm:px-2">
           <div className="flex items-center gap-1.5 sm:gap-2 bg-black/25 hover:bg-black/30 backdrop-blur-md border border-white/10 px-2.5 sm:px-4 py-2 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.37)] transition-all max-w-[96vw] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {/* Sidebar toggle */}
+            {onToggleSidebar && (
+              <>
+                <IconButton
+                  icon={<ICONS.sidebar className={ICON_CLASS} />}
+                  label={isSidebarOpen ? 'Close sidebar' : 'Open sidebar'}
+                  isActive={isSidebarOpen}
+                  className={BUTTON_CLASS}
+                  activeClassName="bg-indigo-500/30 text-indigo-300 font-bold border border-indigo-500/50 shadow-lg"
+                  onClick={onToggleSidebar}
+                />
+                {DIVIDER}
+              </>
+            )}
+
             {/* Ambience */}
             <IconButton
               icon={<ICONS.scenes className={ICON_CLASS} />}

@@ -146,10 +146,11 @@ const updateSession = asyncHandler(async (req, res) => {
     throw new Error("Not authorized to update this session");
   }
 
-  // Update allowed fields (includes Learning Journal fields)
+  // Update allowed fields (includes Learning Journal + knowledge retention fields)
   const allowedUpdates = [
     "mood", "endTime", "duration", "task", "note",
     "reflection", "energyRating", "focusQuality", "linkedDocumentId", "milestone",
+    "subject", "tags", "keyInsights",
   ];
   Object.keys(req.body).forEach((key) => {
     if (allowedUpdates.includes(key)) {
@@ -190,9 +191,46 @@ const getJournal = asyncHandler(async (req, res) => {
   const limit = 30;
   const skip = (page - 1) * limit;
 
-  const filter = req.query.milestones === 'true'
-    ? { user: req.user._id, type: 'focus', milestone: true }
-    : { user: req.user._id, type: 'focus', $or: [{ reflection: { $ne: '' } }, { milestone: true }] };
+  // Base filter: only the user's focus sessions that have content
+  const filter = {
+    user: req.user._id,
+    type: 'focus',
+    $or: [{ reflection: { $ne: '' } }, { milestone: true }, { subject: { $ne: '' } }],
+  };
+
+  // milestone-only filter
+  if (req.query.milestones === 'true') {
+    delete filter.$or;
+    filter.milestone = true;
+  }
+
+  // subject filter
+  if (req.query.subject) {
+    filter.subject = { $regex: req.query.subject, $options: 'i' };
+  }
+
+  // tag filter
+  if (req.query.tag) {
+    filter.tags = { $in: [req.query.tag] };
+  }
+
+  // full-text search across reflection, subject, tags, keyInsights
+  if (req.query.search) {
+    const re = { $regex: req.query.search, $options: 'i' };
+    filter.$and = [{
+      $or: [
+        { reflection: re },
+        { subject: re },
+        { tags: re },
+        { keyInsights: re },
+      ],
+    }];
+  }
+
+  // date range filters
+  if (req.query.since) {
+    filter.startTime = { ...filter.startTime, $gte: new Date(req.query.since) };
+  }
 
   const [entries, total] = await Promise.all([
     Session.find(filter)

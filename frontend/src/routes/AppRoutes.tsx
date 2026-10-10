@@ -58,6 +58,9 @@ const Calendar = lazy(() =>
 const StudyPage = lazy(() =>
   import('@/pages/StudyPage').then((m) => ({ default: m.StudyPage }))
 );
+const Settings = lazy(() =>
+  import('@/components/Settings').then((m) => ({ default: m.Settings }))
+);
 const SpotifyCallback = lazy(() =>
   import('@/pages/SpotifyCallback').then((m) => ({ default: m.SpotifyCallback }))
 );
@@ -160,7 +163,7 @@ export const AppRoutes: React.FC = () => {
             {/* StudyAlone CANVAS INTEGRATED MODAL REDIRECTS (Unified Dashboard Experience) */}
             <Route path="/pomodoro" element={<Navigate to="/dashboard" replace />} />
             <Route path="/clock" element={<Navigate to="/dashboard" replace />} />
-            <Route path="/settings" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/settings" element={<Settings />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/:userId" element={<Profile />} />
             <Route path="/profile/edit" element={<EditProfilePage />} />

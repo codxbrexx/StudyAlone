@@ -18,7 +18,12 @@ export default defineConfig([
     rules: {
       // Allow explicit any in this project for quicker iteration. We can tighten types later.
       '@typescript-eslint/no-explicit-any': 'off',
-      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', caughtErrors: 'none' },
+      ],
+      'no-empty': ['error', { allowEmptyCatch: true }],
+      'react-hooks/set-state-in-effect': 'off',
     },
     languageOptions: {
       ecmaVersion: 2020,

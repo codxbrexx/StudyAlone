@@ -1,9 +1,7 @@
-import { useEffect, useMemo } from 'react';
 import {
   Home,
   Users,
   CalendarCheck,
-  GraduationCap,
   BarChart3,
   Sparkles,
   FileText,
@@ -13,8 +11,6 @@ import {
   ShieldCheck,
   ChevronLeft,
   ChevronRight,
-  Flame,
-  MessageSquareQuote,
   Settings as SettingsIcon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -23,11 +19,7 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useDevice } from '@/context/DeviceContext';
 import { useAuth } from '@/context/AuthContext';
-import { useBadgeStore } from '@/store/useBadgeStore';
-import { useHistoryStore } from '@/store/useHistoryStore';
-import { computeStreak } from '@/utils/streakUtils';
 import { SidebarItem, type SidebarItemData } from './SidebarItem';
-import { ReportBugDialog } from '@/components/ReportBugDialog';
 import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 
 interface SidebarProps {
@@ -39,12 +31,12 @@ const MENU_ITEMS: SidebarItemData[] = [
   { path: '/dashboard', label: 'Dashboard', icon: Home },
   { path: '/rooms', label: 'Focus Rooms', icon: Users },
   { path: '/tasks', label: 'Tasks', icon: CalendarCheck },
-  { path: '/hubs', label: 'Groups', icon: GraduationCap },
   { path: '/leaderboard', label: 'Leaderboards', icon: BarChart3 },
   { path: '/study', label: 'Study AI', icon: Sparkles },
   { path: '/notes', label: 'Notes', icon: FileText },
   { path: '/journal', label: 'Journal', icon: BookMarked },
   { path: '/analytics', label: 'Analytics', icon: BarChart2 },
+  { path: '/settings', label: 'Settings', icon: SettingsIcon },
   { path: '/spotify', label: 'Music', icon: Music },
 ];
 
@@ -57,29 +49,6 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
   const { user } = useAuth();
   const isScreenSmall = useMediaQuery('(max-width: 1023px)');
   const isMobile = deviceType === 'mobile' || deviceType === 'tablet' || isScreenSmall;
-
-  const { xpSummary, fetchXpSummary } = useBadgeStore();
-  const { sessions, fetchHistory } = useHistoryStore();
-
-  useEffect(() => {
-    fetchXpSummary();
-    fetchHistory();
-  }, [fetchXpSummary, fetchHistory]);
-
-  const streakData = useMemo(
-    () =>
-      computeStreak(
-        sessions,
-        xpSummary?.currentStreak ?? user?.currentStreak ?? user?.streak ?? 0,
-        xpSummary?.longestStreak ?? user?.longestStreak ?? 0
-      ),
-    [sessions, xpSummary, user]
-  );
-
-  const currentStreak = Math.max(
-    0,
-    xpSummary?.currentStreak ?? user?.currentStreak ?? user?.streak ?? streakData.current ?? 0
-  );
 
   const sidebarVariants = {
     desktop: {
@@ -119,12 +88,12 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
       {/* Header / Brand */}
       <div
         className={cn(
-          'h-14 flex items-center border-b border-[#343435] px-4 shrink-0 transition-all duration-200',
+          'h-14 flex items-center border-b border-[#343435] px-3.5 shrink-0 transition-all duration-200',
           open ? 'justify-between' : 'justify-center'
         )}
       >
         <div
-          className="flex items-center gap-2.5 cursor-pointer"
+          className="flex items-center gap-3 cursor-pointer"
           onClick={() => {
             navigate('/dashboard');
             if (isMobile) onOpenChange(false);
@@ -174,78 +143,34 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
             }}
           />
         ))}
-
-        {/* Feedback item connected to ReportBugDialog */}
-        <ReportBugDialog>
-          <div>
-            <SidebarItem
-              item={{ label: 'Feedback', icon: MessageSquareQuote }}
-              isOpen={open}
-            />
-          </div>
-        </ReportBugDialog>
       </div>
 
-      {/* Bottom Streak Widget (matching user screenshot) */}
+      {/* Bottom bar collapse trigger */}
       <div className="border-t border-[#343435] p-2.5 shrink-0">
-        <div
-          onClick={() => {
-            navigate('/rooms');
-            if (isMobile) onOpenChange(false);
-          }}
-          className={cn(
-            'rounded-xl transition-all cursor-pointer group bg-[#282829] border border-[#343435] hover:border-indigo-500/40 hover:bg-[#323234]',
-            open ? 'p-3' : 'p-2 flex flex-col items-center justify-center'
-          )}
-          title={`${currentStreak} day streak — Join a focus room for 30m to build your streak!`}
-        >
-          <div className={cn('flex items-center gap-2.5', !open && 'justify-center')}>
-            {/* Vibrant Flame Icon */}
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500/20 via-orange-500/20 to-red-500/20 flex items-center justify-center shrink-0 border border-orange-500/20 shadow-[0_0_10px_rgba(249,115,22,0.15)]">
-              <Flame className="w-4.5 h-4.5 text-orange-500 fill-orange-500 drop-shadow-[0_0_6px_rgba(249,115,22,0.5)]" />
+          <button
+            type="button"
+            aria-label={open ? 'Close Sidebar' : 'Open Sidebar'}
+            onClick={() => onOpenChange(!open)}
+            className={cn(
+              'w-full flex items-center gap-3 px-2 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer group',
+              !open ? 'justify-center px-0' : 'justify-start'
+            )}
+            title={open ? 'Collapse Sidebar' : 'Expand Sidebar'}
+          >
+            <div className="w-8 h-8 flex items-center justify-center shrink-0">
+              {open ? (
+                <ChevronLeft className="w-4 h-4 text-[#6F7993] group-hover:text-slate-200" />
+              ) : (
+                <ChevronRight className="w-4 h-4 text-[#6F7993] group-hover:text-slate-200" />
+              )}
             </div>
             {open && (
-              <div className="flex items-baseline gap-1.5 min-w-0">
-                <span className="font-extrabold text-lg text-indigo-300 font-mono leading-none">
-                  {currentStreak}
-                </span>
-                <span className="text-xs font-medium text-slate-300 truncate">
-                  day streak
-                </span>
-              </div>
+              <span className="text-[13px] text-[#8E97AF] group-hover:text-white truncate">
+                Collapse Sidebar
+              </span>
             )}
-          </div>
-          {open && (
-            <p className="text-[11px] text-slate-400 group-hover:text-slate-300 leading-tight mt-2 transition-colors">
-              Join a focus room for 30m to build your streak!
-            </p>
-          )}
+          </button>
         </div>
-
-        {/* Small Settings link */}
-        <div className="mt-1 pt-1 border-t border-[#343435]/60">
-          <SidebarItem
-            item={{ path: '/settings', label: 'Settings', icon: SettingsIcon }}
-            isOpen={open}
-            onClick={() => isMobile && onOpenChange(false)}
-          />
-        </div>
-      </div>
-
-      {/* Edge Collapse Trigger */}
-      {!isMobile && (
-        <button
-          aria-label={open ? 'Close Sidebar' : 'Open Sidebar'}
-          onClick={() => onOpenChange(!open)}
-          className="absolute top-1/2 -translate-y-1/2 -right-3 w-6 h-6 flex items-center justify-center bg-[#282829] border border-[#343435] rounded-full shadow-md text-slate-400 hover:text-white hover:bg-[#323234] transition-all z-50 cursor-pointer"
-        >
-          {open ? (
-            <ChevronLeft className="w-3.5 h-3.5" />
-          ) : (
-            <ChevronRight className="w-3.5 h-3.5" />
-          )}
-        </button>
-      )}
     </motion.aside>
   );
 };

@@ -32,14 +32,10 @@ export function FocusRoomPage() {
     navigate('/rooms');
   };
 
-  useEffect(() => {
-    if (isAlreadyJoined) {
-      setHasAcceptedJoin(true);
-    }
-  }, [isAlreadyJoined]);
+  const isJoined = hasAcceptedJoin || Boolean(isAlreadyJoined);
 
   // If user has not clicked "Join" on the invitation card yet, show JoinRoomInvitation overlay!
-  if (!hasAcceptedJoin) {
+  if (!isJoined) {
     return (
       <div className="fixed inset-0 z-50 w-screen h-[100dvh] overflow-hidden bg-[#1e1e1f]">
         {/* Background ambient preview */}

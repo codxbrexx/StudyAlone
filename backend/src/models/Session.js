@@ -63,6 +63,21 @@ const sessionSchema = mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    // Knowledge retention fields
+    subject: {
+      type: String,
+      default: '',
+      maxlength: 80,
+    },
+    tags: {
+      type: [String],
+      default: [],
+    },
+    keyInsights: {
+      type: String,
+      default: '',
+      maxlength: 500,
+    },
   },
   {
     timestamps: true,
@@ -97,3 +112,4 @@ sessionSchema.index({ type: 1, completed: 1, startTime: 1 });
 const Session = mongoose.model("Session", sessionSchema);
 
 module.exports = Session;
+// ← this is a no-op since the module.exports is already set; we need to edit the schema inline
