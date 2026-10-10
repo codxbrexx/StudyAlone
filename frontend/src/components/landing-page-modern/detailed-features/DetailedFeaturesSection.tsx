@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import useEmblaCarousel from 'embla-carousel-react';
 import {
   Timer,
   ListTodo,
@@ -11,6 +13,8 @@ import {
   Star,
   Zap,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { CLOUDINARY_ASSETS } from '../../../constants/cloudinaryAssets';
 
@@ -131,212 +135,298 @@ const colorMap: Record<string, { bg: string; text: string; badge: string; dot: s
   cyan: { bg: 'bg-cyan-500/10', text: 'text-cyan-600', badge: 'bg-cyan-500/20', dot: 'bg-cyan-500' },
 };
 
+type Feature = (typeof detailedFeatures)[number];
+
+const FeatureVisual = ({ feature }: { feature: Feature }) => {
+  switch (feature.subtitle) {
+    case 'Focus Engine':
+      return (
+        <img
+          src={CLOUDINARY_ASSETS.deepWorkElements}
+          alt="Deep Work Focus Session"
+          crossOrigin="anonymous"
+          referrerPolicy="no-referrer"
+          onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.deepWorkElements; }}
+          className="w-full h-auto object-contain"
+        />
+      );
+    case 'Multiplayer Focus Rooms':
+      return (
+        <img
+          src={CLOUDINARY_ASSETS.roomUi}
+          alt="Multiplayer Focus Rooms"
+          crossOrigin="anonymous"
+          referrerPolicy="no-referrer"
+          onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.roomUi; }}
+          className="w-full h-auto object-contain"
+        />
+      );
+    case 'Cognitive Study AI':
+      return (
+        <img
+          src={CLOUDINARY_ASSETS.aiElements}
+          alt="StudyAlone AI"
+          crossOrigin="anonymous"
+          referrerPolicy="no-referrer"
+          onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.aiElements; }}
+          className="w-full h-auto object-contain"
+        />
+      );
+    case 'Learning Journal':
+      return (
+        <div className="w-full max-w-lg bg-white/95 rounded-3xl p-6 sm:p-7 border border-[#E6E4DF] shadow-[0_12px_40px_rgba(0,0,0,0.06)] space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#F0EFEA]">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 rounded-2xl bg-amber-500/10 text-amber-600 border border-amber-500/20">
+                <BookMarked className="w-5 h-5" />
+              </div>
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+                  Post-Session Debrief
+                </span>
+                <h4 className="text-sm font-bold text-slate-900">Distributed Systems • Consensus Protocols</h4>
+              </div>
+            </div>
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80">
+              Milestone
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="p-3 rounded-xl bg-[#FAF9F5] border border-[#E6E4DF]/80">
+              <div className="text-[11px] font-semibold text-slate-500 mb-1">Focus Quality</div>
+              <div className="flex items-center gap-1 text-amber-500">
+                {[1, 2, 3, 4, 5].map((s) => (
+                  <Star key={s} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                ))}
+                <span className="text-xs font-bold text-slate-700 ml-1">5/5</span>
+              </div>
+            </div>
+            <div className="p-3 rounded-xl bg-[#FAF9F5] border border-[#E6E4DF]/80">
+              <div className="text-[11px] font-semibold text-slate-500 mb-1">Energy Level</div>
+              <div className="flex items-center gap-1 text-amber-500">
+                {[1, 2, 3, 4].map((s) => (
+                  <Zap key={s} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                ))}
+                <span className="text-xs font-bold text-slate-700 ml-1">High</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="p-4 rounded-xl bg-[#FAF9F5] border border-[#E6E4DF]/80 space-y-1.5">
+            <div className="flex items-center justify-between text-xs font-bold text-slate-800">
+              <span>Session Breakthrough</span>
+              <span className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5" /> Saved to /journal
+              </span>
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              "Mastered leader election timeouts and log replication invariants. Ready for tomorrow&apos;s distributed algorithms sprint."
+            </p>
+          </div>
+
+          <div className="flex items-center justify-between pt-2 text-xs text-slate-500 font-medium">
+            <div className="flex items-center gap-1.5">
+              <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono text-[11px]">#Midterms</span>
+              <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono text-[11px]">#Algorithms</span>
+            </div>
+            <div className="flex items-center gap-1 text-indigo-600 font-semibold">
+              <Clock className="w-3.5 h-3.5" />
+              <span>50m Focus logged</span>
+            </div>
+          </div>
+        </div>
+      );
+    case 'Gamification & Tiers':
+      return (
+        <img
+          src={CLOUDINARY_ASSETS.leaderboardUi}
+          alt="Gamification & Leaderboards"
+          crossOrigin="anonymous"
+          referrerPolicy="no-referrer"
+          onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.leaderboardUi; }}
+          className="w-full h-auto object-contain"
+        />
+      );
+    case 'Task Manager':
+      return (
+        <img
+          src={CLOUDINARY_ASSETS.planFocus}
+          alt="Plan & Focus Task Manager"
+          crossOrigin="anonymous"
+          referrerPolicy="no-referrer"
+          onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.planFocus; }}
+          className="w-full h-auto object-contain"
+        />
+      );
+    case 'Productivity Analytics':
+      return (
+        <img
+          src={CLOUDINARY_ASSETS.productivityElement}
+          alt="Productivity Analytics"
+          crossOrigin="anonymous"
+          referrerPolicy="no-referrer"
+          onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.productivityElement; }}
+          className="w-full h-auto object-contain"
+        />
+      );
+    case 'Spotify & Ambient Audio':
+      return (
+        <img
+          src={CLOUDINARY_ASSETS.spotifyElements}
+          alt="Spotify Control"
+          crossOrigin="anonymous"
+          referrerPolicy="no-referrer"
+          onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.spotifyElements; }}
+          className="w-full h-auto object-contain"
+        />
+      );
+    case 'Time Tracking & Extension':
+      return (
+        <img
+          src={CLOUDINARY_ASSETS.timeTrackerElements}
+          alt="Time Tracking"
+          crossOrigin="anonymous"
+          referrerPolicy="no-referrer"
+          onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.timeTrackerElements; }}
+          className="w-full h-auto object-contain"
+        />
+      );
+    default:
+      return null;
+  }
+};
+
+const FeatureCard = ({ feature }: { feature: Feature }) => {
+  const Icon = feature.icon;
+  const colors = colorMap[feature.color as keyof typeof colorMap];
+
+  return (
+    <div className="bg-white rounded-3xl border border-[#E6E4DF] shadow-[0_12px_40px_rgba(0,0,0,0.05)] p-6 sm:p-10 md:p-12 flex flex-col md:flex-row items-center gap-8 md:gap-14 h-full">
+      {/* Text Content */}
+      <div className="md:w-1/2 space-y-5 md:space-y-6">
+        <div className="inline-flex items-center gap-3 px-4 py-2 rounded-lg bg-slate-100/80">
+          <div className={`p-2 rounded-lg ${colors.bg}`}>
+            <Icon className={`w-5 h-5 ${colors.text}`} />
+          </div>
+          <span className={`text-sm font-semibold ${colors.text}`}>{feature.subtitle}</span>
+        </div>
+
+        <h3 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight leading-tight">
+          {feature.title}
+        </h3>
+
+        <ul className="space-y-3 md:space-y-4">
+          {feature.features.map((feat, i) => (
+            <li key={i} className="flex items-start gap-4">
+              <div className={`w-1.5 h-1.5 rounded-full shrink-0 mt-2.5 ${colors.dot}`} />
+              <span className="text-slate-600 text-base md:text-lg leading-relaxed">{feat}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Visual Demo */}
+      <div className="md:w-1/2 w-full flex justify-center items-center overflow-visible">
+        <FeatureVisual feature={feature} />
+      </div>
+    </div>
+  );
+};
+
 export const DetailedFeaturesSection = () => {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'center' });
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (emblaApi) {
+        emblaApi.scrollNext();
+      }
+    }, 6000);
+
+    return () => clearInterval(interval);
+  }, [emblaApi]);
+
+  useEffect(() => {
+    const onSelect = () => {
+      setSelectedIndex(emblaApi?.selectedScrollSnap() ?? 0);
+    };
+
+    if (emblaApi) {
+      emblaApi.on('select', onSelect);
+      onSelect();
+    }
+
+    return () => {
+      if (emblaApi) {
+        emblaApi.off('select', onSelect);
+      }
+    };
+  }, [emblaApi]);
+
+  const scrollPrev = () => emblaApi?.scrollPrev();
+  const scrollNext = () => emblaApi?.scrollNext();
+
   return (
     <section className="relative w-full bg-transparent py-20 md:py-32 lg:py-40 px-4 md:px-8 lg:px-20" id="features">
       <div className="mx-auto max-w-6xl">
-        {/* Features List */}
-        <div className="space-y-16 md:space-y-24">
-          {detailedFeatures.map((feature, index) => {
-            const Icon = feature.icon;
-            const colors = colorMap[feature.color as keyof typeof colorMap];
-            const isEven = index % 2 === 0;
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#191918]">
+            Everything you need to focus
+          </h2>
+          <p className="text-sm sm:text-base text-[#666560] mt-4 leading-relaxed">
+            Nine tools built into one workspace — swipe through to see what's inside.
+          </p>
+        </div>
 
-            return (
-              <div
-                key={index}
-                className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} items-center gap-12 lg:gap-16`}
-              >
-                {/* Text Content */}
-                <div className="lg:w-1/2 space-y-6">
-                  {/* Badge */}
-                  <div className="inline-flex items-center gap-3 px-4 py-2 rounded-lg bg-slate-100/80">
-                    <div className={`p-2 rounded-lg ${colors.bg}`}>
-                      <Icon className={`w-5 h-5 ${colors.text}`} />
-                    </div>
-                    <span className={`text-sm font-semibold ${colors.text}`}>
-                      {feature.subtitle}
-                    </span>
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
-                    {feature.title}
-                  </h3>
-
-                  {/* Features List */}
-                  <ul className="space-y-4">
-                    {feature.features.map((feat, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start gap-4"
-                      >
-                        <div
-                          className={`w-1.5 h-1.5 rounded-full shrink-0 mt-2.5 ${colors.dot}`}
-                        />
-                        <span className="text-slate-600 text-lg leading-relaxed">
-                          {feat}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Visual Demo */}
-                <div className="lg:w-1/2 w-full">
-                  <div className="w-full flex justify-center items-center overflow-visible">
-                    {feature.subtitle === 'Focus Engine' && (
-                      <img
-                        src={CLOUDINARY_ASSETS.deepWorkElements}
-                        alt="Deep Work Focus Session"
-                        crossOrigin="anonymous"
-                        referrerPolicy="no-referrer"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.deepWorkElements; }}
-                        className="w-full h-auto object-contain"
-                      />
-                    )}
-                    {feature.subtitle === 'Multiplayer Focus Rooms' && (
-                      <img
-                        src={CLOUDINARY_ASSETS.roomUi}
-                        alt="Multiplayer Focus Rooms"
-                        crossOrigin="anonymous"
-                        referrerPolicy="no-referrer"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.roomUi; }}
-                        className="w-full h-auto object-contain"
-                      />
-                    )}
-                    {feature.subtitle === 'Cognitive Study AI' && (
-                      <img
-                        src={CLOUDINARY_ASSETS.aiElements}
-                        alt="StudyAlone AI"
-                        crossOrigin="anonymous"
-                        referrerPolicy="no-referrer"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.aiElements; }}
-                        className="w-full h-auto object-contain"
-                      />
-                    )}
-                    {feature.subtitle === 'Learning Journal' && (
-                      <div className="w-full max-w-lg bg-white/95 rounded-3xl p-6 sm:p-7 border border-[#E6E4DF] shadow-[0_12px_40px_rgba(0,0,0,0.06)] space-y-4">
-                        <div className="flex items-center justify-between pb-3 border-b border-[#F0EFEA]">
-                          <div className="flex items-center gap-3">
-                            <div className="p-2.5 rounded-2xl bg-amber-500/10 text-amber-600 border border-amber-500/20">
-                              <BookMarked className="w-5 h-5" />
-                            </div>
-                            <div>
-                              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
-                                Post-Session Debrief
-                              </span>
-                              <h4 className="text-sm font-bold text-slate-900">Distributed Systems • Consensus Protocols</h4>
-                            </div>
-                          </div>
-                          <span className="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80">
-                            Milestone
-                          </span>
-                        </div>
-
-                        {/* Star Ratings */}
-                        <div className="grid grid-cols-2 gap-3">
-                          <div className="p-3 rounded-xl bg-[#FAF9F5] border border-[#E6E4DF]/80">
-                            <div className="text-[11px] font-semibold text-slate-500 mb-1">Focus Quality</div>
-                            <div className="flex items-center gap-1 text-amber-500">
-                              {[1, 2, 3, 4, 5].map((s) => (
-                                <Star key={s} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                              ))}
-                              <span className="text-xs font-bold text-slate-700 ml-1">5/5</span>
-                            </div>
-                          </div>
-                          <div className="p-3 rounded-xl bg-[#FAF9F5] border border-[#E6E4DF]/80">
-                            <div className="text-[11px] font-semibold text-slate-500 mb-1">Energy Level</div>
-                            <div className="flex items-center gap-1 text-amber-500">
-                              {[1, 2, 3, 4].map((s) => (
-                                <Zap key={s} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                              ))}
-                              <span className="text-xs font-bold text-slate-700 ml-1">High</span>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Key Reflection */}
-                        <div className="p-4 rounded-xl bg-[#FAF9F5] border border-[#E6E4DF]/80 space-y-1.5">
-                          <div className="flex items-center justify-between text-xs font-bold text-slate-800">
-                            <span>Session Breakthrough</span>
-                            <span className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
-                              <CheckCircle2 className="w-3.5 h-3.5" /> Saved to /journal
-                            </span>
-                          </div>
-                          <p className="text-xs text-slate-600 leading-relaxed">
-                            "Mastered leader election timeouts and log replication invariants. Ready for tomorrow&apos;s distributed algorithms sprint."
-                          </p>
-                        </div>
-
-                        {/* Tags & Linked Doc */}
-                        <div className="flex items-center justify-between pt-2 text-xs text-slate-500 font-medium">
-                          <div className="flex items-center gap-1.5">
-                            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono text-[11px]">#Midterms</span>
-                            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono text-[11px]">#Algorithms</span>
-                          </div>
-                          <div className="flex items-center gap-1 text-indigo-600 font-semibold">
-                            <Clock className="w-3.5 h-3.5" />
-                            <span>50m Focus logged</span>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                    {feature.subtitle === 'Gamification & Tiers' && (
-                      <img
-                        src={CLOUDINARY_ASSETS.leaderboardUi}
-                        alt="Gamification & Leaderboards"
-                        crossOrigin="anonymous"
-                        referrerPolicy="no-referrer"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.leaderboardUi; }}
-                        className="w-full h-auto object-contain"
-                      />
-                    )}
-                    {feature.subtitle === 'Task Manager' && (
-                      <img
-                        src={CLOUDINARY_ASSETS.planFocus}
-                        alt="Plan & Focus Task Manager"
-                        crossOrigin="anonymous"
-                        referrerPolicy="no-referrer"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.planFocus; }}
-                        className="w-full h-auto object-contain"
-                      />
-                    )}
-                    {feature.subtitle === 'Productivity Analytics' && (
-                      <img
-                        src={CLOUDINARY_ASSETS.productivityElement}
-                        alt="Productivity Analytics"
-                        crossOrigin="anonymous"
-                        referrerPolicy="no-referrer"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.productivityElement; }}
-                        className="w-full h-auto object-contain"
-                      />
-                    )}
-                    {feature.subtitle === 'Spotify & Ambient Audio' && (
-                      <img
-                        src={CLOUDINARY_ASSETS.spotifyElements}
-                        alt="Spotify Control"
-                        crossOrigin="anonymous"
-                        referrerPolicy="no-referrer"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.spotifyElements; }}
-                        className="w-full h-auto object-contain"
-                      />
-                    )}
-                    {feature.subtitle === 'Time Tracking & Extension' && (
-                      <img
-                        src={CLOUDINARY_ASSETS.timeTrackerElements}
-                        alt="Time Tracking"
-                        crossOrigin="anonymous"
-                        referrerPolicy="no-referrer"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.timeTrackerElements; }}
-                        className="w-full h-auto object-contain"
-                      />
-                    )}
-                  </div>
-                </div>
+        {/* Carousel */}
+        <div className="embla overflow-hidden" ref={emblaRef}>
+          <div className="embla__container flex gap-6 md:gap-8">
+            {detailedFeatures.map((feature, index) => (
+              <div key={index} className="embla__slide min-w-0 basis-full shrink-0">
+                <FeatureCard feature={feature} />
               </div>
-            );
-          })}
+            ))}
+          </div>
+        </div>
+
+        {/* Navigation */}
+        <div className="flex items-center justify-between mt-8 md:mt-12">
+          {/* Dots */}
+          <div className="flex gap-2">
+            {detailedFeatures.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => emblaApi?.scrollTo(index)}
+                aria-label={`Go to feature ${index + 1}`}
+                className={`h-2 rounded-full transition-all ${
+                  index === selectedIndex
+                    ? 'bg-indigo-600 w-8'
+                    : 'bg-slate-300 hover:bg-slate-400 w-2'
+                }`}
+              />
+            ))}
+          </div>
+
+          {/* Arrow Buttons */}
+          <div className="flex gap-3">
+            <button
+              onClick={scrollPrev}
+              aria-label="Previous feature"
+              className="p-2.5 rounded-full border border-slate-200 hover:border-indigo-500/40 text-slate-400 hover:text-indigo-600 transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              onClick={scrollNext}
+              aria-label="Next feature"
+              className="p-2.5 rounded-full border border-slate-200 hover:border-indigo-500/40 text-slate-400 hover:text-indigo-600 transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
         </div>
       </div>
     </section>

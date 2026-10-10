@@ -68,6 +68,11 @@ export const ModernHero = () => {
           {/* Clean modern gradient on mobile & tablet to avoid visual clutter and text clashes */}
           <div className="absolute inset-0 bg-gradient-to-b from-indigo-50/70 via-[#f8f9fc] to-[#f8f9fc] lg:hidden" />
 
+          {/* Soft decorative glow blobs so mobile/tablet isn't just a flat gradient */}
+          <div className="absolute -top-10 -right-16 w-72 h-72 rounded-full bg-indigo-300/25 blur-3xl lg:hidden" />
+          <div className="absolute top-[38%] -left-20 w-72 h-72 rounded-full bg-purple-300/20 blur-3xl lg:hidden" />
+          <div className="absolute bottom-0 right-0 w-64 h-64 rounded-full bg-rose-200/20 blur-3xl lg:hidden" />
+
           {/* Desktop Illustration - visible only on large screens */}
           <img
             src={CLOUDINARY_ASSETS.heroLight}
@@ -136,21 +141,24 @@ export const ModernHero = () => {
                 </button>
               </div>
 
-              {/* Mobile & Tablet Feature Strip (<1024px) */}
-              <div className="flex lg:hidden items-center gap-3 overflow-x-auto pb-4 pt-2 no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                {sideCards.map((card) => {
+              {/* Mobile & Tablet Feature Grid (<1024px) — shows every card at a glance instead of a half-hidden scroll strip */}
+              <div className="grid lg:hidden grid-cols-2 gap-3 pt-2">
+                {sideCards.map((card, index) => {
                   const Icon = card.icon;
+                  const isLast = index === sideCards.length - 1;
                   return (
                     <div
                       key={card.title}
-                      className="shrink-0 w-60 sm:w-64 p-3 sm:p-3.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xs flex items-start gap-3"
+                      className={`p-3 sm:p-3.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xs flex items-start gap-3 ${
+                        isLast && sideCards.length % 2 === 1 ? 'col-span-2' : ''
+                      }`}
                     >
                       <div className={`shrink-0 p-2 rounded-xl border ${card.bgColor}`}>
                         <Icon className="w-4 h-4 stroke-[1.75]" />
                       </div>
                       <div>
                         <p className="text-xs font-bold text-slate-900 mb-0.5">{card.title}</p>
-                        <p className="text-[11px] text-slate-500 leading-snug line-clamp-2">{card.description}</p>
+                        <p className="text-[11px] text-slate-500 leading-snug">{card.description}</p>
                       </div>
                     </div>
                   );
