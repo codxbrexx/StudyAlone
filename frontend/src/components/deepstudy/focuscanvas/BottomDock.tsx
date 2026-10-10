@@ -29,6 +29,8 @@ interface BottomDockProps {
   onToggleClockIn: () => void;
   isSidebarOpen?: boolean;
   onToggleSidebar?: () => void;
+  isNotesModalOpen?: boolean;
+  setIsNotesModalOpen?: (val: boolean) => void;
 }
 
 const BUTTON_CLASS = 'w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0';
@@ -54,6 +56,8 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   onToggleClockIn,
   isSidebarOpen = false,
   onToggleSidebar,
+  isNotesModalOpen = false,
+  setIsNotesModalOpen,
 }) => {
   const [draft, setDraft] = useState('');
   const sendChatMessage = useRoomStore((s) => s.sendChatMessage);
@@ -141,6 +145,15 @@ export const BottomDock: React.FC<BottomDockProps> = ({
               className={BUTTON_CLASS}
               onClick={() => setIsTaskModalOpen(!isTaskModalOpen)}
             />
+            {setIsNotesModalOpen && (
+              <IconButton
+                icon={<ICONS.notes className={ICON_CLASS} />}
+                label="Notes"
+                isActive={isNotesModalOpen}
+                className={BUTTON_CLASS}
+                onClick={() => setIsNotesModalOpen(!isNotesModalOpen)}
+              />
+            )}
             <IconButton
               icon={<ICONS.clockInOut className={ICON_CLASS} />}
               label={isClockedIn ? 'Clock out' : 'Clock in'}

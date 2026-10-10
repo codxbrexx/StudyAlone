@@ -121,15 +121,11 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
         className="flex items-center gap-2.5 sm:gap-3 cursor-pointer select-none shrink-0"
         onClick={() => navigate('/dashboard')}
       >
-        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-sky-400 p-[1.5px] flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(99,102,241,0.25)]">
-          <div className="w-full h-full bg-[#1e1e1f] rounded-[10px] flex items-center justify-center overflow-hidden">
-            <img
-              src={CLOUDINARY_ASSETS.iconLight}
-              alt="Study Alone Icon"
-              className="w-5 h-5 sm:w-5.5 sm:h-5.5 object-contain drop-shadow"
-            />
-          </div>
-        </div>
+        <img
+          src={CLOUDINARY_ASSETS.iconLight}
+          alt="Study Alone Icon"
+          className="w-7 h-7 sm:w-8 sm:h-8 object-contain drop-shadow shrink-0"
+        />
         <div className="hidden sm:flex items-center font-bold tracking-tight text-white drop-shadow-md">
           <span className="font-heading text-lg sm:text-xl font-bold tracking-tight text-white/90 notranslate">
             StudyAlone

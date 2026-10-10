@@ -45,15 +45,20 @@ export const MediaPanel: React.FC<MediaPanelProps> = ({ isOpen, onClose }) => {
     }
   };
 
+  if (!isOpen) return null;
+
   return (
-    <>
-      {isOpen && (
-        <div
-          onClick={onClose}
-          className="fixed inset-0 z-30 bg-transparent pointer-events-auto"
-        />
-      )}
-      <div className={`absolute bottom-16 sm:bottom-[88px] left-3 sm:left-6 z-40 w-80 max-w-[calc(100vw-1.5rem)] bg-[#1e1e1f] border border-[#343435] rounded-2xl p-4 shadow-2xl text-white font-sans space-y-3 transition-opacity duration-200 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      {/* Click outside backdrop */}
+      <div
+        onClick={onClose}
+        className="fixed inset-0 bg-transparent"
+      />
+      {/* Modal Card - Centered on screen */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative z-10 w-full max-w-md bg-[#1e1e1f] border border-[#343435] rounded-2xl p-4 sm:p-5 shadow-2xl text-white font-sans space-y-3 transition-all animate-fade-in"
+      >
       {/* Header */}
       <div className="flex items-center justify-between">
         <h4 className="text-sm font-bold text-white tracking-wide">Media Player</h4>
@@ -132,6 +137,6 @@ export const MediaPanel: React.FC<MediaPanelProps> = ({ isOpen, onClose }) => {
         </label>
       </div>
       </div>
-    </>
+    </div>
   );
 };
