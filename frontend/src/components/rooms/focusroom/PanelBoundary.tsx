@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { AlertTriangle, RotateCcw } from 'lucide-react';
+import { captureException } from '@/lib/sentry';
 
 interface Props {
   /** Shown in the fallback so the user knows which part of the room failed. */
@@ -26,6 +27,7 @@ export class PanelBoundary extends Component<Props, State> {
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error(`Focus Room ${this.props.region} failed:`, error, errorInfo);
+    captureException(error, { componentStack: errorInfo.componentStack, region: this.props.region });
   }
 
   private handleRetry = () => this.setState({ hasError: false });

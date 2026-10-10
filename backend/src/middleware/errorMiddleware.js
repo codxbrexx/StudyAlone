@@ -1,7 +1,8 @@
 const logger = require("../utils/logger");
+const sentry = require("../infrastructure/observability/sentry");
 
 const notFound = (req, res, next) => {
-  const error = new Error(`Not Found - ${req.originalUrl}`);
+  const error = new Error(`Not Found - ${req.path}`);
   res.status(404);
   next(error);
 };
@@ -22,11 +23,20 @@ const errorHandler = (err, req, res, next) => {
   logger.error("Unhandled request error", {
     requestId: req.id,
     method: req.method,
-    path: req.originalUrl,
+    path: req.path,
     statusCode,
     message: err.message,
     stack: err.stack,
   });
+
+  // Only report server-side failures; expected 4xx client errors are noise.
+  if (statusCode >= 500) {
+    sentry.captureException(err, {
+      requestId: req.id,
+      method: req.method,
+      path: req.path,
+    });
+  }
 
   // A tripped circuit breaker (Gemini/Razorpay) tells the client exactly how
   // long to wait, so it can back off instead of retrying into the same OPEN

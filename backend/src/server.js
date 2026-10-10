@@ -5,6 +5,7 @@ const connectDB = require("./config/db");
 const { validateEnv } = require("./config/env");
 const startCleanupJob = require("./scripts/cleanupOldData");
 const logger = require("./utils/logger");
+const sentry = require("./infrastructure/observability/sentry");
 
 const http = require("http");
 const initSocketServer = require("./sockets");
@@ -83,22 +84,31 @@ const gracefulShutdown = (signal) => {
 process.on("SIGTERM", () => gracefulShutdown("SIGTERM"));
 process.on("SIGINT", () => gracefulShutdown("SIGINT"));
 
+// Sentry's own uncaughtException/unhandledRejection integrations (registered by
+// sentry.init() in app.js, loaded above) already report these — we only log and
+// shut down here. Close the server and flush Sentry concurrently rather than
+// sequentially, so a slow flush doesn't hold the port open after a fatal error.
+const shutdownAfterFatalError = () => {
+  const closeChain = server
+    ? new Promise((resolve) => {
+        server.close(() => {
+          mongoose.connection.close(false).finally(resolve);
+        });
+      })
+    : Promise.resolve();
+
+  Promise.allSettled([sentry.flush(), closeChain]).finally(() => {
+    process.exit(1);
+  });
+};
+
 // Handle uncaught exceptions and unhandled rejections to prevent silent crashes
 process.on("uncaughtException", (error) => {
   logger.error("UNCAUGHT EXCEPTION: Process terminating...", {
     error: error.message,
     stack: error.stack,
   });
-  // If server is active, try to close it and Mongoose connection before exiting
-  if (server) {
-    server.close(() => {
-      mongoose.connection.close(false).finally(() => {
-        process.exit(1);
-      });
-    });
-  } else {
-    process.exit(1);
-  }
+  shutdownAfterFatalError();
 });
 
 process.on("unhandledRejection", (reason) => {
@@ -106,15 +116,7 @@ process.on("unhandledRejection", (reason) => {
     reason: reason instanceof Error ? reason.message : String(reason),
     stack: reason instanceof Error ? reason.stack : undefined,
   });
-  if (server) {
-    server.close(() => {
-      mongoose.connection.close(false).finally(() => {
-        process.exit(1);
-      });
-    });
-  } else {
-    process.exit(1);
-  }
+  shutdownAfterFatalError();
 });
 
 startServer();

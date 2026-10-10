@@ -117,6 +117,7 @@ StudyAlone can be deployed to zero-cost cloud platforms:
    # not broken — the client now shows this state instead of failing silently.
    VITE_SOCKET_URL=https://your-backend.onrender.com
    VITE_GOOGLE_CLIENT_ID=your_google_client_id.apps.googleusercontent.com
+   VITE_SENTRY_DSN=your_sentry_dsn_here  # optional, see "Error Monitoring" below
    ```
 
 4. **Deploy Frontend**
@@ -142,6 +143,7 @@ StudyAlone can be deployed to zero-cost cloud platforms:
    SPOTIFY_CLIENT_ID=your_spotify_client_id
    SPOTIFY_CLIENT_SECRET=your_spotify_client_secret
    SPOTIFY_REDIRECT_URI=https://your-backend.vercel.app/api/spotify/callback
+   SENTRY_DSN=your_sentry_dsn_here  # optional, see "Error Monitoring" below
    ```
 
 7. **Deploy Backend**
@@ -192,6 +194,7 @@ vercel --prod
    MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/studyalone
    JWT_SECRET=your_super_secret_key
    FRONTEND_URL=https://your-frontend.vercel.app
+   SENTRY_DSN=your_sentry_dsn_here  # optional, see "Error Monitoring" below
    ```
 3. **Prevent Cold Starts with UptimeRobot**:
    - Create a free account at [UptimeRobot](https://uptimerobot.com).
@@ -287,10 +290,23 @@ Before going live:
    - Navigate to "Settings" → "Analytics"
    - Enable analytics
 
-### Error Tracking (Future)
+### Error Tracking (Sentry)
 
-Consider integrating:
-- Sentry for error tracking
+Both apps ship with Sentry wired in but **inert by default** — nothing is sent
+unless you set a DSN:
+
+- Backend: set `SENTRY_DSN` (see `backend/.env.example`). Captures 5xx request
+  errors and fatal process errors (`uncaughtException` / `unhandledRejection`).
+- Frontend: set `VITE_SENTRY_DSN` (see `frontend/.env.example`). Captures
+  errors caught by the root `ErrorBoundary` plus unhandled window errors and
+  promise rejections.
+
+Create a free project per app at https://sentry.io, copy its DSN from
+Settings → Projects → Client Keys (DSN), and set the corresponding env var on
+your hosting platform. Request bodies, cookies, and `Authorization` headers
+are stripped before anything is sent.
+
+Consider also integrating:
 - LogRocket for session replay
 - DataDog for infrastructure monitoring
 
