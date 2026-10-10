@@ -100,6 +100,10 @@ interface RoomState {
   activeRoom: FocusRoom | null;
   isLoading: boolean;
   error: string | null;
+  /** Socket.IO connection state for the active room. 'unavailable' means realtime
+   *  features (presence, chat, timer sync) are down — surfaced in the UI rather
+   *  than failing silently. */
+  realtimeStatus: 'idle' | 'connecting' | 'connected' | 'unavailable';
   isMuted: boolean;
   isCameraOn: boolean;
   isScreenSharing: boolean;
@@ -279,6 +283,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
   activeRoom: null,
   isLoading: false,
   error: null,
+  realtimeStatus: 'idle',
   isMuted: true,
   isCameraOn: false,
   isScreenSharing: false,
@@ -395,8 +400,22 @@ export const useRoomStore = create<RoomState>((set, get) => ({
       const room = response.data;
 
       try {
+        set({ realtimeStatus: 'connecting' });
         const socket = connectSocket();
         socket.emit('room:join', { roomId: room._id });
+
+        socket.off('connect');
+        socket.on('connect', () => set({ realtimeStatus: 'connected' }));
+
+        socket.off('connect_error');
+        socket.on('connect_error', () => set({ realtimeStatus: 'unavailable' }));
+
+        socket.off('reconnect_failed');
+        socket.on('reconnect_failed', () => set({ realtimeStatus: 'unavailable' }));
+
+        if (socket.connected) {
+          set({ realtimeStatus: 'connected' });
+        }
 
         socket.off('room:timer-sync');
         socket.on('room:timer-sync', (data) => {
@@ -687,6 +706,9 @@ export const useRoomStore = create<RoomState>((set, get) => ({
         socket.off('room:goal-achieved');
         socket.off('room:ambient-sync');
         socket.off('room:message-pinned');
+        socket.off('connect');
+        socket.off('connect_error');
+        socket.off('reconnect_failed');
       } catch (e) {
         // Socket offline
       }
@@ -699,6 +721,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
       roomLeaderboard: [],
       synergy: null,
       goalCelebration: null,
+      realtimeStatus: 'idle',
     });
   },
 
