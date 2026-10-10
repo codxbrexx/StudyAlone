@@ -6,6 +6,10 @@ const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 const logger = require("./utils/logger");
 const eventLoopMonitor = require("./infrastructure/observability/eventLoopMonitor");
 const { snapshotAll: circuitSnapshots } = require("./infrastructure/resilience/circuitBreaker");
+const sentry = require("./infrastructure/observability/sentry");
+
+// Inert unless SENTRY_DSN is set, so local dev and CI never need it.
+sentry.init();
 
 // Started at module load so the histogram has samples by the time the first
 // /health/ready request arrives.
@@ -74,7 +78,7 @@ app.use((req, res, next) => {
   logger.info("Incoming request", {
     requestId: req.id,
     method: req.method,
-    path: req.originalUrl,
+    path: req.path,
   });
 
   next();
