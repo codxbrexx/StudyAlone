@@ -1,45 +1,45 @@
 import { create } from 'zustand';
 import { audioEngine } from '@/utils/audioSynthesizer';
 
+export type SoundCategory = 'Nature' | 'Noise' | 'Ambience' | 'ASMR';
+
 export interface SoundItem {
   id: string;
   name: string;
   emoji: string;
   isPremium?: boolean;
+  category: SoundCategory;
 }
 
 export const WHITE_NOISE_SOUNDS: SoundItem[] = [
-  // Free Sounds (Row 1)
-  { id: 'rain', name: 'Rain', emoji: '🌧️', isPremium: false },
-  { id: 'birds', name: 'Birds', emoji: '🐦', isPremium: false },
-  { id: 'bubbles', name: 'Bubbles', emoji: '🫧', isPremium: false },
-  { id: 'farm', name: 'Farm', emoji: '🐓', isPremium: false },
-  { id: 'campfire', name: 'Campfire', emoji: '🔥', isPremium: false },
+  // Free Sounds
+  { id: 'rain', name: 'Rain', emoji: '🌧️', isPremium: false, category: 'Nature' },
+  { id: 'birds', name: 'Birds', emoji: '🐦', isPremium: false, category: 'Nature' },
+  { id: 'bubbles', name: 'Bubbles', emoji: '🫧', isPremium: false, category: 'Ambience' },
+  { id: 'farm', name: 'Farm', emoji: '🐓', isPremium: false, category: 'Nature' },
+  { id: 'campfire', name: 'Campfire', emoji: '🔥', isPremium: false, category: 'Nature' },
 
-  // Locked / Pro Sounds (Row 2)
-  { id: 'night', name: 'Night', emoji: '🌙', isPremium: true },
-  { id: 'thunder', name: 'Thunder', emoji: '⚡', isPremium: true },
-  { id: 'tractor', name: 'Tractor', emoji: '🚜', isPremium: true },
-  { id: 'water', name: 'Water', emoji: '💦', isPremium: true },
-  { id: 'ocean', name: 'Ocean', emoji: '🌊', isPremium: true },
+  // Locked / Pro Sounds
+  { id: 'night', name: 'Night', emoji: '🌙', isPremium: true, category: 'Nature' },
+  { id: 'thunder', name: 'Thunder', emoji: '⚡', isPremium: true, category: 'Nature' },
+  { id: 'tractor', name: 'Tractor', emoji: '🚜', isPremium: true, category: 'Ambience' },
+  { id: 'water', name: 'Water', emoji: '💦', isPremium: true, category: 'Nature' },
+  { id: 'ocean', name: 'Ocean', emoji: '🌊', isPremium: true, category: 'Nature' },
 
-  // Locked / Pro Sounds (Row 3)
-  { id: 'brown-noise', name: 'Brown Noise', emoji: '🤎', isPremium: true },
-  { id: 'pink-noise', name: 'Pink Noise', emoji: '🩷', isPremium: true },
-  { id: 'white-noise', name: 'White Noise', emoji: '🤍', isPremium: true },
-  { id: 'pencil', name: 'Pencil', emoji: '✏️', isPremium: true },
-  { id: 'mouse', name: 'Mouse', emoji: '🖱️', isPremium: true },
+  { id: 'brown-noise', name: 'Brown Noise', emoji: '🤎', isPremium: true, category: 'Noise' },
+  { id: 'pink-noise', name: 'Pink Noise', emoji: '🩷', isPremium: true, category: 'Noise' },
+  { id: 'white-noise', name: 'White Noise', emoji: '🤍', isPremium: true, category: 'Noise' },
+  { id: 'pencil', name: 'Pencil', emoji: '✏️', isPremium: true, category: 'ASMR' },
+  { id: 'mouse', name: 'Mouse', emoji: '🖱️', isPremium: true, category: 'ASMR' },
 
-  // Locked / Pro Sounds (Row 4)
-  { id: 'keyboard', name: 'Keyboard', emoji: '⌨️', isPremium: true },
-  { id: 'paper', name: 'Paper', emoji: '📝', isPremium: true },
-  { id: 'airplane', name: 'Airplane', emoji: '✈️', isPremium: true },
-  { id: 'city', name: 'City', emoji: '🏙️', isPremium: true },
-  { id: 'cafe', name: 'Cafe', emoji: '☕', isPremium: true },
+  { id: 'keyboard', name: 'Keyboard', emoji: '⌨️', isPremium: true, category: 'ASMR' },
+  { id: 'paper', name: 'Paper', emoji: '📝', isPremium: true, category: 'ASMR' },
+  { id: 'airplane', name: 'Airplane', emoji: '✈️', isPremium: true, category: 'Ambience' },
+  { id: 'city', name: 'City', emoji: '🏙️', isPremium: true, category: 'Ambience' },
+  { id: 'cafe', name: 'Cafe', emoji: '☕', isPremium: true, category: 'Ambience' },
 
-  // Locked / Pro Sounds (Row 5)
-  { id: 'train', name: 'Train', emoji: '🚆', isPremium: true },
-  { id: 'wind', name: 'Wind', emoji: '💨', isPremium: true },
+  { id: 'train', name: 'Train', emoji: '🚆', isPremium: true, category: 'Ambience' },
+  { id: 'wind', name: 'Wind', emoji: '💨', isPremium: true, category: 'Nature' },
 ];
 
 interface SoundState {
