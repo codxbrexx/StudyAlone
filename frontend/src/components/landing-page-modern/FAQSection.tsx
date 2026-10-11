@@ -60,7 +60,7 @@ export const FAQSection = () => {
       </div>
 
       {/* Accordion Container */}
-      <div className="space-y-4">
+      <div className="space-y-3">
         {faqs.map((faq, idx) => {
           const isOpen = openIndex === idx;
           return (
@@ -68,36 +68,52 @@ export const FAQSection = () => {
               key={idx}
               initial={false}
               animate={{
-                borderColor: isOpen ? '#cacac2ff' : '#E6E4DF',
-                backgroundColor: isOpen ? '#FFFFFF' : '#FFFFFF',
+                borderColor: isOpen ? '#191918' : '#E6E4DF',
+                boxShadow: isOpen
+                  ? '0 8px 24px rgba(0,0,0,0.06)'
+                  : '0 1px 3px rgba(0,0,0,0.02)',
               }}
-              className="rounded-2xl border overflow-hidden transition-all duration-200 shadow-[0_2px_12px_rgba(0,0,0,0.03)]"
+              transition={{ duration: 0.2 }}
+              className="rounded-2xl border bg-white overflow-hidden"
             >
               <button
                 onClick={() => toggleFAQ(idx)}
                 className="w-full py-5 px-6 sm:px-8 flex items-center justify-between text-left gap-4 focus:outline-none cursor-pointer group"
               >
-                <span className="font-bold text-base sm:text-lg text-slate-600 group-hover:text-slate-800 transition-colors">
-                  {faq.question}
-                </span>
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <span
+                    className={`hidden sm:inline-block text-xs font-semibold tabular-nums mt-1 transition-colors ${
+                      isOpen ? 'text-[#191918]' : 'text-[#B4B2AA] group-hover:text-[#75736C]'
+                    }`}
+                  >
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span
+                    className={`font-semibold text-base sm:text-lg transition-colors ${
+                      isOpen ? 'text-[#191918]' : 'text-[#44423D] group-hover:text-[#191918]'
+                    }`}
+                  >
+                    {faq.question}
+                  </span>
+                </div>
 
                 {/* Cool Animated Plus / Minus Icon Container */}
                 <motion.div
                   animate={{
-                    backgroundColor: isOpen ? '#b9b9b9ff' : '#F4F4F0',
-                    color: isOpen ? '#FFFFFF' : '#999990ff',
-                    scale: isOpen ? 1.05 : 1,
+                    backgroundColor: isOpen ? '#191918' : '#F4F4F0',
+                    color: isOpen ? '#FFFFFF' : '#75736C',
+                    rotate: isOpen ? 180 : 0,
                   }}
                   transition={{ duration: 0.25, ease: 'easeOut' }}
-                  className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
+                  className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 group-hover:bg-[#EFECE6]"
                 >
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
                       key={isOpen ? 'minus' : 'plus'}
-                      initial={{ rotate: -90, opacity: 0, scale: 0.6 }}
-                      animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                      exit={{ rotate: 90, opacity: 0, scale: 0.6 }}
-                      transition={{ duration: 0.2, ease: 'easeOut' }}
+                      initial={{ opacity: 0, scale: 0.6 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.6 }}
+                      transition={{ duration: 0.15, ease: 'easeOut' }}
                     >
                       {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                     </motion.div>
@@ -115,7 +131,7 @@ export const FAQSection = () => {
                     transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="px-6 sm:px-8 pb-6 text-sm text-[#666560] leading-relaxed border-t border-[#E6E4DF]/60 pt-4 font-normal break-words">
+                    <div className="px-6 sm:px-8 pb-6 sm:pl-[52px] text-sm sm:text-[15px] text-[#666560] leading-relaxed border-t border-[#E6E4DF]/60 pt-4 font-normal break-words">
                       {faq.answer}
                     </div>
                   </motion.div>
