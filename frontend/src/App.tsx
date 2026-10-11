@@ -12,7 +12,17 @@ import { Toaster, toast } from './components/ui/sonner';
 import { InstallAppPrompt } from './components/pwa/InstallAppPrompt';
 import { offlineSyncService } from './services/mobile/offlineSyncService';
 
-const queryClient = new QueryClient();
+// Default staleTime is 0, which refetches every query on every component
+// mount — e.g. Calendar re-fetching /tasks over the network each time it's
+// opened, even seconds after the last visit. A short staleTime lets cached
+// data render immediately while still revalidating in the background.
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,
+    },
+  },
+});
 
 const App = () => {
   useEffect(() => {

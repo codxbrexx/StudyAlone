@@ -1,4 +1,4 @@
-import { useState, Suspense, lazy } from 'react';
+import { useMemo, useState, Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
 import { TrendingUp, Download } from 'lucide-react';
 import { useHistoryStore } from '@/store/useHistoryStore';
@@ -30,14 +30,27 @@ export function Analytics() {
 
   const today = new Date();
   const todayStr = today.toDateString();
-  const todaySessions = sessions.filter((s) => new Date(s.startTime).toDateString() === todayStr);
-  const todayPomodoros = todaySessions.filter((s) => s.type === 'pomodoro').length;
 
-  const periodDays = selectedPeriod === 'Week' ? 7 : selectedPeriod === 'Month' ? 30 : 365;
-  const periodCutoff = new Date(today.getTime() - periodDays * 24 * 60 * 60 * 1000);
-  const periodSessions = sessions.filter((s) => new Date(s.startTime) >= periodCutoff);
+  // All of these scan the full sessions/clockEntries arrays. Without useMemo
+  // they re-ran on every render — including unrelated re-renders from other
+  // store updates — which is what made this page feel slow and janky once a
+  // user had a non-trivial amount of history.
+  const todayPomodoros = useMemo(
+    () =>
+      sessions.filter(
+        (s) => s.type === 'pomodoro' && new Date(s.startTime).toDateString() === todayStr
+      ).length,
+    [sessions, todayStr]
+  );
 
-  const getLongestStreak = () => {
+  const periodSessions = useMemo(() => {
+    const periodDays = selectedPeriod === 'Week' ? 7 : selectedPeriod === 'Month' ? 30 : 365;
+    const periodCutoff = new Date(today.getTime() - periodDays * 24 * 60 * 60 * 1000);
+    return sessions.filter((s) => new Date(s.startTime) >= periodCutoff);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `today` is a fresh Date() each render; only these two should retrigger this.
+  }, [sessions, selectedPeriod]);
+
+  const longestStreak = useMemo(() => {
     const dates = [...new Set(sessions.map((s) => new Date(s.startTime).toDateString()))];
     let maxStreak = 0;
     let currentStreak = 0;
@@ -52,9 +65,9 @@ export function Analytics() {
       else { maxStreak = Math.max(maxStreak, currentStreak); currentStreak = 1; }
     }
     return Math.max(maxStreak, currentStreak);
-  };
+  }, [sessions]);
 
-  const getWeeklyHeatmap = () => {
+  const heatmapData = useMemo(() => {
     const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     return days.map((day, index) => {
       const date = new Date(today);
@@ -64,9 +77,10 @@ export function Analytics() {
       ).length;
       return { day, count, fullDate: date.toDateString() };
     });
-  };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `today` is a fresh Date() each render; only `sessions` should retrigger this.
+  }, [sessions]);
 
-  const getCategoryDistribution = () => {
+  const categoryData = useMemo(() => {
     const targetSessions = periodSessions.length > 0 ? periodSessions : sessions;
     const categories = targetSessions
       .filter((s) => s.type === 'pomodoro' && s.tag)
@@ -74,9 +88,9 @@ export function Analytics() {
     return Object.entries(categories)
       .map(([name, value]) => ({ name, value }))
       .sort((a, b) => b.value - a.value);
-  };
+  }, [periodSessions, sessions]);
 
-  const getFocusBreakData = () => {
+  const focusBreakData = useMemo(() => {
     if (selectedPeriod === 'Week') {
       const days = Array.from({ length: 7 }, (_, i) => {
         const d = new Date(today);
@@ -129,23 +143,19 @@ export function Analytics() {
         return { day: monthDate.toLocaleDateString('en-US', { month: 'short' }), focus, break: breaks };
       });
     }
-  };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `today` is a fresh Date() each render; only these two should retrigger this.
+  }, [sessions, selectedPeriod]);
 
-  const getTotalWorkHours = () => {
+  const totalWorkHours = useMemo(() => {
     const total = clockEntries.reduce((acc, entry) => {
       if (entry.clockOut) return acc + new Date(entry.clockOut).getTime() - new Date(entry.clockIn).getTime();
       return acc;
     }, 0);
     return Math.floor(total / (1000 * 60 * 60));
-  };
+  }, [clockEntries]);
 
   const completionRate = settings.dailyGoal > 0 ? Math.round((todayPomodoros / settings.dailyGoal) * 100) : 0;
   const COLORS = ['#6E36E4', '#10b981', '#3b82f6', '#f59e0b', '#ec4899'];
-  const heatmapData = getWeeklyHeatmap();
-  const categoryData = getCategoryDistribution();
-  const focusBreakData = getFocusBreakData();
-  const totalWorkHours = getTotalWorkHours();
-  const longestStreak = getLongestStreak();
 
   const fallback = (
     <div className="h-[300px] flex items-center justify-center bg-[#1e1e1f] border border-[#343435] rounded-2xl shadow-sm">

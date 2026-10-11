@@ -19,25 +19,25 @@ const Toaster = ({ ...props }: ToasterProps) => {
       className="toaster group pointer-events-auto select-none font-sans"
       toastOptions={{
         classNames: {
+          // One consistent dark surface for every toast; type is conveyed by a
+          // single left accent bar + icon color, not by recoloring the whole
+          // card — keeps a run of mixed success/error/info toasts looking like
+          // one coherent system instead of a row of different-colored boxes.
           toast:
-            'group toast group-[.toaster]:bg-[#0b0e17]/95 group-[.toaster]:text-white group-[.toaster]:border group-[.toaster]:border-white/[0.12] group-[.toaster]:shadow-[0_16px_36px_rgba(0,0,0,0.55),0_0_0_1px_rgba(255,255,255,0.07)] group-[.toaster]:backdrop-blur-2xl group-[.toaster]:rounded-2xl group-[.toaster]:py-2.5 group-[.toaster]:px-3.5 group-[.toaster]:text-xs group-[.toaster]:font-medium group-[.toaster]:items-center group-[.toaster]:max-w-[350px] group-[.toaster]:transition-all',
-          title: 'group-[.toast]:text-white font-semibold text-[12px] tracking-[-0.01em] leading-tight',
-          description: 'group-[.toast]:text-neutral-300 text-[11px] font-normal mt-0.5 leading-relaxed',
+            'group toast group-[.toaster]:bg-[#13141a] group-[.toaster]:text-white group-[.toaster]:border group-[.toaster]:border-white/[0.08] group-[.toaster]:border-l-[3px] group-[.toaster]:border-l-white/20 group-[.toaster]:shadow-[0_10px_28px_rgba(0,0,0,0.4)] group-[.toaster]:rounded-xl group-[.toaster]:py-2.5 sm:group-[.toaster]:py-3 group-[.toaster]:px-3 sm:group-[.toaster]:px-4 group-[.toaster]:text-xs group-[.toaster]:font-medium group-[.toaster]:items-center group-[.toaster]:gap-2.5 sm:group-[.toaster]:gap-3 group-[.toaster]:max-w-[300px] sm:group-[.toaster]:max-w-[360px] group-[.toaster]:transition-all',
+          title: 'group-[.toast]:text-white font-semibold text-[12px] sm:text-[13px] tracking-[-0.01em] leading-snug',
+          description: 'group-[.toast]:text-white/60 text-[11px] sm:text-[12px] font-normal mt-0.5 leading-relaxed',
           actionButton:
-            'group-[.toast]:bg-white group-[.toast]:text-slate-950 font-bold text-[11px] rounded-lg px-2.5 py-1 hover:bg-neutral-100 transition-all active:scale-95 shadow-sm',
+            'group-[.toast]:bg-white group-[.toast]:text-slate-950 font-semibold text-[11px] rounded-lg px-2.5 py-1 hover:bg-white/90 transition-colors active:scale-95',
           cancelButton:
-            'group-[.toast]:bg-white/10 group-[.toast]:text-white/80 hover:group-[.toast]:text-white text-[11px] rounded-lg px-2.5 py-1 transition-colors',
+            'group-[.toast]:bg-white/[0.06] group-[.toast]:text-white/70 hover:group-[.toast]:text-white hover:group-[.toast]:bg-white/[0.1] text-[11px] rounded-lg px-2.5 py-1 transition-colors',
           closeButton:
-            'group-[.toast]:bg-white/[0.08] group-[.toast]:border group-[.toast]:border-white/10 group-[.toast]:text-white/60 hover:group-[.toast]:text-white hover:group-[.toast]:bg-white/[0.16] group-[.toast]:w-5 group-[.toast]:h-5 group-[.toast]:rounded-full transition-colors',
-          icon: 'group-[.toast]:text-white/80 shrink-0 mr-1',
-          success:
-            'group-[.toaster]:border-emerald-500/25 group-[.toaster]:bg-[#07140e]/95',
-          error:
-            'group-[.toaster]:border-rose-500/25 group-[.toaster]:bg-[#16080d]/95',
-          info:
-            'group-[.toaster]:border-sky-500/25 group-[.toaster]:bg-[#08111c]/95',
-          warning:
-            'group-[.toaster]:border-amber-500/25 group-[.toaster]:bg-[#140f06]/95',
+            'group-[.toast]:bg-white/[0.06] group-[.toast]:border group-[.toast]:border-white/10 group-[.toast]:text-white/50 hover:group-[.toast]:text-white hover:group-[.toast]:bg-white/[0.12] group-[.toast]:w-5 group-[.toast]:h-5 group-[.toast]:rounded-full transition-colors',
+          icon: 'shrink-0',
+          success: 'group-[.toaster]:border-l-emerald-400 [&_[data-icon]]:text-emerald-400',
+          error: 'group-[.toaster]:border-l-rose-400 [&_[data-icon]]:text-rose-400',
+          info: 'group-[.toaster]:border-l-sky-400 [&_[data-icon]]:text-sky-400',
+          warning: 'group-[.toaster]:border-l-amber-400 [&_[data-icon]]:text-amber-400',
         },
       }}
       {...props}
