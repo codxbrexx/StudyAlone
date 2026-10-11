@@ -136,7 +136,7 @@ export const DownloadSection: React.FC = () => {
   return (
     <section
       id="download"
-      className="relative w-full bg-[#FAF9F5] border-t border-[#E6E4DF] py-20 sm:py-28 px-4 sm:px-6 lg:px-12 overflow-hidden text-slate-800"
+      className="relative w-full bg-[#F8FAFC] border-t border-[#E6E4DF] py-20 sm:py-28 px-4 sm:px-6 lg:px-12 overflow-hidden text-slate-800"
     >
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-purple-100/50 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-amber-50/60 rounded-full blur-3xl pointer-events-none" />

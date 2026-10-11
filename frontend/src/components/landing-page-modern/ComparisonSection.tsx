@@ -111,7 +111,7 @@ export const ComparisonSection = () => {
       <div className="w-full bg-white border border-[#E6E4DF] rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] overflow-hidden overflow-x-auto">
         <table className="w-full text-left border-collapse min-w-[640px]">
           <thead>
-            <tr className="border-b border-[#E6E4DF] bg-[#FAF9F5]">
+            <tr className="border-b border-[#E6E4DF] bg-[#F8FAFC]">
               <th className="py-5 px-6 text-xs font-bold text-[#191918] uppercase tracking-wider w-2/5">
                 Feature
               </th>
@@ -130,7 +130,7 @@ export const ComparisonSection = () => {
           </thead>
           <tbody className="divide-y divide-[#E6E4DF]/60 text-xs sm:text-sm">
             {comparisonData.map((row) => (
-              <tr key={row.feature} className="hover:bg-[#FAF9F5]/80 transition-colors">
+              <tr key={row.feature} className="hover:bg-[#F8FAFC]/80 transition-colors">
                 <td className="py-4 px-6 font-semibold text-[#191918]">{row.feature}</td>
                 <td className="py-4 px-4 text-center bg-indigo-50/30 border-x border-indigo-100/60">
                   <div className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-emerald-100 text-emerald-700">

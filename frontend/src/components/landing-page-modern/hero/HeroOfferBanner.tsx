@@ -6,7 +6,7 @@ export const HeroOfferBanner: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="w-full bg-[#FAF9F5] border-y border-[#E6E4DF] py-5 sm:py-6 px-4 sm:px-6 relative z-10">
+    <section className="w-full bg-[#F8FAFC] border-y border-[#E6E4DF] py-5 sm:py-6 px-4 sm:px-6 relative z-10">
       <div className="max-w-4xl mx-auto">
         <div
           onClick={() => navigate('/register')}

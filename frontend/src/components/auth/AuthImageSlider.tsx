@@ -21,7 +21,7 @@ export function AuthImageSlider({ cloudinaryUrl }: AuthImageSliderProps) {
   }, [activeVideoUrl]);
 
   return (
-    <div className="relative w-full max-w-[440px] aspect-[3/4] rounded-[28px] overflow-hidden border border-[#E6E4DF] shadow-[0_20px_50px_rgba(0,0,0,0.08)] bg-[#FAF9F5] group select-none flex items-center justify-center">
+    <div className="relative w-full max-w-[440px] aspect-[3/4] rounded-[28px] overflow-hidden border border-[#E6E4DF] shadow-[0_20px_50px_rgba(0,0,0,0.08)] bg-[#F8FAFC] group select-none flex items-center justify-center">
       <video
         ref={videoRef}
         autoPlay

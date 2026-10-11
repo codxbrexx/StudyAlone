@@ -47,7 +47,7 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 w-full max-w-full mx-auto flex items-center justify-between py-3 px-4 md:py-4 md:px-16 lg:px-24 bg-transparent md:bg-[#FAF9F5] md:border-b md:border-[#E6E4DF] md:shadow-xs pointer-events-none">
+      <header className="fixed top-0 left-0 right-0 z-40 w-full max-w-full mx-auto flex items-center justify-between py-3 px-4 md:py-4 md:px-16 lg:px-24 bg-transparent md:bg-[#F8FAFC] md:border-b md:border-[#E6E4DF] md:shadow-xs pointer-events-none">
         <div className="flex items-center justify-between w-full h-full">
           {/* ── Logo: Matching glassmorphic pill on small devices with symmetric alignment ── */}
           <a
@@ -140,7 +140,7 @@ const Header: React.FC = () => {
                 stiffness: 300,
                 mass: 0.8,
               }}
-              className="relative z-10 w-[85%] max-w-[340px] h-full bg-[#FAF9F5] border-l border-[#E6E4DF] shadow-2xl flex flex-col justify-between overflow-y-auto"
+              className="relative z-10 w-[85%] max-w-[340px] h-full bg-[#F8FAFC] border-l border-[#E6E4DF] shadow-2xl flex flex-col justify-between overflow-y-auto"
               aria-label="Mobile Navigation"
             >
               {/* Drawer Top Row */}

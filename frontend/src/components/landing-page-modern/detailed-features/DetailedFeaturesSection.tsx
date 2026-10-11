@@ -193,7 +193,7 @@ const FeatureVisual = ({ feature }: { feature: Feature }) => {
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="p-3 rounded-xl bg-[#FAF9F5] border border-[#E6E4DF]/80">
+            <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E6E4DF]/80">
               <div className="text-[11px] font-semibold text-slate-500 mb-1">Focus Quality</div>
               <div className="flex items-center gap-1 text-amber-500">
                 {[1, 2, 3, 4, 5].map((s) => (
@@ -202,7 +202,7 @@ const FeatureVisual = ({ feature }: { feature: Feature }) => {
                 <span className="text-xs font-bold text-slate-700 ml-1">5/5</span>
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-[#FAF9F5] border border-[#E6E4DF]/80">
+            <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#E6E4DF]/80">
               <div className="text-[11px] font-semibold text-slate-500 mb-1">Energy Level</div>
               <div className="flex items-center gap-1 text-amber-500">
                 {[1, 2, 3, 4].map((s) => (
@@ -213,7 +213,7 @@ const FeatureVisual = ({ feature }: { feature: Feature }) => {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#FAF9F5] border border-[#E6E4DF]/80 space-y-1.5">
+          <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E6E4DF]/80 space-y-1.5">
             <div className="flex items-center justify-between text-xs font-bold text-slate-800">
               <span>Session Breakthrough</span>
               <span className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">

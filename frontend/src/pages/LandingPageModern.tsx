@@ -14,7 +14,7 @@ import Header from '../components/landing-page-modern/header/Header';
 export function LandingPageModern() {
   return (
     <div
-      className="light min-h-screen overflow-x-hidden selection:bg-indigo-600 selection:text-white relative bg-[#FAF9F5]"
+      className="light min-h-screen overflow-x-hidden selection:bg-indigo-600 selection:text-white relative bg-[#F8FAFC]"
     >
       <div className="relative z-10 flex-grow flex flex-col pointer-events-auto w-full">
           <Header />
@@ -40,7 +40,7 @@ export function LandingPageModern() {
             <ComparisonSection />
 
             {/* Embedded Pricing Section */}
-            <div id="pricing" className="w-full bg-[#FAF9F5] border-y border-[#E6E4DF]">
+            <div id="pricing" className="w-full bg-[#F8FAFC] border-y border-[#E6E4DF]">
               <AuthPricingSection showPromotionalBanner={false} />
             </div>
 

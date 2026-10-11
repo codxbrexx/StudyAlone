@@ -15,7 +15,7 @@ interface LoadingPageProps {
  */
 export const LoadingPage: React.FC<LoadingPageProps> = ({ customMessage }) => {
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FAF9F5] text-[#191918] select-none">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#F8FAFC] text-[#191918] select-none">
       <div className="flex flex-col items-center gap-5">
         <svg
           width="40"

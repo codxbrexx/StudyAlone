@@ -147,7 +147,7 @@ export function Register() {
   }
 
   return (
-    <div className="light min-h-screen w-full bg-[#FAF9F5] text-[#191918] selection:bg-indigo-100 selection:text-indigo-900 font-sans relative">
+    <div className="light min-h-screen w-full bg-[#F8FAFC] text-[#191918] selection:bg-indigo-100 selection:text-indigo-900 font-sans relative">
       {/* Hero Viewport Section */}
       <div className="min-h-screen flex flex-col justify-between">
         {/* Top Navigation Bar */}

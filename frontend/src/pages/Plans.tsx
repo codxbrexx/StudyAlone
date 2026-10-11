@@ -134,7 +134,7 @@ export function Plans() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#FAF9F5] text-[#191918] selection:bg-indigo-100 selection:text-indigo-900 font-sans flex flex-col justify-between">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#F8FAFC] text-[#191918] selection:bg-indigo-100 selection:text-indigo-900 font-sans flex flex-col justify-between">
       {/* Navigation Header */}
       <header className="w-full px-3 sm:px-6 md:px-12 py-3 sm:py-4 flex items-center justify-between z-10 shrink-0 border-b border-[#E6E4DF] bg-white/80 backdrop-blur-md sticky top-0 max-w-full">
         <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink min-w-0">
