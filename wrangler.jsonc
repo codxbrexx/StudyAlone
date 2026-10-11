@@ -1,0 +1,22 @@
+{
+  "name": "study-alone",
+  "compatibility_date": "2026-10-11",
+  "assets": {
+    // The build (`npm run build` at repo root) runs `vite build` inside
+    // frontend/, which writes to frontend/dist — NOT frontend/. Without this
+    // file, Cloudflare's wrangler setup wizard guessed "frontend" as the
+    // assets directory, which uploaded the entire source tree (45k+ files,
+    // including everything node_modules-adjacent) instead of the ~80 built
+    // files in dist/, blowing past the Workers Free plan's 20,000 static
+    // file limit.
+    "directory": "frontend/dist",
+    // This is a client-side-routed SPA (React Router): a direct request to
+    // e.g. /dashboard or /plans has no matching file in dist/, so without
+    // this it 404s. This tells Workers Static Assets to serve index.html
+    // for any unmatched path instead, letting React Router take over.
+    "not_found_handling": "single-page-application"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
