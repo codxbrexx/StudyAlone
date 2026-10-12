@@ -33,6 +33,7 @@ interface TopUtilityBarProps {
   onOpenPlansModal?: () => void;
   onOpenTasks?: () => void;
   onOpenFriends?: () => void;
+  onOpenClock?: () => void;
   isSidebarOpen?: boolean;
   onToggleSidebar?: () => void;
 }
@@ -52,6 +53,7 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   onOpenPlansModal,
   onOpenTasks,
   onOpenFriends,
+  onOpenClock,
   isSidebarOpen: _isSidebarOpen = false,
   onToggleSidebar: _onToggleSidebar,
 }) => {
@@ -310,6 +312,10 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
             onOpenFriends={() => {
               setIsProfileDropdownOpen(false);
               if (onOpenFriends) onOpenFriends();
+            }}
+            onOpenClock={() => {
+              setIsProfileDropdownOpen(false);
+              if (onOpenClock) onOpenClock();
             }}
             onToggleClockIn={onToggleClockIn}
             isClockedIn={isClockedIn}

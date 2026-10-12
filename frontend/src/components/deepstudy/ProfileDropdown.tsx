@@ -40,6 +40,7 @@ interface ProfileDropdownProps {
   onOpenTasks?: () => void;
   onOpenActivities?: () => void;
   onOpenLeaderboard?: () => void;
+  onOpenClock?: () => void;
   onToggleClockIn?: () => void;
   isClockedIn?: boolean;
 }
@@ -56,6 +57,7 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
   onOpenTasks,
   onOpenActivities,
   onOpenLeaderboard,
+  onOpenClock,
   onToggleClockIn,
   isClockedIn: propIsClockedIn,
 }) => {
@@ -259,11 +261,11 @@ export const ProfileDropdown: React.FC<ProfileDropdownProps> = ({
             {/* Clock In / Out */}
             <button
               onClick={() => {
-                if (onToggleClockIn) {
+                onClose();
+                if (onOpenClock) {
+                  onOpenClock();
+                } else if (onToggleClockIn) {
                   onToggleClockIn();
-                } else if (onOpenActivities) {
-                  onClose();
-                  onOpenActivities();
                 }
               }}
               className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer group"

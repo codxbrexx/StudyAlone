@@ -8,6 +8,7 @@ import { MediaPanel } from './MediaPanel';
 import { ScenePickerModal } from './ScenePickerModal';
 import { FriendsModal } from './FriendsModal';
 import { ActivitiesSummaryModal } from './ActivitiesSummaryModal';
+import { ClockInOutModal } from './ClockInOutModal';
 import { LeaderboardModal } from './LeaderboardModal';
 import { ProfilePanel } from './ProfilePanel';
 import { AccountMenu } from './AccountMenu';
@@ -114,6 +115,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   const [isScenePickerOpen, setIsScenePickerOpen] = useState<boolean>(false);
   const [isFriendsModalOpen, setIsFriendsModalOpen] = useState<boolean>(false);
   const [isActivitiesModalOpen, setIsActivitiesModalOpen] = useState<boolean>(false);
+  const [isClockModalOpen, setIsClockModalOpen] = useState<boolean>(false);
   const [isLeaderboardOpen, setIsLeaderboardOpen] = useState<boolean>(false);
   const [leaderboardInitialTab, setLeaderboardInitialTab] = useState<'rankings' | 'hubs'>('rankings');
   const [isProfilePanelOpen, setIsProfilePanelOpen] = useState<boolean>(false);
@@ -204,8 +206,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
           id: 'clock',
           label: 'Clock In / Out',
           icon: 'clockInOut',
-          active: isActivitiesModalOpen,
-          onSelect: () => setIsActivitiesModalOpen(true),
+          active: isClockModalOpen,
+          onSelect: () => setIsClockModalOpen(!isClockModalOpen),
         },
       ],
     },
@@ -317,6 +319,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
           onOpenPlansModal={() => setIsPlusModalOpen(true)}
           onOpenTasks={() => setIsTaskModalOpen(true)}
           onOpenFriends={() => setIsFriendsModalOpen(true)}
+          onOpenClock={() => setIsClockModalOpen(true)}
           isSidebarOpen={isSidebarOpen}
           onToggleSidebar={() => setIsSidebarOpen((v) => !v)}
         />
@@ -479,6 +482,13 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         onToggleClockIn={handleToggleClockIn}
       />
 
+      <ClockInOutModal
+        isOpen={isClockModalOpen}
+        onClose={() => setIsClockModalOpen(false)}
+        isClockedIn={isClockedIn}
+        onToggleClockIn={handleToggleClockIn}
+      />
+
       <LeaderboardModal
         isOpen={isLeaderboardOpen}
         onClose={() => setIsLeaderboardOpen(false)}
@@ -563,6 +573,10 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         onOpenCalendar={() => {
           setIsAccountMenuOpen(false);
           setIsCalendarModalOpen(true);
+        }}
+        onOpenClock={() => {
+          setIsAccountMenuOpen(false);
+          setIsClockModalOpen(true);
         }}
         onOpenSettings={() => {
           setIsAccountMenuOpen(false);

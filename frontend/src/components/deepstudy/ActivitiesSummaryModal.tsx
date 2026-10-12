@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ModalShell } from './ModalShell';
 import { SegmentedTabs } from './SegmentedTabs';
-import { Card, CardContent, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import {
   BarChart3,
@@ -14,12 +14,6 @@ import {
   Trash2,
   FileText,
   Target,
-  Activity,
-  Calendar,
-  CheckCircle2,
-  LogOut,
-  LogIn,
-  Pause,
   Download,
 } from 'lucide-react';
 import { exportSessionsCSV } from '@/utils/csvExport';
@@ -53,8 +47,6 @@ interface ActivitiesSummaryModalProps {
 export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
   isOpen,
   onClose,
-  isClockedIn = false,
-  onToggleClockIn,
 }) => {
   const { sessions: historySessions, clockEntries, updateSession, deleteSession: removeSession, fetchHistory } = useHistoryStore();
   const { tasks } = useTaskStore();
@@ -67,56 +59,14 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
     }
   }, [isOpen]);
 
-  const [mainTab, setMainTab] = useState<'analytics' | 'review' | 'clockin'>('analytics');
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const [mainTab, setMainTab] = useState<'analytics' | 'review'>('analytics');
+  const [selectedDate] = useState<Date>(new Date());
   const [editingSessionId, setEditingSessionId] = useState<string | null>(null);
   const [noteInput, setNoteInput] = useState<string>('');
   // Review tab state - separate from the analytics tab date
   const [reviewDate, setReviewDate] = useState<Date>(new Date());
   const [reviewTagFilter, setReviewTagFilter] = useState<string>('all');
 
-  const handlePrevDay = () => {
-    setSelectedDate((prev) => {
-      const next = new Date(prev);
-      next.setDate(next.getDate() - 1);
-      return next;
-    });
-  };
-
-  const handleNextDay = () => {
-    setSelectedDate((prev) => {
-      const next = new Date(prev);
-      next.setDate(next.getDate() + 1);
-      return next;
-    });
-  };
-
-  // Clock In timer
-  const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
-
-  useEffect(() => {
-    let timer: any;
-    if (isClockedIn) {
-      timer = setInterval(() => {
-        setElapsedSeconds((prev) => prev + 1);
-      }, 1000);
-    }
-    return () => clearInterval(timer);
-  }, [isClockedIn]);
-
-  const formatHoursMins = (totalSec: number) => {
-    const h = Math.floor(totalSec / 3600);
-    const m = Math.floor((totalSec % 3600) / 60);
-    const s = totalSec % 60;
-    const pad = (n: number) => String(n).padStart(2, '0');
-    return {
-      main: `${pad(h)} : ${pad(m)}`,
-      seconds: pad(s),
-      productive: `${pad(h)}h ${pad(m)}m ${pad(s)}s`,
-    };
-  };
-
-  const timeData = formatHoursMins(elapsedSeconds);
 
   // Dynamic calculations from stores
   const todayStr = new Date().toLocaleDateString('en-CA');
@@ -155,10 +105,9 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
           tabs={[
             { id: 'analytics', label: 'Analytics & Heatmap', icon: <BarChart3 className="w-4 h-4" /> },
             { id: 'review', label: 'Review Sessions', icon: <Clock className="w-4 h-4" /> },
-            { id: 'clockin', label: 'Clock In / Work Pulse', icon: <Activity className="w-4 h-4" /> },
           ]}
           activeTab={mainTab}
-          onChange={(id) => setMainTab(id as 'analytics' | 'review' | 'clockin')}
+          onChange={(id) => setMainTab(id as 'analytics' | 'review')}
         />
 
         <AnimatePresence mode="wait">
@@ -414,232 +363,7 @@ export const ActivitiesSummaryModal: React.FC<ActivitiesSummaryModalProps> = ({
               );
             })()}
 
-            {mainTab === 'clockin' && (
-              <div className="space-y-6">
-            {/* Top Date Bar */}
-            <div className="bg-[#282829] border border-[#343435] rounded-2xl p-3 flex items-center justify-between">
-              <button
-                onClick={handlePrevDay}
-                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/70 transition-colors cursor-pointer"
-                title="Previous Day"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
 
-              <div className="flex items-center gap-2 text-xs font-semibold text-white">
-                <Calendar className="w-4 h-4 text-purple-400" />
-                <span>{selectedDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</span>
-                {selectedDate.toDateString() === new Date().toDateString() && (
-                  <Badge className="bg-purple-500/20 text-purple-300 border border-purple-500/30 text-[10px] px-2 py-0.5 rounded-full font-bold">
-                    Today
-                  </Badge>
-                )}
-              </div>
-
-              <button
-                onClick={handleNextDay}
-                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white/70 transition-colors cursor-pointer"
-                title="Next Day"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Main Grid Top Row */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-              {/* Left Box: Stopwatch & Controls (2 Cols) */}
-              <Card className="lg:col-span-2 bg-[#282829] border-[#343435] text-white rounded-2xl p-6 flex flex-col justify-between space-y-6">
-                <div className="space-y-4">
-                  <div className="flex items-center gap-2">
-                    <span className={`w-2.5 h-2.5 rounded-full ${isClockedIn ? 'bg-emerald-400 animate-pulse' : 'bg-rose-500'}`} />
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">
-                      {isClockedIn ? 'CURRENTLY CLOCKED IN' : 'CLOCKED OUT'}
-                    </span>
-                  </div>
-
-                  <div>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-white/40 mb-1">
-                      ELAPSED PROFESSIONAL TIME
-                    </div>
-                    <div className="flex items-baseline gap-1 font-mono">
-                      <span className="text-5xl md:text-6xl font-black text-white tracking-tight">
-                        {timeData.main}
-                      </span>
-                      <span className="text-2xl md:text-3xl font-extrabold text-purple-400">
-                        :{timeData.seconds}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 pt-4 border-t border-white/10">
-                  {isClockedIn ? (
-                    <button
-                      onClick={() => {
-                        if (onToggleClockIn) onToggleClockIn();
-                      }}
-                      className="bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs flex items-center gap-2 transition-colors cursor-pointer shadow-lg"
-                    >
-                      <LogOut className="w-4 h-4" />
-                      <span>Clock Out</span>
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => {
-                        if (onToggleClockIn) onToggleClockIn();
-                      }}
-                      className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs flex items-center gap-2 transition-colors cursor-pointer shadow-lg"
-                    >
-                      <LogIn className="w-4 h-4" />
-                      <span>Clock In</span>
-                    </button>
-                  )}
-
-                  <button
-                    onClick={() => {
-                      setElapsedSeconds(0);
-                    }}
-                    className="bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 font-semibold px-5 py-2.5 rounded-xl text-xs flex items-center gap-2 transition-colors cursor-pointer"
-                  >
-                    <Pause className="w-4 h-4" />
-                    <span>Take 5m Break</span>
-                  </button>
-                </div>
-              </Card>
-
-              {/* Right Box: Daily Work Pulse (1 Col) */}
-              <Card className="bg-[#282829] border-[#343435] text-white rounded-2xl p-6 flex flex-col justify-between space-y-6">
-                <div className="space-y-4">
-                  <div className="flex items-center gap-2 text-white/70">
-                    <Clock className="w-4 h-4 text-purple-400" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-white/70">
-                      DAILY WORK PULSE
-                    </span>
-                  </div>
-
-                  <div className="space-y-3 text-xs pt-2">
-                    <div className="flex items-center justify-between text-white/60">
-                      <span>Session Duration</span>
-                      <span className="font-mono font-bold text-white">00 mins</span>
-                    </div>
-
-                    <div className="flex items-center justify-between text-white/60">
-                      <span>Current Status</span>
-                      <Badge className="bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold px-2 py-0.5">
-                        Online
-                      </Badge>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-2 pt-4 border-t border-white/10">
-                  <div className="flex justify-between text-xs">
-                    <span className="text-white/60">Daily Goal Progress</span>
-                    <span className="font-bold text-purple-400">0%</span>
-                  </div>
-                  <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden">
-                    <div className="bg-purple-500 h-full w-[0%]" />
-                  </div>
-                </div>
-              </Card>
-            </div>
-
-            {/* Middle Grid Row */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {/* Arrival / Departure / Productive Time */}
-              <Card className="bg-[#282829] border-[#343435] text-white rounded-2xl p-6 space-y-5">
-                <div className="space-y-1">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">
-                    ARRIVAL TIME
-                  </div>
-                  <div className="text-xl font-bold font-mono text-emerald-400">
-                    {clockEntries.length > 0 && clockEntries[0]?.clockIn
-                      ? new Date(clockEntries[0].clockIn).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-                      : '09:00 AM'}
-                  </div>
-                </div>
-
-                <div className="space-y-1 border-t border-white/10 pt-4">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">
-                    DEPARTURE TIME
-                  </div>
-                  <div className="text-xl font-bold font-mono text-white">
-                    {isClockedIn ? 'Online Now' : '06:00 PM'}
-                  </div>
-                </div>
-
-                <div className="space-y-1 border-t border-white/10 pt-4">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">
-                    PRODUCTIVE TIME
-                  </div>
-                  <div className="text-xl font-bold font-mono text-purple-400">
-                    {timeData.productive}
-                  </div>
-                </div>
-              </Card>
-
-              {/* Working Hours Timeline */}
-              <Card className="bg-[#282829] border-[#343435] text-white rounded-2xl p-6 space-y-4">
-                <CardTitle className="text-xs font-bold text-white">
-                  Working Hours Timeline
-                </CardTitle>
-                <div className="bg-white/5 border border-white/10 rounded-xl p-4 text-xs font-mono text-white/80">
-                  05:31 AM - Active
-                </div>
-              </Card>
-            </div>
-
-            {/* Bottom 3 Metric Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Card className="bg-[#282829] border-[#343435] text-white rounded-2xl p-5">
-                <CardContent className="p-0 flex items-center justify-between">
-                  <div className="space-y-1">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">
-                      TODAY'S HOURS
-                    </div>
-                    <div className="text-2xl font-black font-mono text-white">{todayHours}h</div>
-                    <div className="text-[10px] text-white/40">Total work time recorded</div>
-                  </div>
-                  <div className="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
-                    <Clock className="w-4 h-4 text-purple-400" />
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-[#282829] border-[#343435] text-white rounded-2xl p-5">
-                <CardContent className="p-0 flex items-center justify-between">
-                  <div className="space-y-1">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">
-                      WEEKLY HOURS
-                    </div>
-                    <div className="text-2xl font-black font-mono text-white">
-                      {(historySessions.reduce((acc, s) => acc + (s.duration || 0), 0) / 60).toFixed(1)}h
-                    </div>
-                    <div className="text-[10px] text-white/40">Last 7 rolling days</div>
-                  </div>
-                  <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-                    <Calendar className="w-4 h-4 text-emerald-400" />
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-[#282829] border-[#343435] text-white rounded-2xl p-5">
-                <CardContent className="p-0 flex items-center justify-between">
-                  <div className="space-y-1">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-white/40">
-                      TOTAL SESSIONS
-                    </div>
-                    <div className="text-2xl font-black font-mono text-white">{historySessions.length}</div>
-                    <div className="text-[10px] text-white/40">All time entries logged</div>
-                  </div>
-                  <div className="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center">
-                    <CheckCircle2 className="w-4 h-4 text-sky-400" />
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        )}
       </motion.div>
     </AnimatePresence>
       </div>

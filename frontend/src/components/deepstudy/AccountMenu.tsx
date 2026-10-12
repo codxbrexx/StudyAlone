@@ -34,6 +34,7 @@ interface AccountMenuProps {
   onOpenSettings?: () => void;
   onOpenCalendar?: () => void;
   onOpenFocusRooms?: () => void;
+  onOpenClock?: () => void;
   onToggleClockIn?: () => void;
   isClockedIn?: boolean;
   onLogout?: () => void;
@@ -51,6 +52,7 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
   onOpenPlans,
   onOpenSettings,
   onOpenFocusRooms,
+  onOpenClock,
   onToggleClockIn,
   isClockedIn,
   onLogout,
@@ -115,11 +117,11 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
       icon: <Clock className="w-4 h-4 text-slate-400" />,
       badge: isClockedIn ? 'Active' : undefined,
       onClick: () => {
-        if (onToggleClockIn) {
+        onClose();
+        if (onOpenClock) {
+          onOpenClock();
+        } else if (onToggleClockIn) {
           onToggleClockIn();
-        } else if (onOpenActivities) {
-          onClose();
-          onOpenActivities();
         }
       },
     },
