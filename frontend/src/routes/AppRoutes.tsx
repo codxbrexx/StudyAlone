@@ -147,6 +147,7 @@ export const AppRoutes: React.FC = () => {
           <Route element={<Layout />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/tasks" element={<TaskManager />} />
+            <Route path="/todo" element={<TaskManager />} />
             <Route path="/rooms" element={<FocusRoomsPage />} />
             <Route path="/rooms/:roomId" element={<FocusRoomPage />} />
             <Route path="/focus-room" element={<Navigate to="/rooms" replace />} />

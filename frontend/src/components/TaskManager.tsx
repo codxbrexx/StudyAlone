@@ -137,7 +137,7 @@ export function TaskManager() {
         {/* Header Row */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-[#343435] pb-5">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-semibold">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-semibold">
               <span>Task & Study Queue</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
@@ -259,7 +259,7 @@ export function TaskManager() {
                       setFilter('all');
                       setCategoryFilter('all');
                     }}
-                    className="text-xs text-purple-400 hover:text-purple-300 font-semibold underline underline-offset-4 cursor-pointer"
+                    className="text-xs text-blue-400 hover:text-blue-300 font-semibold underline underline-offset-4 cursor-pointer"
                   >
                     Reset all filters
                   </button>

@@ -62,7 +62,7 @@ export function RecommendationsCard() {
     <motion.div variants={item} className="font-sans text-white">
       <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 shadow-2xl space-y-4">
         <div className="flex items-center gap-2 border-b border-[#343435] pb-3">
-          <TrendingUp className="h-4 w-4 text-purple-400" />
+          <TrendingUp className="h-4 w-4 text-blue-400" />
           <h3 className="text-base font-bold text-white">Smart AI Nudges</h3>
         </div>
 
@@ -74,7 +74,7 @@ export function RecommendationsCard() {
                 key={i}
                 className={`flex items-start gap-3 p-3.5 rounded-xl border ${priorityStyles[rec.priority] || priorityStyles.medium}`}
               >
-                <Icon className="h-4 w-4 mt-0.5 shrink-0 text-purple-300" />
+                <Icon className="h-4 w-4 mt-0.5 shrink-0 text-blue-300" />
                 <p className="text-xs font-semibold leading-relaxed">{rec.message}</p>
               </div>
             );

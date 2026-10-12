@@ -388,7 +388,7 @@ export const NotesModal: React.FC = () => {
                     />
                     <button
                       onClick={handleAddTag}
-                      className="text-[11px] text-purple-400 hover:text-purple-300 px-1 font-semibold"
+                      className="text-[11px] text-blue-400 hover:text-blue-300 px-1 font-semibold"
                     >
                       Add
                     </button>

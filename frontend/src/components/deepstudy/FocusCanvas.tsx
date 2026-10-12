@@ -157,7 +157,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
     {
       title: 'Study',
       items: [
-        { id: 'tasks', label: 'Focus tasks', icon: 'tasks', active: isTaskModalOpen, onSelect: () => setIsTaskModalOpen(!isTaskModalOpen) },
+        { id: 'tasks', label: 'To-Do & Tasks', icon: 'tasks', active: isTaskModalOpen, onSelect: () => setIsTaskModalOpen(!isTaskModalOpen) },
         { id: 'notes', label: 'Notes', icon: 'notes', active: isNotesModalOpen, onSelect: () => setIsNotesModalOpen(!isNotesModalOpen) },
         { id: 'journal', label: 'Learning journal', icon: 'journal', active: isJournalModalOpen, onSelect: () => setIsJournalModalOpen(!isJournalModalOpen) },
         { id: 'ai', label: 'AI study', icon: 'aiStudy', active: isAiStudyModalOpen, onSelect: () => setIsAiStudyModalOpen(!isAiStudyModalOpen) },

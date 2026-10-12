@@ -172,7 +172,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({ isOpen, onClose }) => {
       maxWidth="max-w-3xl"
       title={
         <div className="flex items-center gap-2 text-white font-bold text-base sm:text-lg">
-          <ListTodo className="w-5 h-5 text-purple-400" />
+          <ListTodo className="w-5 h-5 text-blue-400" />
           <span>Task & Study Queue</span>
         </div>
       }
@@ -255,7 +255,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({ isOpen, onClose }) => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search tasks by name or category..."
-                className="w-full bg-white/5 hover:bg-white/[0.08] focus:bg-white/[0.08] border border-white/10 focus:border-purple-500/50 rounded-xl pl-9 pr-8 py-2.5 text-xs text-white placeholder-white/40 focus:outline-none transition-all shadow-inner"
+                className="w-full bg-white/5 hover:bg-white/[0.08] focus:bg-white/[0.08] border border-white/10 focus:border-blue-500/50 rounded-xl pl-9 pr-8 py-2.5 text-xs text-white placeholder-white/40 focus:outline-none transition-all shadow-inner"
               />
               {searchQuery && (
                 <button
@@ -336,7 +336,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({ isOpen, onClose }) => {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[11px] text-white/50">Pomodoros:</span>
-                <span className="text-[11px] font-mono text-purple-300 font-bold">
+                <span className="text-[11px] font-mono text-blue-300 font-bold">
                   {finishedPomodoros}/{totalPomodoros} ({progressPercent}%)
                 </span>
               </div>

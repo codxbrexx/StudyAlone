@@ -13,7 +13,7 @@ const activityColors: Record<string, string> = {
   Study: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
   Revision: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
   Practice: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  'Mock Test': 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+  'Mock Test': 'bg-blue-500/15 text-blue-300 border-blue-500/30',
 };
 
 export function StudyPlanCard() {
@@ -37,7 +37,7 @@ export function StudyPlanCard() {
     return (
       <motion.div variants={item}>
         <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 sm:p-8 shadow-2xl flex flex-col items-center text-center justify-center min-h-[250px] font-sans text-white space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-purple-500/20 text-purple-300 flex items-center justify-center border border-purple-500/30">
+          <div className="w-14 h-14 rounded-2xl bg-blue-500/20 text-blue-300 flex items-center justify-center border border-blue-500/30">
             <BookOpen className="h-7 w-7" />
           </div>
 
@@ -56,14 +56,14 @@ export function StudyPlanCard() {
           <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
             <button
               onClick={() => navigate('/settings?tab=study')}
-              className="bg-purple-600 hover:bg-purple-500 text-white font-bold px-6 py-2.5 rounded-xl text-xs shadow-md transition-colors flex items-center gap-2 cursor-pointer"
+              className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-2.5 rounded-xl text-xs shadow-md transition-colors flex items-center gap-2 cursor-pointer"
             >
               <Settings className="h-4 w-4" />
               <span>Set Up Profile</span>
             </button>
             <button
               onClick={() => navigate('/settings?tab=study')}
-              className="bg-[#282829] border border-[#343435] hover:bg-[#343435] text-purple-300 font-bold px-6 py-2.5 rounded-xl text-xs transition-colors flex items-center gap-2 cursor-pointer"
+              className="bg-[#282829] border border-[#343435] hover:bg-[#343435] text-blue-300 font-bold px-6 py-2.5 rounded-xl text-xs transition-colors flex items-center gap-2 cursor-pointer"
             >
               <span>AI Quick Setup</span>
             </button>
@@ -78,7 +78,7 @@ export function StudyPlanCard() {
       <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 shadow-2xl space-y-4">
         <div className="flex items-center justify-between border-b border-[#343435] pb-3">
           <div className="flex items-center gap-2">
-            <BookOpen className="h-4 w-4 text-purple-400" />
+            <BookOpen className="h-4 w-4 text-blue-400" />
             <h3 className="text-base font-bold text-white">Adaptive AI Study Plan</h3>
           </div>
           <button
@@ -97,7 +97,7 @@ export function StudyPlanCard() {
 
         {planLoading && !plan && (
           <div className="flex items-center justify-center py-8 gap-2 text-xs font-medium text-neutral-400">
-            <Loader2 className="h-4 w-4 animate-spin text-purple-400" />
+            <Loader2 className="h-4 w-4 animate-spin text-blue-400" />
             Analyzing profile and constructing optimal study roadmap...
           </div>
         )}
@@ -111,11 +111,11 @@ export function StudyPlanCard() {
             {plan?.examDate && (
               <div className="flex items-center justify-between text-xs text-neutral-400 font-medium">
                 <div className="flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5 text-purple-400" />
+                  <Calendar className="h-3.5 w-3.5 text-blue-400" />
                   <span>Exam Target Date: {new Date(plan.examDate).toLocaleDateString()}</span>
                 </div>
                 {currentWeek.theme && (
-                  <span className="font-bold text-purple-300 bg-purple-500/15 border border-purple-500/30 px-2.5 py-0.5 rounded-full">
+                  <span className="font-bold text-blue-300 bg-blue-500/15 border border-blue-500/30 px-2.5 py-0.5 rounded-full">
                     Week {currentWeek.weekNumber}: {currentWeek.theme}
                   </span>
                 )}
@@ -156,7 +156,7 @@ export function StudyPlanCard() {
           <div className="text-center py-6">
             <button
               onClick={regenerateStudyPlan}
-              className="bg-purple-600 hover:bg-purple-500 text-white font-bold px-6 py-2.5 rounded-xl text-xs shadow-md transition-colors inline-flex items-center gap-2 cursor-pointer"
+              className="bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-2.5 rounded-xl text-xs shadow-md transition-colors inline-flex items-center gap-2 cursor-pointer"
             >
               <BookOpen className="h-3.5 w-3.5" />
               <span>Generate AI Study Schedule</span>

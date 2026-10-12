@@ -54,7 +54,7 @@ export function DailyOverviewChart({
                   strokeWidth="8"
                   strokeDasharray={351}
                   strokeDashoffset={351 - (351 * progressPercentage) / 100}
-                  className="text-purple-500 transition-all duration-1000 ease-out"
+                  className="text-blue-500 transition-all duration-1000 ease-out"
                   strokeLinecap="round"
                 />
               </svg>
@@ -82,7 +82,7 @@ export function DailyOverviewChart({
 
             <div className="flex items-center justify-between p-3 rounded-lg bg-background border border-border/50">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-purple-500/10 rounded-md text-gray-500">
+                <div className="p-2 bg-blue-500/10 rounded-md text-gray-500">
                   <Clock className="w-4 h-4" />
                 </div>
                 <div>
