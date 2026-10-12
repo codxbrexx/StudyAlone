@@ -1,42 +1,75 @@
-import React, { useEffect, useRef } from 'react';
-import { toast } from 'sonner';
+import React, { useEffect, useRef, useMemo } from 'react';
 import {
   X,
   Crown,
   User,
-  Search,
   Settings,
   Users,
-  MessageSquare,
-  Grid,
   LogOut,
   ChevronRight,
-  ExternalLink,
-  Puzzle,
-  FileText,
+  ListTodo,
+  Clock,
+  BarChart2,
+  Trophy,
+  Coins,
+  Flame,
+  ShieldCheck,
 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/context/AuthContext';
+import { useTaskStore } from '@/store/useTaskStore';
+import { useBadgeStore } from '@/store/useBadgeStore';
+import { getLevelInfo, getProgressPercent } from '@/utils/levelUtils';
 
 interface AccountMenuProps {
   isOpen: boolean;
   onClose: () => void;
   userName?: string;
   onOpenProfile?: () => void;
+  onOpenTasks?: () => void;
+  onOpenActivities?: () => void;
+  onOpenLeaderboard?: () => void;
   onOpenFriends?: () => void;
+  onOpenPlans?: () => void;
   onOpenSettings?: () => void;
   onOpenCalendar?: () => void;
+  onOpenFocusRooms?: () => void;
+  onToggleClockIn?: () => void;
+  isClockedIn?: boolean;
   onLogout?: () => void;
 }
 
 export const AccountMenu: React.FC<AccountMenuProps> = ({
   isOpen,
   onClose,
-  userName = 'Md Mozammil Ali',
+  userName = 'Deep Learner',
   onOpenProfile,
+  onOpenTasks,
+  onOpenActivities,
+  onOpenLeaderboard,
   onOpenFriends,
+  onOpenPlans,
   onOpenSettings,
+  onOpenFocusRooms,
+  onToggleClockIn,
+  isClockedIn,
   onLogout,
 }) => {
   const menuRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const { tasks } = useTaskStore();
+  const { xpSummary, fetchXpSummary } = useBadgeStore();
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchXpSummary({ force: true });
+    }
+  }, [isOpen, fetchXpSummary]);
+
+  const pendingTasksCount = useMemo(() => {
+    return Array.isArray(tasks) ? tasks.filter((t) => !t.isCompleted).length : 0;
+  }, [tasks]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -52,93 +85,94 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
 
   if (!isOpen) return null;
 
-  const section1 = [
+  const displayName = user?.name || userName;
+  const userCoins = user?.points ?? 10;
+  const currentStreak = xpSummary?.currentStreak ?? user?.currentStreak ?? 1;
+  const userXP = xpSummary?.totalXP ?? user?.xp?.total ?? 0;
+  const levelInfo = getLevelInfo(userXP);
+  const progressPercent = xpSummary?.progressPercent ?? getProgressPercent(userXP);
+
+  const workspaceLinks = [
     {
-      label: 'Upgrade to Plus',
-      icon: <Crown className="w-4 h-4 text-white/80" />,
-      isExternal: false,
+      label: 'My Profile',
+      icon: <User className="w-4 h-4 text-slate-400" />,
       onClick: () => {
-        toast.info('StudyAlone Plus is active for your account!');
         onClose();
+        onOpenProfile?.();
       },
     },
     {
-      label: 'Public profile',
-      icon: <User className="w-4 h-4 text-white/80" />,
-      isExternal: false,
+      label: 'To-Do List',
+      icon: <ListTodo className="w-4 h-4 text-slate-400" />,
+      badge: pendingTasksCount > 0 ? pendingTasksCount : undefined,
       onClick: () => {
-        if (onOpenProfile) onOpenProfile();
         onClose();
+        onOpenTasks?.();
       },
     },
     {
-      label: 'Find study room',
-      icon: <Search className="w-4 h-4 text-white/80" />,
-      isExternal: false,
+      label: 'Clock In / Out',
+      icon: <Clock className="w-4 h-4 text-slate-400" />,
+      badge: isClockedIn ? 'Active' : undefined,
       onClick: () => {
-        window.location.href = '/rooms';
-        onClose();
+        if (onToggleClockIn) {
+          onToggleClockIn();
+        } else if (onOpenActivities) {
+          onClose();
+          onOpenActivities();
+        }
       },
     },
     {
-      label: 'App settings',
-      icon: <Settings className="w-4 h-4 text-white/80" />,
-      isExternal: false,
+      label: 'Study Analytics',
+      icon: <BarChart2 className="w-4 h-4 text-slate-400" />,
       onClick: () => {
-        if (onOpenSettings) onOpenSettings();
-        else window.location.href = '/settings';
         onClose();
+        onOpenActivities?.();
       },
     },
     {
-      label: 'Manage friends',
-      icon: <Users className="w-4 h-4 text-white/80" />,
-      isExternal: false,
+      label: 'Leaderboards',
+      icon: <Trophy className="w-4 h-4 text-slate-400" />,
       onClick: () => {
-        if (onOpenFriends) onOpenFriends();
         onClose();
+        onOpenLeaderboard?.();
       },
     },
+    {
+      label: 'Study Friends',
+      icon: <Users className="w-4 h-4 text-slate-400" />,
+      onClick: () => {
+        onClose();
+        onOpenFriends?.();
+      },
+    },
+    ...(onOpenFocusRooms ? [{
+      label: 'Focus Rooms',
+      icon: <Users className="w-4 h-4 text-slate-400" />,
+      onClick: () => {
+        onClose();
+        onOpenFocusRooms();
+      },
+    }] : []),
   ];
 
-  const section2 = [
+  const systemLinks = [
     {
-      label: 'Discord',
-      icon: <MessageSquare className="w-4 h-4 text-white/80" />,
-      isExternal: true,
-      onClick: () => window.open('https://discord.gg', '_blank'),
-    },
-    {
-      label: 'Chrome extension',
-      icon: <Puzzle className="w-4 h-4 text-white/80" />,
-      isExternal: true,
-      onClick: () => window.open('https://chrome.google.com', '_blank'),
-    },
-    {
-      label: 'Notion pomodoro timer',
-      icon: <FileText className="w-4 h-4 text-white/80" />,
-      isExternal: true,
-      onClick: () => window.open('https://notion.so', '_blank'),
-    },
-    {
-      label: 'Our apps',
-      icon: <Grid className="w-4 h-4 text-white/80" />,
-      isExternal: false,
+      label: 'Membership Plans',
+      icon: <Crown className="w-4 h-4 text-amber-400" />,
+      badge: user?.subscription?.plan === 'plus' ? 'PRO' : 'Upgrade',
       onClick: () => {
-        toast.info('Explore all StudyAlone productivity apps!');
         onClose();
+        onOpenPlans?.();
       },
     },
-  ];
-
-  const section3 = [
     {
-      label: 'Logout',
-      icon: <LogOut className="w-4 h-4 text-white/80" />,
-      isExternal: false,
+      label: 'Settings',
+      icon: <Settings className="w-4 h-4 text-slate-400" />,
       onClick: () => {
-        if (onLogout) onLogout();
         onClose();
+        onOpenSettings?.();
       },
     },
   ];
@@ -146,78 +180,121 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
   return (
     <div
       ref={menuRef}
-      className="fixed top-14 right-2 sm:top-16 sm:right-6 z-50 w-72 max-w-[calc(100vw-1rem)] max-h-[calc(100vh-4.5rem)] overflow-y-auto bg-[#1e1e1f] border border-[#343435] rounded-2xl shadow-2xl text-white font-sans select-none"
+      className="fixed top-14 right-2 sm:top-16 sm:right-6 z-50 w-76 max-w-[calc(100vw-1rem)] max-h-[calc(100vh-4.5rem)] overflow-y-auto bg-[#141416]/95 border border-white/[0.08] backdrop-blur-xl rounded-2xl p-3 shadow-2xl text-white font-sans select-none scrollbar-none"
     >
-      {/* Menu Header */}
-      <div className="flex items-center justify-between px-4 py-3.5 border-b border-white/10">
-        <span className="font-bold text-sm text-white truncate">{userName}</span>
-        <button
-          onClick={onClose}
-          className="text-white/50 hover:text-white transition-colors p-1 rounded-md cursor-pointer"
-        >
-          <X className="w-4 h-4" />
-        </button>
-      </div>
-
-      {/* Section 1 */}
-      <div className="py-1">
-        {section1.map((item, idx) => (
-          <button
-            key={idx}
-            onClick={item.onClick}
-            className="w-full flex items-center justify-between px-4 py-2.5 text-xs font-medium hover:bg-white/10 transition-colors text-white/90 hover:text-white cursor-pointer"
-          >
-            <div className="flex items-center gap-3">
-              {item.icon}
-              <span>{item.label}</span>
+      {/* Header */}
+      <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] mb-2">
+        <div className="flex items-center justify-between mb-2">
+          <div className="min-w-0 pr-2">
+            <div className="flex items-center gap-1.5">
+              <span className="font-bold text-sm text-white truncate max-w-[150px]">
+                {displayName}
+              </span>
+              {user?.emailVerified && (
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              )}
             </div>
-            <ChevronRight className="w-3.5 h-3.5 text-white/40" />
+            <p className="text-[11px] text-slate-400 truncate">{user?.email}</p>
+          </div>
+          <button
+            onClick={onClose}
+            className="p-1 rounded-lg text-white/40 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
           </button>
-        ))}
+        </div>
+
+        {/* Level & XP Bar */}
+        <div className="space-y-1 mb-2 pt-1 border-t border-white/[0.06]">
+          <div className="flex items-center justify-between text-[10px]">
+            <span className="font-bold uppercase tracking-wider text-indigo-300">
+              Lv.{levelInfo.level} {levelInfo.name}
+            </span>
+            <span className="text-slate-400 font-mono">{userXP} XP</span>
+          </div>
+          <div className="w-full h-1.5 bg-white/[0.08] rounded-full overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-indigo-500 via-blue-500 to-emerald-400 rounded-full transition-all duration-300"
+              style={{ width: `${progressPercent}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Coins and streak */}
+        <div className="flex items-center gap-2 pt-2 border-t border-white/[0.06]">
+          <div className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-400/10 border border-amber-400/20 text-amber-300 text-[10px] font-bold">
+            <Coins className="w-3 h-3 text-amber-400" />
+            <span>{userCoins} Coins</span>
+          </div>
+          <div className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-orange-300 text-[10px] font-bold">
+            <Flame className="w-3 h-3 text-orange-400" />
+            <span>{currentStreak}d Streak</span>
+          </div>
+        </div>
       </div>
 
-      {/* Section Divider 1 */}
-      <div className="border-t border-white/10" />
-
-      {/* Section 2 */}
-      <div className="py-1">
-        {section2.map((item, idx) => (
+      {/* Workspace Links */}
+      <div className="space-y-0.5">
+        {workspaceLinks.map((item, idx) => (
           <button
             key={idx}
             onClick={item.onClick}
-            className="w-full flex items-center justify-between px-4 py-2.5 text-xs font-medium hover:bg-white/10 transition-colors text-white/90 hover:text-white cursor-pointer"
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer group"
           >
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               {item.icon}
-              <span>{item.label}</span>
+              <span className="font-medium text-xs">{item.label}</span>
             </div>
-            {item.isExternal ? (
-              <ExternalLink className="w-3.5 h-3.5 text-white/40" />
+            {item.badge !== undefined ? (
+              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                {item.badge}
+              </span>
             ) : (
-              <ChevronRight className="w-3.5 h-3.5 text-white/40" />
+              <ChevronRight className="w-3.5 h-3.5 text-white/20 group-hover:text-white/50" />
             )}
           </button>
         ))}
       </div>
 
-      {/* Section Divider 2 */}
-      <div className="border-t border-white/10" />
+      <div className="my-1.5 border-t border-white/[0.06]" />
 
-      {/* Section 3 (Logout) */}
-      <div className="py-1">
-        {section3.map((item, idx) => (
+      {/* System Links */}
+      <div className="space-y-0.5">
+        {systemLinks.map((item, idx) => (
           <button
             key={idx}
             onClick={item.onClick}
-            className="w-full flex items-center justify-between px-4 py-2.5 text-xs font-medium hover:bg-white/10 transition-colors text-white/90 hover:text-white cursor-pointer"
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer group"
           >
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               {item.icon}
-              <span>{item.label}</span>
+              <span className="font-medium text-xs">{item.label}</span>
             </div>
-            <ExternalLink className="w-3.5 h-3.5 text-white/40" />
+            {item.badge ? (
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                {item.badge}
+              </span>
+            ) : (
+              <ChevronRight className="w-3.5 h-3.5 text-white/20 group-hover:text-white/50" />
+            )}
           </button>
         ))}
+
+        {/* Logout */}
+        <button
+          onClick={() => {
+            onClose();
+            if (onLogout) onLogout();
+            else navigate('/login');
+          }}
+          className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-rose-300/80 hover:text-rose-200 hover:bg-rose-500/10 transition-colors cursor-pointer group"
+        >
+          <div className="flex items-center gap-2.5">
+            <LogOut className="w-4 h-4 text-rose-400 group-hover:text-rose-300" />
+            <span className="font-medium text-xs">Log Out</span>
+          </div>
+          <ChevronRight className="w-3.5 h-3.5 text-rose-400/40 group-hover:text-rose-300" />
+        </button>
       </div>
     </div>
   );

@@ -24,7 +24,7 @@ import type { LeaderboardUser } from '@/store/useLeaderboardStore';
 import { FocusHeatmap } from '../FocusHeatmap';
 import { LevelBadge } from '@/components/gamification/LevelBadge';
 import { ProfileFrame } from '@/components/gamification/ProfileFrame';
-import { getRankColor, calculateDynamicSaturation, getRankTier } from '@/utils/levelUtils';
+import { getRankColor, calculateDynamicSaturation, getRankTier, getLevelInfo } from '@/utils/levelUtils';
 
 interface GiftReceivedItem {
   giftId?: string;
@@ -44,6 +44,8 @@ interface UserProfileData {
   flag?: string;
   level: number;
   currentXp: number;
+  totalXP?: number;
+  xp?: { total: number; level: number };
   nextLevelXp: number;
   xpToNext: number;
   isFriend: boolean;
@@ -83,9 +85,15 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
 
   useEffect(() => {
     if (isOpen && user?.userId) {
+      const isTargetSelf =
+        user.userId === 'me' ||
+        (!!currentUser && (user.userId === currentUser._id || user.userId === (currentUser as any).id));
+      if (isTargetSelf) {
+        useBadgeStore.getState().fetchXpSummary({ force: true });
+      }
       fetchUserProfile(user.userId);
     }
-  }, [isOpen, user?.userId]);
+  }, [isOpen, user?.userId, currentUser]);
 
   const fetchUserProfile = async (userId: string) => {
     const isTargetSelf =
@@ -206,9 +214,10 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
     .substring(0, 2)
     .toUpperCase();
 
-  const level = profileData?.level || (isSelf ? (xpSummary?.level || currentUser?.xp?.level || 1) : 1);
-  const currentXp = profileData?.currentXp || (isSelf ? (xpSummary?.totalXP || currentUser?.xp?.total || currentUser?.points || 10) : 0);
-  const nextLevelXp = profileData?.nextLevelXp || (isSelf ? (xpSummary?.nextLevelXPThreshold || 100) : 100);
+  const currentXp = profileData?.totalXP ?? profileData?.currentXp ?? (isSelf ? (xpSummary?.totalXP ?? currentUser?.xp?.total ?? 0) : 0);
+  const calculatedLevel = getLevelInfo(currentXp).level;
+  const level = profileData?.level ?? (isSelf ? (xpSummary?.level ?? currentUser?.xp?.level ?? calculatedLevel) : (calculatedLevel || 1));
+  const nextLevelXp = profileData?.nextLevelXp ?? (isSelf ? (xpSummary?.nextLevelXPThreshold ?? (level * 100)) : (level * 100));
   const xpToNext = profileData?.xpToNext ?? Math.max(0, nextLevelXp - currentXp);
   const progressPercent = nextLevelXp > 0 ? Math.min(100, Math.max(0, (currentXp / nextLevelXp) * 100)) : 0;
 

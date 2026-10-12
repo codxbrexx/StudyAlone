@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Flame, Trophy, Activity, BarChart2, ChevronDown, LogOut, Users, Clock, Edit3, Menu, X, Settings, Crown } from 'lucide-react';
+import { Flame, Trophy, Activity, BarChart2, ChevronDown, LogOut, Users, Clock, Edit3, Menu, X, Settings, Crown, ListTodo } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/context/AuthContext';
 import { EmailVerificationModal } from '@/components/auth/EmailVerificationModal';
@@ -31,6 +31,8 @@ interface TopUtilityBarProps {
   onOpenOwnProfile?: () => void;
   onOpenSettings?: () => void;
   onOpenPlansModal?: () => void;
+  onOpenTasks?: () => void;
+  onOpenFriends?: () => void;
   isSidebarOpen?: boolean;
   onToggleSidebar?: () => void;
 }
@@ -48,6 +50,8 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
   onOpenOwnProfile,
   onOpenSettings,
   onOpenPlansModal,
+  onOpenTasks,
+  onOpenFriends,
   isSidebarOpen: _isSidebarOpen = false,
   onToggleSidebar: _onToggleSidebar,
 }) => {
@@ -271,14 +275,44 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
           <ProfileDropdown
             isOpen={isProfileDropdownOpen}
             onClose={() => setIsProfileDropdownOpen(false)}
-            onOpenFocusRooms={() => setIsFocusRoomsModalOpen(true)}
+            onOpenFocusRooms={() => {
+              setIsProfileDropdownOpen(false);
+              setIsFocusRoomsModalOpen(true);
+            }}
             onOpenRoomSettings={() => {
               setIsProfileDropdownOpen(false);
               setIsRoomSettingsModalOpen(true);
             }}
-            onOpenOwnProfile={onOpenOwnProfile}
-            onOpenSettings={onOpenSettings}
-            onOpenPlansModal={onOpenPlansModal}
+            onOpenOwnProfile={() => {
+              setIsProfileDropdownOpen(false);
+              if (onOpenOwnProfile) onOpenOwnProfile();
+            }}
+            onOpenSettings={() => {
+              setIsProfileDropdownOpen(false);
+              if (onOpenSettings) onOpenSettings();
+            }}
+            onOpenPlansModal={() => {
+              setIsProfileDropdownOpen(false);
+              if (onOpenPlansModal) onOpenPlansModal();
+            }}
+            onOpenActivities={() => {
+              setIsProfileDropdownOpen(false);
+              setIsActivitiesModalOpen(true);
+            }}
+            onOpenLeaderboard={() => {
+              setIsProfileDropdownOpen(false);
+              setIsLeaderboardOpen(true);
+            }}
+            onOpenTasks={() => {
+              setIsProfileDropdownOpen(false);
+              if (onOpenTasks) onOpenTasks();
+            }}
+            onOpenFriends={() => {
+              setIsProfileDropdownOpen(false);
+              if (onOpenFriends) onOpenFriends();
+            }}
+            onToggleClockIn={onToggleClockIn}
+            isClockedIn={isClockedIn}
           />
         </div>
       </div>
@@ -415,6 +449,34 @@ export const TopUtilityBar: React.FC<TopUtilityBarProps> = ({
 
                 {/* 4. Utilities Menu List */}
                 <div className="space-y-1 pt-1 border-t border-white/10">
+                  {onOpenTasks && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        onOpenTasks();
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left group"
+                    >
+                      <ListTodo className="w-4 h-4 text-white/60 group-hover:text-white/80 transition-colors" />
+                      <span>To-Do List</span>
+                    </button>
+                  )}
+
+                  {onOpenFriends && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        onOpenFriends();
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-left group"
+                    >
+                      <Users className="w-4 h-4 text-white/60 group-hover:text-white/80 transition-colors" />
+                      <span>Study Friends</span>
+                    </button>
+                  )}
+
                   <button
                     type="button"
                     onClick={() => {

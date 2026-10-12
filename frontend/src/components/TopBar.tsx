@@ -14,12 +14,17 @@ import {
   Crown,
   Flame,
   Trophy,
+  Coins,
+  ListTodo,
+  Clock,
+  BarChart2,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useBadgeStore } from '@/store/useBadgeStore';
+import { useTaskStore } from '@/store/useTaskStore';
 import { useHistoryStore } from '@/store/useHistoryStore';
 import { computeStreak } from '@/utils/streakUtils';
 import { useNavigate } from 'react-router-dom';
@@ -49,11 +54,16 @@ export function TopBar({ onMenuClick }: TopBarProps) {
   const streakRef = useRef<HTMLDivElement>(null);
 
   const { xpSummary, fetchXpSummary } = useBadgeStore();
+  const { tasks } = useTaskStore();
   const { sessions, fetchHistory } = useHistoryStore();
 
   const userPoints = user?.points || 0;
   const level = getLevelInfo(userPoints);
   const progress = getProgressPercent(userPoints);
+
+  const pendingTasksCount = useMemo(() => {
+    return Array.isArray(tasks) ? tasks.filter((t) => !t.isCompleted).length : 0;
+  }, [tasks]);
 
   useEffect(() => {
     fetchXpSummary();
@@ -286,18 +296,53 @@ export function TopBar({ onMenuClick }: TopBarProps) {
                     </div>
                   </div>
                 </div>
+
+                {/* Coins and streak row */}
+                <div className="flex items-center gap-2 mt-3 pt-2.5 border-t border-border/30">
+                  <div className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-400/10 border border-amber-400/20 text-amber-300 text-[10px] font-bold">
+                    <Coins className="w-3 h-3 text-amber-400" />
+                    <span>{user?.points ?? 10} Coins</span>
+                  </div>
+                  <div className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-orange-300 text-[10px] font-bold">
+                    <Flame className="w-3 h-3 text-orange-400" />
+                    <span>{currentStreak}d Streak</span>
+                  </div>
+                </div>
               </div>
 
               {/* Menu items */}
               <div className="p-1.5 space-y-0.5">
+                <MenuItem icon={User} label="My Profile" onClick={() => handleNav('/profile')} />
+                <MenuItem
+                  icon={ListTodo}
+                  label="To-Do List"
+                  onClick={() => handleNav('/todo')}
+                  badge={
+                    pendingTasksCount > 0 ? (
+                      <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                        {pendingTasksCount}
+                      </span>
+                    ) : undefined
+                  }
+                />
+                <MenuItem icon={Clock} label="Clock In / Out" onClick={() => handleNav('/clock')} />
+                <MenuItem icon={BarChart2} label="Analytics" onClick={() => handleNav('/analytics')} />
+                <MenuItem icon={Trophy} label="Leaderboards" onClick={() => handleNav('/leaderboard')} />
+
+                <div className="h-px bg-border/40 my-1 mx-1" />
 
                 <MenuItem
                   icon={Crown}
                   label="Membership Plans"
                   onClick={() => handleNav('/plans')}
+                  badge={
+                    user?.subscription?.plan === 'plus' ? (
+                      <span className="text-[10px] font-bold text-amber-300">PRO</span>
+                    ) : (
+                      <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-indigo-500/20 text-indigo-300">Upgrade</span>
+                    )
+                  }
                 />
-
-                <MenuItem icon={User} label="My Profile" onClick={() => handleNav('/profile')} />
                 <MenuItem icon={Settings} label="Settings" onClick={() => handleNav('/settings')} />
                 {user?.role === 'admin' && (
                   <MenuItem
@@ -395,23 +440,28 @@ function MenuItem({
   onClick,
   className,
   iconClass,
+  badge,
 }: {
   icon: LucideIcon;
   label: string;
   onClick: () => void;
   className?: string;
   iconClass?: string;
+  badge?: React.ReactNode;
 }) {
   return (
     <button
       onClick={onClick}
       className={cn(
-        'w-full flex items-center gap-2.5 px-3 py-2 text-sm text-foreground/80 hover:text-foreground hover:bg-accent/50 rounded-lg transition-colors group/item',
+        'w-full flex items-center justify-between px-3 py-2 text-sm text-foreground/80 hover:text-foreground hover:bg-accent/50 rounded-lg transition-colors group/item',
         className
       )}
     >
-      <Icon className={cn('w-4 h-4 text-muted-foreground group-hover/item:text-primary transition-colors', iconClass)} />
-      {label}
+      <div className="flex items-center gap-2.5">
+        <Icon className={cn('w-4 h-4 text-muted-foreground group-hover/item:text-primary transition-colors', iconClass)} />
+        <span>{label}</span>
+      </div>
+      {badge}
     </button>
   );
 }

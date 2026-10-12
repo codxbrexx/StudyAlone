@@ -4,7 +4,7 @@ import { useAuth } from '@/context/AuthContext';
 import { ICONS, type IconName } from '@/constants/icons';
 import { CLOUDINARY_ASSETS } from '@/constants/cloudinaryAssets';
 import { cn } from '@/lib/utils';
-import { ChevronLeft, Settings } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 
 /**
  * Slide-out workspace sidebar matching the project's standard sidebar design.
@@ -67,7 +67,7 @@ const SectionTitle = ({ children }: { children: string }) => (
   </p>
 );
 
-export const CardSidebar = ({ open, onOpenChange, sections, onOpenSettings }: CardSidebarProps) => {
+export const CardSidebar = ({ open, onOpenChange, sections, onOpenSettings: _onOpenSettings }: CardSidebarProps) => {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
 
@@ -192,21 +192,6 @@ export const CardSidebar = ({ open, onOpenChange, sections, onOpenSettings }: Ca
                 </button>
               </li>
             )}
-            <li>
-              <button
-                type="button"
-                onClick={() => {
-                  if (onOpenSettings) onOpenSettings();
-                  else navigate('/settings');
-                }}
-                className={itemClass(false)}
-              >
-                <span className={iconTileClass(false)}>
-                  <Settings className="h-4 w-4 text-[#8E97AF] group-hover:text-white" />
-                </span>
-                <span className="flex-1 truncate">Settings</span>
-              </button>
-            </li>
             <li>
               <button
                 type="button"

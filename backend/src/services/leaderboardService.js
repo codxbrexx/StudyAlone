@@ -482,6 +482,8 @@ const getUserProfile = async (targetUserId, currentUserId) => {
       equippedFrame: user.equippedFrame || "default",
       unlockedFrames: user.unlockedFrames || ["default"],
       currentXp,
+      totalXP: currentXp,
+      xp: user.xp || { total: currentXp, level },
       nextLevelXp,
       xpToNext,
       isFriend,

@@ -23,7 +23,6 @@ import { WhiteNoisesModal } from './WhiteNoisesModal';
 import { JournalModal } from './JournalModal';
 import { AiStudyModal } from './AiStudyModal';
 import { toast } from 'sonner';
-import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 
 import { BackgroundRenderer } from './focuscanvas/BackgroundRenderer';
@@ -49,7 +48,6 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   userName = 'Md Mozammi',
   onLogout,
 }) => {
-  const navigate = useNavigate();
   // Stores
   const { mode, setMode, setTimeLeft, setTotalDuration, setIsActive, timeLeft, isActive, toggleTimer, tick, selectedTag, setSelectedTag, activeTaskTitle, setActiveTaskTitle, addTime, subtractTime, fetchUserTags } = useTimerStore();
   const { tasks, fetchTasks } = useTaskStore();
@@ -206,8 +204,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
           id: 'clock',
           label: 'Clock In / Out',
           icon: 'clockInOut',
-          to: '/clock',
-          onSelect: () => navigate('/clock'),
+          active: isActivitiesModalOpen,
+          onSelect: () => setIsActivitiesModalOpen(true),
         },
       ],
     },
@@ -317,6 +315,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
           onOpenOwnProfile={() => setIsOwnProfileModalOpen(true)}
           onOpenSettings={() => setIsSettingsModalOpen(true)}
           onOpenPlansModal={() => setIsPlusModalOpen(true)}
+          onOpenTasks={() => setIsTaskModalOpen(true)}
+          onOpenFriends={() => setIsFriendsModalOpen(true)}
           isSidebarOpen={isSidebarOpen}
           onToggleSidebar={() => setIsSidebarOpen((v) => !v)}
         />
@@ -536,9 +536,40 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
           setIsAccountMenuOpen(false);
           setIsOwnProfileModalOpen(true);
         }}
-        onOpenFriends={() => setIsFriendsModalOpen(true)}
-        onOpenCalendar={() => setIsCalendarModalOpen(true)}
-        onOpenSettings={() => setIsSettingsModalOpen(true)}
+        onOpenTasks={() => {
+          setIsAccountMenuOpen(false);
+          setIsTaskModalOpen(true);
+        }}
+        onOpenActivities={() => {
+          setIsAccountMenuOpen(false);
+          setIsActivitiesModalOpen(true);
+        }}
+        onOpenLeaderboard={() => {
+          setIsAccountMenuOpen(false);
+          setIsLeaderboardOpen(true);
+        }}
+        onOpenFriends={() => {
+          setIsAccountMenuOpen(false);
+          setIsFriendsModalOpen(true);
+        }}
+        onOpenPlans={() => {
+          setIsAccountMenuOpen(false);
+          setIsPlusModalOpen(true);
+        }}
+        onOpenFocusRooms={() => {
+          setIsAccountMenuOpen(false);
+          setIsFocusRoomsModalOpen(true);
+        }}
+        onOpenCalendar={() => {
+          setIsAccountMenuOpen(false);
+          setIsCalendarModalOpen(true);
+        }}
+        onOpenSettings={() => {
+          setIsAccountMenuOpen(false);
+          setIsSettingsModalOpen(true);
+        }}
+        onToggleClockIn={handleToggleClockIn}
+        isClockedIn={isClockedIn}
         onLogout={onLogout}
       />
 
