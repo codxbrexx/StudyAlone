@@ -14,6 +14,36 @@ const OTP_ATTEMPT_WINDOW_MS = 60 * 60 * 1000; // 1 hour window for attempt count
 const OTP_RESEND_COOLDOWN_MS = 60 * 1000;     // 60 seconds cooldown between sends
 const MAX_OTP_ATTEMPTS = 3;
 
+/**
+ * Check and apply weekly coin reset: If a user has used coins (balance < 10)
+ * and a week has passed, replenish coins back to 10.
+ */
+const checkWeeklyCoinReset = async (user) => {
+  if (!user) return false;
+  const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+  const now = new Date();
+  const lastReset = user.lastCoinResetDate ? new Date(user.lastCoinResetDate) : null;
+  let modified = false;
+
+  if (!lastReset || (now.getTime() - lastReset.getTime() >= ONE_WEEK_MS)) {
+    if ((user.points ?? 0) < 10) {
+      user.points = 10;
+      modified = true;
+    }
+    user.lastCoinResetDate = now;
+    modified = true;
+  } else if (user.points === undefined || user.points === null) {
+    user.points = 10;
+    user.lastCoinResetDate = now;
+    modified = true;
+  }
+
+  if (modified) {
+    await user.save();
+  }
+  return modified;
+};
+
 // @desc    Auth user/set token
 // @route   POST /api/auth/login
 // @access  Public
@@ -41,6 +71,7 @@ const authUser = asyncHandler(async (req, res) => {
     throw new Error("Your account has been suspended. Please contact support.");
   }
 
+  await checkWeeklyCoinReset(user);
   const authToken = generateToken(res, user._id, req);
   logger.info(`[PERF:auth] authUser completed in ${Date.now() - tStart}ms (dbFind: ${dbMs}ms)`);
 
@@ -53,7 +84,10 @@ const authUser = asyncHandler(async (req, res) => {
     country: user.country || user.countryFlag || "Select your country...",
     role: user.role,
     settings: user.settings,
-    points: user.points,
+    points: user.points ?? 10,
+    giftsCount: user.giftsCount || (user.receivedGifts?.length || 0),
+    receivedGifts: user.receivedGifts || [],
+    lastCoinResetDate: user.lastCoinResetDate,
     badges: user.badges,
     currentStreak: Math.max(1, user.currentStreak || 1),
     longestStreak: Math.max(1, user.longestStreak || 1),
@@ -100,6 +134,7 @@ const loginGuest = asyncHandler(async (req, res) => {
     });
   }
 
+  await checkWeeklyCoinReset(user);
   const authToken = generateToken(res, user._id, req);
 
   res.status(200).json({
@@ -109,7 +144,10 @@ const loginGuest = asyncHandler(async (req, res) => {
     picture: user.picture,
     role: user.role,
     settings: user.settings,
-    points: user.points,
+    points: user.points ?? 10,
+    giftsCount: user.giftsCount || (user.receivedGifts?.length || 0),
+    receivedGifts: user.receivedGifts || [],
+    lastCoinResetDate: user.lastCoinResetDate,
     badges: user.badges,
     currentStreak: Math.max(1, user.currentStreak || 1),
     longestStreak: Math.max(1, user.longestStreak || 1),
@@ -184,6 +222,7 @@ const googleLogin = asyncHandler(async (req, res) => {
 
     const authToken = generateToken(res, user._id, req);
 
+    await checkWeeklyCoinReset(user);
     res.status(200).json({
       _id: user._id,
       name: user.name,
@@ -193,7 +232,10 @@ const googleLogin = asyncHandler(async (req, res) => {
       country: user.country || user.countryFlag || "Select your country...",
       role: user.role,
       settings: user.settings,
-      points: user.points,
+      points: user.points ?? 10,
+      giftsCount: user.giftsCount || (user.receivedGifts?.length || 0),
+      receivedGifts: user.receivedGifts || [],
+      lastCoinResetDate: user.lastCoinResetDate,
       badges: user.badges,
       currentStreak: Math.max(1, user.currentStreak || 1),
       longestStreak: Math.max(1, user.longestStreak || 1),
@@ -311,6 +353,8 @@ const getUserProfile = asyncHandler(async (req, res) => {
     throw new Error("User not found");
   }
 
+  await checkWeeklyCoinReset(user);
+
   res.status(200).json({
     _id: user._id,
     name: user.name,
@@ -320,7 +364,10 @@ const getUserProfile = asyncHandler(async (req, res) => {
     country: user.country || user.countryFlag || "Select your country...",
     role: user.role,
     settings: user.settings,
-    points: user.points,
+    points: user.points ?? 10,
+    giftsCount: user.giftsCount || (user.receivedGifts?.length || 0),
+    receivedGifts: user.receivedGifts || [],
+    lastCoinResetDate: user.lastCoinResetDate,
     badges: user.badges,
     currentStreak: Math.max(1, user.currentStreak || 1),
     longestStreak: Math.max(1, user.longestStreak || 1),

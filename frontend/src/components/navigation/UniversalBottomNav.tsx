@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Timer,
@@ -9,8 +9,10 @@ import {
   BookOpen,
   BarChart2,
   Trophy,
+  MessageSquare,
 } from 'lucide-react';
 import { useRoomStore } from '@/store/useRoomStore';
+import { ChatPanel } from '@/components/deepstudy/ChatPanel';
 
 export interface NavItem {
   id: string;
@@ -23,6 +25,7 @@ const MAIN_NAV_ITEMS: NavItem[] = [
   { id: 'focus', path: '/dashboard', label: 'Focus', icon: Timer },
   { id: 'tasks', path: '/tasks', label: 'Tasks', icon: ListTodo },
   { id: 'rooms', path: '/rooms', label: 'Rooms', icon: Users },
+  { id: 'chat', path: '#chat', label: 'Chat', icon: MessageSquare },
   { id: 'notes', path: '/notes', label: 'Notes', icon: FileText },
   { id: 'journal', path: '/journal', label: 'Journal', icon: BookMarked },
   { id: 'study', path: '/study', label: 'Study AI', icon: BookOpen },
@@ -43,6 +46,7 @@ export const UniversalBottomNav: React.FC<UniversalBottomNavProps> = ({
 }) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const [isChatOpen, setIsChatOpen] = useState(false);
   const activeRoom = useRoomStore((s) => s.activeRoom);
 
   const isCurrentActive = (item: NavItem) => {
@@ -73,14 +77,20 @@ export const UniversalBottomNav: React.FC<UniversalBottomNavProps> = ({
 
       {/* Main Destination Buttons */}
       {MAIN_NAV_ITEMS.map((item) => {
-        const active = isCurrentActive(item);
+        const active = item.id === 'chat' ? isChatOpen : isCurrentActive(item);
         const Icon = item.icon;
 
         return (
           <button
             key={item.id}
             type="button"
-            onClick={() => navigate(item.path)}
+            onClick={() => {
+              if (item.id === 'chat') {
+                setIsChatOpen(true);
+              } else {
+                navigate(item.path);
+              }
+            }}
             title={item.label}
             className={`relative flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer ${
               active
@@ -97,6 +107,7 @@ export const UniversalBottomNav: React.FC<UniversalBottomNavProps> = ({
           </button>
         );
       })}
+      <ChatPanel isOpen={isChatOpen} onClose={() => setIsChatOpen(false)} />
     </nav>
   );
 };

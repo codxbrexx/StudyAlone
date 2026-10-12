@@ -31,6 +31,8 @@ interface BottomDockProps {
   onToggleSidebar?: () => void;
   isNotesModalOpen?: boolean;
   setIsNotesModalOpen?: (val: boolean) => void;
+  isChatPanelOpen?: boolean;
+  setIsChatPanelOpen?: (val: boolean) => void;
 }
 
 const BUTTON_CLASS = 'w-10 h-10 sm:w-11 sm:h-11 p-2 sm:p-2.5 shrink-0';
@@ -58,6 +60,8 @@ export const BottomDock: React.FC<BottomDockProps> = ({
   onToggleSidebar,
   isNotesModalOpen = false,
   setIsNotesModalOpen,
+  isChatPanelOpen = false,
+  setIsChatPanelOpen,
 }) => {
   const [draft, setDraft] = useState('');
   const sendChatMessage = useRoomStore((s) => s.sendChatMessage);
@@ -152,6 +156,16 @@ export const BottomDock: React.FC<BottomDockProps> = ({
                 isActive={isNotesModalOpen}
                 className={BUTTON_CLASS}
                 onClick={() => setIsNotesModalOpen(!isNotesModalOpen)}
+              />
+            )}
+            {setIsChatPanelOpen && (
+              <IconButton
+                icon={<ICONS.chat className={ICON_CLASS} />}
+                label="Friends chat"
+                isActive={isChatPanelOpen}
+                className={BUTTON_CLASS}
+                activeClassName="bg-indigo-500/30 text-indigo-300 font-bold border border-indigo-500/50 shadow-lg"
+                onClick={() => setIsChatPanelOpen(!isChatPanelOpen)}
               />
             )}
             <IconButton

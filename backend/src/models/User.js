@@ -43,7 +43,11 @@ const userSchema = mongoose.Schema(
     },
     points: {
       type: Number,
-      default: 0,
+      default: 10,
+    },
+    lastCoinResetDate: {
+      type: Date,
+      default: Date.now,
     },
     xp: {
       total: { type: Number, default: 0, index: true },

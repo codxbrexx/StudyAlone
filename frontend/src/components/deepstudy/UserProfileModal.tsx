@@ -82,11 +82,10 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   const [isFriendLoading, setIsFriendLoading] = useState(false);
 
   useEffect(() => {
-    if (isOpen && user) {
-      setProfileData(null);
+    if (isOpen && user?.userId) {
       fetchUserProfile(user.userId);
     }
-  }, [isOpen, user]);
+  }, [isOpen, user?.userId]);
 
   const fetchUserProfile = async (userId: string) => {
     const isTargetSelf =
@@ -525,7 +524,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               <div className="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                 {giftsList.map((gift, idx) => (
                   <div
-                    key={idx}
+                    key={(gift as any)._id || `${gift.giftId || 'gift'}-${idx}`}
                     className="w-36 h-36 shrink-0 bg-[#ffd166] rounded-2xl p-3 flex flex-col items-center justify-between shadow-lg relative border border-black/10 text-black select-none"
                   >
                     {/* Star Badge */}

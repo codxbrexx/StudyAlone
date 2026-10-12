@@ -138,8 +138,8 @@ function HubCard({ hub }: { hub: HubData }) {
           <p className="text-white/30 text-[10px] uppercase tracking-widest font-medium mb-2">
             Top Students
           </p>
-          {hub.top.map((u) => (
-            <div key={u.userId ?? u.name} className="flex items-center gap-2.5">
+          {hub.top.map((u, i) => (
+            <div key={`${u.userId || u.name || 'top'}-${i}`} className="flex items-center gap-2.5">
               <span className="text-white/25 text-[11px] w-4 text-right tabular-nums shrink-0">
                 {u.rank}
               </span>

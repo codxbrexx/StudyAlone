@@ -256,13 +256,13 @@ export function LeaderboardPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10 text-white">
-              {displayRows.map((row) => {
+              {displayRows.map((row, idx) => {
                 const streamStyle = STREAM_PILL_STYLES[row.stream] || STREAM_PILL_STYLES['Engineering'];
                 const StreamIcon = streamStyle.icon;
 
                 return (
                   <tr
-                    key={row.rank}
+                    key={`${row.name || 'student'}-${row.rank}-${idx}`}
                     ref={row.isYou ? userRankRef : undefined}
                     className={`hover:bg-white/5 transition-colors ${
                       row.isYou ? 'bg-white/[0.04] font-semibold' : ''

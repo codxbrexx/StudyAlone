@@ -19,6 +19,7 @@ import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { ReportBugDialog } from '@/components/ReportBugDialog';
+import { ChatPanel } from '@/components/deepstudy/ChatPanel';
 
 // ── 4 pinned + More ──────────────────────────────────────────────────────────
 const PINNED = [
@@ -30,6 +31,7 @@ const PINNED = [
 
 // ── More sheet items ─────────────────────────────────────────────────────────
 const MORE_ITEMS = [
+  { path: '#chat',        label: 'Friends Chat', icon: MessageCircleMore, color: '#c084fc', bg: '#231138', isChat: true },
   { path: '/hubs',        label: 'Groups',       icon: School,           color: '#38bdf8', bg: '#0c2035' },
   { path: '/leaderboard', label: 'Leaderboard',  icon: Trophy,           color: '#fbbf24', bg: '#211a06' },
   { path: '/notes',       label: 'Notes',        icon: StickyNote,       color: '#2dd4bf', bg: '#051c1a' },
@@ -43,6 +45,7 @@ export const BottomMobileNav = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [moreOpen, setMoreOpen] = useState(false);
+  const [isChatOpen, setIsChatOpen] = useState(false);
 
   return (
     <>
@@ -190,7 +193,15 @@ export const BottomMobileNav = () => {
                   return (
                     <button
                       key={item.path}
-                      onClick={() => { navigate(item.path); setMoreOpen(false); }}
+                      onClick={() => {
+                        if ((item as any).isChat) {
+                          setIsChatOpen(true);
+                          setMoreOpen(false);
+                          return;
+                        }
+                        navigate(item.path);
+                        setMoreOpen(false);
+                      }}
                       className="flex flex-col items-center gap-2 py-3 px-1 rounded-2xl cursor-pointer transition-all active:scale-90"
                       style={{
                         background: isActive ? item.bg : 'rgba(255,255,255,0.04)',
@@ -240,6 +251,7 @@ export const BottomMobileNav = () => {
           </>
         )}
       </AnimatePresence>
+      <ChatPanel isOpen={isChatOpen} onClose={() => setIsChatOpen(false)} />
     </>
   );
 };

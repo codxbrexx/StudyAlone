@@ -18,7 +18,9 @@ import {
   MapPin,
   Sparkles,
   ArrowRight,
+  Star,
 } from 'lucide-react';
+import api from '@/services/api';
 import { FocusHeatmap } from './FocusHeatmap';
 import { EditProfileModal } from './deepstudy/EditProfileModal';
 import { getLevelInfo, getProgressPercent } from '@/utils/levelUtils';
@@ -33,9 +35,15 @@ export function Profile() {
 
   const [copiedLink, setCopiedLink] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [receivedGifts, setReceivedGifts] = useState<any[]>(user?.receivedGifts || []);
 
   useEffect(() => {
     fetchXpSummary();
+    api.get('/leaderboard/profile/me').then((res) => {
+      if (res.data?.success && Array.isArray(res.data?.data?.receivedGifts)) {
+        setReceivedGifts(res.data.data.receivedGifts);
+      }
+    }).catch(() => {});
   }, [fetchXpSummary]);
 
   // Subscription expiry display — Date.now() is impure (changes every render),
@@ -196,9 +204,15 @@ export function Profile() {
             </div>
 
             {/* Coins / Points Row */}
-            <div className="pt-1 text-xs font-bold text-white/70 flex items-center justify-center sm:justify-start gap-1.5">
-              <span>Your coins:</span>
-              <span className="text-white font-extrabold text-sm">{userPoints}</span>
+            <div className="pt-2 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <div className="text-xs font-bold text-white/90 flex items-center gap-1.5 bg-amber-500/15 border border-amber-500/30 px-3 py-1 rounded-full shadow-sm">
+                <span className="text-amber-400">🪙</span>
+                <span>Your coins:</span>
+                <span className="text-amber-300 font-black text-sm">{user?.points ?? 10}</span>
+              </div>
+              <span className="text-[10px] font-semibold text-white/50 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full">
+                🔄 Resets to 10 every week if used
+              </span>
             </div>
           </div>
         </div>
@@ -432,6 +446,49 @@ export function Profile() {
           </div>
 
           <FocusHeatmap />
+        </div>
+
+        {/* --- GIFTS RECEIVED & GIFT CARDS SECTION --- */}
+        <div className="space-y-4 pt-4 border-t border-white/10">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="text-xl">🎁</span>
+              <div>
+                <h2 className="text-xl font-extrabold text-white tracking-tight">Gift Cards & Rewards</h2>
+                <p className="text-xs text-white/50">Stickers and gifts sent to you by study peers</p>
+              </div>
+            </div>
+            <span className="bg-white/10 border border-white/15 px-3 py-1 rounded-full text-xs font-extrabold text-white/80">
+              Total Gifts: {receivedGifts.length}
+            </span>
+          </div>
+
+          {receivedGifts.length > 0 ? (
+            <div className="flex items-center gap-3.5 overflow-x-auto pb-3 scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+              {receivedGifts.map((gift, idx) => (
+                <div
+                  key={gift._id || `${gift.giftId || 'gift'}-${idx}`}
+                  className="w-36 h-36 shrink-0 bg-[#ffd166] rounded-2xl p-3 flex flex-col items-center justify-between shadow-lg relative border border-black/10 text-black select-none transition-transform hover:scale-105"
+                >
+                  <div className="bg-black/20 backdrop-blur-sm border border-black/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <span className="text-[10px] font-extrabold">{gift.cost || 1}</span>
+                    <Star className="w-3 h-3 text-black fill-black" />
+                  </div>
+                  <div className="text-4xl filter drop-shadow-md">
+                    {gift.emoji || '🍕'}
+                  </div>
+                  <div className="text-[11px] font-semibold italic text-black/80 text-center">
+                    from <span className="font-extrabold text-black">{gift.senderName || 'Peer'}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 text-center space-y-1">
+              <p className="text-sm font-semibold text-white/80">No gift cards received yet</p>
+              <p className="text-xs text-white/40">Collaborate with friends in focus rooms to send and receive gift stickers!</p>
+            </div>
+          )}
         </div>
       </div>
     </motion.div>

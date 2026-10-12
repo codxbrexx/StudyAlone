@@ -497,7 +497,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
                     ) > 300000;
 
                   return (
-                    <div key={msg.id || msg._id || index} className="space-y-1">
+                    <div key={`${msg.id || msg._id || 'msg'}-${index}`} className="space-y-1">
                       {showTime && (
                         <div className="flex justify-center my-2">
                           <span className="text-[10px] text-white/30 bg-white/5 px-2.5 py-0.5 rounded-full border border-white/5">
@@ -666,11 +666,11 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
                   No friends matching "{searchQuery}"
                 </div>
               ) : (
-                filteredFriends.map((friend) => {
+                filteredFriends.map((friend, idx) => {
                   const hasUnread = friend.unreadCount > 0;
                   return (
                     <button
-                      key={friend.friendId}
+                      key={`${friend.friendId || 'friend'}-${idx}`}
                       onClick={() => handleSelectFriend(friend)}
                       className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 text-left transition-colors border border-transparent hover:border-white/5 group"
                     >

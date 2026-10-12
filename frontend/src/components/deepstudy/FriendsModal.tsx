@@ -136,9 +136,9 @@ export const FriendsModal: React.FC<FriendsModalProps> = ({ isOpen, onClose }) =
             </div>
           ) : friends.length > 0 ? (
             <div className="space-y-3 max-h-[350px] overflow-y-auto pr-1">
-              {friends.map((friend) => (
+              {friends.map((friend, idx) => (
                 <div
-                  key={friend.userId}
+                  key={`${friend.userId || 'friend'}-${idx}`}
                   className="flex items-center justify-between p-3 rounded-xl bg-[#282829] border border-[#343435] hover:bg-[#343435] transition-colors"
                 >
                   <div className="flex items-center gap-3">
@@ -221,9 +221,9 @@ export const FriendsModal: React.FC<FriendsModalProps> = ({ isOpen, onClose }) =
                 <div className="space-y-2">
                   {friends
                     .filter((f) => f.isPending)
-                    .map((friend) => (
+                    .map((friend, idx) => (
                       <div
-                        key={friend.userId}
+                        key={`${friend.userId || 'pending'}-${idx}`}
                         className="flex items-center justify-between p-3 rounded-xl bg-[#282829] border border-[#343435]"
                       >
                         <div className="flex items-center gap-3">

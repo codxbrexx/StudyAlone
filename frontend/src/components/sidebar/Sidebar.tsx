@@ -7,6 +7,7 @@ import {
   FileText,
   BookMarked,
   BarChart2,
+  Clock,
   Music,
   ShieldCheck,
   ChevronLeft,
@@ -36,6 +37,7 @@ const MENU_ITEMS: SidebarItemData[] = [
   { path: '/notes', label: 'Notes', icon: FileText },
   { path: '/journal', label: 'Journal', icon: BookMarked },
   { path: '/analytics', label: 'Analytics', icon: BarChart2 },
+  { path: '/clock', label: 'Clock In / Out', icon: Clock },
   { path: '/settings', label: 'Settings', icon: SettingsIcon },
   { path: '/spotify', label: 'Music', icon: Music },
 ];

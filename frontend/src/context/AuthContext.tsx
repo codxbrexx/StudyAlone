@@ -24,6 +24,9 @@ interface User {
   isGuest?: boolean;
   role?: 'admin' | 'user';
   points?: number;
+  giftsCount?: number;
+  receivedGifts?: any[];
+  lastCoinResetDate?: string | Date;
   badges?: string[];
   streak?: number;
   currentStreak?: number;

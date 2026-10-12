@@ -76,6 +76,9 @@ const JournalPage = lazy(() =>
 const Profile = lazy(() =>
   import('@/components/Profile').then((m) => ({ default: m.Profile }))
 );
+const ClockInOut = lazy(() =>
+  import('@/components/ClockInOut').then((m) => ({ default: m.ClockInOut }))
+);
 const EditProfilePage = lazy(() =>
   import('@/pages/EditProfilePage').then((m) => ({ default: m.EditProfilePage }))
 );
@@ -162,7 +165,7 @@ export const AppRoutes: React.FC = () => {
 
             {/* StudyAlone CANVAS INTEGRATED MODAL REDIRECTS (Unified Dashboard Experience) */}
             <Route path="/pomodoro" element={<Navigate to="/dashboard" replace />} />
-            <Route path="/clock" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/clock" element={<ClockInOut />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/:userId" element={<Profile />} />

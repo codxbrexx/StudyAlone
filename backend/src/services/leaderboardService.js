@@ -319,20 +319,35 @@ const sendGift = async ({
     throw new Error("You cannot send gifts to yourself");
   }
 
+  // Deduct coins from sender if senderId exists
+  let sender = null;
+  if (senderId) {
+    sender = await User.findById(senderId);
+    if (sender) {
+      const currentCoins = sender.points ?? 10;
+      if (currentCoins < cost) {
+        throw new Error("You don't have enough coins! Coins reset to 10 every week if used.");
+      }
+      sender.points = Math.max(0, currentCoins - cost);
+      await sender.save();
+    }
+  }
+
   if (typeof receiverId === "string" && receiverId.startsWith("u_")) {
     return {
       receiverId,
       newGiftCount: 1,
+      senderCoins: sender ? sender.points : 10,
     };
   }
 
-  const sender = senderId ? await User.findById(senderId).select("name").lean() : null;
   const receiver = await User.findById(receiverId);
 
   if (!receiver) {
     return {
       receiverId,
       newGiftCount: 1,
+      senderCoins: sender ? sender.points : 10,
     };
   }
 
@@ -343,7 +358,7 @@ const sendGift = async ({
     giftName,
     emoji,
     cost,
-    senderName: sender?.name || "arish",
+    senderName: sender?.name || "Peer",
     bgColor,
     createdAt: new Date(),
   });
@@ -354,6 +369,7 @@ const sendGift = async ({
     receiverId: receiver._id.toString(),
     newGiftCount: receiver.giftsCount,
     receivedGifts: receiver.receivedGifts,
+    senderCoins: sender ? sender.points : 10,
   };
 };
 
@@ -479,6 +495,8 @@ const getUserProfile = async (targetUserId, currentUserId) => {
       },
       giftsCount: user.giftsCount || receivedGifts.length,
       receivedGifts,
+      points: user.points ?? 10,
+      lastCoinResetDate: user.lastCoinResetDate,
     };
   }
 

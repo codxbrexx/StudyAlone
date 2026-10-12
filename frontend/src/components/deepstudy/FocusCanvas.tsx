@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useTimerStore } from '../../store/useTimerStore';
 import { useTaskStore } from '../../store/useTaskStore';
 import { useHistoryStore } from '../../store/useHistoryStore';
@@ -23,6 +23,7 @@ import { WhiteNoisesModal } from './WhiteNoisesModal';
 import { JournalModal } from './JournalModal';
 import { AiStudyModal } from './AiStudyModal';
 import { toast } from 'sonner';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 
 import { BackgroundRenderer } from './focuscanvas/BackgroundRenderer';
@@ -48,6 +49,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   userName = 'Md Mozammi',
   onLogout,
 }) => {
+  const navigate = useNavigate();
   // Stores
   const { mode, setMode, setTimeLeft, setTotalDuration, setIsActive, timeLeft, isActive, toggleTimer, tick, selectedTag, setSelectedTag, activeTaskTitle, setActiveTaskTitle, addTime, subtractTime, fetchUserTags } = useTimerStore();
   const { tasks, fetchTasks } = useTaskStore();
@@ -200,6 +202,13 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
           active: isActivitiesModalOpen,
           onSelect: () => setIsActivitiesModalOpen(!isActivitiesModalOpen),
         },
+        {
+          id: 'clock',
+          label: 'Clock In / Out',
+          icon: 'clockInOut',
+          to: '/clock',
+          onSelect: () => navigate('/clock'),
+        },
       ],
     },
     {
@@ -272,6 +281,15 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
       } catch {}
     }
   };
+
+  const ownProfileUser = useMemo(() => ({
+    userId: user?._id || 'me',
+    name: user?.name || userName,
+    avatar: user?.picture || '',
+    picture: user?.picture || '',
+    points: user?.points ?? 10,
+    gifts: user?.giftsCount ?? 0,
+  }), [user?._id, user?.name, user?.picture, user?.points, user?.giftsCount, userName]);
 
   return (
     <div className="relative w-full h-[100dvh] overflow-hidden bg-black font-sans text-white select-none flex flex-col justify-between">
@@ -379,6 +397,8 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
         activeRoom={activeRoom}
         isClockedIn={isClockedIn}
         onToggleClockIn={handleToggleClockIn}
+        isChatPanelOpen={isChatPanelOpen}
+        setIsChatPanelOpen={setIsChatPanelOpen}
       />
 
       <WhiteNoisesModal
@@ -478,14 +498,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
       <UserProfileModal
         isOpen={isOwnProfileModalOpen}
         onClose={() => setIsOwnProfileModalOpen(false)}
-        user={{
-          userId: user?._id || 'me',
-          name: user?.name || userName,
-          avatar: user?.picture || '',
-          picture: user?.picture || '',
-          points: user?.points || 10,
-          gifts: 5,
-        }}
+        user={ownProfileUser}
         onOpenEditProfile={() => {
           setIsOwnProfileModalOpen(false);
           setIsEditProfileModalOpen(true);
