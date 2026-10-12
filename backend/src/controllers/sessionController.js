@@ -78,7 +78,8 @@ const getSessions = asyncHandler(async (req, res) => {
 
   const sessions = await Session.find(query)
     .populate("task", "title")
-    .sort({ startTime: -1 });
+    .sort({ startTime: -1 })
+    .lean();
 
   res.status(200).json(sessions);
 });

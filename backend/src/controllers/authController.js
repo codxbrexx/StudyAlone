@@ -7,6 +7,8 @@ const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
 
+const logger = require("../utils/logger");
+
 const OTP_EXPIRY_MS = 10 * 60 * 1000;        // 10 minutes
 const OTP_ATTEMPT_WINDOW_MS = 60 * 60 * 1000; // 1 hour window for attempt count
 const OTP_RESEND_COOLDOWN_MS = 60 * 1000;     // 60 seconds cooldown between sends
@@ -16,9 +18,12 @@ const MAX_OTP_ATTEMPTS = 3;
 // @route   POST /api/auth/login
 // @access  Public
 const authUser = asyncHandler(async (req, res) => {
+  const tStart = Date.now();
   const { email, password } = req.body;
 
+  const tDb = Date.now();
   const user = await User.findOne({ email });
+  const dbMs = Date.now() - tDb;
 
   if (!user || !(await user.matchPassword(password))) {
     res.status(401);
@@ -37,13 +42,26 @@ const authUser = asyncHandler(async (req, res) => {
   }
 
   const authToken = generateToken(res, user._id, req);
+  logger.info(`[PERF:auth] authUser completed in ${Date.now() - tStart}ms (dbFind: ${dbMs}ms)`);
+
   res.json({
     _id: user._id,
     name: user.name,
     email: user.email,
     picture: user.picture,
+    bio: user.bio || "",
+    country: user.country || user.countryFlag || "Select your country...",
     role: user.role,
-    isGuest: user.isGuest,
+    settings: user.settings,
+    points: user.points,
+    badges: user.badges,
+    currentStreak: Math.max(1, user.currentStreak || 1),
+    longestStreak: Math.max(1, user.longestStreak || 1),
+    emailVerified: user.emailVerified || false,
+    subscription: user.subscription || { plan: "free", status: "active" },
+    isGuest: user.isGuest || false,
+    xp: user.xp,
+    equippedFrame: user.equippedFrame,
     token: authToken,
   });
 });
@@ -88,7 +106,18 @@ const loginGuest = asyncHandler(async (req, res) => {
     _id: user._id,
     name: user.name,
     email: user.email,
-    isGuest: user.isGuest,
+    picture: user.picture,
+    role: user.role,
+    settings: user.settings,
+    points: user.points,
+    badges: user.badges,
+    currentStreak: Math.max(1, user.currentStreak || 1),
+    longestStreak: Math.max(1, user.longestStreak || 1),
+    emailVerified: false,
+    subscription: user.subscription || { plan: "free", status: "active" },
+    isGuest: true,
+    xp: user.xp,
+    equippedFrame: user.equippedFrame,
     token: authToken,
   });
 });
@@ -160,9 +189,19 @@ const googleLogin = asyncHandler(async (req, res) => {
       name: user.name,
       email: user.email,
       picture: user.picture,
-      isGuest: user.isGuest,
+      bio: user.bio || "",
+      country: user.country || user.countryFlag || "Select your country...",
+      role: user.role,
+      settings: user.settings,
+      points: user.points,
+      badges: user.badges,
+      currentStreak: Math.max(1, user.currentStreak || 1),
+      longestStreak: Math.max(1, user.longestStreak || 1),
       emailVerified: user.emailVerified,
-      subscription: user.subscription,
+      subscription: user.subscription || { plan: "free", status: "active" },
+      isGuest: user.isGuest || false,
+      xp: user.xp,
+      equippedFrame: user.equippedFrame,
       token: authToken,
     });
   } catch (error) {
@@ -219,8 +258,18 @@ const registerUser = asyncHandler(async (req, res) => {
       _id: user._id,
       name: user.name,
       email: user.email,
+      picture: user.picture,
+      role: user.role,
+      settings: user.settings,
+      points: user.points,
+      badges: user.badges,
+      currentStreak: Math.max(1, user.currentStreak || 1),
+      longestStreak: Math.max(1, user.longestStreak || 1),
       emailVerified: user.emailVerified,
       subscription: user.subscription,
+      isGuest: false,
+      xp: user.xp,
+      equippedFrame: user.equippedFrame,
       token: authToken,
     });
   } else {

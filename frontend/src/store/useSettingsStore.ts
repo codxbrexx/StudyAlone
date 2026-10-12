@@ -36,7 +36,8 @@ export interface PomodoroSettings {
 interface SettingsState {
   settings: PomodoroSettings;
   isLoading: boolean;
-  fetchSettings: () => Promise<void>;
+  seedSettings: (backendSettings: any) => void;
+  fetchSettings: (options?: { force?: boolean }) => Promise<void>;
   updateSettings: (newSettings: Partial<PomodoroSettings>) => Promise<void>;
 }
 
@@ -83,48 +84,87 @@ const loadGoogleFont = (fontName: string) => {
 };
 
 let syncDebounceTimer: ReturnType<typeof setTimeout> | null = null;
+let settingsInFlight: Promise<void> | null = null;
+let lastSettingsFetchedAt = 0;
+const SETTINGS_COOLDOWN_MS = 15_000;
 
 export const useSettingsStore = create<SettingsState>((set, get) => ({
   settings: defaultSettings,
   isLoading: false,
 
-  fetchSettings: async () => {
-    set({ isLoading: true });
-    try {
-      const isGuest = localStorage.getItem('isGuest') === 'true';
-      let loadedSettings = { ...defaultSettings };
-      if (isGuest) {
-        const local = localStorage.getItem('guest-settings');
-        if (local) {
-          try {
-            loadedSettings = { ...defaultSettings, ...JSON.parse(local) };
-          } catch {}
-        }
-      } else {
-        const { data } = await api.get('/auth/profile');
-        const backendSettings = data.settings || {};
-        loadedSettings = {
-          ...defaultSettings,
-          ...backendSettings,
-          pomodoroDuration: backendSettings.focusDuration ?? defaultSettings.pomodoroDuration,
-          shortBreakDuration: backendSettings.shortBreakDuration ?? defaultSettings.shortBreakDuration,
-          longBreakDuration: backendSettings.longBreakDuration ?? defaultSettings.longBreakDuration,
-          autoStartBreak: backendSettings.autoStartBreak ?? defaultSettings.autoStartBreak,
-          autoStartPomodoro: backendSettings.autoStartSession ?? defaultSettings.autoStartPomodoro,
-        };
-      }
-
-      set({ settings: loadedSettings });
-
-      if (loadedSettings.font) {
-        loadGoogleFont(loadedSettings.font);
-        document.body.style.fontFamily = `"${loadedSettings.font}", sans-serif`;
-      }
-    } catch (error) {
-      console.error('Failed to fetch settings', error);
-    } finally {
-      set({ isLoading: false });
+  seedSettings: (backendSettings: any) => {
+    if (!backendSettings) return;
+    const loadedSettings = {
+      ...defaultSettings,
+      ...backendSettings,
+      pomodoroDuration: backendSettings.focusDuration ?? defaultSettings.pomodoroDuration,
+      shortBreakDuration: backendSettings.shortBreakDuration ?? defaultSettings.shortBreakDuration,
+      longBreakDuration: backendSettings.longBreakDuration ?? defaultSettings.longBreakDuration,
+      autoStartBreak: backendSettings.autoStartBreak ?? defaultSettings.autoStartBreak,
+      autoStartPomodoro: backendSettings.autoStartSession ?? defaultSettings.autoStartPomodoro,
+    };
+    set({ settings: loadedSettings });
+    lastSettingsFetchedAt = Date.now();
+    if (loadedSettings.font) {
+      loadGoogleFont(loadedSettings.font);
+      document.body.style.fontFamily = `"${loadedSettings.font}", sans-serif`;
     }
+  },
+
+  fetchSettings: async (options) => {
+    const force = options?.force ?? false;
+    if (!force && settingsInFlight) {
+      return settingsInFlight;
+    }
+    if (!force && Date.now() - lastSettingsFetchedAt < SETTINGS_COOLDOWN_MS) {
+      return;
+    }
+
+    set({ isLoading: true });
+    const fetchPromise = (async () => {
+      const start = performance.now();
+      try {
+        const isGuest = localStorage.getItem('isGuest') === 'true';
+        let loadedSettings = { ...defaultSettings };
+        if (isGuest) {
+          const local = localStorage.getItem('guest-settings');
+          if (local) {
+            try {
+              loadedSettings = { ...defaultSettings, ...JSON.parse(local) };
+            } catch {}
+          }
+        } else {
+          const { data } = await api.get('/auth/profile');
+          const backendSettings = data.settings || {};
+          loadedSettings = {
+            ...defaultSettings,
+            ...backendSettings,
+            pomodoroDuration: backendSettings.focusDuration ?? defaultSettings.pomodoroDuration,
+            shortBreakDuration: backendSettings.shortBreakDuration ?? defaultSettings.shortBreakDuration,
+            longBreakDuration: backendSettings.longBreakDuration ?? defaultSettings.longBreakDuration,
+            autoStartBreak: backendSettings.autoStartBreak ?? defaultSettings.autoStartBreak,
+            autoStartPomodoro: backendSettings.autoStartSession ?? defaultSettings.autoStartPomodoro,
+          };
+        }
+
+        set({ settings: loadedSettings });
+        lastSettingsFetchedAt = Date.now();
+        console.log(`[PERF:frontend] fetchSettings took ${(performance.now() - start).toFixed(1)}ms`);
+
+        if (loadedSettings.font) {
+          loadGoogleFont(loadedSettings.font);
+          document.body.style.fontFamily = `"${loadedSettings.font}", sans-serif`;
+        }
+      } catch (error) {
+        console.error('Failed to fetch settings', error);
+      } finally {
+        set({ isLoading: false });
+        settingsInFlight = null;
+      }
+    })();
+
+    settingsInFlight = fetchPromise;
+    return fetchPromise;
   },
 
   updateSettings: async (newSettings) => {

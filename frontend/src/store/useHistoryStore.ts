@@ -116,6 +116,7 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
         return;
       }
 
+      const start = performance.now();
       const [sessionsRes, logsRes] = await Promise.all([
         api.get('/sessions'),
         api.get('/clock/logs'),
@@ -143,6 +144,7 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
         })),
         lastFetchedAt: Date.now(),
       });
+      console.log(`[PERF:frontend] fetchHistory (/sessions + /clock/logs) took ${(performance.now() - start).toFixed(1)}ms`);
     } catch (error) {
       console.error('Failed to fetch history', error);
     } finally {

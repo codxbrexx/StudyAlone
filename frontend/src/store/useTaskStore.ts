@@ -20,7 +20,7 @@ export interface Task {
 interface TaskState {
   tasks: Task[];
   isLoading: boolean;
-  fetchTasks: () => Promise<void>;
+  fetchTasks: (options?: { force?: boolean }) => Promise<void>;
   addTask: (
     task: Omit<Task, '_id' | 'createdAt' | 'completedPomodoros' | 'isCompleted'>
   ) => Promise<void>;
@@ -28,37 +28,58 @@ interface TaskState {
   deleteTask: (id: string) => Promise<void>;
 }
 
+let tasksInFlight: Promise<void> | null = null;
+let lastTasksFetchedAt = 0;
+const TASKS_COOLDOWN_MS = 15_000;
+
 export const useTaskStore = create<TaskState>((set, get) => ({
   tasks: [],
   isLoading: false,
 
-  fetchTasks: async () => {
-    set({ isLoading: true });
-    try {
-      const isGuest = localStorage.getItem('isGuest') === 'true';
-      if (isGuest) {
-        const local = localStorage.getItem('guest-tasks');
-        let parsed = [];
-        try {
-          parsed = local ? JSON.parse(local) : [];
-        } catch {
-          parsed = [];
-        }
-        set({ tasks: Array.isArray(parsed) ? parsed : [] });
-      } else {
-        const response = await api.get('/tasks');
-        const data = response?.data;
-        const safeTasks = Array.isArray(data)
-          ? data
-          : (data && Array.isArray(data.tasks) ? data.tasks : []);
-        set({ tasks: safeTasks });
-      }
-    } catch (error) {
-      console.error('Failed to fetch tasks', error);
-      set({ tasks: [] });
-    } finally {
-      set({ isLoading: false });
+  fetchTasks: async (options) => {
+    const force = options?.force ?? false;
+    if (!force && tasksInFlight) {
+      return tasksInFlight;
     }
+    if (!force && Date.now() - lastTasksFetchedAt < TASKS_COOLDOWN_MS && get().tasks.length > 0) {
+      return;
+    }
+
+    set({ isLoading: true });
+    const fetchPromise = (async () => {
+      const start = performance.now();
+      try {
+        const isGuest = localStorage.getItem('isGuest') === 'true';
+        if (isGuest) {
+          const local = localStorage.getItem('guest-tasks');
+          let parsed = [];
+          try {
+            parsed = local ? JSON.parse(local) : [];
+          } catch {
+            parsed = [];
+          }
+          set({ tasks: Array.isArray(parsed) ? parsed : [] });
+        } else {
+          const response = await api.get('/tasks');
+          const data = response?.data;
+          const safeTasks = Array.isArray(data)
+            ? data
+            : (data && Array.isArray(data.tasks) ? data.tasks : []);
+          set({ tasks: safeTasks });
+        }
+        lastTasksFetchedAt = Date.now();
+        console.log(`[PERF:frontend] fetchTasks took ${(performance.now() - start).toFixed(1)}ms`);
+      } catch (error) {
+        console.error('Failed to fetch tasks', error);
+        set({ tasks: [] });
+      } finally {
+        set({ isLoading: false });
+        tasksInFlight = null;
+      }
+    })();
+
+    tasksInFlight = fetchPromise;
+    return fetchPromise;
   },
 
   addTask: async (taskData) => {

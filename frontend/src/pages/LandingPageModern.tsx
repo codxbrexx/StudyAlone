@@ -10,8 +10,15 @@ import { FinalCTASection } from '../components/landing-page-modern/cta/FinalCTAS
 import { DownloadSection } from '../components/landing-page-modern/DownloadSection';
 import { FooterSection } from '../components/landing-page-modern/footer/FooterSection';
 import Header from '../components/landing-page-modern/header/Header';
+import { useEffect } from 'react';
+import api from '../services/api';
 
 export function LandingPageModern() {
+  useEffect(() => {
+    // Proactively warm up backend to eliminate cold-start latency for potential login/guest actions
+    api.get('/health').catch(() => {});
+  }, []);
+
   return (
     <div
       className="light min-h-screen overflow-x-hidden selection:bg-indigo-600 selection:text-white relative bg-[#F8FAFC]"

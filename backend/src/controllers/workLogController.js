@@ -57,9 +57,9 @@ const stopClock = asyncHandler(async (req, res) => {
 // @route   GET /api/clock/logs
 // @access  Private
 const getWorkLogs = asyncHandler(async (req, res) => {
-  const logs = await WorkLog.find({ user: req.user._id }).sort({
-    startTime: -1,
-  });
+  const logs = await WorkLog.find({ user: req.user._id })
+    .sort({ startTime: -1 })
+    .lean();
   res.status(200).json(logs);
 });
 

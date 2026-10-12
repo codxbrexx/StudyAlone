@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { GoogleAuthButton } from '../components/auth/GoogleAuthButton';
 import { useAuth } from '../context/AuthContext';
@@ -9,6 +9,7 @@ import { LoadingPage } from '../components/ui/LoadingPage';
 import { AuthImageSlider } from '../components/auth/AuthImageSlider';
 import { AuthPricingSection } from '../components/auth/AuthPricingSection';
 import { CLOUDINARY_ASSETS } from '../constants/cloudinaryAssets';
+import api from '../services/api';
 
 export function Login() {
   const [email, setEmail] = useState('');
@@ -19,6 +20,11 @@ export function Login() {
   const [error, setError] = useState('');
   const { login, loginAsGuest, googleLogin } = useAuth();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    // Proactively warm up backend to eliminate cold-start latency before user submits credentials
+    api.get('/health').catch(() => {});
+  }, []);
 
   const isAnyLoading = isLoading || isGoogleLoading;
 

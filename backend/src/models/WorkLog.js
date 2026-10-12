@@ -30,6 +30,8 @@ const workLogSchema = mongoose.Schema(
   },
 );
 
+workLogSchema.index({ user: 1, startTime: -1 });
+
 const WorkLog = mongoose.model("WorkLog", workLogSchema);
 
 module.exports = WorkLog;

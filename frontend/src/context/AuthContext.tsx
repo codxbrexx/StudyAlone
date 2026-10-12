@@ -50,13 +50,19 @@ interface AuthContextType {
   updateUser: (updatedData: Partial<User>) => void;
 }
 
-// Prime the per-user stores after a successful auth. Failures are non-fatal.
-const loadUserData = () =>
-  Promise.all([
+// Prime the per-user stores after a successful auth. Runs non-blocking in background.
+const loadUserData = () => {
+  const start = performance.now();
+  return Promise.all([
     useSettingsStore.getState().fetchSettings().catch(() => {}),
     useTaskStore.getState().fetchTasks().catch(() => {}),
     useHistoryStore.getState().fetchHistory().catch(() => {}),
-  ]);
+  ]).finally(() => {
+    console.log(
+      `[PERF:frontend] loadUserData background prime finished in ${(performance.now() - start).toFixed(1)}ms`
+    );
+  });
+};
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -89,6 +95,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return;
       }
 
+      const start = performance.now();
       try {
         const { data } = await api.get('/auth/profile');
         if (!isGuest) localStorage.setItem('isAuthenticated', 'true');
@@ -108,11 +115,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           } catch {}
         }
 
+        if (data.settings) {
+          useSettingsStore.getState().seedSettings(data.settings);
+        }
+
         setUser(mergedUser);
         localStorage.setItem('local_user_data', JSON.stringify(mergedUser));
         setIsAuthenticated(true);
+        console.log(`[PERF:frontend] checkAuth /auth/profile completed in ${(performance.now() - start).toFixed(1)}ms`);
 
-        await loadUserData();
+        // Prime stores in the background without holding up route rendering
+        loadUserData().catch(() => {});
       } catch (error: any) {
         const status = error?.response?.status;
 
@@ -134,7 +147,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setUser(fallbackUser);
           setIsAuthenticated(true);
 
-          await loadUserData();
+          loadUserData().catch(() => {});
         } else if (status === 401) {
           // Explicit 401 = token is invalid or expired → force logout
           localStorage.removeItem('isAuthenticated');
@@ -171,7 +184,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string) => {
+    const start = performance.now();
     const { data } = await api.post('/auth/login', { email, password });
+    console.log(`[PERF:login] POST /auth/login took ${(performance.now() - start).toFixed(1)}ms`);
+
     if (data.token) localStorage.setItem('auth_token', data.token);
     localStorage.removeItem('isGuest');
     localStorage.setItem('isAuthenticated', 'true');
@@ -181,38 +197,59 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       data.role = 'admin';
     }
 
+    if (data.settings) {
+      useSettingsStore.getState().seedSettings(data.settings);
+    }
+
     setUser(data);
     setIsAuthenticated(true);
 
-    await loadUserData();
+    // Non-blocking store preloading in background
+    loadUserData().catch(() => {});
 
     toast.success('Welcome back!');
   };
 
   const googleLogin = async (token: string) => {
+    const start = performance.now();
     const { data } = await api.post('/auth/google', { token });
+    console.log(`[PERF:login] POST /auth/google took ${(performance.now() - start).toFixed(1)}ms`);
+
     if (data.token) localStorage.setItem('auth_token', data.token);
     localStorage.removeItem('isGuest');
     localStorage.setItem('isAuthenticated', 'true');
     localStorage.setItem('local_user_data', JSON.stringify(data));
+
+    if (data.settings) {
+      useSettingsStore.getState().seedSettings(data.settings);
+    }
+
     setUser(data);
     setIsAuthenticated(true);
 
-    await loadUserData();
+    loadUserData().catch(() => {});
 
     toast.success('Signed in with Google!');
   };
 
   const register = async (name: string, email: string, password: string) => {
+    const start = performance.now();
     const { data } = await api.post('/auth/register', { name, email, password });
+    console.log(`[PERF:login] POST /auth/register took ${(performance.now() - start).toFixed(1)}ms`);
+
     if (data.token) localStorage.setItem('auth_token', data.token);
     localStorage.removeItem('isGuest');
     localStorage.setItem('isAuthenticated', 'true');
     localStorage.setItem('local_user_data', JSON.stringify(data));
+
+    if (data.settings) {
+      useSettingsStore.getState().seedSettings(data.settings);
+    }
+
     setUser(data);
     setIsAuthenticated(true);
 
-    await loadUserData();
+    loadUserData().catch(() => {});
 
     toast.success('Account created!');
   };
@@ -234,9 +271,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const loginAsGuest = async () => {
+    const start = performance.now();
     try {
       const savedId = localStorage.getItem('guest_id');
       const { data } = await api.post('/auth/guest', { guestId: savedId || undefined });
+      console.log(`[PERF:login] POST /auth/guest took ${(performance.now() - start).toFixed(1)}ms`);
 
       if (data.token) localStorage.setItem('auth_token', data.token);
       localStorage.setItem('guest_id', data._id);
@@ -244,10 +283,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       localStorage.setItem('isAuthenticated', 'true');
       localStorage.setItem('local_user_data', JSON.stringify(data));
 
+      if (data.settings) {
+        useSettingsStore.getState().seedSettings(data.settings);
+      }
+
       setUser(data);
       setIsAuthenticated(true);
 
-      await loadUserData();
+      loadUserData().catch(() => {});
 
       toast.success('Welcome! You are now using a guest account.');
       return data;

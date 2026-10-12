@@ -72,7 +72,7 @@ interface BadgeState {
   recentUnlockedBadge: Badge | null;
 
   // Actions
-  fetchXpSummary: () => Promise<void>;
+  fetchXpSummary: (options?: { force?: boolean }) => Promise<void>;
   fetchBadges: () => Promise<void>;
   fetchFrames: () => Promise<void>;
   fetchFrameOfTheDay: () => Promise<void>;
@@ -82,7 +82,11 @@ interface BadgeState {
   setRecentUnlockedBadge: (badge: Badge | null) => void;
 }
 
-export const useBadgeStore = create<BadgeState>((set) => ({
+let xpInFlight: Promise<void> | null = null;
+let lastXpFetchedAt = 0;
+const XP_COOLDOWN_MS = 15_000;
+
+export const useBadgeStore = create<BadgeState>((set, get) => ({
   xpSummary: null,
   badges: [],
   frames: [],
@@ -92,22 +96,35 @@ export const useBadgeStore = create<BadgeState>((set) => ({
   error: null,
   recentUnlockedBadge: null,
 
-  fetchXpSummary: async () => {
+  fetchXpSummary: async (options) => {
+    const force = options?.force ?? false;
+    if (!force && xpInFlight) return xpInFlight;
+    if (!force && Date.now() - lastXpFetchedAt < XP_COOLDOWN_MS && get().xpSummary !== null) return;
+
     set({ isLoading: true, error: null });
-    try {
-      const response = await api.get('/xp/me');
-      set({ xpSummary: response.data, isLoading: false });
-      set({
-        xpSummary: response.data,
-        equippedFrame: response.data.equippedFrame || 'default',
-        isLoading: false,
-      });
-    } catch (err: any) {
-      set({
-        error: err.response?.data?.message || 'Failed to fetch XP summary',
-        isLoading: false,
-      });
-    }
+    const fetchPromise = (async () => {
+      const start = performance.now();
+      try {
+        const response = await api.get('/xp/me');
+        set({
+          xpSummary: response.data,
+          equippedFrame: response.data.equippedFrame || 'default',
+          isLoading: false,
+        });
+        lastXpFetchedAt = Date.now();
+        console.log(`[PERF:frontend] fetchXpSummary took ${(performance.now() - start).toFixed(1)}ms`);
+      } catch (err: any) {
+        set({
+          error: err.response?.data?.message || 'Failed to fetch XP summary',
+          isLoading: false,
+        });
+      } finally {
+        xpInFlight = null;
+      }
+    })();
+
+    xpInFlight = fetchPromise;
+    return fetchPromise;
   },
 
   fetchBadges: async () => {

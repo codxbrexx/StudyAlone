@@ -5,7 +5,7 @@ const Task = require("../models/Task");
 // @route   GET /api/tasks
 // @access  Private
 const getTasks = asyncHandler(async (req, res) => {
-  const tasks = await Task.find({ user: req.user._id }).sort({ createdAt: -1 });
+  const tasks = await Task.find({ user: req.user._id }).sort({ createdAt: -1 }).lean();
   res.status(200).json(tasks);
 });
 
