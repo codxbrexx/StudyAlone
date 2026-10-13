@@ -32,7 +32,7 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
         </button>
 
         {/* Level Up Header Graphic */}
-        <div className="mx-auto w-20 h-20 rounded-3xl bg-gradient-to-tr from-amber-400/20 via-pink-500/20 to-purple-600/20 border border-white/20 flex items-center justify-center shadow-xl">
+        <div className="mx-auto w-20 h-20 rounded-3xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shadow-lg">
           <Trophy className="w-10 h-10 text-amber-400" />
         </div>
 

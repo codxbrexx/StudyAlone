@@ -195,53 +195,38 @@ export function RetrospectiveModal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4"
-          style={{ background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(6px)' }}
+          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/70 backdrop-blur-md"
         >
           <motion.div
             key="retro-modal"
-            initial={{ opacity: 0, y: 40, scale: 0.97 }}
+            initial={{ opacity: 0, y: 30, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 40, scale: 0.97 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 26 }}
-            className="relative w-full sm:max-w-lg overflow-hidden rounded-t-3xl sm:rounded-2xl"
-            style={{
-              background: '#17171a',
-              border: '1px solid rgba(255,255,255,0.08)',
-              boxShadow: '0 32px 80px rgba(0,0,0,0.6)',
-            }}
+            exit={{ opacity: 0, y: 30, scale: 0.98 }}
+            transition={{ type: 'spring', stiffness: 350, damping: 28 }}
+            className="relative w-full sm:max-w-lg overflow-hidden rounded-t-3xl sm:rounded-2xl bg-[#1e1e1f] border border-[#343435] shadow-2xl"
           >
-            {/* Gradient top accent */}
-            <div
-              className="absolute top-0 inset-x-0 h-[2px] rounded-t-full"
-              style={{ background: 'linear-gradient(90deg, #6366f1, #a855f7, #22d3ee)' }}
-            />
-
             {/* Handle (mobile) */}
             <div className="flex justify-center pt-3 sm:hidden">
-              <div className="w-10 h-1 rounded-full" style={{ background: 'rgba(255,255,255,0.15)' }} />
+              <div className="w-10 h-1 rounded-full bg-white/15" />
             </div>
 
-            <div className="px-6 pb-6 pt-4 space-y-5">
+            <div className="px-6 pb-6 pt-5 space-y-5">
               {/* ── Header ── */}
               <div className="flex items-start justify-between">
                 <div>
-                  <div
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider mb-2"
-                    style={{ background: 'rgba(99,102,241,0.12)', border: '1px solid rgba(99,102,241,0.25)', color: '#a5b4fc' }}
-                  >
-                    <CheckCircle2 className="w-3 h-3" />
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider mb-2 bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
+                    <CheckCircle2 className="w-3 h-3 text-indigo-400" />
                     Session Complete
                   </div>
-                  <h2 className="text-[18px] font-bold text-white">How did that go?</h2>
-                  <p className="text-[12px] mt-0.5" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                    {step === 1 ? 'Capture your reflection & knowledge' : 'Rate your session quality'}
+                  <h2 className="text-[18px] font-bold text-white tracking-tight">How did that go?</h2>
+                  <p className="text-[12px] text-white/50 mt-0.5">
+                    {step === 1 ? 'Capture your reflection & key takeaways' : 'Rate your session quality'}
                   </p>
                 </div>
                 <button
                   onClick={clearPendingDebrief}
-                  className="p-1.5 rounded-xl transition-all cursor-pointer hover:bg-white/8"
-                  style={{ color: 'rgba(255,255,255,0.3)' }}
+                  className="p-1.5 rounded-xl transition-all cursor-pointer text-white/40 hover:text-white hover:bg-white/10"
+                  title="Close modal"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -252,12 +237,9 @@ export function RetrospectiveModal() {
                 {[1, 2].map((s) => (
                   <div
                     key={s}
-                    className="h-1 rounded-full flex-1 transition-all duration-300"
-                    style={{
-                      background: s <= step
-                        ? 'linear-gradient(90deg, #6366f1, #a855f7)'
-                        : 'rgba(255,255,255,0.08)',
-                    }}
+                    className={`h-1.5 rounded-full flex-1 transition-all duration-300 ${
+                      s <= step ? 'bg-indigo-500' : 'bg-white/10'
+                    }`}
                   />
                 ))}
               </div>
@@ -275,7 +257,7 @@ export function RetrospectiveModal() {
                   >
                     {/* Subject */}
                     <div className="space-y-1.5">
-                      <label className="flex items-center gap-1.5 text-[12px] font-semibold" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                      <label className="flex items-center gap-1.5 text-[12px] font-semibold text-white/70">
                         <BookOpen className="w-3.5 h-3.5 text-sky-400" />
                         Subject / Topic
                       </label>
@@ -283,19 +265,13 @@ export function RetrospectiveModal() {
                         value={subject}
                         onChange={(e) => setSubject(e.target.value.slice(0, 80))}
                         placeholder="e.g. Thermodynamics, Linear Algebra, Spanish..."
-                        className="w-full px-4 py-2.5 rounded-xl text-[13px] text-white/80 placeholder:text-white/20 outline-none focus:ring-1 transition-all"
-                        style={{
-                          background: '#202022',
-                          border: '1px solid rgba(255,255,255,0.09)',
-                        }}
-                        onFocus={(e) => e.currentTarget.style.borderColor = 'rgba(99,102,241,0.4)'}
-                        onBlur={(e) => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.09)'}
+                        className="w-full px-4 py-2.5 rounded-xl text-[13px] text-white bg-[#242426] border border-[#343435] focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 placeholder:text-white/25 outline-none transition-all"
                       />
                     </div>
 
                     {/* Reflection */}
                     <div className="space-y-1.5">
-                      <label className="flex items-center gap-1.5 text-[12px] font-semibold" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                      <label className="flex items-center gap-1.5 text-[12px] font-semibold text-white/70">
                         <Brain className="w-3.5 h-3.5 text-violet-400" />
                         What did you learn or accomplish?
                       </label>
@@ -305,12 +281,9 @@ export function RetrospectiveModal() {
                           onChange={(e) => { if (e.target.value.length <= 280) setReflection(e.target.value); }}
                           placeholder="Mastered the Carnot cycle. Ready to tackle entropy tomorrow..."
                           rows={3}
-                          className="w-full px-4 py-3 rounded-xl text-[13px] text-white/80 placeholder:text-white/20 outline-none focus:ring-1 resize-none transition-all"
-                          style={{ background: '#202022', border: '1px solid rgba(255,255,255,0.09)' }}
-                          onFocus={(e) => e.currentTarget.style.borderColor = 'rgba(139,92,246,0.4)'}
-                          onBlur={(e) => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.09)'}
+                          className="w-full px-4 py-3 rounded-xl text-[13px] text-white bg-[#242426] border border-[#343435] focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 placeholder:text-white/25 outline-none resize-none transition-all"
                         />
-                        <span className="absolute bottom-2 right-3 text-[10px] font-mono" style={{ color: 'rgba(255,255,255,0.2)' }}>
+                        <span className="absolute bottom-2 right-3 text-[10px] font-mono text-white/30">
                           {reflection.length}/280
                         </span>
                       </div>
@@ -318,44 +291,39 @@ export function RetrospectiveModal() {
 
                     {/* Key Insights */}
                     <div className="space-y-1.5">
-                      <label className="flex items-center gap-1.5 text-[12px] font-semibold" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                      <label className="flex items-center gap-1.5 text-[12px] font-semibold text-white/70">
                         <Lightbulb className="w-3.5 h-3.5 text-amber-400" />
-                        Key insight or formula <span style={{ color: 'rgba(255,255,255,0.25)' }}>(optional)</span>
+                        Key insight or formula <span className="text-white/30 font-normal">(optional)</span>
                       </label>
                       <textarea
                         value={keyInsights}
                         onChange={(e) => { if (e.target.value.length <= 500) setKeyInsights(e.target.value); }}
                         placeholder="ΔG = ΔH - TΔS — the master equation for spontaneity..."
                         rows={2}
-                        className="w-full px-4 py-3 rounded-xl text-[13px] text-white/80 placeholder:text-white/20 outline-none focus:ring-1 resize-none transition-all font-mono"
-                        style={{ background: '#202022', border: '1px solid rgba(255,255,255,0.09)' }}
-                        onFocus={(e) => e.currentTarget.style.borderColor = 'rgba(251,191,36,0.35)'}
-                        onBlur={(e) => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.09)'}
+                        className="w-full px-4 py-3 rounded-xl text-[13px] text-white bg-[#242426] border border-[#343435] focus:border-indigo-500/50 focus:ring-1 focus:ring-indigo-500/20 placeholder:text-white/25 outline-none resize-none transition-all font-mono"
                       />
                     </div>
 
                     {/* Tags */}
                     <div className="space-y-1.5">
-                      <label className="flex items-center gap-1.5 text-[12px] font-semibold" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                      <label className="flex items-center gap-1.5 text-[12px] font-semibold text-white/70">
                         <Tag className="w-3.5 h-3.5 text-indigo-400" />
-                        Tags <span style={{ color: 'rgba(255,255,255,0.25)' }}>({tags.length}/6)</span>
+                        Tags <span className="text-white/30 font-normal">({tags.length}/6)</span>
                       </label>
                       <TagInput tags={tags} onChange={setTags} />
                     </div>
 
                     <button
                       onClick={() => setStep(2)}
-                      className="w-full py-3 rounded-xl font-bold text-[14px] flex items-center justify-center gap-2 cursor-pointer transition-all hover:opacity-90 active:scale-[0.98]"
-                      style={{ background: 'linear-gradient(135deg, #6366f1, #a855f7)', color: '#fff' }}
+                      className="w-full py-3 rounded-xl font-semibold text-[13px] flex items-center justify-center gap-2 cursor-pointer transition-all bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white shadow-sm"
                     >
-                      Next: Rate Your Session
+                      <span>Next: Rate Your Session</span>
                       <ChevronRight className="w-4 h-4" />
                     </button>
 
                     <button
                       onClick={clearPendingDebrief}
-                      className="w-full py-2 text-[12px] font-medium transition-colors cursor-pointer"
-                      style={{ color: 'rgba(255,255,255,0.25)' }}
+                      className="w-full py-2 text-[12px] font-medium text-white/40 hover:text-white/70 transition-colors cursor-pointer"
                     >
                       Skip entirely
                     </button>
@@ -375,7 +343,7 @@ export function RetrospectiveModal() {
                     {/* Ratings */}
                     <div className="grid grid-cols-2 gap-5">
                       <div className="space-y-2">
-                        <label className="flex items-center gap-1.5 text-[12px] font-semibold" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                        <label className="flex items-center gap-1.5 text-[12px] font-semibold text-white/70">
                           <Zap className="w-3.5 h-3.5 text-amber-400" />
                           Energy Level
                         </label>
@@ -388,7 +356,7 @@ export function RetrospectiveModal() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className="flex items-center gap-1.5 text-[12px] font-semibold" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                        <label className="flex items-center gap-1.5 text-[12px] font-semibold text-white/70">
                           <Brain className="w-3.5 h-3.5 text-violet-400" />
                           Focus Quality
                         </label>
@@ -405,15 +373,14 @@ export function RetrospectiveModal() {
                     {/* Document linker */}
                     {documents.length > 0 && (
                       <div className="space-y-1.5">
-                        <label className="flex items-center gap-1.5 text-[12px] font-semibold" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                        <label className="flex items-center gap-1.5 text-[12px] font-semibold text-white/70">
                           <FileText className="w-3.5 h-3.5 text-emerald-400" />
                           Link a Study Document
                         </label>
                         <select
                           value={linkedDocumentId}
                           onChange={(e) => setLinkedDocumentId(e.target.value)}
-                          className="w-full px-4 py-2.5 rounded-xl text-[13px] outline-none focus:ring-1 transition-all appearance-none cursor-pointer"
-                          style={{ background: '#202022', border: '1px solid rgba(255,255,255,0.09)', color: 'rgba(255,255,255,0.65)' }}
+                          className="w-full px-4 py-2.5 rounded-xl text-[13px] text-white/90 bg-[#242426] border border-[#343435] focus:border-indigo-500/50 outline-none transition-all appearance-none cursor-pointer"
                         >
                           <option value="">No document linked</option>
                           {documents.map((doc) => (
@@ -427,36 +394,35 @@ export function RetrospectiveModal() {
                     <button
                       type="button"
                       onClick={() => setMilestone(!milestone)}
-                      className="w-full flex items-center justify-between px-4 py-3.5 rounded-xl transition-all duration-200 cursor-pointer"
-                      style={{
-                        background: milestone ? 'rgba(251,191,36,0.08)' : 'rgba(255,255,255,0.03)',
-                        border: `1px solid ${milestone ? 'rgba(251,191,36,0.3)' : 'rgba(255,255,255,0.08)'}`,
-                      }}
+                      className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl transition-all duration-200 cursor-pointer border ${
+                        milestone
+                          ? 'bg-amber-500/10 border-amber-500/30'
+                          : 'bg-[#242426] border-[#343435] hover:border-white/20'
+                      }`}
                     >
                       <div className="flex items-center gap-3">
                         <div
-                          className="w-8 h-8 rounded-xl flex items-center justify-center transition-all"
-                          style={{ background: milestone ? 'rgba(251,191,36,0.15)' : 'rgba(255,255,255,0.05)' }}
+                          className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all ${
+                            milestone ? 'bg-amber-500/20' : 'bg-white/5'
+                          }`}
                         >
-                          <Flame className={`w-4 h-4 ${milestone ? 'text-amber-400' : 'text-white/20'}`} />
+                          <Flame className={`w-4 h-4 ${milestone ? 'text-amber-400' : 'text-white/25'}`} />
                         </div>
                         <div className="text-left">
-                          <p className="text-[13px] font-semibold" style={{ color: milestone ? '#fbbf24' : 'rgba(255,255,255,0.5)' }}>
+                          <p className={`text-[13px] font-semibold ${milestone ? 'text-amber-400' : 'text-white/70'}`}>
                             Mark as Breakthrough
                           </p>
-                          <p className="text-[10px]" style={{ color: 'rgba(255,255,255,0.25)' }}>
-                            Pin this as a milestone moment
+                          <p className="text-[10px] text-white/40">
+                            Pin this as a milestone moment in your journal
                           </p>
                         </div>
                       </div>
                       <div
-                        className="w-5 h-5 rounded-full flex items-center justify-center transition-all"
-                        style={{
-                          background: milestone ? '#fbbf24' : 'transparent',
-                          border: `2px solid ${milestone ? '#fbbf24' : 'rgba(255,255,255,0.15)'}`,
-                        }}
+                        className={`w-5 h-5 rounded-full flex items-center justify-center transition-all border-2 ${
+                          milestone ? 'bg-amber-400 border-amber-400' : 'border-white/20 bg-transparent'
+                        }`}
                       >
-                        {milestone && <div className="w-2 h-2 rounded-full bg-white" />}
+                        {milestone && <div className="w-2 h-2 rounded-full bg-black" />}
                       </div>
                     </button>
 
@@ -464,19 +430,17 @@ export function RetrospectiveModal() {
                     <div className="flex gap-3">
                       <button
                         onClick={() => setStep(1)}
-                        className="flex-none px-4 py-3 rounded-xl text-[13px] font-semibold transition-all cursor-pointer hover:bg-white/8"
-                        style={{ color: 'rgba(255,255,255,0.4)', border: '1px solid rgba(255,255,255,0.08)' }}
+                        className="flex-none px-4 py-3 rounded-xl text-[13px] font-semibold transition-all cursor-pointer bg-white/5 hover:bg-white/10 text-white/70 border border-[#343435]"
                       >
                         Back
                       </button>
                       <button
                         onClick={handleSubmit}
                         disabled={submitting}
-                        className="flex-1 py-3 rounded-xl font-bold text-[14px] flex items-center justify-center gap-2 cursor-pointer transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-50"
-                        style={{ background: 'linear-gradient(135deg, #6366f1, #a855f7)', color: '#fff' }}
+                        className="flex-1 py-3 rounded-xl font-semibold text-[13px] flex items-center justify-center gap-2 cursor-pointer transition-all bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white shadow-sm disabled:opacity-50"
                       >
                         <Sparkles className="w-4 h-4" />
-                        {submitting ? 'Saving...' : 'Save to Journal'}
+                        <span>{submitting ? 'Saving...' : 'Save to Journal'}</span>
                       </button>
                     </div>
                   </motion.div>

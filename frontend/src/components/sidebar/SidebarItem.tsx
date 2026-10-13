@@ -23,7 +23,7 @@ export const SidebarItem = ({ item, isOpen, onClick }: SidebarItemProps) => {
   const renderContent = (isActive: boolean) => (
     <>
       {isActive && (
-        <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-gradient-to-b from-indigo-400 to-indigo-600 rounded-r-full shadow-[0_0_10px_rgba(99,102,241,0.9)]" />
+        <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-indigo-500 rounded-r-full shadow-[0_0_8px_rgba(99,102,241,0.6)]" />
       )}
 
       <div className="relative z-10 flex items-center justify-center shrink-0 w-8 h-8">
@@ -67,7 +67,7 @@ export const SidebarItem = ({ item, isOpen, onClick }: SidebarItemProps) => {
       'relative flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-200 group overflow-hidden font-sans select-none cursor-pointer text-left',
       !isOpen ? 'justify-center px-0 w-10 h-10 mx-auto' : 'w-full',
       isActive
-        ? 'bg-gradient-to-r from-indigo-500/15 via-indigo-500/[0.08] to-transparent text-white border border-indigo-500/20 shadow-[0_2px_12px_rgba(99,102,241,0.08)]'
+        ? 'bg-indigo-500/10 text-white border border-indigo-500/20 shadow-sm'
         : 'text-[#9AA3BA] hover:text-white hover:bg-white/[0.06] border border-transparent'
     );
 

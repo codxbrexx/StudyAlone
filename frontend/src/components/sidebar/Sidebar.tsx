@@ -123,7 +123,7 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
       {/* Header / Brand */}
       <div
         className={cn(
-          'h-14 flex items-center border-b border-white/[0.08] px-3.5 shrink-0 transition-all duration-200 bg-gradient-to-b from-white/[0.02] to-transparent',
+          'h-14 flex items-center border-b border-white/[0.08] px-3.5 shrink-0 transition-all duration-200',
           open ? 'justify-between' : 'justify-center'
         )}
       >
@@ -222,7 +222,7 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
                 className="w-7 h-7 rounded-lg object-cover ring-1 ring-white/20"
               />
             ) : (
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-xs font-bold text-white shadow-sm">
+              <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-xs font-bold text-white shadow-sm">
                 {(user?.name || 'U').charAt(0).toUpperCase()}
               </div>
             )}

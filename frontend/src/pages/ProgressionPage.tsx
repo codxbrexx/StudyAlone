@@ -156,7 +156,7 @@ export function ProgressionPage() {
 
             <div className="w-full h-3 rounded-full bg-white/10 overflow-hidden relative">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-teal-400 via-indigo-400 to-pink-500 transition-all duration-700"
+                className="h-full rounded-full bg-indigo-500 transition-all duration-700"
                 style={{ width: `${Math.max(3, progressPercent)}%` }}
               />
             </div>

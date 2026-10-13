@@ -38,8 +38,8 @@ const RARITY_THEMES = {
     accent: '#F59E0B',
   },
   legendary: {
-    badge: 'bg-gradient-to-r from-pink-950 via-purple-950 to-amber-950 text-pink-300 border-pink-500/50',
-    ring: 'border-pink-500/60 bg-gradient-to-tr from-pink-950/60 via-purple-900/40 to-amber-950/60',
+    badge: 'bg-purple-950/80 text-pink-300 border-pink-500/50',
+    ring: 'border-pink-500/60 bg-purple-950/40',
     glow: 'shadow-[0_0_50px_rgba(244,114,182,0.45)]',
     label: 'Legendary Badge',
     accent: '#F472B6',
@@ -82,9 +82,6 @@ export const BadgeUnlockModal: React.FC<BadgeUnlockModalProps> = ({
           transition={{ type: 'spring', stiffness: 350, damping: 26 }}
           className="relative w-full max-w-md rounded-3xl bg-[#1e1e1f] border border-[#343435] p-6 sm:p-8 text-center text-white shadow-2xl space-y-6 overflow-hidden"
         >
-          {/* Top Decorative Sparkles */}
-          <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-24 bg-gradient-to-b from-white/10 to-transparent rounded-full blur-xl pointer-events-none" />
-
           {/* Close Button */}
           <button
             onClick={handleClose}

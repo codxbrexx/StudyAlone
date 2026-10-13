@@ -216,7 +216,7 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
           </div>
           <div className="w-full h-1.5 bg-white/[0.08] rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-indigo-500 via-blue-500 to-emerald-400 rounded-full transition-all duration-300"
+              className="h-full bg-indigo-500 rounded-full transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>

@@ -228,15 +228,11 @@ export function Profile() {
 
           return (
             <div className="relative overflow-hidden rounded-3xl bg-[#282829] border border-[#343435] p-6 md:p-7 shadow-2xl space-y-5">
-              {/* Ambient radial glow */}
-              <div className="absolute top-0 right-0 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
-              <div className="absolute bottom-0 left-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none -ml-16 -mb-16" />
-
               {/* Card Header */}
               <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-black font-extrabold shadow-lg shadow-amber-500/25 shrink-0">
-                    <Sparkles className="w-5 h-5 fill-current text-amber-950" />
+                  <div className="w-11 h-11 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 font-extrabold shrink-0">
+                    <Sparkles className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
@@ -332,105 +328,123 @@ export function Profile() {
             <h2 className="text-xl font-extrabold text-white tracking-tight">Stats</h2>
           </div>
 
-          {/* 6 Vibrant Gradient Stat Cards Grid */}
+          {/* 6 Clean Professional Stat Cards Grid */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {/* 1. Current Streak */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#FF5E36] to-[#FF2E00] p-4 sm:p-5 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32 md:h-36 transition-transform hover:scale-[1.02]">
+            <div className="relative overflow-hidden bg-[#1e1e1f] border border-[#343435] hover:border-white/20 p-4 sm:p-5 rounded-2xl text-white shadow-sm flex flex-col justify-between h-32 md:h-36 transition-all">
               <div className="flex items-start justify-between">
-                <span className="text-xs font-bold tracking-wide text-white/90">Current Streak</span>
-                <Flame className="w-6 h-6 text-white/40 fill-white/20" />
+                <span className="text-xs font-semibold tracking-wide text-white/60">Current Streak</span>
+                <div className="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
+                  <Flame className="w-4 h-4 text-amber-400" />
+                </div>
               </div>
               <div>
                 <div className="text-3xl md:text-4xl font-black text-white leading-none font-sans">
                   {currentStreak}
                 </div>
-                <span className="text-[10px] md:text-[11px] font-extrabold text-white/80 uppercase tracking-wider block mt-1.5">
+                <span className="text-[10px] md:text-[11px] font-bold text-white/40 uppercase tracking-wider block mt-1.5">
                   DAYS
                 </span>
               </div>
             </div>
 
             {/* 2. Best Streak */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#FF5E36] to-[#FF2E00] p-4 sm:p-5 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32 md:h-36 transition-transform hover:scale-[1.02]">
+            <div className="relative overflow-hidden bg-[#1e1e1f] border border-[#343435] hover:border-white/20 p-4 sm:p-5 rounded-2xl text-white shadow-sm flex flex-col justify-between h-32 md:h-36 transition-all">
               <div className="flex items-start justify-between">
-                <span className="text-xs font-bold tracking-wide text-white/90">Best Streak</span>
-                <Flame className="w-6 h-6 text-white/40 fill-white/20" />
+                <span className="text-xs font-semibold tracking-wide text-white/60">Best Streak</span>
+                <div className="w-8 h-8 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
+                  <Flame className="w-4 h-4 text-orange-400" />
+                </div>
               </div>
               <div>
                 <div className="text-3xl md:text-4xl font-black text-white leading-none font-sans">
                   {longestStreak}
                 </div>
-                <span className="text-[10px] md:text-[11px] font-extrabold text-white/80 uppercase tracking-wider block mt-1.5">
+                <span className="text-[10px] md:text-[11px] font-bold text-white/40 uppercase tracking-wider block mt-1.5">
                   DAYS
                 </span>
               </div>
             </div>
 
             {/* 3. Total Hours */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#00D26A] to-[#00A854] p-4 sm:p-5 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32 md:h-36 transition-transform hover:scale-[1.02]">
+            <div className="relative overflow-hidden bg-[#1e1e1f] border border-[#343435] hover:border-white/20 p-4 sm:p-5 rounded-2xl text-white shadow-sm flex flex-col justify-between h-32 md:h-36 transition-all">
               <div className="flex items-start justify-between">
-                <span className="text-xs font-bold tracking-wide text-white/90">Total hours</span>
-                <Clock className="w-6 h-6 text-white/40" />
+                <span className="text-xs font-semibold tracking-wide text-white/60">Total Hours</span>
+                <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+                  <Clock className="w-4 h-4 text-emerald-400" />
+                </div>
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <div className="text-2xl md:text-3xl font-black text-white leading-none font-sans">
                     {totalHoursDisplay}
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-amber-400 text-black text-[10px] font-extrabold italic shadow-sm">
+                  <span className="px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-[10px] font-bold">
                     Plus
                   </span>
                 </div>
+                <span className="text-[10px] md:text-[11px] font-bold text-white/40 uppercase tracking-wider block mt-1.5">
+                  HOURS
+                </span>
               </div>
             </div>
 
             {/* 4. Pomodoros Completed */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#8A5CF6] to-[#6D28D9] p-4 sm:p-5 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32 md:h-36 transition-transform hover:scale-[1.02]">
+            <div className="relative overflow-hidden bg-[#1e1e1f] border border-[#343435] hover:border-white/20 p-4 sm:p-5 rounded-2xl text-white shadow-sm flex flex-col justify-between h-32 md:h-36 transition-all">
               <div className="flex items-start justify-between">
-                <span className="text-xs font-bold tracking-wide text-white/90">
-                  Pomodoros Completed
+                <span className="text-xs font-semibold tracking-wide text-white/60">
+                  Pomodoros
                 </span>
-                <CheckCircle2 className="w-6 h-6 text-white/40" />
+                <div className="w-8 h-8 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
+                  <CheckCircle2 className="w-4 h-4 text-purple-400" />
+                </div>
               </div>
               <div>
                 <div className="text-3xl md:text-4xl font-black text-white leading-none font-sans">
                   {totalSessions}
                 </div>
+                <span className="text-[10px] md:text-[11px] font-bold text-white/40 uppercase tracking-wider block mt-1.5">
+                  SESSIONS
+                </span>
               </div>
             </div>
 
             {/* 5. This Week */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#00B2FF] to-[#0072FF] p-4 sm:p-5 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32 md:h-36 transition-transform hover:scale-[1.02]">
+            <div className="relative overflow-hidden bg-[#1e1e1f] border border-[#343435] hover:border-white/20 p-4 sm:p-5 rounded-2xl text-white shadow-sm flex flex-col justify-between h-32 md:h-36 transition-all">
               <div className="flex items-start justify-between">
-                <span className="text-xs font-bold tracking-wide text-white/90">This Week</span>
-                <Calendar className="w-6 h-6 text-white/40" />
+                <span className="text-xs font-semibold tracking-wide text-white/60">This Week</span>
+                <div className="w-8 h-8 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center">
+                  <Calendar className="w-4 h-4 text-sky-400" />
+                </div>
               </div>
               <div>
                 <div className="text-3xl md:text-4xl font-black text-white leading-none font-sans">
                   {thisWeekPomodoros}
                 </div>
-                <span className="text-[10px] md:text-[11px] font-extrabold text-white/80 uppercase tracking-wider block mt-1.5">
+                <span className="text-[10px] md:text-[11px] font-bold text-white/40 uppercase tracking-wider block mt-1.5">
                   POMODOROS
                 </span>
               </div>
             </div>
 
             {/* 6. Daily Average */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#00C6FF] to-[#0072FF] p-4 sm:p-5 rounded-2xl text-white shadow-xl flex flex-col justify-between h-32 md:h-36 transition-transform hover:scale-[1.02]">
+            <div className="relative overflow-hidden bg-[#1e1e1f] border border-[#343435] hover:border-white/20 p-4 sm:p-5 rounded-2xl text-white shadow-sm flex flex-col justify-between h-32 md:h-36 transition-all">
               <div className="flex items-start justify-between">
-                <span className="text-xs font-bold tracking-wide text-white/90">Daily average</span>
-                <TrendingUp className="w-6 h-6 text-white/40" />
+                <span className="text-xs font-semibold tracking-wide text-white/60">Daily Average</span>
+                <div className="w-8 h-8 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
+                  <TrendingUp className="w-4 h-4 text-indigo-400" />
+                </div>
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <div className="text-2xl md:text-3xl font-black text-white leading-none font-sans">
                     {dailyAverageDisplay}
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-amber-400 text-black text-[10px] font-extrabold italic shadow-sm">
+                  <span className="px-2 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-[10px] font-bold">
                     Plus
                   </span>
                 </div>
-                <span className="text-[10px] md:text-[11px] font-extrabold text-white/80 uppercase tracking-wider block mt-1.5">
+                <span className="text-[10px] md:text-[11px] font-bold text-white/40 uppercase tracking-wider block mt-1.5">
                   LAST {activeDaysCount} DAYS
                 </span>
               </div>

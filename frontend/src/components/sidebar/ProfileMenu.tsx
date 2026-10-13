@@ -61,7 +61,7 @@ export const ProfileMenu = ({ isOpen }: ProfileMenuProps) => {
         className={cn(
           'flex items-center gap-3 p-3 border border-border/50 rounded-2xl transition-all duration-300 cursor-pointer relative z-[60]',
           isOpen
-            ? 'bg-gradient-to-br from-black/5 to-transparent dark:from-white/5 dark:to-white/[0.02] border border-black/5 dark:border-white/5 hover:border-black/10 dark:hover:border-white/10 hover:shadow-lg'
+            ? 'bg-muted/40 hover:bg-muted/60 border border-border/50 hover:border-border hover:shadow-sm'
             : 'justify-center w-full bg-transparent border-0',
           isProfileMenuOpen && 'bg-purple-500/15 border-purple-500/20 shadow-sm'
         )}

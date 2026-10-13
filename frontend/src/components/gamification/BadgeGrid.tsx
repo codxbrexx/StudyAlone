@@ -279,7 +279,7 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
                       </div>
                       <div className="w-full bg-[#1e1e1f] border border-[#343435] h-2 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-gradient-to-r from-amber-500 to-emerald-500 rounded-full transition-all duration-500"
+                          className="h-full bg-emerald-500 rounded-full transition-all duration-500"
                           style={{ width: `${Math.min(100, progress.percentage)}%` }}
                         />
                       </div>
@@ -383,7 +383,7 @@ export const BadgeGrid: React.FC<BadgeGridProps> = ({ badges, isLoading = false 
                     </div>
                     <div className="w-full bg-[#1e1e1f] border border-[#343435] h-2.5 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-amber-500 to-emerald-500 rounded-full"
+                        className="h-full bg-emerald-500 rounded-full"
                         style={{
                           width: `${Math.min(100, inspectedBadge.progress.percentage)}%`,
                         }}

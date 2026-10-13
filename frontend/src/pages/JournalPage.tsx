@@ -109,12 +109,9 @@ function JournalCard({ entry, onTagClick }: { entry: JournalEntry; onTagClick: (
           : 'none',
       }}
     >
-      {/* Breakthrough top gradient */}
+      {/* Breakthrough top accent */}
       {entry.milestone && (
-        <div
-          className="absolute top-0 inset-x-0 h-[2px]"
-          style={{ background: 'linear-gradient(90deg, #f59e0b, #fb923c, #fbbf24)' }}
-        />
+        <div className="absolute top-0 inset-x-0 h-[2px] bg-amber-400" />
       )}
 
       <div className="p-5">
@@ -368,11 +365,6 @@ export function JournalPage() {
         className="rounded-2xl p-6 relative overflow-hidden"
         style={{ background: '#1a1a1c', border: '1px solid rgba(255,255,255,0.07)' }}
       >
-        {/* Decorative gradient */}
-        <div
-          className="absolute inset-0 opacity-40"
-          style={{ background: 'radial-gradient(ellipse at 80% 0%, rgba(99,102,241,0.15), transparent 60%)' }}
-        />
         <div className="relative">
           <div className="flex items-start justify-between gap-4">
             <div>

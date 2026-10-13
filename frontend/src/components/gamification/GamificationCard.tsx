@@ -58,7 +58,7 @@ export const GamificationCard: React.FC = () => {
         </div>
         <div className="w-full h-2 rounded-full bg-[#282829] overflow-hidden relative">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-neutral-400 via-neutral-200 to-white transition-all duration-500"
+            className="h-full rounded-full bg-white transition-all duration-500"
             style={{ width: `${Math.max(4, percent)}%` }}
           />
         </div>

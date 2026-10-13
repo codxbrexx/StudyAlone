@@ -31,7 +31,7 @@ const GIFTS_CATALOG: GiftItem[] = [
     stickerText: 'KEEP GOING',
     emoji: '🔄',
     cost: 2,
-    bgColor: 'bg-gradient-to-br from-pink-400 to-rose-400',
+    bgColor: 'bg-[#fb7185]',
     textColor: 'text-white',
   },
   {

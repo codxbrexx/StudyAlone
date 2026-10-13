@@ -88,7 +88,7 @@ export function PriorityTasks({ tasks: initialTasks }: PriorityTasksProps) {
         {/* Header */}
         <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 sm:p-6 pb-4 border-b border-white/[0.08] bg-white/[0.01]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500/20 to-blue-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.2)] shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
               <ListTodo className="h-5 w-5" />
             </div>
             <div>
@@ -136,7 +136,7 @@ export function PriorityTasks({ tasks: initialTasks }: PriorityTasksProps) {
           </div>
           <div className="w-full bg-white/[0.06] rounded-full h-1.5 overflow-hidden">
             <div
-              className="bg-gradient-to-r from-indigo-500 via-blue-500 to-emerald-400 h-full rounded-full transition-all duration-500"
+              className="bg-indigo-500 h-full rounded-full transition-all duration-500"
               style={{ width: `${progressPercent}%` }}
             />
           </div>

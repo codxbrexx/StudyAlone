@@ -340,7 +340,7 @@ export function DashboardNavBar() {
                         <div className="mt-1.5 flex items-center gap-2">
                           <div className="flex-1 h-1 rounded-full bg-white/10 overflow-hidden">
                             <div
-                              className="h-full rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 transition-all"
+                              className="h-full rounded-full bg-indigo-500 transition-all"
                               style={{ width: `${progress}%` }}
                             />
                           </div>

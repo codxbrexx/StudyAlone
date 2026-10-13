@@ -63,7 +63,7 @@ export function TaskStats({
             initial={{ width: 0 }}
             animate={{ width: `${Math.min(progress, 100)}%` }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="h-full bg-gradient-to-r from-purple-500 to-emerald-400 rounded-full"
+            className="h-full bg-purple-500 rounded-full"
           />
         </div>
 
