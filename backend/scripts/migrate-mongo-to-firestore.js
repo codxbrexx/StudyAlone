@@ -1,5 +1,5 @@
 /**
- * Deep Study: MongoDB to Firebase Firestore Migration CLI Script
+ * StudyAlone: MongoDB to Firebase Firestore Migration CLI Script
  *
  * Usage:
  *   node scripts/migrate-mongo-to-firestore.js [--dry-run]
@@ -67,7 +67,7 @@ async function commitInBatches(collectionName, items, transformFn) {
 
 async function runMigration() {
   console.log("=================================================");
-  console.log("🚀 Deep Study: MongoDB -> Firestore Migration");
+  console.log("🚀 StudyAlone: MongoDB -> Firestore Migration");
   console.log("=================================================");
   if (isDryRun) {
     console.log("⚠️  MODE: DRY-RUN (No writes will be committed)");

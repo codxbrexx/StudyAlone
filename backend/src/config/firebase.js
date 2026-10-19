@@ -16,7 +16,7 @@ try {
   } else if (process.env.FIRESTORE_EMULATOR_HOST) {
     // Local Firestore Emulator environment
     const app = admin.initializeApp({
-      projectId: process.env.FIREBASE_PROJECT_ID || "deep-study-emulator",
+      projectId: process.env.FIREBASE_PROJECT_ID || "studyalone-emulator",
     });
     db = app.firestore();
     auth = app.auth();
