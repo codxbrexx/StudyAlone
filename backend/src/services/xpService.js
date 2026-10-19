@@ -10,6 +10,8 @@ const {
 } = require("../config/levelConfig");
 const { ALL_FRAMES, isFrameUnlocked } = require("../config/frameConfig");
 const { ANTI_ABUSE_CONFIG } = require("../config/xpEvents");
+const { isFirebaseConfigured } = require("../config/firebase");
+const userRepository = require("../infrastructure/firestore/userRepository");
 
 /**
  * Award XP to a user and check for level upgrades, badges, and cosmetic frame unlocks
@@ -114,6 +116,12 @@ async function awardXP(userId, amount, reason = "focus_session", sessionContext 
   });
 
   await user.save();
+
+  if (isFirebaseConfigured && totalAwarded > 0) {
+    userRepository
+      .incrementUserXP(userId.toString(), totalAwarded)
+      .catch((err) => console.warn("[FirestoreSync] incrementUserXP failed:", err.message));
+  }
 
   const currentLevelDef = getLevelDef(user.xp.level);
 

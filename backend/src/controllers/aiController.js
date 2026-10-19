@@ -24,6 +24,7 @@ const User = require("../models/User");
 const StudyPlan = require("../models/StudyPlan");
 const Document = require("../models/Document");
 const DocumentChunk = require("../models/DocumentChunk");
+const { storage: firebaseStorage, isFirebaseConfigured } = require("../config/firebase");
 
 const CACHE_HOURS = 24;
 
@@ -284,6 +285,22 @@ const uploadDocument = asyncHandler(async (req, res) => {
     size: req.file.size,
     pageCount,
   });
+
+  // Dual-sync: Stream document to Firebase Cloud Storage if configured
+  if (isFirebaseConfigured && firebaseStorage) {
+    try {
+      const bucket = firebaseStorage.bucket();
+      const storageFile = bucket.file(`study_docs/${userId}/${Date.now()}_${req.file.originalname}`);
+      storageFile
+        .save(req.file.buffer, {
+          contentType: req.file.mimetype || "application/pdf",
+          resumable: false,
+        })
+        .catch((err) => console.warn("[FirebaseStorage] Document upload failed:", err.message));
+    } catch (storageErr) {
+      console.warn("[FirebaseStorage] Storage bucket warning:", storageErr.message);
+    }
+  }
 
   // 3. Generate embeddings and save chunks (batched)
   const batchSize = 10;

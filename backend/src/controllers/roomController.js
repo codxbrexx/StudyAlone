@@ -2,6 +2,8 @@ const asyncHandler = require("express-async-handler");
 const FocusRoom = require("../models/FocusRoom");
 const RoomMessage = require("../models/RoomMessage");
 const { stopRoomTimer } = require("../sockets/timerEngine");
+const { isFirebaseConfigured } = require("../config/firebase");
+const roomRepository = require("../infrastructure/firestore/roomRepository");
 
 // @desc    Get all public or stream focus rooms (FR-5: private rooms restricted to member/host)
 // @route   GET /api/rooms
@@ -103,6 +105,19 @@ const createRoom = asyncHandler(async (req, res) => {
   const populatedRoom = await FocusRoom.findById(room._id)
     .populate("host", "name picture")
     .populate("participants.user", "name picture");
+
+  if (isFirebaseConfigured) {
+    roomRepository
+      .createRoom({
+        id: room._id.toString(),
+        name: room.name,
+        code: room.slug || room.inviteCode,
+        hostId: req.user._id.toString(),
+        isPrivate: room.visibility === "private",
+        maxParticipants: room.maxParticipants,
+      })
+      .catch((err) => console.warn("[FirestoreSync] Room create failed:", err.message));
+  }
 
   res.status(201).json(populatedRoom);
 });

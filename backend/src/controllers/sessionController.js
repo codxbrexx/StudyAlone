@@ -4,6 +4,8 @@ const User = require("../models/User");
 const Task = require("../models/Task");
 const { awardXP } = require("../services/xpService");
 const leaderboardCacheService = require("../services/leaderboardCacheService");
+const { isFirebaseConfigured } = require("../config/firebase");
+const sessionRepository = require("../infrastructure/firestore/sessionRepository");
 
 // @desc    Log a completed session
 // @route   POST /api/sessions
@@ -20,6 +22,21 @@ const createSession = asyncHandler(async (req, res) => {
     duration,
     mood,
   });
+
+  if (isFirebaseConfigured) {
+    sessionRepository
+      .createSession({
+        id: session._id.toString(),
+        userId: req.user._id.toString(),
+        task,
+        type,
+        startTime,
+        endTime,
+        duration,
+        mood,
+      })
+      .catch((err) => console.warn("[FirestoreSync] Session create failed:", err.message));
+  }
 
   let xpResult = null;
 

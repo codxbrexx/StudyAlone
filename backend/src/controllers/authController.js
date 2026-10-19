@@ -6,6 +6,8 @@ const { OAuth2Client } = require("google-auth-library");
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
+const { auth: firebaseAuth, isFirebaseConfigured } = require("../config/firebase");
+const userRepository = require("../infrastructure/firestore/userRepository");
 
 const logger = require("../utils/logger");
 
@@ -172,12 +174,35 @@ const googleLogin = asyncHandler(async (req, res) => {
   }
 
   try {
-    const ticket = await client.verifyIdToken({
-      idToken: token,
-      audience: process.env.GOOGLE_CLIENT_ID,
-    });
+    let name, email, picture, googleId, firebaseUid;
 
-    const { name, email, picture, sub: googleId } = ticket.getPayload();
+    if (isFirebaseConfigured && firebaseAuth) {
+      try {
+        const decodedFirebase = await firebaseAuth.verifyIdToken(token);
+        if (decodedFirebase && decodedFirebase.email) {
+          name = decodedFirebase.name || decodedFirebase.email.split("@")[0];
+          email = decodedFirebase.email;
+          picture = decodedFirebase.picture;
+          firebaseUid = decodedFirebase.uid;
+          googleId = decodedFirebase.firebase?.identities?.["google.com"]?.[0] || decodedFirebase.uid;
+        }
+      } catch (e) {
+        // Fall back to Google OAuth token verification
+      }
+    }
+
+    if (!email) {
+      const ticket = await client.verifyIdToken({
+        idToken: token,
+        audience: process.env.GOOGLE_CLIENT_ID,
+      });
+
+      const payload = ticket.getPayload();
+      name = payload.name;
+      email = payload.email;
+      picture = payload.picture;
+      googleId = payload.sub;
+    }
 
     let user = await User.findOne({ email });
 
@@ -196,6 +221,9 @@ const googleLogin = asyncHandler(async (req, res) => {
       if (!user.googleId) {
         user.googleId = googleId;
       }
+      if (firebaseUid && !user.firebaseUid) {
+        user.firebaseUid = firebaseUid;
+      }
       if (!user.picture) {
         user.picture = picture;
       }
@@ -212,12 +240,28 @@ const googleLogin = asyncHandler(async (req, res) => {
         email,
         password: randomPassword,
         googleId: googleId,
+        firebaseUid: firebaseUid || null,
         picture: picture,
         emailVerified: true, // Google already verified the email
         currentStreak: 1,
         longestStreak: 1,
         lastFocusDate: new Date(),
       });
+    }
+
+    if (isFirebaseConfigured) {
+      userRepository
+        .createUser({
+          id: user._id.toString(),
+          name: user.name,
+          email: user.email,
+          picture: user.picture,
+          firebaseUid: user.firebaseUid,
+          role: user.role,
+          points: user.points,
+          xp: user.xp,
+        })
+        .catch((err) => console.warn("[FirestoreSync] User sync failed:", err.message));
     }
 
     const authToken = generateToken(res, user._id, req);
@@ -295,6 +339,20 @@ const registerUser = asyncHandler(async (req, res) => {
     _sendVerificationEmailAsync(user).catch((err) =>
       console.error("Failed to send verification email:", err.message)
     );
+
+    if (isFirebaseConfigured) {
+      userRepository
+        .createUser({
+          id: user._id.toString(),
+          name: user.name,
+          email: user.email,
+          role: user.role,
+          points: user.points,
+          xp: user.xp,
+        })
+        .catch((err) => console.warn("[FirestoreSync] Register user sync failed:", err.message));
+    }
+
     const authToken = generateToken(res, user._id, req);
     res.status(201).json({
       _id: user._id,
@@ -415,6 +473,19 @@ const updateUserProfile = asyncHandler(async (req, res) => {
     }
 
     const updatedUser = await user.save();
+
+    if (isFirebaseConfigured) {
+      userRepository
+        .updateUser(updatedUser._id.toString(), {
+          name: updatedUser.name,
+          email: updatedUser.email,
+          picture: updatedUser.picture,
+          bio: updatedUser.bio,
+          country: updatedUser.country,
+          settings: updatedUser.settings,
+        })
+        .catch((err) => console.warn("[FirestoreSync] Update user sync failed:", err.message));
+    }
 
     res.status(200).json({
       _id: updatedUser._id,

@@ -1,5 +1,7 @@
 const asyncHandler = require("express-async-handler");
 const WorkLog = require("../models/WorkLog");
+const { isFirebaseConfigured } = require("../config/firebase");
+const workLogRepository = require("../infrastructure/firestore/workLogRepository");
 
 // @desc    Clock in
 // @route   POST /api/clock/start
@@ -18,6 +20,16 @@ const startClock = asyncHandler(async (req, res) => {
     user: req.user._id,
     startTime: new Date(),
   });
+
+  if (isFirebaseConfigured) {
+    workLogRepository
+      .createWorkLog({
+        id: log._id.toString(),
+        userId: req.user._id.toString(),
+        startTime: log.startTime,
+      })
+      .catch((err) => console.warn("[FirestoreSync] Clock-in sync failed:", err.message));
+  }
 
   res.status(201).json(log);
 });
@@ -40,6 +52,12 @@ const stopClock = asyncHandler(async (req, res) => {
   activeLog.notes = req.body.notes;
   activeLog.breakTime = req.body.breakTime || 0;
   await activeLog.save();
+
+  if (isFirebaseConfigured) {
+    workLogRepository
+      .clockOutWorkLog(activeLog._id.toString(), activeLog.endTime, activeLog.breakTime)
+      .catch((err) => console.warn("[FirestoreSync] Clock-out sync failed:", err.message));
+  }
 
   // Award XP and maintain focus streak for clock-in work
   try {
@@ -68,3 +86,4 @@ module.exports = {
   stopClock,
   getWorkLogs,
 };
+

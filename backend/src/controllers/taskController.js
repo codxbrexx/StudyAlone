@@ -1,5 +1,7 @@
 const asyncHandler = require("express-async-handler");
 const Task = require("../models/Task");
+const { isFirebaseConfigured } = require("../config/firebase");
+const taskRepository = require("../infrastructure/firestore/taskRepository");
 
 // @desc    Get tasks
 // @route   GET /api/tasks
@@ -30,6 +32,23 @@ const createTask = asyncHandler(async (req, res) => {
     user: req.user._id,
   });
 
+  if (isFirebaseConfigured) {
+    taskRepository
+      .createTask({
+        id: task._id.toString(),
+        userId: req.user._id.toString(),
+        title: task.title,
+        description: task.description,
+        priority: task.priority,
+        status: task.status,
+        completedPomodoros: task.completedPomodoros,
+        category: task.category,
+        dueDate: task.dueDate,
+        createdAt: task.createdAt,
+      })
+      .catch((err) => console.warn("[FirestoreSync] Task create failed:", err.message));
+  }
+
   res.status(200).json(task);
 });
 
@@ -54,8 +73,14 @@ const updateTask = asyncHandler(async (req, res) => {
   }
 
   const updatedTask = await Task.findByIdAndUpdate(req.params.id, req.body, {
-    new: true,
+    returnDocument: "after",
   });
+
+  if (isFirebaseConfigured) {
+    taskRepository
+      .updateTask(req.params.id, req.body)
+      .catch((err) => console.warn("[FirestoreSync] Task update failed:", err.message));
+  }
 
   res.status(200).json(updatedTask);
 });
@@ -82,6 +107,12 @@ const deleteTask = asyncHandler(async (req, res) => {
 
   await task.deleteOne();
 
+  if (isFirebaseConfigured) {
+    taskRepository
+      .deleteTask(req.params.id)
+      .catch((err) => console.warn("[FirestoreSync] Task delete failed:", err.message));
+  }
+
   res.status(200).json({ id: req.params.id });
 });
 
@@ -91,3 +122,4 @@ module.exports = {
   updateTask,
   deleteTask,
 };
+

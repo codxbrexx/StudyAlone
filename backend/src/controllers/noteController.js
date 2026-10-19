@@ -1,5 +1,7 @@
 const asyncHandler = require('express-async-handler');
 const Note = require('../models/Note');
+const { isFirebaseConfigured } = require('../config/firebase');
+const noteRepository = require('../infrastructure/firestore/noteRepository');
 
 // @desc    Get all notes for the logged-in user
 // @route   GET /api/notes
@@ -44,6 +46,21 @@ const createNote = asyncHandler(async (req, res) => {
     color: req.body.color || 'default',
   });
 
+  if (isFirebaseConfigured) {
+    noteRepository
+      .createNote({
+        id: note._id.toString(),
+        userId: req.user._id.toString(),
+        title: note.title,
+        content: note.content,
+        folder: note.folder,
+        tags: note.tags,
+        isPinned: note.isPinned,
+        createdAt: note.createdAt,
+      })
+      .catch((err) => console.warn('[FirestoreSync] Note create failed:', err.message));
+  }
+
   res.status(201).json(note);
 });
 
@@ -63,7 +80,14 @@ const updateNote = asyncHandler(async (req, res) => {
     throw new Error('Not authorized');
   }
 
-  const updated = await Note.findByIdAndUpdate(req.params.id, req.body, { new: true });
+  const updated = await Note.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after' });
+
+  if (isFirebaseConfigured) {
+    noteRepository
+      .updateNote(req.params.id, req.body)
+      .catch((err) => console.warn('[FirestoreSync] Note update failed:', err.message));
+  }
+
   res.status(200).json(updated);
 });
 
@@ -84,7 +108,15 @@ const deleteNote = asyncHandler(async (req, res) => {
   }
 
   await note.deleteOne();
+
+  if (isFirebaseConfigured) {
+    noteRepository
+      .deleteNote(req.params.id)
+      .catch((err) => console.warn('[FirestoreSync] Note delete failed:', err.message));
+  }
+
   res.status(200).json({ id: req.params.id });
 });
 
 module.exports = { getNotes, getNote, createNote, updateNote, deleteNote };
+
