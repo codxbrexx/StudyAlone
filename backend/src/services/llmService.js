@@ -44,7 +44,7 @@ function getClient() {
 }
 
 // Default Configuration
-const DEFAULT_MODEL = process.env.DEFAULT_LLM_MODEL || "gemini-2.0-flash";
+const DEFAULT_MODEL = process.env.DEFAULT_LLM_MODEL || "gemini-3.8-flash";
 const DEFAULT_EMBEDDING_MODEL = process.env.DEFAULT_EMBEDDING_MODEL || "gemini-embedding-001";
 
 const MAX_RETRIES = 3;

@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { useSettingsStore } from '../store/useSettingsStore';
 import { useTaskStore } from '../store/useTaskStore';
 import { useHistoryStore } from '../store/useHistoryStore';
+import { logoutFirebase } from '../services/firebase';
 
 interface Subscription {
   plan: 'free' | 'plus' | 'pro' | 'lifetime';
@@ -263,6 +264,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (error) {
       console.error('Logout error', error);
     }
+    logoutFirebase().catch(() => {});
     localStorage.removeItem('auth_token');
     localStorage.removeItem('isGuest');
     localStorage.removeItem('guest_id');

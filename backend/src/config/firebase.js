@@ -6,7 +6,7 @@ let auth = null;
 let storage = null;
 
 try {
-  if (admin.apps.length > 0) {
+  if (Array.isArray(admin.apps) && admin.apps.length > 0) {
     // App already initialized
     const app = admin.app();
     db = app.firestore();
