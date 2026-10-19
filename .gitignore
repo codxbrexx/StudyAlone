@@ -61,7 +61,6 @@ tmp/
 temp/
 graphify-out/
 .tempmediaStorage/
-docs
 
 # AI Blueprint local workflow files
 .agents/
