@@ -25,6 +25,12 @@ const userSchema = mongoose.Schema(
       default: null,
       select: false,
     },
+    firebaseUid: {
+      type: String,
+      default: null,
+      sparse: true,
+      index: true,
+    },
     emailVerified: {
       type: Boolean,
       default: false,
