@@ -1,5 +1,5 @@
 /**
- * Deep Study: Production Pre-Flight Verification Script
+ * StudyAlone: Production Pre-Flight Verification Script
  *
  * Runs diagnostics on all external services and configurations:
  *   - Environment variables & security thresholds
@@ -165,7 +165,7 @@ async function verifyPayments() {
 
 async function run() {
   console.log("=================================================");
-  console.log(chalk.bold("🚀 Deep Study: Production Pre-Flight Checklist"));
+  console.log(chalk.bold("🚀 StudyAlone: Production Pre-Flight Checklist"));
   console.log("=================================================");
 
   await verifyEnvironment();

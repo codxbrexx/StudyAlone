@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Deep Study: Automated Google Cloud Platform (GCP) Deployment Script
+# StudyAlone: Automated Google Cloud Platform (GCP) Deployment Script
 #
 # Deploys:
 #   1. Backend API & WebSockets -> Google Cloud Run (Serverless Container)
@@ -19,7 +19,7 @@ BOLD="\033[1m"
 RESET="\033[0m"
 
 echo -e "${CYAN}=====================================================${RESET}"
-echo -e "${BOLD} Study Alone: Google Cloud Platform (GCP) Deployer${RESET}"
+echo -e "${BOLD} StudyAlone: Google Cloud Platform (GCP) Deployer${RESET}"
 echo -e "${CYAN}=====================================================${RESET}"
 
 # Step 0: Check Prerequisites
@@ -62,7 +62,7 @@ echo -e "\n${CYAN}2. Building & Deploying Backend to Google Cloud Run...${RESET}
 cd backend
 
 # Build and deploy directly from source using Google Cloud Build (no local Docker needed!)
-gcloud run deploy deep-study-api \
+gcloud run deploy studyalone-api \
   --source . \
   --region "$REGION" \
   --platform managed \
@@ -76,7 +76,7 @@ gcloud run deploy deep-study-api \
   --set-env-vars NODE_ENV=production,DEFAULT_LLM_MODEL=gemini-3.8-flash
 
 # Fetch the assigned Cloud Run HTTPS URL
-BACKEND_URL=$(gcloud run services describe deep-study-api --region "$REGION" --format 'value(status.url)')
+BACKEND_URL=$(gcloud run services describe studyalone-api --region "$REGION" --format 'value(status.url)')
 echo -e "${GREEN}✔ Backend live at: ${BOLD}${BACKEND_URL}${RESET}"
 cd ..
 

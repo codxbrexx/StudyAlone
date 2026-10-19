@@ -1,6 +1,6 @@
 # Google Cloud Platform (GCP) Deployment Guide
 
-This guide details how to deploy **Deep Study** to Google Cloud Platform using either the **Automated CLI Script** or the **Google Cloud Console Web UI**.
+This guide details how to deploy **StudyAlone** to Google Cloud Platform using either the **Automated CLI Script** or the **Google Cloud Console Web UI**.
 
 ---
 
@@ -10,13 +10,13 @@ This guide details how to deploy **Deep Study** to Google Cloud Platform using e
 flowchart TB
     User[User Browser / PWA / Extension]
     
-    subgraph GCP ["Google Cloud Project (deep-study-prod)"]
+    subgraph GCP ["Google Cloud Project (studyalone-prod)"]
         subgraph FrontendHost ["Frontend Layer"]
-            FBHosting["Firebase Hosting (Google Global CDN)<br/>https://deep-study-prod.web.app"]
+            FBHosting["Firebase Hosting (Google Global CDN)<br/>https://studyalone-prod.web.app"]
         end
         
         subgraph BackendHost ["Backend Layer (Compute)"]
-            CloudRun["Google Cloud Run (Serverless Container)<br/>Port: 5000 | Session Affinity: ON<br/>https://deep-study-api-xxxxx.a.run.app"]
+            CloudRun["Google Cloud Run (Serverless Container)<br/>Port: 5000 | Session Affinity: ON<br/>https://studyalone-api-xxxxx.a.run.app"]
         end
         
         subgraph DataLayer ["Data & Storage Layer"]
@@ -60,7 +60,7 @@ You can deploy directly using your web browser:
 ### 1. Create a Project
 1. Open the [Google Cloud Console](https://console.cloud.google.com/).
 2. Click the project dropdown at the top -> **New Project**.
-3. Name: `deep-study-prod` -> Click **Create**.
+3. Name: `StudyAlone` -> Click **Create**.
 
 ### 2. Set Up Cloud Firestore
 1. Search for **Firestore** in the top search bar.
@@ -76,11 +76,11 @@ You can deploy directly using your web browser:
    - Provider: **GitHub** -> Select `Deep_Study`.
    - Branch: `database/update` (or `main`).
    - Build Type: **Dockerfile** -> Path: `/backend/Dockerfile`.
-4. Configure Service Settings:
-   - **Service Name**: `deep-study-api`
+7. Configure Service Settings:
+   - **Service Name**: `studyalone-api`
    - **Region**: `asia-south1` (or matching your Firestore region).
    - **Authentication**: Select **Allow unauthenticated invocations**.
-5. Expand **Container, Networking, Security**:
+8. Expand **Container, Networking, Security**:
    - **Container port**: `5000`
    - **Session affinity**: Check **Enable session affinity** *(Mandatory for Socket.IO multiplayer rooms)*.
    - **Environment Variables**:
@@ -91,16 +91,16 @@ You can deploy directly using your web browser:
      DEFAULT_LLM_MODEL = gemini-3.8-flash
      GEMINI_API_KEY = <your_gemini_api_key>
      ```
-6. Click **Create**.
-7. Copy your assigned Cloud Run HTTPS URL (e.g. `https://deep-study-api-xxxxx.a.run.app`).
+9. Click **Create**.
+10. Copy your assigned Cloud Run HTTPS URL (e.g. `https://studyalone-api-xxxxx.a.run.app`).
 
 ### 4. Deploy Frontend to Firebase Hosting
-1. Go to the [Firebase Console](https://console.firebase.google.com/) and select your `deep-study-prod` project.
+1. Go to the [Firebase Console](https://console.firebase.google.com/) and select your `studyalone-prod` project.
 2. Go to **Hosting** -> Click **Get Started**.
 3. Build the frontend locally with your new backend URL:
    ```bash
    cd frontend
-   VITE_API_URL=https://deep-study-api-xxxxx.a.run.app npm run build
+   VITE_API_URL=https://studyalone-api-xxxxx.a.run.app npm run build
    npx firebase deploy --only hosting
    ```
 
