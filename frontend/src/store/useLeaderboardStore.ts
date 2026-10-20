@@ -13,91 +13,14 @@ export interface LeaderboardUser {
   flag?: string;
   bio?: string;
   focusedTime: string;
+  rawMinutes?: number;
   xp?: number;
   gifts?: number;
+  sessions?: number;
   trend?: Trend;
   stream?: string;
+  isHost?: boolean;
 }
-
-export const DEFAULT_TEST_USERS: LeaderboardUser[] = [
-  {
-    rank: 1,
-    userId: 'u_mailinh',
-    name: 'Mai Linh',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80',
-    flag: '🇻🇳',
-    bio: "Brighten someone's study day!",
-    focusedTime: '8h 20m',
-    gifts: 2,
-    trend: 'up',
-  },
-  {
-    rank: 2,
-    userId: 'u_spoorthi',
-    name: 'Spoorthi',
-    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80',
-    flag: '🇮🇳',
-    bio: '< Inspire > Focus Learner',
-    focusedTime: '7h 10m',
-    gifts: 5,
-    trend: 'up',
-  },
-  {
-    rank: 3,
-    userId: 'u_sunshine',
-    name: '✨Sunshine✨',
-    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80',
-    flag: '🇸🇬',
-    bio: 'You either suffer the grind or suffer regret',
-    focusedTime: '6h 06m',
-    gifts: 8,
-    trend: 'down',
-  },
-  {
-    rank: 4,
-    userId: 'u_tdk',
-    name: 'TDK',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80',
-    flag: '🇻🇳',
-    bio: "Don't stop when you're tired. Stop when you're done. (David Goggins)",
-    focusedTime: '5h 34m',
-    gifts: 1,
-    trend: 'up',
-  },
-  {
-    rank: 5,
-    userId: 'u_imuthu',
-    name: 'Imuthu Iraj Wijamuni',
-    avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=100&q=80',
-    flag: '🇱🇰',
-    bio: "Goals : 9A's For O/L 2026 | Become an AI Engineer",
-    focusedTime: '5h 0m',
-    gifts: 3,
-    trend: 'up',
-  },
-  {
-    rank: 6,
-    userId: 'u_quockhanh',
-    name: 'Nguyễn Quốc Khánh',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80',
-    flag: '🇻🇳',
-    bio: 'My bio: editbox.store',
-    focusedTime: '4h 45m',
-    gifts: 4,
-    trend: 'down',
-  },
-  {
-    rank: 7,
-    userId: 'u_bloodygloves',
-    name: 'BloodyGloves',
-    avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80',
-    flag: '🇨🇴',
-    bio: 'escape slavery',
-    focusedTime: '4h 12m',
-    gifts: 2,
-    trend: 'neutral',
-  },
-];
 
 interface LeaderboardState {
   scope: 'global' | 'friends';
@@ -128,19 +51,11 @@ export const useLeaderboardStore = create<LeaderboardState>((set, get) => ({
   timeframe: 'daily',
   period: 'weekly',
   stream: 'global',
-  totalParticipants: DEFAULT_TEST_USERS.length,
+  totalParticipants: 0,
   selectedDate: new Date(),
   isRulesModalOpen: false,
-  rankings: DEFAULT_TEST_USERS,
-  userRank: {
-    rank: 8,
-    userId: 'current_user',
-    name: 'Md Mozammil Ali',
-    avatar: 'https://github.com/shadcn.png',
-    focusedTime: '3h 15m',
-    gifts: 0,
-    trend: 'neutral',
-  },
+  rankings: [],
+  userRank: null,
   isLoading: false,
   error: null,
 
@@ -198,25 +113,54 @@ export const useLeaderboardStore = create<LeaderboardState>((set, get) => ({
         params: { scope, period: timeframe, stream, date: dateStr, limit: 50 },
       });
 
-      if (res.data?.success && Array.isArray(res.data?.data?.rankings) && res.data.data.rankings.length > 0) {
+      if (res.data?.success && Array.isArray(res.data?.data?.rankings)) {
         const rawRankings: LeaderboardUser[] = res.data.data.rankings.map((r: any) => ({
-          ...r,
-          picture: r.picture || r.avatar,
-          xp: r.rawMinutes ? r.rawMinutes * 100 : r.xp || 1000,
+          rank: r.rank,
+          userId: r.userId || r._id,
+          name: r.name || 'Anonymous Learner',
+          avatar: r.picture || r.avatar || 'https://github.com/shadcn.png',
+          picture: r.picture || r.avatar || 'https://github.com/shadcn.png',
+          flag: r.flag || '🇮🇳',
+          bio: r.bio || '',
+          focusedTime: r.focusedTime || '0m',
+          rawMinutes: r.rawMinutes ?? 0,
+          xp: r.xp ?? 0,
+          gifts: r.gifts ?? 0,
+          sessions: r.sessions ?? 0,
+          stream: r.stream || 'Engineering',
+          isHost: Boolean(r.isHost),
+          trend: r.trend || 'neutral',
         }));
 
         set({
           rankings: rawRankings,
-          userRank: res.data.data.userRank || get().userRank,
-          totalParticipants: res.data.data.totalParticipants || rawRankings.length,
+          userRank: res.data.data.userRank
+            ? {
+                ...res.data.data.userRank,
+                picture: res.data.data.userRank.picture || res.data.data.userRank.avatar || 'https://github.com/shadcn.png',
+                avatar: res.data.data.userRank.picture || res.data.data.userRank.avatar || 'https://github.com/shadcn.png',
+                rawMinutes: res.data.data.userRank.rawMinutes ?? 0,
+                xp: res.data.data.userRank.xp ?? 0,
+                sessions: res.data.data.userRank.sessions ?? 0,
+                stream: res.data.data.userRank.stream || 'Engineering',
+                isHost: Boolean(res.data.data.userRank.isHost),
+              }
+            : null,
+          totalParticipants: res.data.data.totalParticipants ?? rawRankings.length,
           isLoading: false,
         });
       } else {
-        set({ isLoading: false });
+        set({
+          rankings: [],
+          userRank: null,
+          totalParticipants: 0,
+          isLoading: false,
+        });
       }
     } catch (err: any) {
       set({
         isLoading: false,
+        error: err?.response?.data?.message || err.message || 'Failed to fetch leaderboard',
       });
     }
   },

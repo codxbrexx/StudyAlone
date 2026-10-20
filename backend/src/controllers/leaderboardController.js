@@ -123,6 +123,12 @@ const getProfile = async (req, res) => {
     const currentUserId = req.user?._id;
 
     const profile = await leaderboardService.getUserProfile(userId, currentUserId);
+    if (!profile) {
+      return res.status(404).json({
+        success: false,
+        message: "User profile not found",
+      });
+    }
     res.status(200).json({
       success: true,
       data: profile,

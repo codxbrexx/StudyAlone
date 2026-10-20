@@ -25,9 +25,10 @@ const formatDuration = (minutes) => {
 };
 
 /**
- * Ensure 3 test users exist in MongoDB for immediate leaderboard & gift testing
+ * Ensure 3 test users exist in MongoDB for immediate leaderboard & gift testing (test environment only)
  */
 const ensureTestUsers = async () => {
+  if (process.env.NODE_ENV !== "test") return;
   try {
     const count = await User.countDocuments({});
     if (count < 3) {
@@ -126,7 +127,9 @@ const getLeaderboard = async ({
   limit = 50,
   currentUserId = null,
 }) => {
-  await ensureTestUsers();
+  if (process.env.NODE_ENV === "test") {
+    await ensureTestUsers();
+  }
 
   const cacheKey = `${leaderboardCacheService.getKey(period, dateAnchor)}:${limit}`;
   if (scope === "global") {
@@ -159,12 +162,11 @@ const getLeaderboard = async ({
   }
 
   const query = { status: { $ne: "banned" } };
+  if (process.env.NODE_ENV !== "test") {
+    query.email = { $not: /@StudyAlone\.test$/i };
+  }
 
   // Handle Friends scope filter
-  // Read/write segregation: this is a read-only lookup of the viewer's own
-  // friends list, used only to narrow the leaderboard scope. It doesn't
-  // follow a write in this flow, so a replica a few hundred ms behind the
-  // primary is fine — and this endpoint is hit on every leaderboard load.
   if (scope === "friends" && currentUserId) {
     const currentUserObj = await withSecondaryRead(
       User.findById(currentUserId).select("friends"),
@@ -175,13 +177,10 @@ const getLeaderboard = async ({
 
   const { start, end } = getUTCBounds(period, dateAnchor);
 
-  // Fetch registered Users from production MongoDB.
-  // Read/write segregation: rendering a leaderboard never needs read-your-own-write
-  // freshness, so this routes to a secondary replica to keep this
-  // frequently-polled read off the primary's CPU budget.
+  // Fetch real registered Users from MongoDB
   const users = await withSecondaryRead(
     User.find(query).select(
-      "name picture bio countryFlag giftsCount xp currentStreak friends createdAt",
+      "name picture bio countryFlag giftsCount xp currentStreak friends createdAt studyProfile role",
     ),
   ).lean();
 
@@ -198,10 +197,7 @@ const getLeaderboard = async ({
 
   const userIds = users.map((u) => u._id);
 
-  // Aggregate focus session logs within date window.
-  // Read/write segregation: this scans potentially thousands of Session
-  // documents per leaderboard render — exactly the read-heavy, tolerant-of-lag
-  // workload secondaryPreferred exists for.
+  // Aggregate real focus session logs and session counts within date window
   const sessionAgg = await withSecondaryRead(
     Session.aggregate([
       {
@@ -216,48 +212,49 @@ const getLeaderboard = async ({
         $group: {
           _id: "$user",
           totalSeconds: { $sum: "$duration" },
+          sessionCount: { $sum: 1 },
         },
       },
     ]),
   );
 
   const sessionMap = new Map();
+  const sessionCountMap = new Map();
   sessionAgg.forEach((item) => {
     sessionMap.set(item._id.toString(), Math.round(item.totalSeconds / 60));
+    sessionCountMap.set(item._id.toString(), item.sessionCount || 0);
   });
 
-  // Calculate focus duration per user (capped per rules)
+  // Assemble real rankings data directly from verified database records
   const userRankingsData = users.map((u) => {
-    let focusMinutes = sessionMap.get(u._id.toString()) || 0;
+    const focusMinutes = sessionMap.get(u._id.toString()) || 0;
+    const sessionCount = sessionCountMap.get(u._id.toString()) || 0;
 
-    // Fallback to XP metrics if no session record exists
-    if (focusMinutes === 0) {
-      if (period === "daily") {
-        focusMinutes = Math.min((u.xp?.weekly || 0) * 2, 480);
-      } else if (period === "weekly") {
-        focusMinutes = (u.xp?.weekly || 0) * 8;
-      } else {
-        focusMinutes = (u.xp?.monthly || 0) * 12 || (u.xp?.total || 0);
-      }
-    }
-
-    const defaultFlags = ["🇻🇳", "🇮🇳", "🇸🇬", "🇨🇴", "🇰🇷", "🇱🇰", "🇺🇸"];
+    const defaultFlags = ["🇮🇳", "🇺🇸", "🇬🇧", "🇨🇦", "🇩🇪", "🇯🇵", "🇦🇺"];
     const flag = u.countryFlag || defaultFlags[Math.abs(u._id.toString().charCodeAt(0)) % defaultFlags.length];
+
+    const stream = u.studyProfile?.stream
+      ? u.studyProfile.stream.charAt(0).toUpperCase() + u.studyProfile.stream.slice(1)
+      : "Engineering";
 
     return {
       userId: u._id.toString(),
       name: u.name || "Focus Learner",
       avatar: u.picture || "https://github.com/shadcn.png",
+      picture: u.picture || "https://github.com/shadcn.png",
       flag,
       bio: u.bio || "Focusing on deep work & growth",
       rawMinutes: focusMinutes,
       focusedTime: formatDuration(focusMinutes),
       gifts: u.giftsCount || 0,
       xp: u.xp?.total || 0,
+      sessions: sessionCount,
+      stream,
+      isHost: u.role === "admin",
     };
   });
 
-  // Sort descending by focus duration & total XP
+  // Sort descending by real focus duration & total XP
   userRankingsData.sort((a, b) => b.rawMinutes - a.rawMinutes || b.xp - a.xp);
 
   const trendsList = ["up", "down", "neutral"];
@@ -440,30 +437,14 @@ const getUserProfile = async (targetUserId, currentUserId) => {
         (s) => s.startTime && new Date(s.startTime) >= oneWeekAgo
       ).length;
     } catch {
-      focusMinutes = Math.floor(totalXP * 1.5);
-    }
-
-    if (completedFocusCount === 0 && totalXP > 0) {
-      focusMinutes = Math.floor(totalXP * 1.5);
-      completedFocusCount = Math.max(1, Math.round(totalXP / 25));
-      thisWeekCount = Math.max(1, Math.round((user.xp?.weekly || totalXP / 4) / 25));
+      focusMinutes = 0;
     }
 
     const receivedGifts = user.receivedGifts && user.receivedGifts.length > 0
       ? user.receivedGifts
-      : [
-          {
-            giftId: "pizza",
-            giftName: "Pizza",
-            emoji: "🍕",
-            cost: 1,
-            senderName: "arish",
-            bgColor: "bg-[#ffe49e]",
-            createdAt: new Date(),
-          },
-        ];
+      : [];
 
-    const currentStreak = user.currentStreak ?? user.streak ?? (user.xp?.weekly ? Math.min(7, Math.max(1, Math.floor(user.xp.weekly / 50))) : 1);
+    const currentStreak = user.currentStreak ?? user.streak ?? 0;
     const longestStreak = Math.max(currentStreak, user.longestStreak ?? currentStreak);
 
     return {
@@ -502,53 +483,7 @@ const getUserProfile = async (targetUserId, currentUserId) => {
     };
   }
 
-  // Fallback high-fidelity user profile
-  const fallbackLevel = 3;
-  const fallbackLevelDef = getLevelDef(fallbackLevel);
-  const fallbackNextLevelDef = getLevelDef(fallbackLevel + 1);
-  const fallbackTotalXP = 520;
-  return {
-    userId: targetUserId,
-    name: targetUserId === "u_mailinh" ? "Mai Linh" : targetUserId === "u_spoorthi" ? "Spoorthi" : "Nikhitha N",
-    avatar: targetUserId === "u_mailinh"
-      ? "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
-      : "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80",
-    bio: "Focusing on deep work & growth",
-    flag: "🇻🇳",
-    level: fallbackLevel,
-    levelTitle: fallbackLevelDef.title,
-    colorToken: fallbackLevelDef.colorToken,
-    accentHex: fallbackLevelDef.accentHex,
-    rankColor: getRankColor(fallbackLevel, fallbackTotalXP),
-    dynamicSaturation: calculateDynamicSaturation(fallbackLevel, fallbackTotalXP),
-    rankTier: getRankTier(fallbackLevel),
-    equippedFrame: "default",
-    unlockedFrames: ["default"],
-    currentXp: fallbackTotalXP,
-    nextLevelXp: fallbackNextLevelDef.minXP,
-    xpToNext: Math.max(0, fallbackNextLevelDef.minXP - fallbackTotalXP),
-    isFriend: false,
-    stats: {
-      currentStreak: 4,
-      bestStreak: 7,
-      totalHours: "12h 30m",
-      pomodorosCompleted: 24,
-      thisWeekPomodoros: 12,
-      dailyAverage: "1h 45m",
-    },
-    giftsCount: 1,
-    receivedGifts: [
-      {
-        giftId: "pizza",
-        giftName: "Pizza",
-        emoji: "🍕",
-        cost: 1,
-        senderName: "arish",
-        bgColor: "bg-[#ffe49e]",
-        createdAt: new Date(),
-      },
-    ],
-  };
+  return null;
 };
 
 /**
