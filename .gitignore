@@ -17,6 +17,7 @@ dist/
 build/
 out/
 .vite/
+.firebase/
 frontend/dist/
 frontend/build/
 

@@ -56,9 +56,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // API requests: Network only (or handle specifically)
+  // API requests: let browser handle natively (no SW caching or interference)
   if (event.request.url.includes('/api/')) {
-    event.respondWith(fetch(event.request));
     return;
   }
 
