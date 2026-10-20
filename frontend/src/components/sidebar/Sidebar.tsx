@@ -148,7 +148,7 @@ export const Sidebar = ({ open, onOpenChange }: SidebarProps) => {
           {open && (
             <div className="flex items-center gap-1.5">
               <span className="font-bold text-[15px] tracking-tight text-white font-sans">
-                DeepStudy
+                StudyAlone
               </span>
               <span className="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
                 PRO
