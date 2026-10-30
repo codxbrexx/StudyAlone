@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Play, Pause, RotateCcw, Volume2, VolumeX, Maximize2, Minimize2, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { Play, Pause, RotateCcw, Maximize2, Minimize2, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
 import { SEOHead } from '@/components/seo/SEOHead';
 import Header from '@/components/landing-page-modern/header/Header';
 import { FooterSection } from '@/components/landing-page-modern/footer/FooterSection';
@@ -14,11 +14,9 @@ const MODE_CONFIG: Record<TimerMode, { label: string; duration: number }> = {
 };
 
 export function PublicPomodoroTimerPage() {
-  const navigate = useNavigate();
   const [mode, setMode] = useState<TimerMode>('pomodoro');
   const [timeLeft, setTimeLeft] = useState<number>(MODE_CONFIG.pomodoro.duration);
   const [isActive, setIsActive] = useState<boolean>(false);
-  const [isMuted, setIsMuted] = useState<boolean>(false);
   const [isZenMode, setIsZenMode] = useState<boolean>(false);
   const [completedSessions, setCompletedSessions] = useState<number>(0);
 

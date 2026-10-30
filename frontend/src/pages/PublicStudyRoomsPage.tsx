@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Users, Sparkles, Volume2, Clock, ShieldCheck, ArrowRight, Flame, Search } from 'lucide-react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Volume2, Clock, ShieldCheck, ArrowRight, Flame, Search } from 'lucide-react';
 import { SEOHead } from '@/components/seo/SEOHead';
 import Header from '@/components/landing-page-modern/header/Header';
 import { FooterSection } from '@/components/landing-page-modern/footer/FooterSection';
@@ -87,7 +87,6 @@ const FEATURED_ROOMS: PreviewRoom[] = [
 ];
 
 export function PublicStudyRoomsPage() {
-  const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
