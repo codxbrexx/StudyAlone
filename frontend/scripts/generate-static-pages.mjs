@@ -106,6 +106,114 @@ const publicRoutes = [
       </main>
     `,
   },
+  {
+    path: 'hubs',
+    title: 'Academic Study Cohorts & Online Hubs | StudyAlone',
+    description: 'Connect with academic cohorts across Engineering, Medical, Commerce, and Competitive exams. Silent virtual study rooms and collective focus goals.',
+    canonical: 'https://studyalone.app/hubs',
+    bodyContent: `
+      <main style="max-width: 1000px; margin: 40px auto; padding: 20px; font-family: system-ui, sans-serif;">
+        <h1 style="font-size: 36px; font-weight: 800; color: #0f172a;">Academic Study Cohorts</h1>
+        <p style="font-size: 16px; color: #475569; line-height: 1.6;">Join dedicated virtual study spaces organized by academic stream. Study with peers tackling the same syllabus, exams, and milestones across Engineering, Medical, Commerce, and Competitive exams.</p>
+      </main>
+    `,
+  },
+  {
+    path: 'hubs/engineering',
+    title: 'Engineering Online Study Room & Coding Space | StudyAlone',
+    description: 'Connect with computer science, software, and engineering students in live focus rooms. Track collective coding hours and complete daily syllabus sprints.',
+    canonical: 'https://studyalone.app/hubs/engineering',
+    bodyContent: `
+      <main style="max-width: 1000px; margin: 40px auto; padding: 20px; font-family: system-ui, sans-serif;">
+        <h1 style="font-size: 36px; font-weight: 800; color: #0f172a;">Engineering Online Study Room &amp; Coding Space</h1>
+        <p style="font-size: 16px; color: #475569; line-height: 1.6;">Join computer science, software, and engineering students in live focus rooms. Track collective coding hours, solve algorithms, and complete daily syllabus sprints.</p>
+      </main>
+    `,
+  },
+  {
+    path: 'hubs/medical',
+    title: 'Medical Online Study Room — NEET, MBBS & USMLE | StudyAlone',
+    description: 'Virtual study space for medical students and aspirants. Study long hours with silent peers, synchronized deep work intervals, and active recall retention.',
+    canonical: 'https://studyalone.app/hubs/medical',
+    bodyContent: `
+      <main style="max-width: 1000px; margin: 40px auto; padding: 20px; font-family: system-ui, sans-serif;">
+        <h1 style="font-size: 36px; font-weight: 800; color: #0f172a;">Medical Online Study Room — NEET, MBBS &amp; USMLE</h1>
+        <p style="font-size: 16px; color: #475569; line-height: 1.6;">Virtual study space for medical students and healthcare aspirants. Study long hours with silent peers, synchronized deep work intervals, and high-yield active recall.</p>
+      </main>
+    `,
+  },
+  {
+    path: 'hubs/commerce',
+    title: 'Commerce & CA Online Study Room | StudyAlone',
+    description: 'Virtual study space for CA, ACCA, and Commerce students. Study with synchronized focus blocks, daily targets, and silent peer accountability.',
+    canonical: 'https://studyalone.app/hubs/commerce',
+    bodyContent: `
+      <main style="max-width: 1000px; margin: 40px auto; padding: 20px; font-family: system-ui, sans-serif;">
+        <h1 style="font-size: 36px; font-weight: 800; color: #0f172a;">Commerce &amp; CA Online Study Room</h1>
+        <p style="font-size: 16px; color: #475569; line-height: 1.6;">Virtual study space for CA, ACCA, CFA, and Commerce students. Study with synchronized focus blocks, daily targets, and silent peer accountability.</p>
+      </main>
+    `,
+  },
+  {
+    path: 'hubs/competitive',
+    title: 'Competitive Exam Study Room — UPSC, SSC & Civil Services | StudyAlone',
+    description: 'Online study room for competitive exam aspirants. Join 12-hour study sprints, daily consistency streaks, and camera-optional silent accountability.',
+    canonical: 'https://studyalone.app/hubs/competitive',
+    bodyContent: `
+      <main style="max-width: 1000px; margin: 40px auto; padding: 20px; font-family: system-ui, sans-serif;">
+        <h1 style="font-size: 36px; font-weight: 800; color: #0f172a;">Competitive Exam Study Room — UPSC, SSC &amp; Civil Services</h1>
+        <p style="font-size: 16px; color: #475569; line-height: 1.6;">Online study room for competitive exam aspirants. Join 12-hour study sprints, daily consistency streaks, and camera-optional silent accountability.</p>
+      </main>
+    `,
+  },
+  {
+    path: 'guides',
+    title: 'Deep Work & Study Guides | StudyAlone Knowledge Base',
+    description: 'Master deep work, the Pomodoro Technique, active recall, and long-hour study habits with evidence-based guides.',
+    canonical: 'https://studyalone.app/guides',
+    bodyContent: `
+      <main style="max-width: 1000px; margin: 40px auto; padding: 20px; font-family: system-ui, sans-serif;">
+        <h1 style="font-size: 36px; font-weight: 800; color: #0f172a;">StudyAlone Learning &amp; Deep Work Guides</h1>
+        <p style="font-size: 16px; color: #475569; line-height: 1.6;">Evidence-based frameworks, focus habits, and memory retention strategies designed for high-performing students.</p>
+      </main>
+    `,
+  },
+  {
+    path: 'guides/pomodoro-technique',
+    title: 'The Definitive Pomodoro Technique Guide for Deep Work & Exams | StudyAlone',
+    description: 'Master the Pomodoro Technique. Discover optimal work/break ratios (25/5 vs 50/10), how to handle distractions, and achieve consistent 8-hour focus days.',
+    canonical: 'https://studyalone.app/guides/pomodoro-technique',
+    bodyContent: `
+      <main style="max-width: 900px; margin: 40px auto; padding: 20px; font-family: system-ui, sans-serif;">
+        <h1 style="font-size: 36px; font-weight: 800; color: #0f172a;">The Definitive Pomodoro Technique Guide for Deep Work &amp; Exams</h1>
+        <p style="font-size: 16px; color: #475569; line-height: 1.6;">The Pomodoro Technique is more than a 25-minute timer — it is a cognitive operating rhythm that eliminates decision fatigue, prevents attention fragmentation, and creates effortless momentum.</p>
+      </main>
+    `,
+  },
+  {
+    path: 'guides/study-long-hours-without-burnout',
+    title: 'How to Study 8–12 Hours Daily Without Burnout or Brain Fog | StudyAlone',
+    description: 'Evidence-based guide on studying long hours safely. Learn cognitive pacing, dopamine regulation, nutrition, and silent body doubling accountability.',
+    canonical: 'https://studyalone.app/guides/study-long-hours-without-burnout',
+    bodyContent: `
+      <main style="max-width: 900px; margin: 40px auto; padding: 20px; font-family: system-ui, sans-serif;">
+        <h1 style="font-size: 36px; font-weight: 800; color: #0f172a;">How to Study 8–12 Hours Daily Without Burnout or Brain Fog</h1>
+        <p style="font-size: 16px; color: #475569; line-height: 1.6;">Sustaining 8–12 hours of productive studying daily is not about willpower — it is about nervous system regulation, circadian pacing, and social body doubling.</p>
+      </main>
+    `,
+  },
+  {
+    path: 'guides/feynman-technique-active-recall',
+    title: 'Feynman Technique & Active Recall: Master Complex Syllabi Faster | StudyAlone',
+    description: 'Learn how to combine the Feynman Technique with active recall flashcards to understand difficult concepts deeply and pass high-stakes exams.',
+    canonical: 'https://studyalone.app/guides/feynman-technique-active-recall',
+    bodyContent: `
+      <main style="max-width: 900px; margin: 40px auto; padding: 20px; font-family: system-ui, sans-serif;">
+        <h1 style="font-size: 36px; font-weight: 800; color: #0f172a;">Feynman Technique &amp; Active Recall: Master Complex Syllabi Faster</h1>
+        <p style="font-size: 16px; color: #475569; line-height: 1.6;">Passive re-reading is an illusion of competence. Combining Richard Feynman\'s simplification framework with active retrieval is the fastest path to exam mastery.</p>
+      </main>
+    `,
+  },
 ];
 
 console.log('Generating pre-rendered static HTML routes...');

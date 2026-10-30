@@ -24,6 +24,12 @@ const PublicPomodoroTimerPage = lazy(() =>
 const PublicStudyRoomsPage = lazy(() =>
   import('@/pages/PublicStudyRoomsPage').then((m) => ({ default: m.PublicStudyRoomsPage }))
 );
+const PublicHubsPage = lazy(() =>
+  import('@/pages/PublicHubsPage').then((m) => ({ default: m.PublicHubsPage }))
+);
+const PublicGuidesPage = lazy(() =>
+  import('@/pages/PublicGuidesPage').then((m) => ({ default: m.PublicGuidesPage }))
+);
 
 // Legal & Compliance
 const PrivacyPolicy = lazy(() =>
@@ -146,6 +152,10 @@ export const AppRoutes: React.FC = () => {
         <Route path="/plus" element={<Navigate to="/plans" replace />} />
         <Route path="/pomodoro-timer" element={<PublicPomodoroTimerPage />} />
         <Route path="/study-rooms" element={<PublicStudyRoomsPage />} />
+        <Route path="/hubs" element={<PublicHubsPage />} />
+        <Route path="/hubs/:streamId" element={<PublicHubsPage />} />
+        <Route path="/guides" element={<PublicGuidesPage />} />
+        <Route path="/guides/:slug" element={<PublicGuidesPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
         <Route path="/cookie-settings" element={<CookieSettings />} />
