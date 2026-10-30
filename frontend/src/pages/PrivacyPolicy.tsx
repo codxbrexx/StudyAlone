@@ -13,6 +13,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { SEOHead } from '@/components/seo/SEOHead';
 
 export function PrivacyPolicy() {
   const navigate = useNavigate();
@@ -61,6 +62,11 @@ export function PrivacyPolicy() {
 
   return (
     <div className="min-h-screen bg-background text-foreground py-10 px-4 md:px-8 lg:px-16 print:py-2 print:px-2 print:bg-white print:text-black">
+      <SEOHead
+        title="Privacy Policy | StudyAlone"
+        description="StudyAlone privacy policy, data protection standards, and zero-telemetry commitments."
+        canonicalUrl="https://studyalone.app/privacy-policy"
+      />
       <div className="max-w-6xl mx-auto space-y-10 print:space-y-4">
         
         {/* Header Section */}

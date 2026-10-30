@@ -1,20 +1,25 @@
-# robots.txt — StudyAlone
-# https://StudyAlone.app
+# robots.txt — StudyAlone (https://studyalone.app)
+# Comprehensive Search & Generative AI Crawler Configuration
 
 User-agent: *
-
-# Allow all public-facing pages
 Allow: /$
+Allow: /plans
 Allow: /login
 Allow: /register
 Allow: /privacy-policy
 Allow: /terms-of-service
 Allow: /cookie-settings
+Allow: /widget
+Allow: /study-rooms
+Allow: /pomodoro-timer
+Allow: /hubs
+Allow: /hubs/*
 
-# Block authenticated app routes
+# Gated Authenticated Routes & Private API
 Disallow: /dashboard
-Disallow: /pomodoro
 Disallow: /tasks
+Disallow: /todo
+Disallow: /rooms/
 Disallow: /analytics
 Disallow: /calendar
 Disallow: /clock
@@ -23,9 +28,39 @@ Disallow: /settings
 Disallow: /profile
 Disallow: /admin
 Disallow: /callback
-
-# Block build artifacts
+Disallow: /api/
 Disallow: /assets/
 
-# Sitemap location
-Sitemap: https://StudyAlone.app/sitemap.xml
+# Generative Engine Optimization (GEO): Explicit AI Search Crawlers
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /admin
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /admin
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /admin
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /admin
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /admin
+
+# Sitemap Location
+Sitemap: https://studyalone.app/sitemap.xml

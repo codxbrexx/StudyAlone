@@ -18,6 +18,12 @@ import { LandingPageModern } from '@/pages/LandingPageModern';
 const Login = lazy(() => import('@/pages/Login').then((m) => ({ default: m.Login })));
 const Register = lazy(() => import('@/pages/Register').then((m) => ({ default: m.Register })));
 const Plans = lazy(() => import('@/pages/Plans').then((m) => ({ default: m.Plans })));
+const PublicPomodoroTimerPage = lazy(() =>
+  import('@/pages/PublicPomodoroTimerPage').then((m) => ({ default: m.PublicPomodoroTimerPage }))
+);
+const PublicStudyRoomsPage = lazy(() =>
+  import('@/pages/PublicStudyRoomsPage').then((m) => ({ default: m.PublicStudyRoomsPage }))
+);
 
 // Legal & Compliance
 const PrivacyPolicy = lazy(() =>
@@ -138,6 +144,8 @@ export const AppRoutes: React.FC = () => {
         {/* PUBLIC ACCESS / INFORMATION ROUTES */}
         <Route path="/plans" element={<Plans />} />
         <Route path="/plus" element={<Navigate to="/plans" replace />} />
+        <Route path="/pomodoro-timer" element={<PublicPomodoroTimerPage />} />
+        <Route path="/study-rooms" element={<PublicStudyRoomsPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
         <Route path="/cookie-settings" element={<CookieSettings />} />

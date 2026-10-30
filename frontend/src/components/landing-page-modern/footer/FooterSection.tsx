@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Send, CheckCircle2, ShieldCheck, Chrome, Smartphone, Bot } from 'lucide-react';
 import { CLOUDINARY_ASSETS } from '../../../constants/cloudinaryAssets';
 
@@ -78,12 +79,12 @@ export const FooterSection = () => {
           <div>
             <h4 className="text-slate-900 font-bold mb-5 tracking-wide uppercase text-xs">Platform</h4>
             <ul className="space-y-3 text-xs sm:text-sm text-slate-500 font-medium">
-              <li><a href="/#features" className="hover:text-indigo-600 transition-colors">Pomodoro Timer</a></li>
-              <li><a href="/rooms" className="hover:text-indigo-600 transition-colors">Multiplayer Rooms</a></li>
-              <li><a href="/journal" className="hover:text-indigo-600 transition-colors">Learning Journal</a></li>
-              <li><a href="/study" className="hover:text-indigo-600 transition-colors">AI Study Synthesizer</a></li>
-              <li><a href="/analytics" className="hover:text-indigo-600 transition-colors">Focus Analytics</a></li>
-              <li><a href="/pricing" className="hover:text-indigo-600 transition-colors">Pricing & Plans</a></li>
+              <li><Link to="/pomodoro-timer" className="hover:text-indigo-600 transition-colors">Pomodoro Timer</Link></li>
+              <li><Link to="/study-rooms" className="hover:text-indigo-600 transition-colors">Multiplayer Rooms</Link></li>
+              <li><Link to="/journal" className="hover:text-indigo-600 transition-colors">Learning Journal</Link></li>
+              <li><Link to="/study" className="hover:text-indigo-600 transition-colors">AI Study Synthesizer</Link></li>
+              <li><Link to="/analytics" className="hover:text-indigo-600 transition-colors">Focus Analytics</Link></li>
+              <li><Link to="/plans" className="hover:text-indigo-600 transition-colors">Pricing & Plans</Link></li>
             </ul>
           </div>
 
@@ -91,10 +92,10 @@ export const FooterSection = () => {
           <div>
             <h4 className="text-slate-900 font-bold mb-5 tracking-wide uppercase text-xs">Community</h4>
             <ul className="space-y-3 text-xs sm:text-sm text-slate-500 font-medium">
-              <li><a href="/leaderboard" className="hover:text-indigo-600 transition-colors">Leaderboards</a></li>
+              <li><Link to="/leaderboard" className="hover:text-indigo-600 transition-colors">Leaderboards</Link></li>
               <li><a href="/#faq" className="hover:text-indigo-600 transition-colors">FAQ</a></li>
-              <li><a href="/privacy" className="hover:text-indigo-600 transition-colors">Privacy Policy</a></li>
-              <li><a href="/terms" className="hover:text-indigo-600 transition-colors">Terms of Service</a></li>
+              <li><Link to="/privacy-policy" className="hover:text-indigo-600 transition-colors">Privacy Policy</Link></li>
+              <li><Link to="/terms-of-service" className="hover:text-indigo-600 transition-colors">Terms of Service</Link></li>
             </ul>
           </div>
 

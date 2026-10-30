@@ -16,6 +16,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { SEOHead } from '@/components/seo/SEOHead';
 
 export function TermsOfService() {
   const navigate = useNavigate();
@@ -67,6 +68,11 @@ export function TermsOfService() {
 
   return (
     <div className="min-h-screen bg-background text-foreground py-10 px-4 md:px-8 lg:px-16 print:py-2 print:px-2 print:bg-white print:text-black">
+      <SEOHead
+        title="Terms of Service | StudyAlone"
+        description="StudyAlone terms of service, community rules, and subscription terms."
+        canonicalUrl="https://studyalone.app/terms-of-service"
+      />
       <div className="max-w-6xl mx-auto space-y-10 print:space-y-4">
         
         {/* Header Section */}

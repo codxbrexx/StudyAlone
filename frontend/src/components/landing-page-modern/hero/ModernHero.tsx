@@ -98,9 +98,15 @@ export const ModernHero = () => {
           <div className="flex-1 flex items-stretch w-full px-4 sm:px-8 lg:px-16 xl:px-24 pt-20 sm:pt-24 lg:pt-[100px]">
             {/* LEFT column — headline, sub, CTAs */}
             <div className="flex flex-col justify-center w-full lg:w-[46%] pb-8 sm:pb-12 lg:pb-20">
-              {/* Headline — Solid Indigo */}
+              {/* Semantic Eyebrow Badge */}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100/80 text-indigo-700 text-xs font-semibold mb-4 w-fit shadow-xs">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>24/7 Virtual Study Rooms & Pomodoro Workspace</span>
+              </div>
+
+              {/* Headline — Semantic H1 */}
               <div>
-                <h2
+                <h1
                   className="font-serif font-black tracking-tight text-3xl xs:text-4xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]"
                   style={{ color: '#0f172a', lineHeight: 0.98 }}
                 >
@@ -109,7 +115,7 @@ export const ModernHero = () => {
                   <span style={{ color: '#4338CA' }}>
                     Productivity
                   </span>
-                </h2>
+                </h1>
               </div>
 
               {/* Sub-text */}

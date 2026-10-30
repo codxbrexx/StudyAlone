@@ -12,6 +12,7 @@ import { FooterSection } from '../components/landing-page-modern/footer/FooterSe
 import Header from '../components/landing-page-modern/header/Header';
 import { useEffect } from 'react';
 import api from '../services/api';
+import { SEOHead } from '../components/seo/SEOHead';
 
 export function LandingPageModern() {
   useEffect(() => {
@@ -23,11 +24,13 @@ export function LandingPageModern() {
     <div
       className="light min-h-screen overflow-x-hidden selection:bg-indigo-600 selection:text-white relative bg-[#F8FAFC]"
     >
+      <SEOHead
+        title="StudyAlone — Free Online Study Room & Pomodoro Workspace"
+        description="Join free 24/7 online study rooms with synchronized Pomodoro timers, lofi soundscapes, and student cohorts worldwide. Boost your daily focus today."
+        canonicalUrl="https://studyalone.app/"
+      />
       <div className="relative z-10 flex-grow flex flex-col pointer-events-auto w-full">
           <Header />
-          <h1 className="sr-only">
-            StudyAlone — Free Pomodoro Timer, Task Manager &amp; Productivity Dashboard
-          </h1>
           <main aria-label="StudyAlone productivity app landing page">
             {/* Hero Section */}
             <ModernHero />

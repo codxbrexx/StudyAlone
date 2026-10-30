@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import api from '@/services/api';
 import { ArrowLeft, Shield, LineChart, Target, Save } from 'lucide-react';
+import { SEOHead } from '@/components/seo/SEOHead';
 
 export function CookieSettings() {
   const navigate = useNavigate();
@@ -49,6 +50,11 @@ export function CookieSettings() {
 
   return (
     <div className="min-h-screen bg-background text-foreground py-10 px-4 md:px-8 lg:px-16">
+      <SEOHead
+        title="Cookie Settings | StudyAlone"
+        description="Manage your cookie preferences and local storage settings for StudyAlone."
+        canonicalUrl="https://studyalone.app/cookie-settings"
+      />
       <div className="max-w-3xl mx-auto space-y-10">
         
         {/* Header Section */}
