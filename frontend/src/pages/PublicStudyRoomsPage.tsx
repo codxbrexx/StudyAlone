@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Volume2, Clock, ShieldCheck, ArrowRight, Flame, Search } from 'lucide-react';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { trackSEOEvent } from '@/utils/seoAnalytics';
 import Header from '@/components/landing-page-modern/header/Header';
 import { FooterSection } from '@/components/landing-page-modern/footer/FooterSection';
 
@@ -201,6 +202,7 @@ export function PublicStudyRoomsPage() {
                 <span className="text-[11px] text-slate-400">Camera Optional</span>
                 <Link
                   to={`/login?redirect=/rooms/${room.id}`}
+                  onClick={() => trackSEOEvent('room_cta_clicked', { roomId: room.id, category: room.category })}
                   className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all shadow-xs"
                 >
                   <span>Join Room</span>

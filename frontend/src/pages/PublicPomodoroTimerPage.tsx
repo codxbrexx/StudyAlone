@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Play, Pause, RotateCcw, Maximize2, Minimize2, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { trackSEOEvent } from '@/utils/seoAnalytics';
 import Header from '@/components/landing-page-modern/header/Header';
 import { FooterSection } from '@/components/landing-page-modern/footer/FooterSection';
 
@@ -41,7 +42,12 @@ export function PublicPomodoroTimerPage() {
     return () => clearInterval(interval);
   }, [isActive, timeLeft, mode]);
 
-  const toggleTimer = () => setIsActive(!isActive);
+  const toggleTimer = () => {
+    if (!isActive) {
+      trackSEOEvent('timer_session_started', { mode });
+    }
+    setIsActive(!isActive);
+  };
 
   const switchMode = (newMode: TimerMode) => {
     setMode(newMode);
