@@ -8,10 +8,34 @@
   },
   "hosting": {
     "public": "frontend/dist",
+    "cleanUrls": true,
+    "trailingSlash": false,
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "redirects": [
+      {
+        "source": "/pricing",
+        "destination": "/plans",
+        "type": 301
+      },
+      {
+        "source": "/plus",
+        "destination": "/plans",
+        "type": 301
+      },
+      {
+        "source": "/privacy",
+        "destination": "/privacy-policy",
+        "type": 301
+      },
+      {
+        "source": "/terms",
+        "destination": "/terms-of-service",
+        "type": 301
+      }
     ],
     "rewrites": [
       {
@@ -34,6 +58,24 @@
           {
             "key": "Cross-Origin-Opener-Policy",
             "value": "same-origin-allow-popups"
+          }
+        ]
+      },
+      {
+        "source": "/assets/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "/(robots.txt|sitemap.xml)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
           }
         ]
       }

@@ -35,6 +35,19 @@ export function LandingPageModern() {
             {/* Hero Section */}
             <ModernHero />
 
+            {/* GEO Entity Summary & Direct Answer Block */}
+            <section className="px-4 sm:px-8 lg:px-16 max-w-5xl mx-auto my-8" aria-label="StudyAlone Overview Summary">
+              <div className="bg-white/90 backdrop-blur-xs border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-xs">
+                <div className="flex items-center gap-2 text-indigo-600 font-bold text-xs uppercase tracking-wider mb-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-indigo-600" />
+                  <span>About StudyAlone Platform</span>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal">
+                  <strong>StudyAlone</strong> is a free, web-based productivity operating system and virtual study room platform founded in 2026. It integrates customizable Pomodoro and Stopwatch timers, synchronized multiplayer focus rooms, ambient soundscapes, task Kanban boards, and AI-powered PDF active recall synthesis. Designed for self-study accountability, StudyAlone supports camera-optional study sessions across Engineering, Medical, Commerce, and Competitive Exam tracks with zero mandatory subscription fees for core productivity tools.
+                </p>
+              </div>
+            </section>
+
             {/* Early Bird Offer Banner Section Line */}
             <HeroOfferBanner />
 

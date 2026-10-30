@@ -32,16 +32,19 @@ const impactCards = [
 ];
 
 const comparisonData = [
-  { feature: 'Live study rooms', studyAlone: true, generic: false, notion: false },
-  { feature: 'Shared room goals', studyAlone: true, generic: false, notion: false },
-  { feature: 'AI notes & practice questions', studyAlone: true, generic: false, notion: false },
-  { feature: 'Session reflection journal', studyAlone: true, generic: false, notion: false },
-  { feature: 'XP, badges & leaderboards', studyAlone: true, generic: false, notion: false },
-  { feature: 'Focus stats & heatmaps', studyAlone: true, generic: false, notion: false },
-  { feature: 'Built-in ambient sounds', studyAlone: true, generic: false, notion: false },
-  { feature: 'Chrome extension sync', studyAlone: true, generic: false, notion: false },
-  { feature: 'Task boards', studyAlone: true, generic: false, notion: true },
-  { feature: 'Time tracking', studyAlone: true, generic: true, notion: false },
+  { feature: 'Live multiplayer study rooms', studyAlone: true, generic: false, notion: false },
+  { feature: '100% Camera-optional & silent focus', studyAlone: true, generic: true, notion: true },
+  { feature: 'Synchronized Pomodoro intervals', studyAlone: true, generic: false, notion: false },
+  { feature: 'Shared room goals & synergy multipliers', studyAlone: true, generic: false, notion: false },
+  { feature: 'AI syllabus synthesis & active recall', studyAlone: true, generic: false, notion: false },
+  { feature: 'Post-session reflection journal', studyAlone: true, generic: false, notion: false },
+  { feature: '15-Tier XP, badges & leaderboards', studyAlone: true, generic: false, notion: false },
+  { feature: 'Focus heatmaps & peak productivity stats', studyAlone: true, generic: false, notion: false },
+  { feature: 'Built-in spatial lofi audio & rain', studyAlone: true, generic: false, notion: false },
+  { feature: 'Academic cohorts (Eng, Med, CA, UPSC)', studyAlone: true, generic: false, notion: false },
+  { feature: 'Chrome extension background sync', studyAlone: true, generic: false, notion: false },
+  { feature: 'Task Kanban boards', studyAlone: true, generic: false, notion: true },
+  { feature: 'Permanent free tier & zero ads', studyAlone: true, generic: true, notion: true },
 ];
 
 /** A single yes/no cell in the comparison table. */

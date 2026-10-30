@@ -76,8 +76,12 @@ export const ModernHero = () => {
           {/* Desktop Illustration - visible only on large screens */}
           <img
             src={CLOUDINARY_ASSETS.heroLight}
-            alt="StudyAlone Hero Illustration"
-            aria-hidden="true"
+            alt="StudyAlone distraction-free virtual study room workspace with Pomodoro timer"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            width="1440"
+            height="900"
             crossOrigin="anonymous"
             referrerPolicy="no-referrer"
             onError={(e) => {
