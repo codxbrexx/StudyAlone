@@ -104,8 +104,10 @@ graph TB
 | **Storage Persistence** | UI hooks (`useLocalStorage`) and API interceptors directly accessed `window.localStorage` with ad-hoc serialization, quota error handling, and hardcoded side effects. | `IStorageAdapter` / `LocalStorageAdapter` encapsulates serialization, quota error handling, and private browsing fallbacks. Hooks and API interceptors only focus on state/request lifecycle. |
 | **Session Controller** | `sessionController.js` handled HTTP validation, DB persistence, XP evaluation, Firestore replication, Leaderboard sorted-set scoring, and Task pomodoro counters all in one function. | `sessionController.js` creates the session, awards session XP, and publishes `SESSION_COMPLETED`. Secondary side-effects are handled independently by `SessionSubscribers`. |
 | **Gamification Badges** | `badgeService.js` mixed badge catalog metadata with 20+ procedural `if/else` checks for XP, streaks, and timestamps. | `BadgeRule` specifications isolate qualification predicates into declarative rules managed by `BadgeRuleRegistry`. |
+| **Request Validation** | Controllers (`roomController`, `timerPresetController`, `tagController`) executed ad-hoc imperative `if (!name)` checks and manual error throwing. | Declarative Zod schemas in `schemas.js` coupled with `validate()` middleware isolate input contract enforcement, boundary validation, and type coercion before request handlers run. |
 
 ---
+
 
 ### O — Open/Closed Principle (OCP)
 > *"Software entities should be open for extension, but closed for modification."*

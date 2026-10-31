@@ -257,20 +257,140 @@ const studyProfileBodySchema = z
   })
   .strict();
 
+// Focus Room Schemas
+const roomBodySchema = z
+  .object({
+    name: safeString("Room name", 100),
+    description: optionalTrimmedString(1000),
+    maxParticipants: z.coerce.number().int().min(2).max(100).optional(),
+    visibility: z.enum(["public", "private", "stream"]).optional(),
+    stream: z
+      .enum(["engineering", "medical", "commerce", "competitive", "custom"])
+      .nullable()
+      .optional(),
+    timerConfig: z
+      .object({
+        focusDuration: z.coerce.number().int().min(1).max(240).optional(),
+        shortBreakDuration: z.coerce.number().int().min(1).max(60).optional(),
+        longBreakDuration: z.coerce.number().int().min(1).max(120).optional(),
+        autoStart: z.boolean().optional(),
+      })
+      .optional(),
+    ambientPreset: z.string().max(50).optional(),
+  })
+  .strict();
+
+const roomGoalBodySchema = z
+  .object({
+    targetMinutes: z
+      .coerce
+      .number()
+      .int()
+      .min(10, "targetMinutes must be between 10 and 1440")
+      .max(1440, "targetMinutes must be between 10 and 1440")
+      .optional(),
+    title: z.string().trim().min(1, "Goal title cannot be empty").max(80, "Goal title must be at most 80 characters").optional(),
+  })
+  .strict()
+  .refine((data) => data.targetMinutes !== undefined || data.title !== undefined, {
+    message: "At least one of targetMinutes or title must be provided",
+  });
+
+const roomIdOrSlugParamSchema = z
+  .object({
+    id: z.string().trim().min(1).max(100),
+  })
+  .strict();
+
+const roomPinMessageParamSchema = z
+  .object({
+    id: z.string().trim().min(1).max(100),
+    messageId: objectId,
+  })
+  .strict();
+
+// Note Schemas
+const noteBodySchema = z
+  .object({
+    title: optionalTrimmedString(200),
+    content: z.string().max(50000).optional(),
+    folder: optionalTrimmedString(100),
+    tags: z.array(z.string().trim().max(50)).max(20).optional(),
+    color: optionalTrimmedString(50),
+    isPinned: z.boolean().optional(),
+  })
+  .strict();
+
+const noteUpdateBodySchema = noteBodySchema
+  .partial()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one field must be provided",
+  });
+
+// Timer Preset Schemas
+const timerPresetBodySchema = z
+  .object({
+    name: safeString("Name", 50),
+    pomodoro: z.coerce.number().int().min(1).max(240),
+    shortBreak: z.coerce.number().int().min(1).max(60),
+    longBreak: z.coerce.number().int().min(1).max(120),
+  })
+  .strict();
+
+// Tag Schemas
+const tagBodySchema = z
+  .object({
+    name: safeString("Tag name", 50),
+    color: optionalTrimmedString(30),
+  })
+  .strict();
+
+// Chat Direct Message Schemas
+const chatDirectMessageBodySchema = z
+  .object({
+    text: z.string().trim().min(1, "Message text is required").max(2000).optional(),
+    content: z.string().trim().min(1, "Message text is required").max(2000).optional(),
+  })
+  .refine((data) => Boolean(data.text || data.content), {
+    message: "Message text is required",
+  })
+  .transform((data) => ({
+    ...data,
+    text: data.text || data.content,
+  }));
+
+
+const friendIdParamSchema = z
+  .object({
+    friendId: objectId,
+  })
+  .strict();
+
 module.exports = {
   adminFeedbackStatusBodySchema,
   adminUserStatusBodySchema,
   adminUsersQuerySchema,
   authSchemas,
+  chatDirectMessageBodySchema,
   feedbackBodySchema,
+  friendIdParamSchema,
   idParamSchema,
   llmBodySchema,
+  noteBodySchema,
+  noteUpdateBodySchema,
+  roomBodySchema,
+  roomGoalBodySchema,
+  roomIdOrSlugParamSchema,
+  roomPinMessageParamSchema,
   sessionBodySchema,
   sessionQuerySchema,
   sessionUpdateBodySchema,
   spotifyCallbackSchema,
   studyProfileBodySchema,
+  tagBodySchema,
   taskBodySchema,
   taskUpdateBodySchema,
+  timerPresetBodySchema,
   workLogStopSchema,
 };
+
