@@ -118,121 +118,43 @@ function logUsage(label, response) {
  * @param {string} [options.label]
  * @returns {Promise<string>}
  */
+const { aiProviderFactory } = require("./ai/providers/aiProviderFactory");
+
+// Generate (Text Output)
 async function generate(prompt, options = {}) {
-  const client = getClient();
-  const model = options.model || DEFAULT_MODEL;
-
-  const config = {
-    maxOutputTokens: options.maxOutputTokens || options.max_tokens || 512,
-    temperature: options.temperature ?? 0.4,
-    safetySettings: SAFETY_SETTINGS,
-  };
-
-  if (options.systemInstruction) {
-    config.systemInstruction = options.systemInstruction;
-  }
-
-  return withRetry(async () => {
-    const response = await client.models.generateContent({
-      model,
-      contents: prompt,
-      config,
-    });
-
-    logUsage(options.label || model, response);
-    return response.text;
-  });
+  const provider = aiProviderFactory.getProvider();
+  return provider.generate(prompt, options);
 }
 
 // Generate JSON (Structured Output)
-/**
- * Generate structured JSON from a prompt.
- * Uses Gemini's native JSON mode — guarantees valid JSON output,
- * eliminating the need for "no markdown fences" hacks and fragile parsing.
- *
- * @param {string} prompt          - User/data prompt
- * @param {Object} [options]       - Generation options (same as generate)
- * @returns {Promise<Object>} Parsed JSON object
- */
 async function generateJSON(prompt, options = {}) {
-  const client = getClient();
-  const model = options.model || DEFAULT_MODEL;
-
-  const config = {
-    maxOutputTokens: options.maxOutputTokens || options.max_tokens || 512,
-    temperature: options.temperature ?? 0.3,
-    responseMimeType: "application/json",
-    safetySettings: SAFETY_SETTINGS,
-  };
-
-  if (options.systemInstruction) {
-    config.systemInstruction = options.systemInstruction;
-  }
-
-  return withRetry(async () => {
-    const response = await client.models.generateContent({
-      model,
-      contents: prompt,
-      config,
-    });
-
-    logUsage(options.label || `${model}:json`, response);
-
-    const text = response.text;
-
-    try {
-      return JSON.parse(text);
-    } catch {
-      // Shouldn't happen with JSON mode, but safety net
-      console.error("[LLM] JSON mode returned unparseable text:", text?.substring(0, 200));
-      throw new Error("LLM returned invalid JSON despite JSON mode.");
-    }
-  });
+  const provider = aiProviderFactory.getProvider();
+  return provider.generateJSON(prompt, options);
 }
 
 // Generate Embedding
-/**
- * Generate a vector embedding for text.
- *
- * @param {string} text - Text to embed
- * @param {string} [model] - Embedding model name override
- * @returns {Promise<number[]>} Embedding vector
- */
 async function generateEmbedding(text, model) {
-  const client = getClient();
-  const embeddingModel = model || DEFAULT_EMBEDDING_MODEL;
-
-  return withRetry(async () => {
-    const response = await client.models.embedContent({
-      model: embeddingModel,
-      contents: text,
-    });
-    return response.embeddings[0].values;
-  });
+  const provider = aiProviderFactory.getProvider();
+  return provider.generateEmbedding(text, model);
 }
 
 /**
- * Runs a Gemini call with a fallback for when the circuit is open or the call
- * ultimately fails — e.g. serving a cached study sheet instead of an error
- * page. `fallback` receives the triggering error.
- *
- * @example
- *   const sheet = await withGeminiFallback(
- *     () => generateJSON(prompt),
- *     () => getLastCachedStudySheet(userId),
- *   );
+ * Runs a call with a fallback for when the provider fails
  */
 async function withGeminiFallback(fn, fallback) {
   try {
     return await fn();
   } catch (err) {
-    console.warn(`[LLM] Falling back after Gemini failure: ${err.message}`);
+    console.warn(`[LLM] Falling back after provider failure: ${err.message}`);
     return fallback(err);
   }
 }
 
 function getCircuitStatus() {
-  return geminiBreaker.snapshot();
+  const provider = aiProviderFactory.getProvider();
+  return typeof provider.getCircuitStatus === "function"
+    ? provider.getCircuitStatus()
+    : { state: "CLOSED" };
 }
 
 module.exports = {
@@ -242,4 +164,6 @@ module.exports = {
   getClient,
   withGeminiFallback,
   getCircuitStatus,
+  aiProviderFactory,
 };
+

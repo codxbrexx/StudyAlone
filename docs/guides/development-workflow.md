@@ -1,6 +1,6 @@
 # Development Workflow
 
-This guide outlines the development workflow and best practices for contributing to FocusMaster.
+This guide outlines the development workflow, architectural standards, and best practices for contributing to StudyAlone.
 
 ##  Git Workflow
 
@@ -455,6 +455,26 @@ git push origin feature/your-feature
 git fetch origin
 git checkout their-branch-name
 ```
+
+---
+
+## 🏗️ SOLID & Design Patterns PR Checklist
+
+Before submitting or approving a Pull Request, verify that your code adheres to the [SOLID Principles & Design Patterns Architecture Standard](../architecture/solid-and-design-patterns.md):
+
+- [ ] **Single Responsibility Principle (SRP)**:
+  - Does this controller, hook, or service do only *one* thing?
+  - Are secondary side-effects (telemetry, leaderboard updates, task counters, cache flushes) decoupled via the `DomainEventBus` instead of chained in the HTTP handler?
+- [ ] **Open/Closed Principle (OCP)**:
+  - Can new variants (e.g. ambient sounds, gamification badges, AI providers) be added without modifying existing core code?
+  - New ambient audio generators implemented as `SoundSynthesisStrategy`?
+  - New badges registered as declarative `BadgeRule` specifications?
+- [ ] **Liskov Substitution Principle (LSP)**:
+  - Do storage or cache adapters conform to their interface contracts (`IStorageAdapter`) without throwing unexpected exceptions in test/fallback environments?
+- [ ] **Interface Segregation Principle (ISP)**:
+  - Are API clients and props granular rather than dumping massive composite objects?
+- [ ] **Dependency Inversion Principle (DIP)**:
+  - Do high-level components depend on abstractions (`IStorageAdapter`, `BaseAIProvider`) rather than concrete globals (`window.localStorage`, third-party SDK clients)?
 
 ---
 

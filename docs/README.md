@@ -8,7 +8,8 @@ Welcome to the StudyAlone documentation. This folder contains comprehensive guid
 - [API Reference](./api/README.md) - Complete API endpoint documentation
 
 ### Architecture
-- [System Overview](./architecture/system-overview.md) - High-level architecture
+- [System Overview](./architecture/system-overview.md) - High-level architecture & stack
+- [SOLID Principles & Design Patterns](./architecture/solid-and-design-patterns.md) - Deep-dive into SOLID and GoF design pattern implementations
 - [Database Schema](./architecture/database-schema.md) - MongoDB collections and relationships
 
 ### Development Guides

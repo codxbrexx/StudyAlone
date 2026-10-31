@@ -7,6 +7,8 @@ const leaderboardCacheService = require("../services/leaderboardCacheService");
 const { isFirebaseConfigured } = require("../config/firebase");
 const sessionRepository = require("../infrastructure/firestore/sessionRepository");
 
+const { domainEventBus, DomainEventBus } = require("../events/domainEventBus");
+
 // @desc    Log a completed session
 // @route   POST /api/sessions
 // @access  Private
@@ -23,21 +25,6 @@ const createSession = asyncHandler(async (req, res) => {
     mood,
   });
 
-  if (isFirebaseConfigured) {
-    sessionRepository
-      .createSession({
-        id: session._id.toString(),
-        userId: req.user._id.toString(),
-        task,
-        type,
-        startTime,
-        endTime,
-        duration,
-        mood,
-      })
-      .catch((err) => console.warn("[FirestoreSync] Session create failed:", err.message));
-  }
-
   let xpResult = null;
 
   if (type === "focus") {
@@ -45,23 +32,20 @@ const createSession = asyncHandler(async (req, res) => {
     const userSessions = await Session.countDocuments({ user: req.user._id, type: "focus" });
     xpResult = await awardXP(req.user._id, 10, "solo_focus_session", {
       totalPomodoroCount: userSessions,
-      dailyFocusMinutes: (duration || 25),
+      dailyFocusMinutes: duration || 25,
     });
-
-    // Asynchronously record focus minutes into O(log N) sorted set leaderboards
-    const focusMinutes = Math.round((duration || 25 * 60) / 60) || 25;
-    leaderboardCacheService.recordSessionFocus(req.user._id, focusMinutes).catch((err) => {
-      console.warn("[LeaderboardCache] Failed to record session focus:", err.message);
-    });
-
-    if (task) {
-      const taskDoc = await Task.findById(task);
-      if (taskDoc) {
-        taskDoc.completedPomodoros += 1;
-        await taskDoc.save();
-      }
-    }
   }
+
+  // Decoupled side-effects (Observer / Domain Event Bus Pattern)
+  // Handles leaderboard updates, task pomodoro counters, and data replication asynchronously
+  domainEventBus.publish(DomainEventBus.Events.SESSION_COMPLETED, {
+    session,
+    userId: req.user._id,
+    taskId: task,
+    duration,
+    type,
+  });
+
 
   res.status(201).json({
     ...session.toObject(),

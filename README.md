@@ -1,13 +1,14 @@
-# DeepStudy
+# StudyAlone
 
 <div align="center">
-  <img src="./frontend/public/icon.png" alt="DeepStudy Logo" width="120" />
-  <h2>DeepStudy Inc. — AI-Powered Ambient Productivity & Real-Time Collaboration Platform</h2>
+  <img src="./frontend/public/icon.png" alt="StudyAlone Logo" width="120" />
+  <h2>StudyAlone — AI-Powered Ambient Productivity & Real-Time Focus Room Ecosystem</h2>
   <p><i>The intelligent digital workspace engineered for cognitive flow states, real-time study collaboration, and RAG-driven knowledge management.</i></p>
 </div>
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-production_ready-emerald?style=flat-square" alt="Status" />
+  <img src="https://img.shields.io/badge/architecture-SOLID_Design_Patterns-6E36E4?style=flat-square" alt="SOLID Architecture" />
   <img src="https://img.shields.io/badge/qa_suite-automated_passing-6E36E4?style=flat-square" alt="QA Suite" />
   <img src="https://img.shields.io/badge/extension-Manifest_V3-brightgreen?style=flat-square" alt="Manifest V3" />
   <img src="https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square" alt="License" />
@@ -22,7 +23,29 @@
 
 ## Executive Summary
 
-DeepStudy is an enterprise-grade productivity platform engineered to reduce context switching, eliminate visual clutter, and maximize deep work output. By unifying real-time multiplayer focus rooms, procedural audio synthesis, context-aware AI note retrieval, structured time analytics, and a companion Chrome extension into a single cohesive interface, DeepStudy delivers a high-performance workspace for students, researchers, and technical professionals.
+StudyAlone is an enterprise-grade productivity platform engineered to reduce context switching, eliminate visual clutter, and maximize deep work output. By unifying real-time multiplayer focus rooms, procedural audio synthesis, context-aware AI note retrieval, structured time analytics, and a companion Chrome extension into a single cohesive interface, StudyAlone delivers a high-performance workspace for students, researchers, and technical professionals.
+
+---
+
+## 🏗️ Software Engineering Architecture & SOLID Design Patterns
+
+StudyAlone is built upon strict object-oriented and functional architecture principles. For a deep-dive, see the [SOLID Principles & Design Patterns Architecture Standard](./docs/architecture/solid-and-design-patterns.md).
+
+- **Single Responsibility Principle (SRP)**:
+  - `AudioEngine` solely manages audio context lifecycle and master routing, while procedural audio synthesis algorithms are isolated into dedicated strategy classes (`RainStrategy`, `WhiteNoiseStrategy`).
+  - `sessionController` handles request lifecycle, delegating secondary side-effects (leaderboard cache updates, task counters, Firestore dual-sync) to the `DomainEventBus`.
+  - `storageAdapter` encapsulates serialization and quota resilience, keeping UI hooks (`useLocalStorage`) cleanly focused on state.
+- **Open/Closed Principle (OCP)**:
+  - **Audio Engine (Strategy Pattern)**: New ambient soundscapes register with `SoundStrategyRegistry` without altering `AudioEngine`.
+  - **Gamification Engine (Specification Pattern)**: New badges register with `BadgeRuleRegistry` as declarative predicates without touching evaluation loops.
+  - **AI Intelligence Engine (Provider Strategy & Factory)**: Pluggable AI engines (`GeminiProvider`, `MockAIProvider`, Claude/OpenAI) can be swapped via `aiProviderFactory`.
+- **Liskov Substitution Principle (LSP)**:
+  - `LocalStorageAdapter` and `MemoryStorageAdapter` both implement `IStorageAdapter` and can substitute each other across browser, SSR, and test environments.
+- **Interface Segregation Principle (ISP)**:
+  - Granular, client-tailored service interfaces (`authApi`, `tagService`, `timerPresetService`) eliminate bloated monolithic client APIs.
+- **Dependency Inversion Principle (DIP)**:
+  - High-level hooks (`useLocalStorage`) depend on `IStorageAdapter` abstraction rather than global `window.localStorage`.
+  - Backend LLM services depend on `BaseAIProvider` contracts rather than third-party SDK concretions.
 
 ---
 
@@ -59,10 +82,10 @@ DeepStudy is an enterprise-grade productivity platform engineered to reduce cont
 - **Micro-Gifting Protocol**: Peer recognition system supporting virtual micro-gifts (coffee, pizza, rocket) tied to user XP points.
 - **User Profiles**: Detailed performance cards showing streak stats, total focused hours, and activity logs.
 
-### 7. DeepStudy Chrome Extension Companion (Manifest V3)
+### 7. StudyAlone Chrome Extension Companion (Manifest V3)
 - **Browser Companion**: Quick-access popup and side panel for distraction-free focus while reading research papers or articles.
 - **Live Tab Badge**: Real-time Pomodoro timer countdown directly displayed in the Chrome extension badge.
-- **Task Synchronization**: Quick task checklist synced with the DeepStudy cloud backend.
+- **Task Synchronization**: Quick task checklist synced with the StudyAlone cloud backend.
 - **Zero Remote Code**: 100% compliant with Chrome Web Store Manifest V3 security requirements (`script-src 'self'`).
 
 ---
@@ -76,8 +99,9 @@ DeepStudy is an enterprise-grade productivity platform engineered to reduce cont
 | **State Engine** | Zustand 5.0 | Decoupled modular stores for timer, audio synthesis, rooms, notes, and leaderboard |
 | **Real-Time Gateway** | Socket.IO WebSockets | Event-driven WebSocket client-server room architecture |
 | **Backend API** | Node.js 18+, Express 5.2, Mongoose 9.0 | RESTful service architecture, ODM data persistence |
+| **Event Architecture** | DomainEventBus (Observer Pattern) | Decoupled side-effects (XP awarding, task counter increments, cache flushes) |
 | **Security & Auth** | OWASP Headers, JWT, Timing-Safe HMAC, HttpOnly | Helmet-grade headers, constant-time webhook signatures, CORS whitelisting |
-| **AI Subsystem** | Google Gemini 2.0 Flash API, PDF.js | Natural language understanding, document parsing, RAG embeddings |
+| **AI Subsystem** | Google Gemini 2.0 Flash API, Provider Factory | Natural language understanding, document parsing, RAG embeddings |
 | **Chrome Extension** | Manifest V3, Webpack / Vanilla JS | Service worker, side panel, popup, chrome.storage API |
 | **QA Automation** | Custom QA Runner, Jest, Vitest, Supertest | Full-stack automated security scanning, secrets auditing, unit/integration testing |
 
@@ -86,15 +110,17 @@ DeepStudy is an enterprise-grade productivity platform engineered to reduce cont
 ## System Repository Overview
 
 ```
-Deep_Study/
+Study_Alone/
 ├── backend/
 │   ├── src/
 │   │   ├── config/          # Database connection & server environment
 │   │   ├── controllers/     # Express route handlers (Auth, Rooms, Tasks, Notes, XP, Payments)
+│   │   ├── events/          # DomainEventBus & event subscribers (Observer pattern)
+│   │   ├── infrastructure/  # Resilience (Circuit Breaker), Caching (Redis), and Observability
 │   │   ├── middleware/      # JWT verification, Zod input validation, error handling, security
 │   │   ├── models/          # Mongoose schemas (User, FocusRoom, Note, Task, Session)
 │   │   ├── routes/          # RESTful API route definitions
-│   │   ├── services/        # External integrations (Gemini AI RAG, Spotify Web API)
+│   │   ├── services/        # External integrations, AI Provider Factory, Badge Specifications
 │   │   ├── validation/      # Zod validation schema contracts
 │   │   ├── app.js           # Express application & OWASP security headers
 │   │   └── server.js        # Server boot & Socket.IO gateway setup
@@ -102,12 +128,14 @@ Deep_Study/
 ├── frontend/
 │   ├── src/
 │   │   ├── components/      # Modular React components & workspace dialogs
-│   │   ├── context/         # AuthContext provider
-│   │   ├── services/        # Axios API client & Socket.IO connection manager
+│   │   ├── context/         # AuthContext, ThemeContext
+│   │   ├── services/        # Axios API client, StorageAdapters & Socket.IO manager
 │   │   ├── store/           # Global Zustand application stores
-│   │   ├── utils/           # Web Audio procedural synthesizer & utility functions
+│   │   ├── utils/           # Procedural Web Audio Strategy Engine & utility functions
+│   │   ├── pages/           # Application views & prerendered SEO landing pages
 │   │   ├── App.tsx          # Master routing & layout container
 │   │   └── main.tsx         # React DOM hydration entry point
+│   ├── scripts/             # Build-time SSG static page generator
 │   └── vite.config.ts       # Vite compilation & build pipeline
 ├── extension/               # Chrome Extension (Manifest V3 popup, sidepanel, service worker)
 ├── qa/                      # Automated Pre-Production QA & Security Runner Suite
@@ -115,7 +143,12 @@ Deep_Study/
 │   ├── checks/              # Modular checkers (security, typecheck, tests, design, build)
 │   └── utils/               # Formatter and terminal logging utilities
 └── docs/                    # Complete engineering & architectural documentation
+    ├── architecture/        # System overview, database schema, SOLID & Design Patterns
+    └── guides/              # Setup, workflow, testing, and deployment
 ```
+
+---
+
 
 ---
 

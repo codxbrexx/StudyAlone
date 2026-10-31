@@ -1,3 +1,5 @@
+const { defaultBadgeRegistry } = require("./badges/badgeRules");
+
 const ALL_BADGES = [
   {
     id: "first_focus",
@@ -245,64 +247,8 @@ function evaluateUserBadges(user, sessionContext = {}) {
     newlyEarnedBadges.push(newBadge);
   };
 
-  const totalXP = user.xp?.total || 0;
-  const userLevel = user.xp?.level || 1;
-  const streak = user.currentStreak || 0;
-  const roomsJoined = user.roomsJoined || 0;
-
-  // XP triggers
-  if (totalXP >= 10) tryAward("first_focus");
-  if (totalXP >= 1000) tryAward("xp_1000");
-  if (totalXP >= 5000) tryAward("xp_5000");
-  if (totalXP >= 10000) tryAward("xp_10000");
-
-  // Streak triggers
-  if (streak >= 7) tryAward("streak_7");
-  if (streak >= 30) tryAward("streak_30");
-  if (streak >= 100) tryAward("streak_100");
-  if (streak >= 60 || (streak >= 30 && user.longestStreak >= 60)) {
-    tryAward("consistency_master");
-  }
-
-  // Social triggers
-  // Level triggers
-  if (userLevel >= 5) tryAward("level_5");
-  if (userLevel >= 10) tryAward("level_10");
-
-  // Social / Room triggers
-  if (roomsJoined >= 1) tryAward("room_social");
-  if (roomsJoined >= 20) tryAward("room_veteran");
-  if (sessionContext.roomsHosted >= 5) tryAward("room_host");
-
-  // Session time triggers
-  if (sessionContext.sessionHour !== undefined) {
-    if (sessionContext.sessionHour >= 22 || sessionContext.sessionHour < 4) {
-      tryAward("night_owl");
-    }
-    if (sessionContext.sessionHour >= 4 && sessionContext.sessionHour < 7) {
-      tryAward("early_bird");
-    }
-  }
-
-  // Session stats triggers
-  // Session count triggers
-  const totalSessions = sessionContext.totalPomodoroCount || 0;
-  if (totalSessions >= 10) tryAward("sessions_10");
-  if (totalSessions >= 50) tryAward("sessions_50");
-  if (totalSessions >= 100) tryAward("centurion");
-  if (totalSessions >= 500) tryAward("sessions_500");
-
-  // Daily focus minutes
-  if (sessionContext.dailyFocusMinutes >= 240) tryAward("marathon");
-  if (sessionContext.totalPomodoroCount >= 100) tryAward("centurion");
-
-  // Leaderboard ranking
-  if (
-    (sessionContext.leaderboardRank && sessionContext.leaderboardRank <= 3) ||
-    (user.leaderboardRank && user.leaderboardRank <= 3)
-  ) {
-    tryAward("leaderboard_top3");
-  }
+  // Evaluate all registered declarative badge specifications (OCP / Strategy Pattern)
+  defaultBadgeRegistry.evaluate(user, sessionContext, tryAward);
 
   return newlyEarnedBadges;
 }
@@ -310,4 +256,6 @@ function evaluateUserBadges(user, sessionContext = {}) {
 module.exports = {
   ALL_BADGES,
   evaluateUserBadges,
+  badgeRuleRegistry: defaultBadgeRegistry,
 };
+

@@ -15,6 +15,10 @@ sentry.init();
 // /health/ready request arrives.
 eventLoopMonitor.start();
 
+// Initialize Domain Event Bus Subscribers (Observer Pattern)
+const { registerSessionSubscribers } = require("./events/subscribers/sessionSubscribers");
+registerSessionSubscribers();
+
 // Route imports
 const authRoutes = require("./routes/authRoutes");
 const taskRoutes = require("./routes/taskRoutes");

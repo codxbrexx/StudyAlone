@@ -1,25 +1,29 @@
 import { useState } from 'react';
+import { getStorageAdapter, IStorageAdapter } from '../services/storage/storageAdapter';
 
-export function useLocalStorage<T>(key: string, initialValue: T) {
+/**
+ * useLocalStorage Hook
+ *
+ * Implements:
+ * - Dependency Inversion Principle (DIP): Injects IStorageAdapter with getStorageAdapter() default.
+ * - Single Responsibility Principle (SRP): UI state management is cleanly separated from storage serialization.
+ */
+export function useLocalStorage<T>(
+  key: string,
+  initialValue: T,
+  adapter: IStorageAdapter = getStorageAdapter()
+) {
   const [storedValue, setStoredValue] = useState<T>(() => {
-    try {
-      const item = window.localStorage.getItem(key);
-      return item ? JSON.parse(item) : initialValue;
-    } catch (error) {
-      console.error(error);
-      return initialValue;
-    }
+    const item = adapter.getItem<T>(key);
+    return item !== null ? item : initialValue;
   });
 
   const setValue = (value: T | ((val: T) => T)) => {
-    try {
-      const valueToStore = value instanceof Function ? value(storedValue) : value;
-      setStoredValue(valueToStore);
-      window.localStorage.setItem(key, JSON.stringify(valueToStore));
-    } catch (error) {
-      console.error(error);
-    }
+    const valueToStore = value instanceof Function ? value(storedValue) : value;
+    setStoredValue(valueToStore);
+    adapter.setItem<T>(key, valueToStore);
   };
 
   return [storedValue, setValue] as const;
 }
+

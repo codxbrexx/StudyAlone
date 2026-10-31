@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { appStorage } from './storage/storageAdapter';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
@@ -10,7 +11,7 @@ const api = axios.create({
 
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('auth_token');
+    const token = appStorage.getItem<string>('auth_token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -31,16 +32,16 @@ api.interceptors.response.use(
     // indication that a previously-valid session was revoked.
     const isAuthProbe = requestUrl.includes('/auth/profile');
 
-    const isGuest = localStorage.getItem('isGuest') === 'true';
+    const isGuest = appStorage.getItem<string>('isGuest') === 'true';
 
     if (status === 401 && !isAuthProbe && !isGuest) {
       // A protected resource returned 401 — the session has expired.
-      // Clear all auth storage and redirect to login.
-      localStorage.removeItem('auth_token');
-      localStorage.removeItem('isAuthenticated');
-      localStorage.removeItem('local_user_data');
-      localStorage.removeItem('isGuest');
-      localStorage.removeItem('guest_id');
+      // Clear all auth storage and redirect to login via StorageAdapter.
+      appStorage.removeItem('auth_token');
+      appStorage.removeItem('isAuthenticated');
+      appStorage.removeItem('local_user_data');
+      appStorage.removeItem('isGuest');
+      appStorage.removeItem('guest_id');
 
       // Avoid infinite redirect loop if already on public pages
       const publicPaths = ['/', '/login', '/register', '/plans'];
@@ -52,5 +53,6 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
 
 export default api;
