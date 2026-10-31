@@ -3,8 +3,13 @@ import { GoogleLogin } from '@react-oauth/google';
 import { toast } from 'sonner';
 import { isFirebaseConfigured, signInWithGoogle } from '../../services/firebase';
 
+export interface GoogleAuthPayloadExtra {
+  googleToken?: string;
+  firebaseToken?: string;
+}
+
 interface GoogleAuthButtonProps {
-  onSuccess: (credential: string) => Promise<void>;
+  onSuccess: (credential: string, extra?: GoogleAuthPayloadExtra) => Promise<void>;
   onError: (errorMessage: string) => void;
   isLoading?: boolean;
 }
@@ -20,9 +25,13 @@ export const GoogleAuthButton: React.FC<GoogleAuthButtonProps> = React.memo(
 
     const handleFirebaseGoogleLogin = async () => {
       try {
-        const { idToken } = await signInWithGoogle();
-        if (idToken) {
-          await onSuccess(idToken);
+        const { idToken, googleIdToken } = await signInWithGoogle();
+        const primaryToken = googleIdToken || idToken;
+        if (primaryToken) {
+          await onSuccess(primaryToken, {
+            googleToken: googleIdToken || undefined,
+            firebaseToken: idToken || undefined,
+          });
         }
       } catch (err: any) {
         if (err.code !== 'auth/popup-closed-by-user') {
@@ -35,7 +44,9 @@ export const GoogleAuthButton: React.FC<GoogleAuthButtonProps> = React.memo(
       async (credentialResponse: any) => {
         if (credentialResponse.credential) {
           try {
-            await onSuccess(credentialResponse.credential);
+            await onSuccess(credentialResponse.credential, {
+              googleToken: credentialResponse.credential,
+            });
           } catch (err: any) {
             const serverMessage =
               err.response?.data?.message ||

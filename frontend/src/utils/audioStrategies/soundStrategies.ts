@@ -1,4 +1,4 @@
-import { SoundSynthesisStrategy } from './types';
+import type { SoundSynthesisStrategy } from './types';
 
 /**
  * White Noise Strategy

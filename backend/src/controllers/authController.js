@@ -6,6 +6,8 @@ const { OAuth2Client } = require("google-auth-library");
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
+const axios = require("axios");
+const jwt = require("jsonwebtoken");
 const { auth: firebaseAuth, isFirebaseConfigured } = require("../config/firebase");
 const userRepository = require("../infrastructure/firestore/userRepository");
 
@@ -162,47 +164,144 @@ const loginGuest = asyncHandler(async (req, res) => {
   });
 });
 
+let cachedFirebaseCerts = null;
+let certsExpiry = 0;
+
+const getFirebasePublicCerts = async () => {
+  const now = Date.now();
+  if (cachedFirebaseCerts && now < certsExpiry) {
+    return cachedFirebaseCerts;
+  }
+  const res = await axios.get(
+    "https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com",
+    { timeout: 5000 }
+  );
+  cachedFirebaseCerts = res.data;
+  certsExpiry = now + 3600 * 1000;
+  return cachedFirebaseCerts;
+};
+
+const verifyFirebaseTokenPublic = async (token) => {
+  const decoded = jwt.decode(token, { complete: true });
+  if (!decoded || !decoded.header || !decoded.header.kid) {
+    throw new Error("Invalid Firebase token header");
+  }
+  const certs = await getFirebasePublicCerts();
+  const cert = certs[decoded.header.kid];
+  if (!cert) {
+    throw new Error(`Public certificate not found for key ID ${decoded.header.kid}`);
+  }
+  const expectedProjectId = process.env.FIREBASE_PROJECT_ID || "studyalone";
+  const verified = jwt.verify(token, cert, {
+    algorithms: ["RS256"],
+    issuer: `https://securetoken.google.com/${expectedProjectId}`,
+    audience: expectedProjectId,
+  });
+
+  return {
+    name: verified.name || verified.email?.split("@")[0] || "Student",
+    email: verified.email,
+    picture: verified.picture,
+    firebaseUid: verified.sub,
+    googleId: verified.firebase?.identities?.["google.com"]?.[0] || verified.sub,
+  };
+};
+
+const verifyGoogleOrFirebaseToken = async ({ token, googleToken, firebaseToken }) => {
+  const candidates = [googleToken, token, firebaseToken].filter(Boolean);
+  let lastError = null;
+
+  for (const candidate of candidates) {
+    let decoded = null;
+    try {
+      decoded = jwt.decode(candidate, { complete: true });
+    } catch {}
+
+    const isFirebase = decoded?.payload?.iss?.includes("securetoken.google.com");
+
+    // Strategy 1: Firebase ID Token
+    if (isFirebase) {
+      if (isFirebaseConfigured && firebaseAuth) {
+        try {
+          const decodedFirebase = await firebaseAuth.verifyIdToken(candidate);
+          if (decodedFirebase && decodedFirebase.email) {
+            return {
+              name: decodedFirebase.name || decodedFirebase.email.split("@")[0],
+              email: decodedFirebase.email,
+              picture: decodedFirebase.picture,
+              firebaseUid: decodedFirebase.uid,
+              googleId: decodedFirebase.firebase?.identities?.["google.com"]?.[0] || decodedFirebase.uid,
+            };
+          }
+        } catch (err) {
+          logger.warn(`Firebase Admin verifyIdToken fallback: ${err.message}`);
+        }
+      }
+
+      try {
+        const publicVerified = await verifyFirebaseTokenPublic(candidate);
+        if (publicVerified.email) {
+          return publicVerified;
+        }
+      } catch (err) {
+        lastError = err;
+        logger.warn(`Public Firebase token verification fallback: ${err.message}`);
+      }
+    }
+
+    // Strategy 2: Google OAuth token via OAuth2Client
+    try {
+      const ticket = await client.verifyIdToken({
+        idToken: candidate,
+        audience: process.env.GOOGLE_CLIENT_ID,
+      });
+      const payload = ticket.getPayload();
+      if (payload && payload.email) {
+        return {
+          name: payload.name,
+          email: payload.email,
+          picture: payload.picture,
+          googleId: payload.sub,
+          firebaseUid: null,
+        };
+      }
+    } catch (err) {
+      lastError = err;
+    }
+
+    // Strategy 3: Try public Firebase verification if not flagged as isFirebase
+    if (!isFirebase) {
+      try {
+        const publicVerified = await verifyFirebaseTokenPublic(candidate);
+        if (publicVerified.email) {
+          return publicVerified;
+        }
+      } catch (err) {
+        lastError = err;
+      }
+    }
+  }
+
+  throw lastError || new Error("Unable to verify Google or Firebase authentication token.");
+};
+
 // @desc    Login with Google
 // @route   POST /api/auth/google
 // @access  Public
 const googleLogin = asyncHandler(async (req, res) => {
-  const { token } = req.body;
+  const { token, googleToken, firebaseToken } = req.body;
 
-  if (!token) {
+  if (!token && !googleToken && !firebaseToken) {
     res.status(400);
     throw new Error("No Google authentication token was provided.");
   }
 
   try {
-    let name, email, picture, googleId, firebaseUid;
-
-    if (isFirebaseConfigured && firebaseAuth) {
-      try {
-        const decodedFirebase = await firebaseAuth.verifyIdToken(token);
-        if (decodedFirebase && decodedFirebase.email) {
-          name = decodedFirebase.name || decodedFirebase.email.split("@")[0];
-          email = decodedFirebase.email;
-          picture = decodedFirebase.picture;
-          firebaseUid = decodedFirebase.uid;
-          googleId = decodedFirebase.firebase?.identities?.["google.com"]?.[0] || decodedFirebase.uid;
-        }
-      } catch (e) {
-        // Fall back to Google OAuth token verification
-      }
-    }
-
-    if (!email) {
-      const ticket = await client.verifyIdToken({
-        idToken: token,
-        audience: process.env.GOOGLE_CLIENT_ID,
-      });
-
-      const payload = ticket.getPayload();
-      name = payload.name;
-      email = payload.email;
-      picture = payload.picture;
-      googleId = payload.sub;
-    }
+    const { name, email, picture, googleId, firebaseUid } = await verifyGoogleOrFirebaseToken({
+      token,
+      googleToken,
+      firebaseToken,
+    });
 
     let user = await User.findOne({ email });
 
@@ -295,9 +394,13 @@ const googleLogin = asyncHandler(async (req, res) => {
     if (res.statusCode === 403) {
       throw error;
     }
-    console.error("Google authentication error:", error);
+    console.error("Google authentication error:", error.message || error);
     res.status(401);
-    throw new Error("Google authentication failed. Please try again.");
+    throw new Error(
+      process.env.NODE_ENV === "development"
+        ? `Google authentication failed: ${error.message || "Invalid token"}`
+        : "Google authentication failed. Please try again."
+    );
   }
 });
 

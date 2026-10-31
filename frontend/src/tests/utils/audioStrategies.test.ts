@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { SoundStrategyRegistry } from '../../utils/audioStrategies/soundRegistry';
-import { SoundSynthesisStrategy } from '../../utils/audioStrategies/types';
+import type { SoundSynthesisStrategy } from '../../utils/audioStrategies/types';
 
 describe('SoundStrategyRegistry (Strategy Pattern & Open/Closed Principle)', () => {
   it('resolves standard built-in sound strategies', () => {

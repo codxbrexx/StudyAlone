@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { getStorageAdapter, IStorageAdapter } from '../services/storage/storageAdapter';
+import { getStorageAdapter, type IStorageAdapter } from '../services/storage/storageAdapter';
 
 /**
  * useLocalStorage Hook

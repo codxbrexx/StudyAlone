@@ -1,5 +1,5 @@
 /**
- * Sound Synthesis Strategy Types
+ * Sound Synthesis Strategy Contract (Strategy Pattern)
  *
  * Implements:
  * - Strategy Pattern: Decouples individual sound synthesis algorithms from the AudioEngine.
@@ -26,3 +26,15 @@ export interface SoundSynthesisStrategy {
    */
   generate(ctx: AudioContext, output: GainNode): () => void;
 }
+
+/**
+ * Concrete base class providing a runtime JavaScript export for ESM bundlers
+ */
+export abstract class BaseSoundSynthesisStrategy implements SoundSynthesisStrategy {
+  abstract readonly id: string;
+  readonly aliases?: string[];
+  abstract generate(ctx: AudioContext, output: GainNode): () => void;
+}
+
+// Runtime value export to guarantee ESM compatibility in Vite dev mode
+export const SoundSynthesisStrategy = BaseSoundSynthesisStrategy;

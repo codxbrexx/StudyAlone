@@ -5,7 +5,7 @@
 // - Dependency Inversion: Depends on the SoundSynthesisStrategy abstraction and SoundStrategyRegistry.
 
 import { SoundStrategyRegistry, defaultSoundRegistry } from './audioStrategies/soundRegistry';
-import { SoundSynthesisStrategy } from './audioStrategies/types';
+import type { SoundSynthesisStrategy } from './audioStrategies/types';
 
 export class AudioEngine {
   private ctx: AudioContext | null = null;

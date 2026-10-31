@@ -45,11 +45,17 @@ export const googleProvider = new GoogleAuthProvider();
 
 export const signInWithGoogle = async () => {
   if (!auth) {
-    throw new Error("Firebase Auth is not configured. Please set VITE_FIREBASE_API_KEY.");
+    throw new Error("Firebase Auth is not configured. Please set API Key in .env file");
   }
   const result = await signInWithPopup(auth, googleProvider);
+  const credential = GoogleAuthProvider.credentialFromResult(result);
   const idToken = await result.user.getIdToken();
-  return { user: result.user, idToken };
+  return {
+    user: result.user,
+    idToken,
+    googleIdToken: credential?.idToken || null,
+    accessToken: credential?.accessToken || null,
+  };
 };
 
 export const logoutFirebase = async () => {

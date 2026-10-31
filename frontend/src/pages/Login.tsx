@@ -28,19 +28,22 @@ export function Login() {
 
   const isAnyLoading = isLoading || isGoogleLoading;
 
-  const handleGoogleSuccess = useCallback(async (credential: string) => {
-    try {
-      setIsGoogleLoading(true);
-      setError('');
-      await googleLogin(credential);
-      navigate('/dashboard');
-    } catch (err: any) {
-      const msg = err.response?.data?.message || 'Google authentication failed on server.';
-      setError(msg);
-    } finally {
-      setIsGoogleLoading(false);
-    }
-  }, [googleLogin, navigate]);
+  const handleGoogleSuccess = useCallback(
+    async (credential: string, extra?: { googleToken?: string; firebaseToken?: string }) => {
+      try {
+        setIsGoogleLoading(true);
+        setError('');
+        await googleLogin(credential, extra);
+        navigate('/dashboard');
+      } catch (err: any) {
+        const msg = err.response?.data?.message || 'Google authentication failed on server.';
+        setError(msg);
+      } finally {
+        setIsGoogleLoading(false);
+      }
+    },
+    [googleLogin, navigate]
+  );
 
   const handleGoogleError = useCallback((errorMessage: string) => {
     setError(errorMessage);

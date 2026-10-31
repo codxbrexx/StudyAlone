@@ -49,7 +49,10 @@ interface AuthContextType {
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => void;
   loginAsGuest: () => Promise<void>;
-  googleLogin: (token: string) => Promise<void>;
+  googleLogin: (
+    token: string,
+    extra?: { googleToken?: string; firebaseToken?: string }
+  ) => Promise<void>;
   refreshUser: () => Promise<void>;
   updateUser: (updatedData: Partial<User>) => void;
 }
@@ -214,9 +217,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     toast.success('Welcome back!');
   };
 
-  const googleLogin = async (token: string) => {
+  const googleLogin = async (
+    token: string,
+    extra?: { googleToken?: string; firebaseToken?: string }
+  ) => {
     const start = performance.now();
-    const { data } = await api.post('/auth/google', { token });
+    const payload = {
+      token,
+      ...(extra || {}),
+    };
+    const { data } = await api.post('/auth/google', payload);
     console.log(`[PERF:login] POST /auth/google took ${(performance.now() - start).toFixed(1)}ms`);
 
     if (data.token) localStorage.setItem('auth_token', data.token);
