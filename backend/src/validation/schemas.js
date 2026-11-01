@@ -135,9 +135,14 @@ const authSchemas = {
     .strict(),
   google: z
     .object({
-      token: safeString("Token", 4096),
+      token: z.string().trim().max(16384).optional(),
+      googleToken: z.string().trim().max(16384).optional(),
+      firebaseToken: z.string().trim().max(16384).optional(),
     })
-    .strict(),
+    .refine((data) => Boolean(data.token || data.googleToken || data.firebaseToken), {
+      message: "At least one authentication token must be provided",
+      path: ["token"],
+    }),
   profileUpdate: z
     .object({
       name: safeString("Name", 100).optional(),
