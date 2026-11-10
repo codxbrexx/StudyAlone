@@ -225,8 +225,10 @@ const handleWebhook = asyncHandler(async (req, res) => {
   const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
 
   if (!webhookSecret) {
-    if (process.env.NODE_ENV === "production") {
-      logger.error("RAZORPAY_WEBHOOK_SECRET is not configured in production");
+    // Skipping signature verification lets anyone forge a "payment captured"
+    // event, so it is only tolerated in an explicit development/test env.
+    if (!["development", "test"].includes(process.env.NODE_ENV)) {
+      logger.error("RAZORPAY_WEBHOOK_SECRET is not configured");
       res.status(500);
       throw new Error("Webhook service unconfigured.");
     }

@@ -1,50 +1,60 @@
-const jwt = require("jsonwebtoken");
-const User = require("../models/User");
+const { resolveUserFromToken, AuthError } = require("../middleware/authMiddleware");
+const logger = require("../utils/logger");
 
-async function socketAuth(socket, next) {
+const guestUser = (socket) => ({
+  _id: `guest-${socket.id}`,
+  name: `Guest ${socket.id.substring(0, 4)}`,
+  picture: "https://github.com/shadcn.png",
+  isGuest: true,
+});
+
+const readCookie = (header, name) => {
+  if (!header) return undefined;
+  const prefix = `${name}=`;
+  const pair = header.split(";").map((part) => part.trim()).find((part) => part.startsWith(prefix));
+  if (!pair) return undefined;
+  const raw = pair.slice(prefix.length);
   try {
-    const token =
-      socket.handshake.auth?.token ||
-      socket.handshake.headers?.authorization?.replace("Bearer ", "") ||
-      socket.handshake.headers?.cookie
-        ?.split("; ")
-        .find((row) => row.startsWith("jwt="))
-        ?.split("=")[1];
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+};
 
-    if (!token) {
-      // Guest access fallback
-      socket.user = {
-        _id: `guest-${socket.id}`,
-        name: `Guest ${socket.id.substring(0, 4)}`,
-        picture: "https://github.com/shadcn.png",
-        isGuest: true,
-      };
-      return next();
-    }
+const bearerFrom = (header) =>
+  typeof header === "string" && header.startsWith("Bearer ") ? header.slice(7).trim() : undefined;
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await User.findById(decoded.userId).select("-password");
+/**
+ * Socket.IO handshake auth.
+ *
+ * Unauthenticated sockets are allowed in as guests (rooms are joinable without
+ * an account). A *presented* credential, however, goes through the same
+ * validation as the HTTP API: revoked tokens are not honoured, and banned or
+ * suspended accounts are refused rather than silently downgraded to a guest.
+ */
+async function socketAuth(socket, next) {
+  const { auth, headers } = socket.handshake;
+  const token =
+    auth?.token || bearerFrom(headers?.authorization) || readCookie(headers?.cookie, "jwt");
 
-    if (!user) {
-      socket.user = {
-        _id: `guest-${socket.id}`,
-        name: "Guest",
-        picture: "https://github.com/shadcn.png",
-        isGuest: true,
-      };
-    } else {
-      socket.user = user;
-    }
+  if (!token) {
+    socket.user = guestUser(socket);
+    return next();
+  }
 
-    next();
+  try {
+    socket.user = await resolveUserFromToken(token);
+    return next();
   } catch (error) {
-    socket.user = {
-      _id: `guest-${socket.id}`,
-      name: `Guest ${socket.id.substring(0, 4)}`,
-      picture: "https://github.com/shadcn.png",
-      isGuest: true,
-    };
-    next();
+    if (error instanceof AuthError && error.status === 403) {
+      return next(new Error(error.message));
+    }
+    if (!(error instanceof AuthError)) {
+      logger.error("Socket auth failed with a non-auth error", { error: error.message });
+    }
+    // Expired/invalid token (or a transient failure): continue as a guest.
+    socket.user = guestUser(socket);
+    return next();
   }
 }
 

@@ -136,10 +136,18 @@ export const ProfileSettings = () => {
       try {
         const res = await api.put('/auth/profile', payload);
         if (res.data) {
-          updateUser(res.data);
+          // A password change revokes every old session server-side and returns a
+          // fresh token for this one; keep it or the next request signs us out.
+          const { token: refreshedToken, ...profile } = res.data;
+          if (refreshedToken) localStorage.setItem('auth_token', refreshedToken);
+          updateUser(profile);
         }
       } catch (err: any) {
-        console.warn('Backend API update failed, saved locally:', err);
+        // The server answered and said no (wrong current password, validation, ...):
+        // that is a real failure and must not be reported as a success.
+        if (err?.response) throw err;
+        // No response at all (offline): keep the optimistic local edit.
+        console.warn('Backend unreachable, profile saved locally:', err);
       }
 
       toast.success('Profile updated successfully!');

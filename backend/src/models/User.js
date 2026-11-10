@@ -11,6 +11,10 @@ const userSchema = mongoose.Schema(
       type: String,
       required: true,
       unique: true,
+      // Emails from Google/Firebase are not guaranteed to be lowercase; without
+      // normalisation the same person can end up with two accounts.
+      lowercase: true,
+      trim: true,
     },
     picture: {
       type: String,
@@ -34,6 +38,19 @@ const userSchema = mongoose.Schema(
     emailVerified: {
       type: Boolean,
       default: false,
+    },
+    // false while the stored password is a random placeholder the user never
+    // chose (Google sign-up). Such accounts may set a password without
+    // supplying a "current" one.
+    hasLocalPassword: {
+      type: Boolean,
+      default: true,
+    },
+    // Embedded in every session JWT. Incrementing it revokes all existing
+    // sessions (password change, account recovery).
+    tokenVersion: {
+      type: Number,
+      default: 0,
     },
     settings: {
       theme: { type: String, default: "light" },
@@ -193,6 +210,7 @@ const userSchema = mongoose.Schema(
 );
 
 userSchema.methods.matchPassword = async function (enteredPassword) {
+  if (typeof enteredPassword !== "string") return false;
   return await bcrypt.compare(enteredPassword, this.password);
 };
 
@@ -201,12 +219,19 @@ userSchema.methods.matchEmailOTP = async function (enteredOTP) {
     return false;
   }
 
+  if (typeof enteredOTP !== "string") return false;
   return bcrypt.compare(enteredOTP, this.emailOTP);
 };
 
 userSchema.pre("save", async function () {
   if (!this.isModified("password")) {
     return;
+  }
+
+  // A new password invalidates every session issued with the old one. Brand-new
+  // documents start at 0 and have no sessions to revoke.
+  if (!this.isNew) {
+    this.tokenVersion = (this.tokenVersion || 0) + 1;
   }
 
   const salt = await bcrypt.genSalt(10);

@@ -46,7 +46,9 @@ const chatRoutes = require('./routes/chatRoutes');
 const app = express();
 app.set("trust proxy", 1);
 
-const isProduction = process.env.NODE_ENV === "production";
+// Fail closed: anything that is not explicitly development/test (including an
+// unset NODE_ENV) gets production behaviour — strict CORS, HSTS, real limits.
+const isProduction = !["development", "test"].includes(process.env.NODE_ENV);
 const defaultDevOrigins = ["http://localhost:5173", "http://127.0.0.1:5173"];
 const configuredOrigins = (
   process.env.FRONTEND_URLS ||
@@ -91,13 +93,13 @@ app.use((req, res, next) => {
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (
-        !origin ||
-        !isProduction ||
-        configuredOrigins.includes(origin) ||
-        origin.startsWith("http://localhost:") ||
-        origin.startsWith("http://127.0.0.1:")
-      ) {
+      // Local origins are a development convenience only; with credentials
+      // enabled they must not be trusted by a production API.
+      const isLocalOrigin =
+        !isProduction &&
+        (origin?.startsWith("http://localhost:") || origin?.startsWith("http://127.0.0.1:"));
+
+      if (!origin || !isProduction || configuredOrigins.includes(origin) || isLocalOrigin) {
         callback(null, true);
       } else {
         logger.warn(`CORS blocked request from untrusted origin: ${origin}`);
@@ -133,7 +135,11 @@ app.use("/api/clock", workLogRoutes);
 app.use("/api/spotify", spotifyRoutes);
 app.use("/api/analytics", analyticsRoutes);
 app.use("/api/llm", llmRoutes);
-app.use("/api/seed", seedRoutes);
+// Demo-data seeding writes ~1k sessions to the first user and returns demo
+// credentials. It must never be reachable on a production deployment.
+if (process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test") {
+  app.use("/api/seed", seedRoutes);
+}
 app.use("/api/feedback", feedbackRoutes);
 app.use("/api/gdpr", gdprRoutes);
 app.use("/api/rooms", roomRoutes);

@@ -11,6 +11,7 @@ const http = require("http");
 const initSocketServer = require("./sockets");
 
 const env = validateEnv();
+process.env.NODE_ENV = env.NODE_ENV; // make the validated/defaulted value the one everything reads
 const PORT = env.PORT;
 
 let server;

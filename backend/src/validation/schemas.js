@@ -148,6 +148,8 @@ const authSchemas = {
       name: safeString("Name", 100).optional(),
       email: email.optional(),
       password: password.optional(),
+      // Required (and checked) by the controller whenever `password` is set.
+      currentPassword: z.string().max(128).optional(),
       // Profile fields
       bio: z.string().trim().max(160, "Bio must be at most 160 characters").optional(),
       country: z.string().trim().max(100, "Country must be at most 100 characters").optional(),
