@@ -175,6 +175,24 @@ app.get(["/health", "/api/health"], (req, res) => {
   });
 });
 
+// Atlas-activity probe. The free-tier (M0) cluster is auto-paused after 30 days
+// without database activity, and /health never queries Mongo. The keep-alive
+// workflow hits this route so a real round-trip (ping + 1-doc read) reaches
+// Atlas. Additive only: no existing route or behavior is changed.
+app.get(["/health/db", "/api/health/db"], async (req, res) => {
+  const mongoose = require("mongoose");
+  try {
+    if (mongoose.connection.readyState !== 1) {
+      await require("./config/db")();
+    }
+    await mongoose.connection.db.command({ ping: 1 });
+    await mongoose.connection.db.collection("users").findOne({}, { projection: { _id: 1 } });
+    res.status(200).json({ status: "ok", database: "connected", timestamp: new Date().toISOString() });
+  } catch (err) {
+    res.status(503).json({ status: "error", database: "unavailable", timestamp: new Date().toISOString() });
+  }
+});
+
 // Deep readiness probe checking MongoDB, Redis/Cache, event loop lag and
 // downstream circuit breaker state. An orchestrator should pull a node from
 // rotation the moment any of these turns unhealthy, well before it starts

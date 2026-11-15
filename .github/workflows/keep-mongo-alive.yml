@@ -1,0 +1,33 @@
+name: Keep MongoDB Atlas Alive
+
+# Atlas M0 (free) clusters auto-pause after 30 days without activity. This job
+# touches the database every 6 hours, directly (needs the MONGO_URI repo secret)
+# and through the backend's /api/health/db route (needs no secret).
+# Note: GitHub disables scheduled workflows after 60 days without repo commits;
+# re-enable from the Actions tab if that ever happens.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch: {}
+
+jobs:
+  touch-db:
+    name: Touch Atlas cluster
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping via backend
+        continue-on-error: true
+        env:
+          DB_HEALTH_URL: ${{ vars.BACKEND_DB_HEALTH_URL || 'https://deepstudy-backend-ikj6.onrender.com/api/health/db' }}
+        run: curl --fail --silent --show-error --max-time 90 --retry 3 --retry-delay 10 "$DB_HEALTH_URL"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Direct Atlas ping
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+        run: |
+          if [ -z "$MONGO_URI" ]; then echo "MONGO_URI secret not set; skipping direct ping"; exit 0; fi
+          cd backend && npm ci --omit=dev --ignore-scripts
+          node src/scripts/keepAlive.js
