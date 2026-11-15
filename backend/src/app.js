@@ -175,22 +175,43 @@ app.get(["/health", "/api/health"], (req, res) => {
   });
 });
 
-// Atlas-activity probe. The free-tier (M0) cluster is auto-paused after 30 days
-// without database activity, and /health never queries Mongo. The keep-alive
-// workflow hits this route so a real round-trip (ping + 1-doc read) reaches
-// Atlas. Additive only: no existing route or behavior is changed.
-app.get(["/health/db", "/api/health/db"], async (req, res) => {
-  const mongoose = require("mongoose");
-  try {
-    if (mongoose.connection.readyState !== 1) {
-      await require("./config/db")();
+// Public route, so the real Atlas round-trip is rate-limited to once per
+// DB_PROBE_TTL_MS; callers in between get the cached result. This keeps the
+// keep-alive effective without letting anyone hammer the free-tier cluster.
+const DB_PROBE_TTL_MS = 60 * 1000;
+let dbProbe = { at: 0, ok: false, inflight: null };
+
+function probeDatabase() {
+  if (dbProbe.inflight) return dbProbe.inflight;
+  if (Date.now() - dbProbe.at < DB_PROBE_TTL_MS) return Promise.resolve(dbProbe.ok);
+
+  dbProbe.inflight = (async () => {
+    const mongoose = require("mongoose");
+    try {
+      if (mongoose.connection.readyState !== 1) {
+        await require("./config/db")();
+      }
+      await mongoose.connection.db.command({ ping: 1 });
+      await mongoose.connection.db.collection("users").findOne({}, { projection: { _id: 1 } });
+      dbProbe.ok = true;
+    } catch (err) {
+      console.error("[health/db] probe failed:", err.message);
+      dbProbe.ok = false;
     }
-    await mongoose.connection.db.command({ ping: 1 });
-    await mongoose.connection.db.collection("users").findOne({}, { projection: { _id: 1 } });
-    res.status(200).json({ status: "ok", database: "connected", timestamp: new Date().toISOString() });
-  } catch (err) {
-    res.status(503).json({ status: "error", database: "unavailable", timestamp: new Date().toISOString() });
-  }
+    dbProbe.at = Date.now();
+    dbProbe.inflight = null;
+    return dbProbe.ok;
+  })();
+  return dbProbe.inflight;
+}
+
+app.get(["/health/db", "/api/health/db"], async (req, res) => {
+  const ok = await probeDatabase();
+  res.status(ok ? 200 : 503).json({
+    status: ok ? "ok" : "error",
+    database: ok ? "connected" : "unavailable",
+    timestamp: new Date().toISOString(),
+  });
 });
 
 // Deep readiness probe checking MongoDB, Redis/Cache, event loop lag and
