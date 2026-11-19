@@ -19,6 +19,11 @@ class MockAIProvider extends BaseAIProvider {
     return `[Mock AI Response for: ${prompt.slice(0, 50)}...]`;
   }
 
+  async *generateStream(prompt, options = {}) {
+    const text = await this.generate(prompt, options);
+    for (const word of text.split(/(?<= )/)) yield word;
+  }
+
   async generateJSON(prompt, _options = {}) {
     return {
       status: "mock_success",

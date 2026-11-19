@@ -31,6 +31,15 @@ class BaseAIProvider {
     throw new Error(`[${this.name}] generate() must be implemented by subclass`);
   }
 
+  /**
+   * Stream text chunks. Providers without native streaming yield the whole
+   * answer as one chunk, so callers can always iterate.
+   * @returns {AsyncGenerator<string>}
+   */
+  async *generateStream(prompt, options) {
+    yield await this.generate(prompt, options);
+  }
+
   /** @returns {Promise<object>} parsed JSON */
   async generateJSON(_prompt, _options) {
     throw new Error(`[${this.name}] generateJSON() must be implemented by subclass`);

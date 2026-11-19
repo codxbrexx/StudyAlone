@@ -1,6 +1,6 @@
 const { GoogleGenAI } = require("@google/genai");
 const BaseAIProvider = require("./baseAIProvider");
-const { AIProviderError, parseJSONOutput } = require("./errors");
+const { AIProviderError, parseJSONOutput, nextWithin, STREAM_IDLE_TIMEOUT_MS } = require("./errors");
 const { getBreaker } = require("../../../infrastructure/resilience/circuitBreaker");
 
 const SAFETY_SETTINGS = [
@@ -197,6 +197,71 @@ class GeminiProvider extends BaseAIProvider {
       config,
     }));
     return parseJSONOutput(this.extractText(response, model), { provider: this.name, model });
+  }
+
+  /**
+   * Stream text. Model fallback applies only until the first chunk arrives —
+   * after that the student has already seen text, so a failure ends the
+   * stream instead of silently restarting on another model.
+   */
+  async *generateStream(prompt, options = {}) {
+    const client = this.getClient();
+    const config = this.buildConfig(options);
+    const label = options.label || "stream";
+    let opened = null;
+    let lastError = null;
+
+    for (const model of this.models) {
+      if (this.retiredModels.has(model)) continue;
+      try {
+        opened = await this.breakerFor(model, this.timeoutMs).execute(async () => {
+          const stream = await client.models.generateContentStream({ model: options.model || model, contents: prompt, config });
+          const iterator = stream[Symbol.asyncIterator]();
+          const first = await iterator.next();
+          return { iterator, first, model };
+        });
+        break;
+      } catch (err) {
+        const error = this.toProviderError(err, model);
+        if (error.status === 404) this.retiredModels.add(model);
+        if (error.kind !== "unavailable") throw error;
+        console.warn(`[LLM:gemini:${label}] ${model} unavailable for streaming, trying next model — ${error.message}`);
+        lastError = error;
+      }
+    }
+    if (!opened) {
+      throw lastError ?? new AIProviderError("unavailable", "No Gemini model available", { provider: this.name });
+    }
+
+    const { iterator, model } = opened;
+    let result = opened.first;
+    let produced = false;
+    let last = null;
+    try {
+      while (!result.done) {
+        last = result.value;
+        const text = last?.text;
+        if (text) {
+          produced = true;
+          yield text;
+        }
+        result = await nextWithin(iterator, STREAM_IDLE_TIMEOUT_MS, { provider: this.name, model });
+      }
+    } catch (err) {
+      iterator.return?.().catch(() => {});
+      throw this.toProviderError(err, model);
+    }
+
+    this.logUsage(label, model, last);
+    const finish = last?.candidates?.[0]?.finishReason;
+    if (!produced) {
+      // Nothing reached the user yet, so the chain may still fall back.
+      this.extractText(last, model);
+      throw new AIProviderError("invalid_output", "Gemini stream produced no text", { provider: this.name, model });
+    }
+    if (finish && finish !== "STOP") {
+      console.warn(`[LLM:gemini:${label}] stream ended early: ${finish}`);
+    }
   }
 
   /**

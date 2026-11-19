@@ -4,6 +4,7 @@ const { protect } = require("../middleware/authMiddleware");
 const { apiLimiter, aiLimiter } = require("../middleware/rateLimitMiddleware");
 const { requireEntitlement } = require("../middleware/entitlementMiddleware");
 const { validate } = require("../middleware/validateMiddleware");
+const { aiDailyQuota } = require("../middleware/aiQuotaMiddleware");
 const {
   aiChatBodySchema,
   aiRagQueryBodySchema,
@@ -18,9 +19,11 @@ const {
   getAdaptiveTimer,
   uploadDocument,
   getDocuments,
+  deleteDocument,
   queryRag,
   getStudySynthesis,
   studyChat,
+  studyChatStream,
   getWeeklyDigest,
 } = require("../controllers/aiController");
 
@@ -44,23 +47,25 @@ const upload = multer({
 // Feature 24's traffic-control pillar — each of those calls costs real money
 // and multi-second upstream latency, so they cannot share the general budget.
 router.get("/summary", protect, apiLimiter, requireEntitlement("ai.analytics"), getAnalyticsSummary);
-router.get("/insights", protect, aiLimiter, getInsights);
-router.get("/weekly-digest", protect, aiLimiter, getWeeklyDigest);
-router.get("/study-plan", protect, apiLimiter, getStudyPlan);
-router.post("/study-plan", protect, aiLimiter, requireEntitlement("ai.schedule"), regenerateStudyPlan);
+router.get("/insights", protect, aiLimiter, aiDailyQuota, getInsights);
+router.get("/weekly-digest", protect, aiLimiter, aiDailyQuota, getWeeklyDigest);
+router.get("/study-plan", protect, apiLimiter, aiDailyQuota, getStudyPlan);
+router.post("/study-plan", protect, aiLimiter, requireEntitlement("ai.schedule"), aiDailyQuota, regenerateStudyPlan);
 router.get("/recommendations", protect, apiLimiter, getRecommendationsHandler);
 router.get("/adaptive-timer", protect, apiLimiter, getAdaptiveTimer);
 
 // RAG Routes
-router.post("/documents", protect, aiLimiter, upload.single("file"), uploadDocument);
+router.post("/documents", protect, aiLimiter, aiDailyQuota, upload.single("file"), uploadDocument);
 router.get("/documents", protect, apiLimiter, getDocuments);
-router.post("/rag/query", protect, aiLimiter, validate({ body: aiRagQueryBodySchema }), queryRag);
+router.delete("/documents/:id", protect, apiLimiter, deleteDocument);
+router.post("/rag/query", protect, aiLimiter, validate({ body: aiRagQueryBodySchema }), aiDailyQuota, queryRag);
 router.post(
   "/rag/synthesize",
   protect,
   aiLimiter,
   requireEntitlement("ai.task_breakdown"),
   validate({ body: aiSynthesizeBodySchema }),
+  aiDailyQuota,
   getStudySynthesis,
 );
 router.post(
@@ -69,7 +74,17 @@ router.post(
   aiLimiter,
   requireEntitlement("ai.task_breakdown"),
   validate({ body: aiChatBodySchema }),
+  aiDailyQuota,
   studyChat,
+);
+router.post(
+  "/chat/stream",
+  protect,
+  aiLimiter,
+  requireEntitlement("ai.task_breakdown"),
+  validate({ body: aiChatBodySchema }),
+  aiDailyQuota,
+  studyChatStream,
 );
 
 module.exports = router;

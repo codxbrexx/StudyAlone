@@ -15,7 +15,7 @@ const { analyzeFocusDropoff } = require("../services/analytics/focusDropoff");
 const { processDocument } = require("../services/ai/documentProcessor");
 const { generateEmbedding, generateEmbeddings } = require("../services/ai/vectorSearch");
 const { askQuestion, generateStudySynthesis } = require("../services/ai/ragAssistant");
-const { handleStudyChat } = require("../services/ai/chatAssistant");
+const { handleStudyChat, streamStudyChat } = require("../services/ai/chatAssistant");
 const { generateWeeklyDigest } = require("../services/ai/weeklyDigestService");
 
 // Models (only the controller touches the database)
@@ -25,6 +25,8 @@ const StudyPlan = require("../models/StudyPlan");
 const Document = require("../models/Document");
 const DocumentChunk = require("../models/DocumentChunk");
 const { storage: firebaseStorage, isFirebaseConfigured } = require("../config/firebase");
+
+const cache = require("../infrastructure/cache/cacheClient");
 
 const CACHE_HOURS = 24;
 // ~1,000 chars per chunk, so roughly a 150-page text PDF. Bounds embedding cost per upload.
@@ -69,6 +71,7 @@ const getInsights = asyncHandler(async (req, res) => {
     .lean();
 
   if (cached) {
+    res.locals.aiCached = true;
     return res.json({
       insights: cached.insights,
       recommendations: cached.recommendations,
@@ -163,6 +166,7 @@ const getStudyPlan = asyncHandler(async (req, res) => {
     .lean();
 
   if (existing) {
+    res.locals.aiCached = true;
     return res.json({ plan: existing, fromCache: true });
   }
 
@@ -341,9 +345,9 @@ const uploadDocument = asyncHandler(async (req, res) => {
   // request's critical path).
   if (isFirebaseConfigured && firebaseStorage) {
     try {
-      const storageFile = firebaseStorage
-        .bucket()
-        .file(`study_docs/${userId}/${Date.now()}_${req.file.originalname}`);
+      // Path is derived from the document id so deleteDocument can find it
+      // again, and keeps the user-supplied filename out of storage paths.
+      const storageFile = firebaseStorage.bucket().file(storagePathFor(userId, doc._id));
       storageFile
         .save(req.file.buffer, { contentType: "application/pdf", resumable: false })
         .catch((err) => console.warn("[FirebaseStorage] Document upload failed:", err.message));
@@ -357,6 +361,35 @@ const uploadDocument = asyncHandler(async (req, res) => {
     title: doc.title,
     chunksProcessed: chunks.length,
   });
+});
+
+const storagePathFor = (userId, documentId) => `study_docs/${userId}/${documentId}.pdf`;
+
+// @desc    Delete a document, its chunks and its stored file
+// @route   DELETE /api/ai/documents/:id
+// @access  Private
+const deleteDocument = asyncHandler(async (req, res) => {
+  const userId = req.user._id;
+  // Scoped by owner: another user's id reads as "not found", not "forbidden",
+  // so document ids can't be probed.
+  const doc = await Document.findOne({ _id: req.params.id, user: userId });
+  if (!doc) {
+    res.status(404);
+    throw new Error("Document not found");
+  }
+
+  await DocumentChunk.deleteMany({ document: doc._id, user: userId });
+  await Document.deleteOne({ _id: doc._id });
+
+  if (isFirebaseConfigured && firebaseStorage) {
+    firebaseStorage
+      .bucket()
+      .file(storagePathFor(userId, doc._id))
+      .delete({ ignoreNotFound: true })
+      .catch((err) => console.warn("[FirebaseStorage] Document delete failed:", err.message));
+  }
+
+  res.json({ success: true, documentId: doc._id });
 });
 
 // @desc    Get all user documents
@@ -463,33 +496,89 @@ const studyChat = asyncHandler(async (req, res) => {
     throw new Error("Message is required");
   }
 
-  const userId = req.user._id;
+  const contextData = await loadChatContext(req.user._id);
+  const result = await handleStudyChat(message, history || [], contextData);
+  res.json(result);
+});
 
-  // Fetch all context from DB
+/** Profile, recent stats and current plan: the context every chat reply uses. */
+async function loadChatContext(userId) {
   const [stats, user, studyPlan] = await Promise.all([
     aggregateUserStats(userId, 30),
     User.findById(userId).select("studyProfile").lean(),
     StudyPlan.findOne({ user: userId }).sort({ generatedAt: -1 }).lean(),
   ]);
+  return { stats, studyProfile: user?.studyProfile || null, studyPlan };
+}
 
-  // Pass structured context to pure AI function
-  const contextData = {
-    stats,
-    studyProfile: user?.studyProfile || null,
-    studyPlan,
+// @desc    Study chat, streamed as Server-Sent Events
+// @route   POST /api/ai/chat/stream
+// @access  Private
+//
+// Events:  data: {"delta":"..."}   text chunk (repeated)
+//          event: done              reply finished
+//          event: error             reply interrupted after it started
+const studyChatStream = asyncHandler(async (req, res) => {
+  const { message, history } = req.body;
+  const contextData = await loadChatContext(req.user._id);
+
+  res.status(200);
+  res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
+  res.setHeader("Cache-Control", "no-cache, no-transform");
+  res.setHeader("Connection", "keep-alive");
+  res.setHeader("X-Accel-Buffering", "no"); // stop proxies from buffering the stream
+  res.flushHeaders();
+
+  // Stop generating (and paying for tokens) if the student closes the chat.
+  let clientGone = false;
+  res.on("close", () => {
+    clientGone = !res.writableEnded;
+  });
+
+  const send = (event, data) => {
+    if (event) res.write(`event: ${event}\n`);
+    res.write(`data: ${JSON.stringify(data)}\n\n`);
   };
 
-  const result = await handleStudyChat(message, history || [], contextData);
-  res.json(result);
+  try {
+    for await (const delta of streamStudyChat(message, history || [], contextData)) {
+      if (clientGone) break;
+      send(null, { delta });
+    }
+    if (!clientGone) send("done", {});
+  } catch (err) {
+    console.warn("[aiController] chat stream interrupted:", err.message);
+    if (!clientGone) send("error", { message: "The reply was interrupted. Please try again." });
+  }
+  res.end();
 });
 
 // @desc    Get AI-generated weekly performance digest
 // @route   GET /api/ai/weekly-digest
 // @access  Private
+const DIGEST_CACHE_SECONDS = 6 * 60 * 60;
+
 const getWeeklyDigest = asyncHandler(async (req, res) => {
   const userId = req.user._id;
+  const cacheKey = `ai:digest:${userId}`;
+
+  // Every dashboard visit used to trigger a fresh LLM call.
+  const cached = await cache.get(cacheKey).catch(() => null);
+  if (cached) {
+    res.locals.aiCached = true;
+    return res.json(cached);
+  }
+
   const user = await User.findById(userId).select("studyProfile settings").lean();
   const digest = await generateWeeklyDigest(userId, user?.settings || {}, user?.studyProfile || {});
+
+  if (digest.aiGenerated) {
+    await cache.set(cacheKey, digest, DIGEST_CACHE_SECONDS).catch(() => {});
+  } else {
+    // Rule-based fallback: no model was reached, so don't bill the quota and
+    // don't cache it — the next visit should retry the AI.
+    res.locals.aiCached = true;
+  }
   res.json(digest);
 });
 
@@ -502,8 +591,10 @@ module.exports = {
   getAdaptiveTimer,
   uploadDocument,
   getDocuments,
+  deleteDocument,
   queryRag,
   getStudySynthesis,
   studyChat,
+  studyChatStream,
   getWeeklyDigest,
 };

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Phase 1 implemented (this change). Phases 2–3 proposed. |
+| **Status** | Phases 1 and 2 implemented. Phase 3 proposed. |
 | **Date** | 2026-11-19 |
 | **Scope** | Backend AI layer: `backend/src/services/llmService.js`, `services/ai/**`, `controllers/aiController.js`, `routes/aiRoutes.js` |
 | **Frontend** | No changes needed. Every AI endpoint is already wired up (`frontend/src/services/aiApi.ts`, `FloatingChat.tsx`, `NotesPage.tsx`). |
@@ -103,12 +103,18 @@ Feature code keeps its existing `try/catch → fallback` behavior, so nothing us
 | A provider disables itself after an auth failure (401/403/invalid key) | — | both providers, `fallbackProvider.js` |
 | Tests for the chain, error classification, embeddings, upload validation and input validation | — | `tests/aiProviders.test.js`, `tests/aiUpload.test.js` (new), `tests/ai.test.js` |
 
-### Phase 2: Quality and cost (proposed)
-- **Streaming chat** (SSE) for `FloatingChat`, so the first token shows in under 1 s instead of waiting 3–6 s. Needs small frontend work.
-- **Per-user daily AI quota** by plan (free/plus/pro), on top of the per-minute `aiLimiter`. This protects the Gemini free tier and the Claude budget.
-- **Usage accounting:** log provider, model, tokens and latency per feature to the existing logger and Sentry breadcrumbs. Add a weekly cost view in admin.
-- **Document management:** `DELETE /api/ai/documents/:id` (cascades chunks and the storage object). Re-embed old documents stored with random or 3072-dim vectors (one-off script).
-- **Atlas vector index:** verify `vector_index` exists (768, cosine, filter on `user`). Today RAG silently uses keyword fallback without it.
+### Phase 2: Cost, data hygiene and streaming (implemented)
+| Task | Files | Behavior |
+|---|---|---|
+| **Daily AI limit per user** (free 20 · plus 50 · pro/lifetime 200 · admin unlimited, UTC day) | `config/entitlements.js`, `middleware/aiQuotaMiddleware.js` (new), `routes/aiRoutes.js` | Counts only successful requests that reached a model; cached and failed responses are free. Over the limit: **429** `AI_QUOTA_EXCEEDED` with `Retry-After`. Headers `X-AI-Quota-Limit` / `-Remaining` on every AI response. During the promo (until 2026-12-25) free users get plus limits. |
+| **Weekly digest cache** (6 h) | `controllers/aiController.js`, `weeklyDigestService.js` | Every dashboard visit used to trigger an LLM call. Rule-based fallbacks aren't cached, so the next visit retries the AI. The response gains `aiGenerated`. |
+| **Delete a document** `DELETE /api/ai/documents/:id` | controller, routes, `frontend/src/pages/StudyPage.tsx`, `aiApi.ts` | Removes the document, its chunks and its stored PDF. Another user's id returns 404. The upload toast now shows the server's reason. |
+| **Vector index script** `npm run ai:vector-index [-- --apply]` | `scripts/ensureVectorIndex.js` (new) | Creates or verifies `vector_index` (768 dims, cosine, `user` filter). Check-only by default. |
+| **Re-embed script** `npm run ai:reembed [-- --apply] [--all]` | `scripts/reembedDocuments.js` (new) | Fixes chunks with missing or wrong-size vectors. `--all` re-embeds everything, needed for random vectors from before the fix. Dry-run by default. |
+| **Streaming chat** `POST /api/ai/chat/stream` (SSE) | providers, `fallbackProvider.js`, `chatAssistant.js`, controller, `FloatingChat.tsx`, `aiApi.ts` | Text appears as it's generated. Fallback across models and providers happens only before the first token. A 20 s idle timeout ends stalled streams. Closing the chat stops generation. Same rate-limit, entitlement, validation and quota checks as `/chat`, which is kept for NotesPage. |
+| Chat history entries over 4,000 chars are truncated, not rejected | `validation/schemas.js` | One long pasted message no longer breaks every later message. |
+
+Not done: per-feature usage dashboard in admin (usage is in the logs per call: provider, model, tokens).
 
 ### Phase 3: Evaluation (proposed)
 - A small eval set (about 30 prompts per feature: chat, RAG answer, synthesis, study plan) with pass criteria, such as valid JSON, grounded in context, and right length. Run it before changing models or prompts.
@@ -151,4 +157,4 @@ Gemini's paid-tier models were overloaded during testing. A valid Claude key is 
 1. Set on Render: `GEMINI_MODEL=gemini-3.8-flash`, and **delete** `DEFAULT_LLM_MODEL` (a stale value now only costs one 404 at startup). Replace `ANTHROPIC_API_KEY` with a **valid** key from console.anthropic.com, and optionally set `ANTHROPIC_MODEL=claude-haiku-5-5` to make the fallback cheap.
 2. Deploy the backend. Check the logs for `[AI] provider chain: gemini → anthropic`.
 3. Smoke test: chat, regenerate the study plan, upload a PDF, ask a RAG question, check the weekly digest.
-4. Documents uploaded before this change may carry random or 3072-dim vectors. Re-upload them (Phase 2 adds a re-embed script).
+4. Once Atlas is reachable: `npm run ai:vector-index -- --apply`, then `npm run ai:reembed -- --apply --all` (re-embeds documents uploaded before the fix).

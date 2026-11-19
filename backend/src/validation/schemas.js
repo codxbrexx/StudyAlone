@@ -207,7 +207,9 @@ const aiChatBodySchema = z
         z
           .object({
             role: z.enum(["user", "assistant"]),
-            text: z.string().max(4000, "History message too long"),
+            // Truncate rather than reject: the client resends recent turns, so
+            // one long pasted message must not break every later request.
+            text: z.string().transform((t) => t.slice(0, 4000)),
           })
           .strict(),
       )

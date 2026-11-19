@@ -1,6 +1,6 @@
 const Anthropic = require("@anthropic-ai/sdk");
 const BaseAIProvider = require("./baseAIProvider");
-const { AIProviderError, parseJSONOutput } = require("./errors");
+const { AIProviderError, parseJSONOutput, nextWithin, STREAM_IDLE_TIMEOUT_MS } = require("./errors");
 const { getBreaker } = require("../../../infrastructure/resilience/circuitBreaker");
 
 // Non-streaming requests: keep max_tokens high enough that adaptive thinking
@@ -19,6 +19,17 @@ const JSON_INSTRUCTION =
  * off; `effort` is the depth/latency control. Sampling params (temperature) are
  * rejected by the current API, so callers' `temperature` is ignored here.
  */
+/** Advance a stream to its next text delta; null when the stream ends. */
+async function nextTextDelta(iterator) {
+  for (;;) {
+    const { value: event, done } = await nextWithin(iterator, STREAM_IDLE_TIMEOUT_MS, { provider: "anthropic" });
+    if (done) return null;
+    if (event.type === "content_block_delta" && event.delta?.type === "text_delta" && event.delta.text) {
+      return event.delta.text;
+    }
+  }
+}
+
 class AnthropicProvider extends BaseAIProvider {
   /**
    * @param {object} [opts]
@@ -88,8 +99,7 @@ class AnthropicProvider extends BaseAIProvider {
     return new AIProviderError("unavailable", `Claude request failed: ${err.message}`, meta);
   }
 
-  async complete(prompt, options, { json }) {
-    const client = this.getClient();
+  buildParams(prompt, options, { json }) {
     const system = [options.systemInstruction, json ? JSON_INSTRUCTION : null].filter(Boolean).join("\n\n");
     const params = {
       model: this.model,
@@ -102,6 +112,12 @@ class AnthropicProvider extends BaseAIProvider {
       messages: [{ role: "user", content: prompt }],
     };
     if (system) params.system = system;
+    return params;
+  }
+
+  async complete(prompt, options, { json }) {
+    const client = this.getClient();
+    const params = this.buildParams(prompt, options, { json });
 
     let response;
     try {
@@ -135,6 +151,56 @@ class AnthropicProvider extends BaseAIProvider {
   async generate(prompt, options = {}) {
     const { text } = await this.complete(prompt, options, { json: false });
     return text;
+  }
+
+  async *generateStream(prompt, options = {}) {
+    const client = this.getClient();
+    const params = this.buildParams(prompt, options, { json: false });
+    const label = options.label || "stream";
+
+    // Wait for the first text delta under the breaker's deadline; adaptive
+    // thinking happens before it. Until then the chain may still fall back.
+    let stream;
+    let iterator;
+    let first;
+    try {
+      ({ stream, iterator, first } = await this.breaker.execute(async () => {
+        const s = client.beta.messages.stream(params);
+        const it = s[Symbol.asyncIterator]();
+        const text = await nextTextDelta(it);
+        return { stream: s, iterator: it, first: text };
+      }));
+    } catch (err) {
+      throw this.toProviderError(err);
+    }
+
+    let produced = false;
+    try {
+      let text = first;
+      while (text !== null) {
+        produced = true;
+        yield text;
+        text = await nextTextDelta(iterator);
+      }
+    } catch (err) {
+      stream.abort?.(); // stop the upstream request; we're no longer reading it
+      throw this.toProviderError(err);
+    }
+
+    const message = await stream.finalMessage();
+    const u = message.usage || {};
+    console.log(
+      `[LLM:anthropic:${label}] model=${message.model} input=${u.input_tokens ?? "?"} ` +
+        `output=${u.output_tokens ?? "?"} stop=${message.stop_reason}`,
+    );
+    const meta = { provider: this.name, model: message.model || this.model };
+    if (!produced) {
+      if (message.stop_reason === "refusal") throw new AIProviderError("blocked", "Claude declined", meta);
+      throw new AIProviderError("invalid_output", "Claude stream produced no text", meta);
+    }
+    if (message.stop_reason === "max_tokens" || message.stop_reason === "refusal") {
+      console.warn(`[LLM:anthropic:${label}] stream ended early: ${message.stop_reason}`);
+    }
   }
 
   async generateJSON(prompt, options = {}) {

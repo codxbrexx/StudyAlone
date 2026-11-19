@@ -25,6 +25,14 @@ function generateJSON(prompt, options = {}) {
   return aiProviderFactory.getProvider().generateJSON(prompt, options);
 }
 
+/**
+ * Same options as generate(); yields text chunks as they arrive.
+ * @returns {AsyncGenerator<string>}
+ */
+function generateStream(prompt, options = {}) {
+  return aiProviderFactory.getProvider().generateStream(prompt, options);
+}
+
 /** @returns {Promise<number[][]>} one 768-dim vector per text */
 function generateEmbeddings(texts) {
   return aiProviderFactory.getProvider().generateEmbeddings(texts);
@@ -43,6 +51,7 @@ function getCircuitStatus() {
 module.exports = {
   generate,
   generateJSON,
+  generateStream,
   generateEmbedding,
   generateEmbeddings,
   getCircuitStatus,

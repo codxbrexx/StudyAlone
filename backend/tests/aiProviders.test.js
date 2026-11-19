@@ -4,7 +4,7 @@ const AnthropicProvider = require("../src/services/ai/providers/anthropicProvide
 const FallbackProvider = require("../src/services/ai/providers/fallbackProvider");
 const BaseAIProvider = require("../src/services/ai/providers/baseAIProvider");
 const { AIProviderFactory } = require("../src/services/ai/providers/aiProviderFactory");
-const { AIProviderError, AIUnavailableError, parseJSONOutput } = require("../src/services/ai/providers/errors");
+const { AIProviderError, AIUnavailableError, parseJSONOutput, nextWithin } = require("../src/services/ai/providers/errors");
 
 // Circuit breakers live in a global registry keyed by model name, so every
 // test uses fresh model names to keep breaker state from leaking between tests.
@@ -286,5 +286,99 @@ describe("parseJSONOutput", () => {
 
   it("rejects non-JSON with a typed error", () => {
     expect(() => parseJSONOutput("not json")).toThrow(expect.objectContaining({ kind: "invalid_output" }));
+  });
+});
+
+describe("Streaming", () => {
+  const collect = async (gen) => {
+    const out = [];
+    for await (const chunk of gen) out.push(chunk);
+    return out;
+  };
+
+  class StreamStub extends BaseAIProvider {
+    constructor(name, chunks, failAt = -1) {
+      super(name);
+      this.chunks = chunks;
+      this.failAt = failAt;
+    }
+    async *generateStream() {
+      for (let i = 0; i < this.chunks.length; i++) {
+        if (i === this.failAt) throw new AIProviderError("unavailable", `${this.name} died at ${i}`);
+        yield this.chunks[i];
+      }
+    }
+  }
+
+  it("treats a stream that stops sending chunks as a stall, not an endless wait", async () => {
+    const stuck = { next: () => new Promise(() => {}) };
+    await expect(nextWithin(stuck, 30)).rejects.toMatchObject({ kind: "unavailable" });
+
+    const healthy = { next: async () => ({ value: "x", done: false }) };
+    await expect(nextWithin(healthy, 30)).resolves.toEqual({ value: "x", done: false });
+  });
+
+  it("falls back to the next provider when the first fails before any text", async () => {
+    const chain = new FallbackProvider([new StreamStub("a", ["x"], 0), new StreamStub("b", ["Hel", "lo"])]);
+    expect(await collect(chain.generateStream("p"))).toEqual(["Hel", "lo"]);
+  });
+
+  it("does not restart on another provider once text has been streamed", async () => {
+    const backup = new StreamStub("b", ["never"]);
+    const chain = new FallbackProvider([new StreamStub("a", ["Hel", "lo"], 1), backup]);
+    const seen = [];
+    await expect(
+      (async () => {
+        for await (const c of chain.generateStream("p")) seen.push(c);
+      })(),
+    ).rejects.toMatchObject({ kind: "unavailable" });
+    expect(seen).toEqual(["Hel"]);
+  });
+
+  it("Gemini streams chunks and falls through an overloaded model before the first chunk", async () => {
+    const [busy, live] = [uniq("busy"), uniq("live")];
+    const client = {
+      models: {
+        generateContentStream: async (req) => {
+          if (req.model === busy) throw httpError(503);
+          return (async function* () {
+            yield { text: "Hel" };
+            yield { text: "lo", candidates: [{ finishReason: "STOP" }], usageMetadata: {} };
+          })();
+        },
+      },
+    };
+    const provider = new GeminiProvider({ client, models: [busy, live] });
+    expect(await collect(provider.generateStream("p"))).toEqual(["Hel", "lo"]);
+  });
+
+  it("Claude streams only text deltas (thinking is not shown)", async () => {
+    const events = [
+      { type: "message_start" },
+      { type: "content_block_delta", delta: { type: "thinking_delta", thinking: "hmm" } },
+      { type: "content_block_delta", delta: { type: "text_delta", text: "Hel" } },
+      { type: "content_block_delta", delta: { type: "text_delta", text: "lo" } },
+      { type: "message_stop" },
+    ];
+    const calls = [];
+    const client = {
+      beta: {
+        messages: {
+          stream: (params) => {
+            calls.push(params);
+            return {
+              async *[Symbol.asyncIterator]() {
+                yield* events;
+              },
+              finalMessage: async () => ({ model: "claude-test", stop_reason: "end_turn", usage: {} }),
+            };
+          },
+        },
+      },
+    };
+    const provider = new AnthropicProvider({ client, model: uniq("claude") });
+    expect(await collect(provider.generateStream("p", { systemInstruction: "coach" }))).toEqual(["Hel", "lo"]);
+    expect(calls[0].fallbacks).toBe("default");
+    expect(calls[0].system).toBe("coach");
   });
 });

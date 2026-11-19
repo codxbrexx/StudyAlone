@@ -18,9 +18,13 @@ class FallbackProvider extends BaseAIProvider {
     return this.providers.some((p) => p.supportsEmbeddings());
   }
 
+  // Re-checked per call: a provider disables itself after an auth failure.
+  usable(providers) {
+    return providers.filter((p) => typeof p.isConfigured !== "function" || p.isConfigured());
+  }
+
   async run(operation, allCandidates, call) {
-    // Re-checked per call: a provider disables itself after an auth failure.
-    const candidates = allCandidates.filter((p) => typeof p.isConfigured !== "function" || p.isConfigured());
+    const candidates = this.usable(allCandidates);
     if (candidates.length === 0) {
       throw new AIUnavailableError(`No AI provider configured for ${operation}`);
     }
@@ -47,6 +51,37 @@ class FallbackProvider extends BaseAIProvider {
 
   generateJSON(prompt, options) {
     return this.run("generateJSON", this.providers, (p) => p.generateJSON(prompt, options));
+  }
+
+  /**
+   * Falls back only until a provider yields its first chunk; after that the
+   * text is already on the student's screen, so later errors propagate.
+   */
+  async *generateStream(prompt, options) {
+    const candidates = this.usable(this.providers);
+    if (candidates.length === 0) throw new AIUnavailableError("No AI provider configured for generateStream");
+
+    let lastError;
+    for (const provider of candidates) {
+      const iterator = provider.generateStream(prompt, options)[Symbol.asyncIterator]();
+      let first;
+      try {
+        first = await iterator.next();
+      } catch (err) {
+        if (!(err instanceof AIProviderError)) throw err;
+        lastError = err;
+        console.warn(`[AI] ${provider.name} failed generateStream (${err.kind}): ${err.message}`);
+        continue;
+      }
+      if (first.done) return;
+      yield first.value;
+      for (;;) {
+        const next = await iterator.next();
+        if (next.done) return;
+        yield next.value;
+      }
+    }
+    throw new AIUnavailableError(`All AI providers failed generateStream: ${lastError.message}`, { cause: lastError });
   }
 
   generateEmbeddings(texts) {

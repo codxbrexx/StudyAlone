@@ -58,4 +58,21 @@ function parseJSONOutput(text, meta = {}) {
   throw new AIProviderError("invalid_output", "Model returned invalid JSON", meta);
 }
 
-module.exports = { AIProviderError, AIUnavailableError, parseJSONOutput };
+/**
+ * iterator.next() with a deadline. A stalled stream would otherwise hang the
+ * request (and the student's chat) forever once the first chunk has arrived.
+ */
+function nextWithin(iterator, ms, meta = {}) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(
+      () => reject(new AIProviderError("unavailable", `Stream stalled for ${ms}ms`, meta)),
+      ms,
+    );
+  });
+  return Promise.race([iterator.next(), timeout]).finally(() => clearTimeout(timer));
+}
+
+const STREAM_IDLE_TIMEOUT_MS = 20000;
+
+module.exports = { AIProviderError, AIUnavailableError, parseJSONOutput, nextWithin, STREAM_IDLE_TIMEOUT_MS };
