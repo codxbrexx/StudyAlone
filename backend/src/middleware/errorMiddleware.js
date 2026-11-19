@@ -29,6 +29,11 @@ const errorHandler = (err, req, res, next) => {
     message = "Resource not found";
   }
 
+  // Upload limits are client errors, not server faults.
+  if (err.name === "MulterError") {
+    statusCode = err.code === "LIMIT_FILE_SIZE" ? 413 : 400;
+  }
+
   const logMeta = {
     requestId: req.id,
     method: req.method,
@@ -61,7 +66,9 @@ const errorHandler = (err, req, res, next) => {
   }
 
   res.status(statusCode).json({
-    message: !exposeDetails && statusCode >= 500 ? "Internal Server Error" : message,
+    // `expose` marks a deliberately user-facing 5xx message (e.g. "AI is
+    // temporarily unavailable"); everything else stays generic in production.
+    message: !exposeDetails && statusCode >= 500 && err.expose !== true ? "Internal Server Error" : message,
     requestId: req.id,
     ...(exposeDetails ? { stack: err.stack } : {}),
   });

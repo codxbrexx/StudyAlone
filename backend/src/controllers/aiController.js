@@ -13,7 +13,7 @@ const { generateStudyPlan } = require("../services/ai/studyPlanner");
 const { getRecommendations } = require("../services/ai/recommender");
 const { analyzeFocusDropoff } = require("../services/analytics/focusDropoff");
 const { processDocument } = require("../services/ai/documentProcessor");
-const { generateEmbedding } = require("../services/ai/vectorSearch");
+const { generateEmbedding, generateEmbeddings } = require("../services/ai/vectorSearch");
 const { askQuestion, generateStudySynthesis } = require("../services/ai/ragAssistant");
 const { handleStudyChat } = require("../services/ai/chatAssistant");
 const { generateWeeklyDigest } = require("../services/ai/weeklyDigestService");
@@ -27,6 +27,8 @@ const DocumentChunk = require("../models/DocumentChunk");
 const { storage: firebaseStorage, isFirebaseConfigured } = require("../config/firebase");
 
 const CACHE_HOURS = 24;
+// ~1,000 chars per chunk, so roughly a 150-page text PDF. Bounds embedding cost per upload.
+const MAX_CHUNKS_PER_DOCUMENT = 400;
 
 // @desc    Get aggregated analytics summary + productivity score
 // @route   GET /api/ai/summary
@@ -275,9 +277,40 @@ const uploadDocument = asyncHandler(async (req, res) => {
   const userId = req.user._id;
 
   // 1. Parse PDF and chunk (pure function, no DB)
-  const { chunks, pageCount } = await processDocument(req.file.buffer);
+  let chunks;
+  let pageCount;
+  try {
+    ({ chunks, pageCount } = await processDocument(req.file.buffer));
+  } catch (err) {
+    console.warn("[aiController] PDF parse failed:", err.message);
+    res.status(400);
+    throw new Error("Could not read this PDF. It may be corrupted or password-protected.");
+  }
 
-  // 2. Create Document record
+  if (chunks.length === 0) {
+    res.status(422);
+    throw new Error("No extractable text found. Scanned (image-only) PDFs are not supported yet.");
+  }
+  if (chunks.length > MAX_CHUNKS_PER_DOCUMENT) {
+    res.status(422);
+    throw new Error(`Document is too long (${chunks.length} sections; limit ${MAX_CHUNKS_PER_DOCUMENT}). Split it into smaller PDFs.`);
+  }
+
+  // 2. Embed every chunk BEFORE writing anything, so an AI outage can never
+  //    leave a half-indexed document or chunks with made-up vectors.
+  let embeddings;
+  try {
+    embeddings = await generateEmbeddings(chunks);
+  } catch (err) {
+    console.error("[aiController] Embedding failed during upload:", err.message);
+    res.status(503);
+    const unavailable = new Error("Document indexing is temporarily unavailable. Please try again in a few minutes.");
+    unavailable.expose = true;
+    throw unavailable;
+  }
+
+  // 3. Persist the document and its chunks; roll the document back if the
+  //    chunk insert fails.
   const doc = await Document.create({
     user: userId,
     title: req.file.originalname.replace(/\.[^/.]+$/, ""),
@@ -286,49 +319,43 @@ const uploadDocument = asyncHandler(async (req, res) => {
     pageCount,
   });
 
-  // Dual-sync: Stream document to Firebase Cloud Storage if configured
+  try {
+    await DocumentChunk.insertMany(
+      chunks.map((content, chunkIndex) => ({
+        document: doc._id,
+        user: userId,
+        chunkIndex,
+        content,
+        embedding: embeddings[chunkIndex],
+      })),
+    );
+  } catch (err) {
+    await Promise.allSettled([
+      DocumentChunk.deleteMany({ document: doc._id }),
+      Document.deleteOne({ _id: doc._id }),
+    ]);
+    throw err;
+  }
+
+  // Best-effort copy of the original file to Firebase Storage (not on the
+  // request's critical path).
   if (isFirebaseConfigured && firebaseStorage) {
     try {
-      const bucket = firebaseStorage.bucket();
-      const storageFile = bucket.file(`study_docs/${userId}/${Date.now()}_${req.file.originalname}`);
+      const storageFile = firebaseStorage
+        .bucket()
+        .file(`study_docs/${userId}/${Date.now()}_${req.file.originalname}`);
       storageFile
-        .save(req.file.buffer, {
-          contentType: req.file.mimetype || "application/pdf",
-          resumable: false,
-        })
+        .save(req.file.buffer, { contentType: "application/pdf", resumable: false })
         .catch((err) => console.warn("[FirebaseStorage] Document upload failed:", err.message));
     } catch (storageErr) {
       console.warn("[FirebaseStorage] Storage bucket warning:", storageErr.message);
     }
   }
 
-  // 3. Generate embeddings and save chunks (batched)
-  const batchSize = 10;
-  let chunkIndex = 0;
-
-  for (let i = 0; i < chunks.length; i += batchSize) {
-    const batch = chunks.slice(i, i + batchSize);
-
-    const chunkDocs = await Promise.all(
-      batch.map(async (content) => {
-        const embedding = await generateEmbedding(content);
-        return {
-          document: doc._id,
-          user: userId,
-          chunkIndex: chunkIndex++,
-          content,
-          embedding,
-        };
-      })
-    );
-
-    await DocumentChunk.insertMany(chunkDocs);
-  }
-
   res.status(201).json({
     documentId: doc._id,
     title: doc.title,
-    chunksProcessed: chunkIndex,
+    chunksProcessed: chunks.length,
   });
 });
 
@@ -344,9 +371,10 @@ const getDocuments = asyncHandler(async (req, res) => {
  * Internal helper to perform vector search via MongoDB Atlas.
  */
 async function _searchSimilarChunks(query, userId, topK = 5) {
-  const queryEmbedding = await generateEmbedding(query);
-
   try {
+    // Embedding inside the try: if the AI provider is down, keyword search
+    // below still returns something useful.
+    const queryEmbedding = await generateEmbedding(query);
     // NOTE: This requires a search index named "vector_index" created in Atlas
     const results = await DocumentChunk.aggregate([
       {
@@ -376,8 +404,11 @@ async function _searchSimilarChunks(query, userId, topK = 5) {
 
   // Fallback for local MongoDB / standard deployments without Atlas Vector Search
   try {
-    const keywords = (query || "").split(/\s+/).filter(w => w.length > 2);
-    const regexPattern = keywords.length > 0 ? keywords.join("|") : query;
+    // Escape user input: a query containing "(" or "*" must not become an
+    // invalid (or catastrophically slow) regex.
+    const escape = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const keywords = (query || "").split(/\s+/).filter((w) => w.length > 2).map(escape);
+    const regexPattern = keywords.length > 0 ? keywords.join("|") : escape(query || "");
     const fallbackChunks = await DocumentChunk.find({
       user: userId,
       ...(regexPattern ? { content: { $regex: regexPattern, $options: "i" } } : {}),

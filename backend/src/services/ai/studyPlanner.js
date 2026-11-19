@@ -146,7 +146,9 @@ async function generateStudyPlan(profile, stats) {
   const prompt = buildPlannerPrompt(profile, stats);
   try {
     const llmResponse = await generateJSON(prompt, {
-      maxOutputTokens: 2000,
+      // A 4-week plan measured ~2.5k output tokens; long exam horizons need far
+      // more. Truncated JSON fails to parse and silently serves the template.
+      maxOutputTokens: 8192,
       temperature: 0.3,
       systemInstruction: PLANNER_SYSTEM_INSTRUCTION,
       label: "study-planner",

@@ -196,6 +196,38 @@ const llmBodySchema = z
   })
   .strict();
 
+// AI endpoints: bound prompt size (cost) and pin history roles to the two the
+// chat UI sends, so a client cannot inject "system"-style turns.
+const aiChatBodySchema = z
+  .object({
+    // Notes summaries send the whole note body, hence the generous cap.
+    message: safeString("Message", 20000),
+    history: z
+      .array(
+        z
+          .object({
+            role: z.enum(["user", "assistant"]),
+            text: z.string().max(4000, "History message too long"),
+          })
+          .strict(),
+      )
+      .max(20, "History is limited to 20 messages")
+      .optional(),
+  })
+  .strict();
+
+const aiRagQueryBodySchema = z
+  .object({
+    query: safeString("Query", 1000),
+  })
+  .strict();
+
+const aiSynthesizeBodySchema = z
+  .object({
+    topic: optionalTrimmedString(200),
+  })
+  .strict();
+
 const spotifyCallbackSchema = z
   .object({
     code: safeString("Code", 2048),
@@ -382,6 +414,9 @@ module.exports = {
   feedbackBodySchema,
   friendIdParamSchema,
   idParamSchema,
+  aiChatBodySchema,
+  aiRagQueryBodySchema,
+  aiSynthesizeBodySchema,
   llmBodySchema,
   noteBodySchema,
   noteUpdateBodySchema,

@@ -3,6 +3,12 @@ const multer = require("multer");
 const { protect } = require("../middleware/authMiddleware");
 const { apiLimiter, aiLimiter } = require("../middleware/rateLimitMiddleware");
 const { requireEntitlement } = require("../middleware/entitlementMiddleware");
+const { validate } = require("../middleware/validateMiddleware");
+const {
+  aiChatBodySchema,
+  aiRagQueryBodySchema,
+  aiSynthesizeBodySchema,
+} = require("../validation/schemas");
 const {
   getAnalyticsSummary,
   getInsights,
@@ -21,7 +27,16 @@ const {
 const router = express.Router();
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
+  limits: { fileSize: 5 * 1024 * 1024, files: 1 }, // 5MB, single file
+  fileFilter: (req, file, cb) => {
+    // Only PDFs are parsed; reject anything else before it reaches pdf-parse.
+    if (file.mimetype === "application/pdf" || /\.pdf$/i.test(file.originalname)) {
+      return cb(null, true);
+    }
+    const err = new Error("Only PDF files are supported");
+    err.status = 400;
+    cb(err);
+  },
 });
 
 // Plain reads/aggregations get the general API budget (120/min). Endpoints
@@ -39,9 +54,23 @@ router.get("/adaptive-timer", protect, apiLimiter, getAdaptiveTimer);
 // RAG Routes
 router.post("/documents", protect, aiLimiter, upload.single("file"), uploadDocument);
 router.get("/documents", protect, apiLimiter, getDocuments);
-router.post("/rag/query", protect, aiLimiter, queryRag);
-router.post("/rag/synthesize", protect, aiLimiter, requireEntitlement("ai.task_breakdown"), getStudySynthesis);
-router.post("/chat", protect, aiLimiter, requireEntitlement("ai.task_breakdown"), studyChat);
+router.post("/rag/query", protect, aiLimiter, validate({ body: aiRagQueryBodySchema }), queryRag);
+router.post(
+  "/rag/synthesize",
+  protect,
+  aiLimiter,
+  requireEntitlement("ai.task_breakdown"),
+  validate({ body: aiSynthesizeBodySchema }),
+  getStudySynthesis,
+);
+router.post(
+  "/chat",
+  protect,
+  aiLimiter,
+  requireEntitlement("ai.task_breakdown"),
+  validate({ body: aiChatBodySchema }),
+  studyChat,
+);
 
 module.exports = router;
 

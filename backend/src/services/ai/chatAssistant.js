@@ -73,7 +73,7 @@ ${contextStr}`;
 2. **Review Strategy**: Write down key concepts from memory before opening your notes to strengthen memory retention.
 3. **Pacing**: Maintain a steady daily streak to protect your study momentum as your exam date approaches.
 
-*(Note: Connect your GEMINI_API_KEY for dynamic real-time AI Q&A).*`;
+*(The AI coach is temporarily unavailable, so this is general guidance. Please try again in a few minutes.)*`;
 
     return { answer: offlineAdvice };
   }
