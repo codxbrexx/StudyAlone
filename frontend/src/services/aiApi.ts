@@ -107,8 +107,8 @@ export interface AdaptiveTimerSuggestion {
 }
 
 // ── AI Insights ─────────────────────────────────────────────────
-export async function fetchInsights(): Promise<AiInsightsResponse> {
-  const { data } = await api.get('/ai/insights');
+export async function fetchInsights(force = false): Promise<AiInsightsResponse> {
+  const { data } = await api.get(force ? '/ai/insights?refresh=true' : '/ai/insights');
   return data;
 }
 

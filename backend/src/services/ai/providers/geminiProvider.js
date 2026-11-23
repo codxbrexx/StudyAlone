@@ -48,10 +48,10 @@ class GeminiProvider extends BaseAIProvider {
     super("gemini");
     const env = process.env;
     this.apiKey = opts.apiKey ?? env.GEMINI_API_KEY;
-    const primary = env.GEMINI_MODEL || env.DEFAULT_LLM_MODEL || "gemini-3.8-flash";
+    const primary = env.GEMINI_MODEL || env.DEFAULT_LLM_MODEL || "gemini-3.5-flash";
     const fallbacks = env.GEMINI_FALLBACK_MODELS !== undefined
       ? csv(env.GEMINI_FALLBACK_MODELS)
-      : ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"];
+      : ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash"];
     this.models = opts.models ?? [...new Set([primary, ...fallbacks])];
     this.embeddingModel =
       opts.embeddingModel ?? (env.GEMINI_EMBEDDING_MODEL || env.DEFAULT_EMBEDDING_MODEL || "gemini-embedding-001");
@@ -139,11 +139,15 @@ class GeminiProvider extends BaseAIProvider {
    * out) fall through to the next; any other failure stops the chain because
    * a different Gemini model would fail the same way.
    */
-  async runOnModels(label, buildRequest) {
+  async runOnModels(label, buildRequest, explicitModel = null) {
     const client = this.getClient();
     let lastError = null;
 
-    for (const model of this.models) {
+    const candidates = explicitModel && !this.retiredModels.has(explicitModel)
+      ? [...new Set([explicitModel, ...this.models])]
+      : this.models;
+
+    for (const model of candidates) {
       if (this.retiredModels.has(model)) continue;
       try {
         const response = await this.breakerFor(model, this.timeoutMs).execute(() =>
@@ -178,11 +182,15 @@ class GeminiProvider extends BaseAIProvider {
 
   async generate(prompt, options = {}) {
     const config = this.buildConfig(options);
-    const { response, model } = await this.runOnModels(options.label || "text", (m) => ({
-      model: options.model || m,
-      contents: prompt,
-      config,
-    }));
+    const { response, model } = await this.runOnModels(
+      options.label || "text",
+      (m) => ({
+        model: m,
+        contents: prompt,
+        config,
+      }),
+      options.model
+    );
     return this.extractText(response, model);
   }
 
@@ -191,11 +199,15 @@ class GeminiProvider extends BaseAIProvider {
       temperature: options.temperature ?? 0.3,
       responseMimeType: "application/json",
     });
-    const { response, model } = await this.runOnModels(options.label || "json", (m) => ({
-      model: options.model || m,
-      contents: prompt,
-      config,
-    }));
+    const { response, model } = await this.runOnModels(
+      options.label || "json",
+      (m) => ({
+        model: m,
+        contents: prompt,
+        config,
+      }),
+      options.model
+    );
     return parseJSONOutput(this.extractText(response, model), { provider: this.name, model });
   }
 
@@ -211,11 +223,15 @@ class GeminiProvider extends BaseAIProvider {
     let opened = null;
     let lastError = null;
 
-    for (const model of this.models) {
+    const candidates = options.model && !this.retiredModels.has(options.model)
+      ? [...new Set([options.model, ...this.models])]
+      : this.models;
+
+    for (const model of candidates) {
       if (this.retiredModels.has(model)) continue;
       try {
         opened = await this.breakerFor(model, this.timeoutMs).execute(async () => {
-          const stream = await client.models.generateContentStream({ model: options.model || model, contents: prompt, config });
+          const stream = await client.models.generateContentStream({ model, contents: prompt, config });
           const iterator = stream[Symbol.asyncIterator]();
           const first = await iterator.next();
           return { iterator, first, model };

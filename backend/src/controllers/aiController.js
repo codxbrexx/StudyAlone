@@ -62,13 +62,16 @@ const getInsights = asyncHandler(async (req, res) => {
   const scoreResult = calculateProductivityScore(stats, user?.settings || {});
   const metrics = calculateExamReadinessAndBurnout(stats, scoreResult, profile);
 
-  // Check cache
-  const cached = await AiInsight.findOne({
-    user: userId,
-    expiresAt: { $gt: new Date() },
-  })
-    .sort({ generatedAt: -1 })
-    .lean();
+  // Check cache (allow explicit cache-bypass via ?refresh=true or ?force=true)
+  const forceRefresh = req.query.refresh === "true" || req.query.force === "true";
+  const cached = forceRefresh
+    ? null
+    : await AiInsight.findOne({
+        user: userId,
+        expiresAt: { $gt: new Date() },
+      })
+        .sort({ generatedAt: -1 })
+        .lean();
 
   if (cached) {
     res.locals.aiCached = true;
