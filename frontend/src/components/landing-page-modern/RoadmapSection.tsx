@@ -17,7 +17,7 @@ export const RoadmapSection = () => {
   const upcomingFeatures = [
     {
       icon: Video,
-      tag: "Extension • Q4 2026",
+      tag: "Extension",
       title: "YouTube Study Video Sidecar Companion",
       description:
         "In-page floating timer and AI transcript study synthesizer directly beside YouTube lecture & study streams without tab switching.",
@@ -25,7 +25,7 @@ export const RoadmapSection = () => {
     },
     {
       icon: ShieldCheck,
-      tag: "Pro Plan • Q4 2026",
+      tag: "Pro Plan",
       title: "Smart Focus Guardian & Reel Restrictor",
       description:
         "Intelligent distraction restrictor that blocks Instagram Reels, TikTok, YouTube Shorts, and algorithmic feeds during active Pomodoros.",
@@ -33,7 +33,7 @@ export const RoadmapSection = () => {
     },
     {
       icon: GraduationCap,
-      tag: "Q1 2027",
+      tag: "Campus Hubs",
       title: "Verified Campus Study Hubs",
       description:
         "Join verified university focus rooms (MIT, Harvard, Stanford, Oxford) and rank on your school’s collegiate study leaderboard.",
@@ -41,7 +41,7 @@ export const RoadmapSection = () => {
     },
     {
       icon: Smartphone,
-      tag: "Q1 2027",
+      tag: "Mobile App",
       title: "Native Mobile & Widget Suite",
       description:
         "Dedicated iOS & Android apps with live lockscreen widgets, standby focus timers & background ambient audio.",
@@ -49,7 +49,7 @@ export const RoadmapSection = () => {
     },
     {
       icon: Brain,
-      tag: "Pro Plan • Q1 2027",
+      tag: "Pro Plan",
       title: "AI Spaced-Repetition Exam Planner",
       description:
         "Algorithmic review schedules calibrated to your forgetting curve, past session retrospectives, and upcoming exam deadlines.",
@@ -57,7 +57,7 @@ export const RoadmapSection = () => {
     },
     {
       icon: Mic,
-      tag: "Pro Plan • Q2 2027",
+      tag: "Pro Plan",
       title: "Voice-Guided Feynman Copilot",
       description:
         "Speak your explanations out loud to the AI copilot and receive real-time constructive feedback highlighting logical gaps in your mental models.",

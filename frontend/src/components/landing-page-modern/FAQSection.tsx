@@ -19,7 +19,7 @@ export const FAQSection = () => {
     {
       question: 'What is included in the Plus Scholar vs Pro AI membership?',
       answer:
-        'Plus Scholar ($1.99/mo) unlocks unlimited private focus rooms, advanced analytics, custom ambient audio mixing, and priority badge customization. Pro AI ($3.99/mo) includes everything in Plus, plus AI Exam Schedule Optimization, cognitive PDF study synthesis, active recall, and AI focus pattern insights.',
+        'Plus Scholar unlocks unlimited private focus rooms, advanced analytics, custom ambient audio mixing, and priority badge customization. Pro AI includes everything in Plus, plus AI Exam Schedule Optimization, cognitive PDF study synthesis, Feynman active recall, and AI productivity diagnostic insights.',
     },
     {
       question: 'How do Multiplayer Focus Rooms and Synergy Multipliers work?',
@@ -39,7 +39,7 @@ export const FAQSection = () => {
     {
       question: 'What is the Lifetime Founder Deal?',
       answer:
-        'The Lifetime Founder Pass is a limited-edition $29.99 one-time payment that grants you permanent access to all current and future Pro AI features, exclusive Founder profile badges, and direct input into our product roadmap.',
+        'The Lifetime Founder Pass is a limited-edition one-time tier that grants you permanent access to all current and future Pro AI features, exclusive Founder profile badges, and direct input into our product roadmap.',
     },
   ];
 

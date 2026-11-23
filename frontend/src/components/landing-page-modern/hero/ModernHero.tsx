@@ -104,7 +104,6 @@ export const ModernHero = () => {
             <div className="flex flex-col justify-center w-full lg:w-[46%] pb-8 sm:pb-12 lg:pb-20">
               {/* Semantic Eyebrow Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100/80 text-indigo-700 text-xs font-semibold mb-4 w-fit shadow-xs">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>24/7 Virtual Study Rooms & Pomodoro Workspace</span>
               </div>
 
@@ -159,7 +158,7 @@ export const ModernHero = () => {
                   return (
                     <div
                       key={card.title}
-                      className={`p-3 sm:p-3.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xs flex items-start gap-3 ${
+                      className={`p-3 sm:p-3.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xs hover:border-indigo-200 hover:shadow-sm transition-all flex items-start gap-3 ${
                         isLast && sideCards.length % 2 === 1 ? 'col-span-2' : ''
                       }`}
                     >
@@ -189,9 +188,9 @@ export const ModernHero = () => {
                 return (
                   <div
                     key={card.title}
-                    className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.04)] hover:border-indigo-300 transition-colors duration-200"
+                    className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.04)] hover:border-indigo-300 hover:shadow-[0_8px_25px_rgba(99,102,241,0.08)] hover:-translate-y-0.5 transition-all duration-200 group cursor-default"
                   >
-                    <div className={`shrink-0 p-2.5 rounded-xl border ${card.bgColor}`}>
+                    <div className={`shrink-0 p-2.5 rounded-xl border ${card.bgColor} group-hover:scale-105 transition-transform duration-200`}>
                       <Icon className="w-4 h-4 stroke-[1.75]" />
                     </div>
                     <div>

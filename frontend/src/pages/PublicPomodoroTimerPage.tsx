@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Play, Pause, RotateCcw, Maximize2, Minimize2, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Play, Pause, RotateCcw, Maximize2, Minimize2, CheckCircle2, ArrowRight } from 'lucide-react';
 import { SEOHead } from '@/components/seo/SEOHead';
 import { trackSEOEvent } from '@/utils/seoAnalytics';
 import Header from '@/components/landing-page-modern/header/Header';
@@ -83,7 +83,6 @@ export function PublicPomodoroTimerPage() {
         {!isZenMode && (
           <div className="text-center max-w-2xl mx-auto mb-12">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100/80 text-indigo-700 text-xs font-semibold mb-4">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
               <span>Distraction-Free Online Study Timer</span>
             </div>
             <h1 className="font-serif text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">

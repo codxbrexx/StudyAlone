@@ -6,7 +6,7 @@ export const FinalCTASection = () => {
 
   return (
     <section
-      id="pricing"
+      id="get-started"
       className="relative w-full overflow-hidden py-24 md:py-36 px-6 lg:px-16 xl:px-24"
     >
       {/* Pro gradient background */}
