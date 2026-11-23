@@ -115,7 +115,7 @@ export const ModernHero = () => {
                 >
                   Transform<br />
                   Your<br />
-                  <span style={{ color: '#4338CA' }}>
+                  <span style={{ color: '#2B7A78' }}>
                     Productivity
                   </span>
                 </h1>

@@ -119,7 +119,7 @@ export const ComparisonSection = () => {
                 Feature
               </th>
               <th className="py-5 px-4 text-center w-1/5 bg-indigo-50/60 border-x border-indigo-100/80">
-                <span className="font-serif text-base font-extrabold text-[#4338CA]">
+                <span className="font-serif text-base font-extrabold text-[#2B7A78]">
                   StudyAlone
                 </span>
               </th>

@@ -36,7 +36,34 @@ export function LandingPageModern() {
             {/* Hero Section */}
             <ModernHero />
 
-            {/* Platform Architecture & Core Capabilities Overview (GEO Entity Summary) */}
+            {/* Early Bird Offer Banner Section Line */}
+            <HeroOfferBanner />
+
+            {/* Interactive Video Showcase */}
+            <LandingVideoShowcase />
+
+            {/* Detailed feature deep-dives */}
+            <div aria-label="Detailed features">
+              <DetailedFeaturesSection />
+            </div>
+
+            {/* Comparison Matrix */}
+            <ComparisonSection />
+
+            {/* Embedded Pricing Section */}
+            <div id="pricing" className="w-full bg-[#F8FAFC] border-y border-[#E6E4DF]">
+              <AuthPricingSection showPromotionalBanner={false} />
+            </div>
+
+            {/* Innovation Roadmap */}
+            <RoadmapSection />
+
+            {/* Interactive FAQ */}
+            <FAQSection />
+
+            {/* Download — Extension & Mobile App */}
+            <DownloadSection />
+                        {/* Platform Architecture & Core Capabilities Overview (GEO Entity Summary) */}
             <section className="px-4 sm:px-8 lg:px-16 max-w-5xl mx-auto my-8" aria-label="StudyAlone Platform Architecture and Overview">
               <div className="bg-white border border-slate-200 rounded-sm p-5 sm:p-7 shadow-xs">
                 {/* Header bar */}
@@ -109,34 +136,6 @@ export function LandingPageModern() {
                 </div>
               </div>
             </section>
-
-            {/* Early Bird Offer Banner Section Line */}
-            <HeroOfferBanner />
-
-            {/* Interactive Video Showcase */}
-            <LandingVideoShowcase />
-
-            {/* Detailed feature deep-dives */}
-            <div aria-label="Detailed features">
-              <DetailedFeaturesSection />
-            </div>
-
-            {/* Comparison Matrix */}
-            <ComparisonSection />
-
-            {/* Embedded Pricing Section */}
-            <div id="pricing" className="w-full bg-[#F8FAFC] border-y border-[#E6E4DF]">
-              <AuthPricingSection showPromotionalBanner={false} />
-            </div>
-
-            {/* Innovation Roadmap */}
-            <RoadmapSection />
-
-            {/* Interactive FAQ */}
-            <FAQSection />
-
-            {/* Download — Extension & Mobile App */}
-            <DownloadSection />
 
             <FinalCTASection />
             <FooterSection />
