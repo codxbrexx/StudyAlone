@@ -62,23 +62,20 @@ describe("Subscription & Entitlement Endpoints", () => {
     expect(res.body.entitlements["tasks.unlimited"]).toBe(false);
   });
 
-  it("should upgrade plan to pro and update entitlements", async () => {
-    const upgradeRes = await request(app)
+  it.each(["pro", "lifetime"])("requires payment to activate %s", async (plan) => {
+    await request(app)
       .post("/api/subscription/upgrade")
       .set("Authorization", `Bearer ${token}`)
-      .send({ plan: "pro" });
-
-    expect(upgradeRes.statusCode).toBe(200);
-    expect(upgradeRes.body.subscription.plan).toBe("pro");
+      .send({ plan })
+      .expect(403);
 
     const entRes = await request(app)
       .get("/api/subscription/entitlements")
       .set("Authorization", `Bearer ${token}`);
 
     expect(entRes.statusCode).toBe(200);
-    expect(entRes.body.plan).toBe("pro");
-    expect(entRes.body.entitlements["ai.schedule"]).toBe(true);
-    expect(entRes.body.entitlements["tasks.unlimited"]).toBe(true);
+    expect(entRes.body.plan).toBe("free");
+    expect(entRes.body.entitlements["ai.schedule"]).toBe(false);
   });
 
   it("should treat expired subscription as free in entitlements", async () => {

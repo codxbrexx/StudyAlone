@@ -63,6 +63,11 @@ const upgradeSubscription = asyncHandler(async (req, res) => {
     throw new Error(`Invalid plan specified. Must be one of: ${validPlans.join(", ")}`);
   }
 
+  if (plan === "pro" || plan === "lifetime") {
+    res.status(403);
+    throw new Error("Complete Razorpay checkout to activate this plan.");
+  }
+
   const user = await User.findById(req.user._id);
   if (!user) {
     res.status(404);
@@ -82,11 +87,11 @@ const upgradeSubscription = asyncHandler(async (req, res) => {
   user.subscription = {
     plan,
     status: "active",
-    provider: "early_bird_promo",
-    providerCustomerId: `cust_${user._id}`,
-    providerSubId: `sub_${Date.now()}`,
+    provider: plan === "plus" ? "early_bird_promo" : null,
+    providerCustomerId: null,
+    providerSubId: null,
     currentPeriodStart: now,
-    currentPeriodEnd: plan === "lifetime" ? null : oneYearPeriod,
+    currentPeriodEnd: plan === "free" ? null : oneYearPeriod,
     cancelAtPeriodEnd: false,
   };
 

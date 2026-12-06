@@ -175,16 +175,17 @@ class AnthropicProvider extends BaseAIProvider {
     }
 
     let produced = false;
+    let text = first;
     try {
-      let text = first;
       while (text !== null) {
         produced = true;
         yield text;
         text = await nextTextDelta(iterator);
       }
     } catch (err) {
-      stream.abort?.(); // stop the upstream request; we're no longer reading it
       throw this.toProviderError(err);
+    } finally {
+      if (text !== null) stream.abort?.();
     }
 
     const message = await stream.finalMessage();

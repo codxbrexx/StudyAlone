@@ -227,9 +227,6 @@ export function Plans() {
               the real checkout. */}
           <div className="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#E6E4DF] shadow-sm text-xs font-medium text-[#666560]">
             <span>Annual billing</span>
-            <span className="text-[10px] font-semibold bg-emerald-500/20 text-emerald-700 px-2 py-0.5 rounded-full">
-              Save 35% vs monthly
-            </span>
           </div>
 
           {/* 1-Year Free Promotional Banner */}

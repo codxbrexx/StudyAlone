@@ -64,21 +64,26 @@ class FallbackProvider extends BaseAIProvider {
     let lastError;
     for (const provider of candidates) {
       const iterator = provider.generateStream(prompt, options)[Symbol.asyncIterator]();
-      let first;
+      let started = false;
+      let finished = false;
       try {
-        first = await iterator.next();
+        for (;;) {
+          const next = await iterator.next();
+          if (next.done) {
+            finished = true;
+            if (started) return;
+            throw new AIProviderError("invalid_output", "Model returned an empty stream", { provider: provider.name });
+          }
+          if (!next.value) continue;
+          started = true;
+          yield next.value;
+        }
       } catch (err) {
-        if (!(err instanceof AIProviderError)) throw err;
+        if (started || !(err instanceof AIProviderError)) throw err;
         lastError = err;
         console.warn(`[AI] ${provider.name} failed generateStream (${err.kind}): ${err.message}`);
-        continue;
-      }
-      if (first.done) return;
-      yield first.value;
-      for (;;) {
-        const next = await iterator.next();
-        if (next.done) return;
-        yield next.value;
+      } finally {
+        if (!finished) await iterator.return?.();
       }
     }
     throw new AIUnavailableError(`All AI providers failed generateStream: ${lastError.message}`, { cause: lastError });

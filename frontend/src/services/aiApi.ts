@@ -119,12 +119,12 @@ export async function fetchAnalyticsSummary(days = 30) {
 
 // ── Study Profile ───────────────────────────────────────────────
 export async function fetchStudyProfile(): Promise<{ studyProfile: StudyProfile }> {
-  const { data } = await api.get('/study-profile');
+  const { data } = await api.get('/ai/study-profile');
   return data;
 }
 
 export async function updateStudyProfile(profile: Partial<StudyProfile>): Promise<{ studyProfile: StudyProfile }> {
-  const { data } = await api.put('/study-profile', profile);
+  const { data } = await api.put('/ai/study-profile', profile);
   return data;
 }
 
@@ -251,23 +251,28 @@ export async function streamStudyChat(
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = '';
-  for (;;) {
-    const { value, done } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) throw new Error('The reply was interrupted. Please try again.');
+      buffer += decoder.decode(value, { stream: true });
 
-    // SSE frames are separated by a blank line.
-    let boundary;
-    while ((boundary = buffer.indexOf('\n\n')) !== -1) {
-      const frame = buffer.slice(0, boundary);
-      buffer = buffer.slice(boundary + 2);
-      const event = /^event: (.+)$/m.exec(frame)?.[1] ?? 'message';
-      const rawData = /^data: (.*)$/m.exec(frame)?.[1];
-      const data = rawData ? JSON.parse(rawData) : {};
-      if (event === 'done') return;
-      if (event === 'error') throw new Error(data.message || 'The reply was interrupted.');
-      if (typeof data.delta === 'string') onDelta(data.delta);
+      // SSE frames are separated by a blank line.
+      let boundary;
+      while ((boundary = buffer.indexOf('\n\n')) !== -1) {
+        const frame = buffer.slice(0, boundary);
+        buffer = buffer.slice(boundary + 2);
+        const event = /^event: (.+)$/m.exec(frame)?.[1] ?? 'message';
+        const rawData = /^data: (.*)$/m.exec(frame)?.[1];
+        const data = rawData ? JSON.parse(rawData) : {};
+        if (event === 'done') return;
+        if (event === 'error') throw new Error(data.message || 'The reply was interrupted.');
+        if (typeof data.delta === 'string') onDelta(data.delta);
+      }
     }
+  } finally {
+    await reader.cancel().catch(() => {});
+    reader.releaseLock();
   }
 }
 

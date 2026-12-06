@@ -118,6 +118,7 @@ const userSchema = mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    fulfilledRazorpayOrders: { type: [String], select: false, default: undefined },
     subscription: {
       plan: {
         type: String,

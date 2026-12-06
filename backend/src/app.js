@@ -41,6 +41,7 @@ const noteRoutes = require('./routes/noteRoutes');
 const tagRoutes = require('./routes/tagRoutes');
 const subscriptionRoutes = require('./routes/subscriptionRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
+const { handleWebhook } = require('./controllers/razorpayController');
 const chatRoutes = require('./routes/chatRoutes');
 
 const app = express();
@@ -109,19 +110,11 @@ app.use(
     credentials: true,
   }),
 );
-// Capture raw body for Razorpay webhook signature verification
-// This MUST come before express.json() for the /api/payments/webhook path
-app.use("/api/payments/webhook", (req, _res, next) => {
-  let data = "";
-  req.setEncoding("utf8");
-  req.on("data", (chunk) => {
-    data += chunk;
-  });
-  req.on("end", () => {
-    req.rawBody = data;
-    next();
-  });
-});
+app.post(
+  "/api/payments/webhook",
+  express.raw({ type: "application/json", limit: "1mb" }),
+  handleWebhook,
+);
 
 app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());

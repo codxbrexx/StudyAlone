@@ -264,8 +264,9 @@ class GeminiProvider extends BaseAIProvider {
         result = await nextWithin(iterator, STREAM_IDLE_TIMEOUT_MS, { provider: this.name, model });
       }
     } catch (err) {
-      iterator.return?.().catch(() => {});
       throw this.toProviderError(err, model);
+    } finally {
+      if (!result.done) iterator.return?.().catch(() => {});
     }
 
     this.logUsage(label, model, last);
