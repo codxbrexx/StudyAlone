@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Flame, Shield, Award, UserPlus, Copy, Check, CheckSquare } from 'lucide-react';
+import { X, Flame, Shield, Award, Copy, Check, CheckSquare } from 'lucide-react';
 import type { Participant } from '@/store/useRoomStore';
 import { useHistoryStore } from '@/store/useHistoryStore';
 import { useBadgeStore } from '@/store/useBadgeStore';
@@ -52,10 +52,6 @@ export const ParticipantProfileModal: React.FC<ParticipantProfileModalProps> = (
     setCopied(true);
     toast.success('Profile link copied!');
     setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleAddFriend = () => {
-    toast.success(`Friend request sent to ${name}!`);
   };
 
   return (
@@ -159,16 +155,6 @@ export const ParticipantProfileModal: React.FC<ParticipantProfileModalProps> = (
 
         {/* Action Buttons */}
         <div className="flex items-center gap-2 pt-1">
-          {!isMe && (
-            <button
-              onClick={handleAddFriend}
-              className="flex-1 h-9 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <UserPlus className="w-3.5 h-3.5" />
-              <span>Add Friend</span>
-            </button>
-          )}
-
           <button
             onClick={handleCopyLink}
             className="flex-1 h-9 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-colors cursor-pointer border border-white/10"
