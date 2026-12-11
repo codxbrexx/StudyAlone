@@ -41,12 +41,15 @@ const noteRoutes = require('./routes/noteRoutes');
 const tagRoutes = require('./routes/tagRoutes');
 const subscriptionRoutes = require('./routes/subscriptionRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
+const { handleWebhook } = require('./controllers/razorpayController');
 const chatRoutes = require('./routes/chatRoutes');
 
 const app = express();
 app.set("trust proxy", 1);
 
-const isProduction = process.env.NODE_ENV === "production";
+// Fail closed: anything that is not explicitly development/test (including an
+// unset NODE_ENV) gets production behaviour — strict CORS, HSTS, real limits.
+const isProduction = !["development", "test"].includes(process.env.NODE_ENV);
 const defaultDevOrigins = ["http://localhost:5173", "http://127.0.0.1:5173"];
 const configuredOrigins = (
   process.env.FRONTEND_URLS ||
@@ -91,13 +94,13 @@ app.use((req, res, next) => {
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (
-        !origin ||
-        !isProduction ||
-        configuredOrigins.includes(origin) ||
-        origin.startsWith("http://localhost:") ||
-        origin.startsWith("http://127.0.0.1:")
-      ) {
+      // Local origins are a development convenience only; with credentials
+      // enabled they must not be trusted by a production API.
+      const isLocalOrigin =
+        !isProduction &&
+        (origin?.startsWith("http://localhost:") || origin?.startsWith("http://127.0.0.1:"));
+
+      if (!origin || !isProduction || configuredOrigins.includes(origin) || isLocalOrigin) {
         callback(null, true);
       } else {
         logger.warn(`CORS blocked request from untrusted origin: ${origin}`);
@@ -107,19 +110,11 @@ app.use(
     credentials: true,
   }),
 );
-// Capture raw body for Razorpay webhook signature verification
-// This MUST come before express.json() for the /api/payments/webhook path
-app.use("/api/payments/webhook", (req, _res, next) => {
-  let data = "";
-  req.setEncoding("utf8");
-  req.on("data", (chunk) => {
-    data += chunk;
-  });
-  req.on("end", () => {
-    req.rawBody = data;
-    next();
-  });
-});
+app.post(
+  "/api/payments/webhook",
+  express.raw({ type: "application/json", limit: "1mb" }),
+  handleWebhook,
+);
 
 app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
@@ -133,7 +128,11 @@ app.use("/api/clock", workLogRoutes);
 app.use("/api/spotify", spotifyRoutes);
 app.use("/api/analytics", analyticsRoutes);
 app.use("/api/llm", llmRoutes);
-app.use("/api/seed", seedRoutes);
+// Demo-data seeding writes ~1k sessions to the first user and returns demo
+// credentials. It must never be reachable on a production deployment.
+if (process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test") {
+  app.use("/api/seed", seedRoutes);
+}
 app.use("/api/feedback", feedbackRoutes);
 app.use("/api/gdpr", gdprRoutes);
 app.use("/api/rooms", roomRoutes);
@@ -165,6 +164,45 @@ app.get(["/health", "/api/health"], (req, res) => {
     database: dbStatus,
     uptimeSeconds: Math.floor(process.uptime()),
     memoryUsageMB: Math.round(process.memoryUsage().heapUsed / 1024 / 1024),
+    timestamp: new Date().toISOString(),
+  });
+});
+
+// Public route, so the real Atlas round-trip is rate-limited to once per
+// DB_PROBE_TTL_MS; callers in between get the cached result. This keeps the
+// keep-alive effective without letting anyone hammer the free-tier cluster.
+const DB_PROBE_TTL_MS = 60 * 1000;
+let dbProbe = { at: 0, ok: false, inflight: null };
+
+function probeDatabase() {
+  if (dbProbe.inflight) return dbProbe.inflight;
+  if (Date.now() - dbProbe.at < DB_PROBE_TTL_MS) return Promise.resolve(dbProbe.ok);
+
+  dbProbe.inflight = (async () => {
+    const mongoose = require("mongoose");
+    try {
+      if (mongoose.connection.readyState !== 1) {
+        await require("./config/db")();
+      }
+      await mongoose.connection.db.command({ ping: 1 });
+      await mongoose.connection.db.collection("users").findOne({}, { projection: { _id: 1 } });
+      dbProbe.ok = true;
+    } catch (err) {
+      console.error("[health/db] probe failed:", err.message);
+      dbProbe.ok = false;
+    }
+    dbProbe.at = Date.now();
+    dbProbe.inflight = null;
+    return dbProbe.ok;
+  })();
+  return dbProbe.inflight;
+}
+
+app.get(["/health/db", "/api/health/db"], async (req, res) => {
+  const ok = await probeDatabase();
+  res.status(ok ? 200 : 503).json({
+    status: ok ? "ok" : "error",
+    database: ok ? "connected" : "unavailable",
     timestamp: new Date().toISOString(),
   });
 });

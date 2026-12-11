@@ -1,6 +1,7 @@
 const asyncHandler = require("express-async-handler");
 const User = require("../models/User");
 const generateToken = require("../utils/generateToken");
+const { clearAuthCookie } = require("../utils/generateToken");
 const sendEmail = require("../utils/sendEmail");
 const { OAuth2Client } = require("google-auth-library");
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
@@ -17,6 +18,27 @@ const OTP_EXPIRY_MS = 10 * 60 * 1000;        // 10 minutes
 const OTP_ATTEMPT_WINDOW_MS = 60 * 60 * 1000; // 1 hour window for attempt count
 const OTP_RESEND_COOLDOWN_MS = 60 * 1000;     // 60 seconds cooldown between sends
 const MAX_OTP_ATTEMPTS = 3;
+
+// Compared against when the email is unknown so that "no such user" and "wrong
+// password" take the same time and cannot be told apart by response latency.
+const DUMMY_PASSWORD_HASH = bcrypt.hashSync("studyalone-timing-equaliser", 10);
+
+const escapeHtml = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/** Uniform 6-digit code from a CSPRNG (Math.random() is predictable). */
+const generateOtp = () => crypto.randomInt(100000, 1000000).toString();
+
+const assertAccountActive = (res, user) => {
+  if (user.status === "banned") {
+    res.status(403);
+    throw new Error("Your account has been banned. Please contact support.");
+  }
+  if (user.status === "suspended") {
+    res.status(403);
+    throw new Error("Your account has been suspended. Please contact support.");
+  }
+};
 
 /**
  * Check and apply weekly coin reset: If a user has used coins (balance < 10)
@@ -59,24 +81,19 @@ const authUser = asyncHandler(async (req, res) => {
   const user = await User.findOne({ email });
   const dbMs = Date.now() - tDb;
 
-  if (!user || !(await user.matchPassword(password))) {
+  const passwordMatches = user
+    ? await user.matchPassword(password)
+    : (await bcrypt.compare(String(password), DUMMY_PASSWORD_HASH), false);
+
+  if (!user || !passwordMatches) {
     res.status(401);
     throw new Error("Invalid email or password");
   }
 
-  // Check if account is banned or suspended
-  if (user.status === "banned") {
-    res.status(403);
-    throw new Error("Your account has been banned. Please contact support.");
-  }
-
-  if (user.status === "suspended") {
-    res.status(403);
-    throw new Error("Your account has been suspended. Please contact support.");
-  }
+  assertAccountActive(res, user);
 
   await checkWeeklyCoinReset(user);
-  const authToken = generateToken(res, user._id, req);
+  const authToken = generateToken(res, user);
   logger.info(`[PERF:auth] authUser completed in ${Date.now() - tStart}ms (dbFind: ${dbMs}ms)`);
 
   res.json({
@@ -110,22 +127,20 @@ const authUser = asyncHandler(async (req, res) => {
 const loginGuest = asyncHandler(async (req, res) => {
   let user;
 
-  if (
-    req.body &&
-    req.body.guestId &&
-    req.body.guestId.match(/^[0-9a-fA-F]{24}$/)
-  ) {
-    try {
-      user = await User.findById(req.body.guestId);
-    } catch (e) {}
+  // Resume an earlier guest session. The lookup is restricted to guest
+  // accounts: ObjectIds are not secret (they appear in rooms and leaderboards),
+  // so honouring an arbitrary id here would let anyone sign in as any user.
+  if (req.body?.guestId) {
+    user = await User.findOne({ _id: req.body.guestId, isGuest: true });
+    if (user) assertAccountActive(res, user);
   }
 
-  // If no user found (or no ID provided), create new one
+  // If no guest found (or no ID provided), create a new one
   if (!user) {
-    const guestId = require("crypto").randomBytes(4).toString("hex");
+    const guestId = crypto.randomBytes(4).toString("hex");
     const name = `Guest ${guestId}`;
-    const email = `guest_${guestId}_${Date.now()}@temp.StudyAlone`;
-    const password = require("crypto").randomBytes(10).toString("hex");
+    const email = `guest_${guestId}_${Date.now()}@temp.studyalone`;
+    const password = crypto.randomBytes(16).toString("hex");
 
     user = await User.create({
       name,
@@ -139,7 +154,7 @@ const loginGuest = asyncHandler(async (req, res) => {
   }
 
   await checkWeeklyCoinReset(user);
-  const authToken = generateToken(res, user._id, req);
+  const authToken = generateToken(res, user);
 
   res.status(200).json({
     _id: user._id,
@@ -181,7 +196,36 @@ const getFirebasePublicCerts = async () => {
   return cachedFirebaseCerts;
 };
 
+/**
+ * The Firebase project this API trusts. There is deliberately no hard-coded
+ * default: silently trusting a guessed project id would accept tokens minted by
+ * whichever project happens to own that name.
+ */
+const getFirebaseProjectId = () => process.env.FIREBASE_PROJECT_ID || null;
+
+/**
+ * Identity assertions are only accepted when the provider vouches for the
+ * email. Otherwise a token for an unconfirmed address would be linked to
+ * (or take over) the local account that owns that address.
+ */
+const toIdentity = ({ name, email, picture, googleId, firebaseUid, emailVerified }) => {
+  if (!email) throw new Error("Authentication token has no email address.");
+  if (emailVerified !== true) throw new Error("The email address on this account is not verified.");
+  const normalizedEmail = String(email).trim().toLowerCase();
+  return {
+    name: name || normalizedEmail.split("@")[0] || "Student",
+    email: normalizedEmail,
+    picture,
+    googleId,
+    firebaseUid: firebaseUid || null,
+  };
+};
+
 const verifyFirebaseTokenPublic = async (token) => {
+  const expectedProjectId = getFirebaseProjectId();
+  if (!expectedProjectId) {
+    throw new Error("FIREBASE_PROJECT_ID is not configured; cannot verify Firebase tokens.");
+  }
   const decoded = jwt.decode(token, { complete: true });
   if (!decoded || !decoded.header || !decoded.header.kid) {
     throw new Error("Invalid Firebase token header");
@@ -191,20 +235,21 @@ const verifyFirebaseTokenPublic = async (token) => {
   if (!cert) {
     throw new Error(`Public certificate not found for key ID ${decoded.header.kid}`);
   }
-  const expectedProjectId = process.env.FIREBASE_PROJECT_ID || "studyalone";
   const verified = jwt.verify(token, cert, {
     algorithms: ["RS256"],
     issuer: `https://securetoken.google.com/${expectedProjectId}`,
     audience: expectedProjectId,
   });
+  if (!verified.sub) throw new Error("Firebase token has no subject");
 
-  return {
-    name: verified.name || verified.email?.split("@")[0] || "Student",
+  return toIdentity({
+    name: verified.name,
     email: verified.email,
     picture: verified.picture,
     firebaseUid: verified.sub,
     googleId: verified.firebase?.identities?.["google.com"]?.[0] || verified.sub,
-  };
+    emailVerified: verified.email_verified,
+  });
 };
 
 const verifyGoogleOrFirebaseToken = async ({ token, googleToken, firebaseToken }) => {
@@ -215,70 +260,66 @@ const verifyGoogleOrFirebaseToken = async ({ token, googleToken, firebaseToken }
     let decoded = null;
     try {
       decoded = jwt.decode(candidate, { complete: true });
-    } catch {}
+    } catch {
+      decoded = null;
+    }
 
-    const isFirebase = decoded?.payload?.iss?.includes("securetoken.google.com");
+    const isFirebase = Boolean(decoded?.payload?.iss?.startsWith("https://securetoken.google.com/"));
 
-    // Strategy 1: Firebase ID Token
     if (isFirebase) {
+      // Strategy 1: Firebase Admin SDK (when a service account is provisioned)
       if (isFirebaseConfigured && firebaseAuth) {
         try {
           const decodedFirebase = await firebaseAuth.verifyIdToken(candidate);
-          if (decodedFirebase && decodedFirebase.email) {
-            return {
-              name: decodedFirebase.name || decodedFirebase.email.split("@")[0],
-              email: decodedFirebase.email,
-              picture: decodedFirebase.picture,
-              firebaseUid: decodedFirebase.uid,
-              googleId: decodedFirebase.firebase?.identities?.["google.com"]?.[0] || decodedFirebase.uid,
-            };
-          }
+          return toIdentity({
+            name: decodedFirebase.name,
+            email: decodedFirebase.email,
+            picture: decodedFirebase.picture,
+            firebaseUid: decodedFirebase.uid,
+            googleId: decodedFirebase.firebase?.identities?.["google.com"]?.[0] || decodedFirebase.uid,
+            emailVerified: decodedFirebase.email_verified,
+          });
         } catch (err) {
-          logger.warn(`Firebase Admin verifyIdToken fallback: ${err.message}`);
+          lastError = err;
+          logger.warn(`Firebase Admin verifyIdToken failed: ${err.message}`);
         }
       }
 
+      // Strategy 2: Firebase public signing certificates
       try {
-        const publicVerified = await verifyFirebaseTokenPublic(candidate);
-        if (publicVerified.email) {
-          return publicVerified;
-        }
+        return await verifyFirebaseTokenPublic(candidate);
       } catch (err) {
         lastError = err;
-        logger.warn(`Public Firebase token verification fallback: ${err.message}`);
+        logger.warn(`Public Firebase token verification failed: ${err.message}`);
       }
+      continue;
     }
 
-    // Strategy 2: Google OAuth token via OAuth2Client
+    // Strategy 3: Google Sign-In ID token. The audience MUST be our own client
+    // id. google-auth-library skips the audience check when none is supplied,
+    // which would accept a valid Google token minted for any other application.
+    const googleClientId = process.env.GOOGLE_CLIENT_ID;
+    if (!googleClientId) {
+      lastError = new Error("GOOGLE_CLIENT_ID is not configured; cannot verify Google tokens.");
+      logger.warn(lastError.message);
+      continue;
+    }
     try {
       const ticket = await client.verifyIdToken({
         idToken: candidate,
-        audience: process.env.GOOGLE_CLIENT_ID,
+        audience: googleClientId,
       });
       const payload = ticket.getPayload();
-      if (payload && payload.email) {
-        return {
-          name: payload.name,
-          email: payload.email,
-          picture: payload.picture,
-          googleId: payload.sub,
-          firebaseUid: null,
-        };
-      }
+      return toIdentity({
+        name: payload?.name,
+        email: payload?.email,
+        picture: payload?.picture,
+        googleId: payload?.sub,
+        firebaseUid: null,
+        emailVerified: payload?.email_verified,
+      });
     } catch (err) {
       lastError = err;
-    }
-
-    // Strategy 3: Try public Firebase verification if not flagged as isFirebase
-    if (!isFirebase) {
-      try {
-        const publicVerified = await verifyFirebaseTokenPublic(candidate);
-        if (publicVerified.email) {
-          return publicVerified;
-        }
-      } catch (err) {
-        lastError = err;
-      }
     }
   }
 
@@ -296,105 +337,14 @@ const googleLogin = asyncHandler(async (req, res) => {
     throw new Error("No Google authentication token was provided.");
   }
 
+  // Only a failure to *verify the credential* is a 401. Anything after this
+  // point (database, token signing, ...) is a server fault and must surface as
+  // a 5xx rather than being reported to the user as "authentication failed".
+  let identity;
   try {
-    const { name, email, picture, googleId, firebaseUid } = await verifyGoogleOrFirebaseToken({
-      token,
-      googleToken,
-      firebaseToken,
-    });
-
-    let user = await User.findOne({ email });
-
-    if (user) {
-      // Check if account is banned or suspended
-      if (user.status === "banned") {
-        res.status(403);
-        throw new Error("Your account has been banned. Please contact support.");
-      }
-      if (user.status === "suspended") {
-        res.status(403);
-        throw new Error("Your account has been suspended. Please contact support.");
-      }
-
-      // Update googleId and picture if not set
-      if (!user.googleId) {
-        user.googleId = googleId;
-      }
-      if (firebaseUid && !user.firebaseUid) {
-        user.firebaseUid = firebaseUid;
-      }
-      if (!user.picture) {
-        user.picture = picture;
-      }
-      // Google-verified accounts are always email-verified
-      if (!user.emailVerified) {
-        user.emailVerified = true;
-      }
-      await user.save();
-    } else {
-      // User does not exist, create a new one
-      const randomPassword = require("crypto").randomBytes(16).toString("hex");
-      user = await User.create({
-        name,
-        email,
-        password: randomPassword,
-        googleId: googleId,
-        firebaseUid: firebaseUid || null,
-        picture: picture,
-        emailVerified: true, // Google already verified the email
-        currentStreak: 1,
-        longestStreak: 1,
-        lastFocusDate: new Date(),
-      });
-    }
-
-    if (isFirebaseConfigured) {
-      userRepository
-        .createUser({
-          id: user._id.toString(),
-          name: user.name,
-          email: user.email,
-          picture: user.picture,
-          firebaseUid: user.firebaseUid,
-          role: user.role,
-          points: user.points,
-          xp: user.xp,
-        })
-        .catch((err) => console.warn("[FirestoreSync] User sync failed:", err.message));
-    }
-
-    const authToken = generateToken(res, user._id, req);
-
-    await checkWeeklyCoinReset(user);
-    res.status(200).json({
-      _id: user._id,
-      name: user.name,
-      email: user.email,
-      picture: user.picture,
-      bio: user.bio || "",
-      country: user.country || user.countryFlag || "Select your country...",
-      role: user.role,
-      settings: user.settings,
-      points: user.points ?? 10,
-      giftsCount: user.giftsCount || (user.receivedGifts?.length || 0),
-      receivedGifts: user.receivedGifts || [],
-      lastCoinResetDate: user.lastCoinResetDate,
-      badges: user.badges,
-      currentStreak: Math.max(1, user.currentStreak || 1),
-      longestStreak: Math.max(1, user.longestStreak || 1),
-      emailVerified: user.emailVerified,
-      subscription: user.subscription || { plan: "free", status: "active" },
-      isGuest: user.isGuest || false,
-      xp: user.xp,
-      equippedFrame: user.equippedFrame,
-      token: authToken,
-    });
+    identity = await verifyGoogleOrFirebaseToken({ token, googleToken, firebaseToken });
   } catch (error) {
-    // Re-throw errors we've already set status for (banned/suspended)
-    if (res.statusCode === 403) {
-      throw error;
-    }
-    console.error("Google authentication error:", error.message || error);
+    logger.warn("Google authentication rejected", { reason: error.message || String(error) });
     res.status(401);
     throw new Error(
       process.env.NODE_ENV === "development"
@@ -402,6 +352,105 @@ const googleLogin = asyncHandler(async (req, res) => {
         : "Google authentication failed. Please try again."
     );
   }
+
+  const { name, email, picture, googleId, firebaseUid } = identity;
+
+  let user = await User.findOne({ email }).select("+googleId");
+
+  if (user) {
+    assertAccountActive(res, user);
+
+    // A Google subject id never changes. If this account is already bound to a
+    // different Google identity, refuse instead of silently merging the two.
+    if (user.googleId && googleId && user.googleId !== googleId) {
+      res.status(401);
+      throw new Error("This email is linked to a different Google account.");
+    }
+    if (firebaseUid && user.firebaseUid && user.firebaseUid !== firebaseUid) {
+      res.status(401);
+      throw new Error("This email is linked to a different sign-in identity.");
+    }
+
+    // Account pre-hijacking: someone can register a password account for an
+    // address they do not own and leave it unverified, waiting for the real
+    // owner to sign in with Google. Once Google proves ownership, that
+    // squatter's password and any sessions they hold must stop working.
+    if (!user.emailVerified) {
+      user.password = crypto.randomBytes(32).toString("hex");
+      user.hasLocalPassword = false;
+    }
+
+    if (!user.googleId && googleId) user.googleId = googleId;
+    if (firebaseUid && !user.firebaseUid) user.firebaseUid = firebaseUid;
+    if (!user.picture) user.picture = picture;
+    user.emailVerified = true; // Google vouched for the address
+    await user.save();
+  } else {
+    try {
+      user = await User.create({
+        name,
+        email,
+        password: crypto.randomBytes(32).toString("hex"),
+        hasLocalPassword: false, // random placeholder; the user signs in with Google
+        googleId,
+        firebaseUid,
+        picture,
+        emailVerified: true, // Google already verified the email
+        currentStreak: 1,
+        longestStreak: 1,
+        lastFocusDate: new Date(),
+      });
+    } catch (err) {
+      // Two concurrent first-time sign-ins for the same address: the loser
+      // retries as a normal login instead of failing with a 500.
+      if (err?.code !== 11000) throw err;
+      user = await User.findOne({ email });
+      if (!user) throw err;
+      assertAccountActive(res, user);
+    }
+  }
+
+  if (isFirebaseConfigured) {
+    userRepository
+      .createUser({
+        id: user._id.toString(),
+        name: user.name,
+        email: user.email,
+        picture: user.picture,
+        firebaseUid: user.firebaseUid,
+        role: user.role,
+        points: user.points,
+        xp: user.xp,
+      })
+      .catch((err) => logger.warn(`[FirestoreSync] User sync failed: ${err.message}`));
+  }
+
+  await checkWeeklyCoinReset(user);
+  const authToken = generateToken(res, user);
+
+  res.status(200).json({
+    _id: user._id,
+    name: user.name,
+    email: user.email,
+    picture: user.picture,
+    bio: user.bio || "",
+    country: user.country || user.countryFlag || "Select your country...",
+    role: user.role,
+    settings: user.settings,
+    points: user.points ?? 10,
+    giftsCount: user.giftsCount || (user.receivedGifts?.length || 0),
+    receivedGifts: user.receivedGifts || [],
+    lastCoinResetDate: user.lastCoinResetDate,
+    badges: user.badges,
+    currentStreak: Math.max(1, user.currentStreak || 1),
+    longestStreak: Math.max(1, user.longestStreak || 1),
+    emailVerified: user.emailVerified,
+    subscription: user.subscription || { plan: "free", status: "active" },
+    isGuest: user.isGuest || false,
+    xp: user.xp,
+    equippedFrame: user.equippedFrame,
+    token: authToken,
+  });
 });
 
 // @desc    Register a new user
@@ -423,24 +472,35 @@ const registerUser = asyncHandler(async (req, res) => {
   }
 
   const now = new Date();
-  const user = await User.create({
-    name,
-    email,
-    password,
-    currentStreak: 1,
-    longestStreak: 1,
-    lastFocusDate: now,
-    emailVerified: false,
-    subscription: {
-      plan: "free",
-      status: "active",
-    },
-  });
+  let user;
+  try {
+    user = await User.create({
+      name,
+      email,
+      password,
+      currentStreak: 1,
+      longestStreak: 1,
+      lastFocusDate: now,
+      emailVerified: false,
+      subscription: {
+        plan: "free",
+        status: "active",
+      },
+    });
+  } catch (err) {
+    // The findOne above is not atomic with create: two simultaneous sign-ups
+    // for one address would otherwise surface the unique-index violation as a 500.
+    if (err?.code === 11000) {
+      res.status(400);
+      throw new Error("User already exists");
+    }
+    throw err;
+  }
 
   if (user) {
     // Send verification OTP asynchronously (don't block registration)
     _sendVerificationEmailAsync(user).catch((err) =>
-      console.error("Failed to send verification email:", err.message)
+      logger.error(`Failed to send verification email: ${err.message}`)
     );
 
     if (isFirebaseConfigured) {
@@ -453,10 +513,10 @@ const registerUser = asyncHandler(async (req, res) => {
           points: user.points,
           xp: user.xp,
         })
-        .catch((err) => console.warn("[FirestoreSync] Register user sync failed:", err.message));
+        .catch((err) => logger.warn(`[FirestoreSync] Register user sync failed: ${err.message}`));
     }
 
-    const authToken = generateToken(res, user._id, req);
+    const authToken = generateToken(res, user);
     res.status(201).json({
       _id: user._id,
       name: user.name,
@@ -485,19 +545,7 @@ const registerUser = asyncHandler(async (req, res) => {
 // @route   POST /api/auth/logout
 // @access  Public
 const logoutUser = asyncHandler(async (req, res) => {
-  const isProduction = process.env.NODE_ENV === "production";
-  const isLocal =
-    (req.get("host") || "").includes("localhost") ||
-    (req.get("host") || "").includes("127.0.0.1") ||
-    (req.get("origin") || "").includes("localhost") ||
-    (req.get("origin") || "").includes("127.0.0.1");
-
-  res.cookie("jwt", "", {
-    httpOnly: true,
-    secure: isProduction && !isLocal,
-    sameSite: isProduction && !isLocal ? "none" : "lax",
-    expires: new Date(0),
-  });
+  clearAuthCookie(res);
   res.status(200).json({ message: "User logged out" });
 });
 
@@ -546,67 +594,96 @@ const getUserProfile = asyncHandler(async (req, res) => {
 const updateUserProfile = asyncHandler(async (req, res) => {
   const user = await User.findById(req.user._id);
 
-  if (user) {
-    user.name = req.body.name || user.name;
-    user.email = req.body.email || user.email;
-
-    if (req.body.picture !== undefined) {
-      user.picture = req.body.picture;
-    }
-
-    if (req.body.bio !== undefined) {
-      user.bio = req.body.bio;
-    }
-
-    if (req.body.country !== undefined) {
-      user.country = req.body.country;
-    }
-
-    if (req.body.password) {
-      user.password = req.body.password;
-    }
-
-    // Explicitly handle settings update
-    if (req.body.settings) {
-      const newSettings = {
-        ...(user.settings ? (user.settings.toObject ? user.settings.toObject() : user.settings) : {}),
-        ...req.body.settings,
-      };
-      user.settings = newSettings;
-    }
-
-    const updatedUser = await user.save();
-
-    if (isFirebaseConfigured) {
-      userRepository
-        .updateUser(updatedUser._id.toString(), {
-          name: updatedUser.name,
-          email: updatedUser.email,
-          picture: updatedUser.picture,
-          bio: updatedUser.bio,
-          country: updatedUser.country,
-          settings: updatedUser.settings,
-        })
-        .catch((err) => console.warn("[FirestoreSync] Update user sync failed:", err.message));
-    }
-
-    res.status(200).json({
-      _id: updatedUser._id,
-      name: updatedUser.name,
-      email: updatedUser.email,
-      picture: updatedUser.picture,
-      bio: updatedUser.bio,
-      country: updatedUser.country,
-      role: updatedUser.role,
-      isGuest: updatedUser.isGuest,
-      settings: updatedUser.settings,
-      points: updatedUser.points,
-      badges: updatedUser.badges,
-    });
-  } else {
+  if (!user) {
     res.status(404);
     throw new Error("User not found");
   }
+
+  // The address is the login identity and the target of verification and
+  // password-reset mail, so it can only change through the OTP flow
+  // (/auth/otp/send + /auth/otp/verify), which proves ownership of the new one.
+  if (req.body.email && req.body.email !== user.email) {
+    res.status(400);
+    throw new Error("Email can only be changed by verifying the new address. Use the email change flow.");
+  }
+
+  let passwordChanged = false;
+  if (req.body.password) {
+    // An account whose password the user never knew (Google sign-in) may set
+    // one freely; every other account must prove knowledge of the current one,
+    // so a hijacked session cannot also take over the credentials.
+    if (user.hasLocalPassword !== false) {
+      const currentOk = await user.matchPassword(req.body.currentPassword);
+      if (!currentOk) {
+        res.status(403);
+        throw new Error("Current password is incorrect");
+      }
+    }
+    user.password = req.body.password;
+    user.hasLocalPassword = true;
+    passwordChanged = true;
+  }
+
+  user.name = req.body.name || user.name;
+
+  if (req.body.picture !== undefined) {
+    user.picture = req.body.picture;
+  }
+
+  if (req.body.bio !== undefined) {
+    user.bio = req.body.bio;
+  }
+
+  if (req.body.country !== undefined) {
+    user.country = req.body.country;
+  }
+
+  // Explicitly handle settings update
+  if (req.body.settings) {
+    const newSettings = {
+      ...(user.settings ? (user.settings.toObject ? user.settings.toObject() : user.settings) : {}),
+      ...req.body.settings,
+    };
+    user.settings = newSettings;
+  }
+
+  const updatedUser = await user.save();
+
+  if (isFirebaseConfigured) {
+    userRepository
+      .updateUser(updatedUser._id.toString(), {
+        name: updatedUser.name,
+        email: updatedUser.email,
+        picture: updatedUser.picture,
+        bio: updatedUser.bio,
+        country: updatedUser.country,
+        settings: updatedUser.settings,
+      })
+      .catch((err) => logger.warn(`[FirestoreSync] Update user sync failed: ${err.message}`));
+  }
+
+  const response = {
+    _id: updatedUser._id,
+    name: updatedUser.name,
+    email: updatedUser.email,
+    picture: updatedUser.picture,
+    bio: updatedUser.bio,
+    country: updatedUser.country,
+    role: updatedUser.role,
+    isGuest: updatedUser.isGuest,
+    settings: updatedUser.settings,
+    points: updatedUser.points,
+    badges: updatedUser.badges,
+  };
+
+  // Changing the password bumps tokenVersion, which revokes every existing
+  // session (including this one). Issue this client a fresh token so only the
+  // *other* sessions are signed out.
+  if (passwordChanged) {
+    response.token = generateToken(res, updatedUser);
+  }
+
+  res.status(200).json(response);
 });
 
 // @desc    Delete user account
@@ -623,10 +700,7 @@ const deleteUserAccount = asyncHandler(async (req, res) => {
 
     await User.deleteOne({ _id: user._id });
 
-    res.cookie("jwt", "", {
-      httpOnly: true,
-      expires: new Date(0),
-    });
+    clearAuthCookie(res);
 
     res.status(200).json({ message: "User deleted successfully" });
   } else {
@@ -687,7 +761,7 @@ const sendEmailOTP = asyncHandler(async (req, res) => {
   }
 
   // Generate 6 digit OTP
-  const otp = Math.floor(100000 + Math.random() * 900000).toString();
+  const otp = generateOtp();
   const otpHash = await bcrypt.hash(otp, 10);
   const now = new Date();
 
@@ -707,7 +781,7 @@ const sendEmailOTP = asyncHandler(async (req, res) => {
     html: `
       <div style="font-family: Arial, sans-serif; padding: 20px; color: #333; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; rounded-lg: 12px;">
         <h2 style="color: #6366f1; margin-bottom: 8px;">StudyAlone Email Verification</h2>
-        <p>Hello <strong>${user.name}</strong>,</p>
+        <p>Hello <strong>${escapeHtml(user.name)}</strong>,</p>
         <p>You requested to update your email address. Use the 6-digit verification code below to verify this change:</p>
         <div style="background-color: #f1f5f9; padding: 16px; border-radius: 8px; text-align: center; font-size: 28px; font-weight: bold; letter-spacing: 4px; color: #1e293b; margin: 20px 0;">
           ${otp}
@@ -780,8 +854,15 @@ const verifyEmailOTP = asyncHandler(async (req, res) => {
     throw new Error("Invalid OTP");
   }
 
-  // Update Email
+  // Update Email. Another account may have claimed this address since the code
+  // was issued; the unique index would otherwise turn that into a 500.
+  const taken = await User.findOne({ email: user.newEmail, _id: { $ne: user._id } });
+  if (taken) {
+    res.status(400);
+    throw new Error("Email already in use");
+  }
   user.email = user.newEmail;
+  user.emailVerified = true; // the OTP proved the user controls the new address
   user.emailOTP = undefined;
   user.emailOTPExpires = undefined;
   user.emailOTPAttempts = 0;
@@ -804,7 +885,7 @@ const verifyEmailOTP = asyncHandler(async (req, res) => {
 // INTERNAL HELPER — send OTP email without blocking registration
 // ─────────────────────────────────────────────────────────────────────
 async function _sendVerificationEmailAsync(user) {
-  const rawOtp = crypto.randomInt(100000, 999999).toString();
+  const rawOtp = generateOtp();
   const otpHash = await bcrypt.hash(rawOtp, 10);
   const now = new Date();
 
@@ -845,8 +926,8 @@ function _buildOtpHtml(name, otp, title, subtitle) {
           </td></tr>
           <!-- Body -->
           <tr><td style="padding:40px;">
-            <h2 style="margin:0 0 8px;color:#e2e8f0;font-size:20px">${title}</h2>
-            <p style="color:#94a3b8;font-size:14px;margin:0 0 28px">Hello <strong style="color:#c4b5fd">${name}</strong>, ${subtitle}</p>
+            <h2 style="margin:0 0 8px;color:#e2e8f0;font-size:20px">${escapeHtml(title)}</h2>
+            <p style="color:#94a3b8;font-size:14px;margin:0 0 28px">Hello <strong style="color:#c4b5fd">${escapeHtml(name)}</strong>, ${subtitle}</p>
             <!-- OTP Box -->
             <div style="background:#0b0b0d;border:2px solid #6366f1;border-radius:12px;padding:28px;text-align:center;margin:0 0 28px">
               <p style="margin:0 0 8px;font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:2px">Your Verification Code</p>
@@ -892,7 +973,7 @@ const sendVerificationOTP = asyncHandler(async (req, res) => {
     throw new Error(`Please wait ${secondsLeft} seconds before requesting a new code.`);
   }
 
-  const rawOtp = crypto.randomInt(100000, 999999).toString();
+  const rawOtp = generateOtp();
   const otpHash = await bcrypt.hash(rawOtp, 10);
   const now = new Date();
 

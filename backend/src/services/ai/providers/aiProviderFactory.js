@@ -1,56 +1,74 @@
 const GeminiProvider = require("./geminiProvider");
+const AnthropicProvider = require("./anthropicProvider");
 const MockAIProvider = require("./mockAIProvider");
+const FallbackProvider = require("./fallbackProvider");
 
 /**
- * AI Provider Factory (Factory & Service Locator Pattern)
+ * Resolves the provider feature code talks to.
  *
- * Implements:
- * - Dependency Inversion Principle (DIP): Resolves AI provider instances behind BaseAIProvider.
- * - Open/Closed Principle (OCP): New AI providers (Anthropic, OpenAI, Local LLM) can be registered
- *   at runtime without modifying consumer services.
+ * Default: an ordered FallbackProvider over every configured real provider
+ * (Gemini first, then Claude; AI_PROVIDER moves one to the front). The mock is
+ * only used under NODE_ENV=test with no real keys, or when explicitly chosen
+ * (AI_PROVIDER=mock / setActiveProvider("mock")) — production never serves
+ * mock text. With nothing configured, calls throw AIUnavailableError and each
+ * feature serves its own honest fallback.
  */
 class AIProviderFactory {
   constructor() {
     this.providers = new Map();
-    this.activeProviderName = process.env.AI_PROVIDER || (process.env.GEMINI_API_KEY ? "gemini" : "mock");
+    this.activeProviderName = null; // null = use the fallback chain
+    this.chain = null;
     this.registerDefaultProviders();
+
+    const preferred = (process.env.AI_PROVIDER || "").toLowerCase();
+    if (preferred === "mock") this.activeProviderName = "mock";
   }
 
   registerDefaultProviders() {
     this.register("gemini", new GeminiProvider());
+    this.register("anthropic", new AnthropicProvider());
     this.register("mock", new MockAIProvider());
   }
 
   /**
-   * Register a provider instance
    * @param {string} name
    * @param {import('./baseAIProvider')} providerInstance
    */
   register(name, providerInstance) {
     this.providers.set(name.toLowerCase(), providerInstance);
+    this.chain = null;
   }
 
-  /**
-   * Set active provider by name
-   * @param {string} name
-   */
+  /** Pin a single provider (no fallback). */
   setActiveProvider(name) {
     if (!this.providers.has(name.toLowerCase())) {
-      throw new Error(`[AIProviderFactory] Unknown provider "${name}". Registered: ${Array.from(this.providers.keys()).join(", ")}`);
+      throw new Error(
+        `[AIProviderFactory] Unknown provider "${name}". Registered: ${Array.from(this.providers.keys()).join(", ")}`,
+      );
     }
     this.activeProviderName = name.toLowerCase();
   }
 
-  /**
-   * Get the active provider instance
-   * @returns {import('./baseAIProvider')}
-   */
-  getProvider() {
-    const provider = this.providers.get(this.activeProviderName);
-    if (!provider) {
-      return this.providers.get("mock") || new MockAIProvider();
+  buildChain() {
+    const preferred = (process.env.AI_PROVIDER || "").toLowerCase();
+    const real = [...this.providers.entries()]
+      .filter(([name, p]) => name !== "mock" && (typeof p.isConfigured !== "function" || p.isConfigured()))
+      .sort(([a], [b]) => (a === preferred ? -1 : b === preferred ? 1 : 0))
+      .map(([, p]) => p);
+
+    if (real.length === 0 && process.env.NODE_ENV === "test") {
+      return new FallbackProvider([this.providers.get("mock")]);
     }
-    return provider;
+    const chain = new FallbackProvider(real);
+    console.log(`[AI] provider chain: ${chain.name}`);
+    return chain;
+  }
+
+  /** @returns {import('./baseAIProvider')} */
+  getProvider() {
+    if (this.activeProviderName) return this.providers.get(this.activeProviderName);
+    if (!this.chain) this.chain = this.buildChain();
+    return this.chain;
   }
 }
 

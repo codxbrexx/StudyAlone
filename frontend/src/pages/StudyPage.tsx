@@ -7,8 +7,9 @@ import {
   BookOpen,
   MessageSquareText,
   Sparkles,
+  Trash2,
 } from 'lucide-react';
-import { uploadDocument, fetchDocuments } from '@/services/aiApi';
+import { uploadDocument, fetchDocuments, deleteDocument } from '@/services/aiApi';
 import { StudyAssistant } from '@/components/study/StudyAssistant';
 import { StudySynthesizer } from '@/components/study/StudySynthesizer';
 import { AiInsightsPanel } from '@/components/dashboard/AiInsightsPanel';
@@ -23,6 +24,7 @@ export function StudyPage() {
   const [documents, setDocuments] = useState<any[]>([]);
   const [uploading, setUploading] = useState(false);
   const [loadingDocs, setLoadingDocs] = useState(true);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   useEffect(() => {
     loadDocuments();
@@ -58,11 +60,26 @@ export function StudyPage() {
       await uploadDocument(file);
       toast.success('Document processed successfully!');
       loadDocuments();
-    } catch {
-      toast.error('Failed to process document');
+    } catch (err: any) {
+      // The API explains what went wrong (scanned PDF, daily AI limit, outage).
+      toast.error(err?.response?.data?.message || 'Failed to process document');
     } finally {
       setUploading(false);
       if (e.target) e.target.value = ''; // Reset input
+    }
+  };
+
+  const handleDeleteDocument = async (doc: { _id: string; title: string }) => {
+    if (!window.confirm(`Delete "${doc.title}"? It will no longer be used to answer questions.`)) return;
+    setDeletingId(doc._id);
+    try {
+      await deleteDocument(doc._id);
+      setDocuments((prev) => prev.filter((d) => d._id !== doc._id));
+      toast.success('Document deleted');
+    } catch (err: any) {
+      toast.error(err?.response?.data?.message || 'Failed to delete document');
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -206,6 +223,20 @@ export function StudyPage() {
                               {new Date(doc.uploadedAt).toLocaleDateString()} · {(doc.size / 1024 / 1024).toFixed(2)} MB
                             </p>
                           </div>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteDocument(doc)}
+                            disabled={deletingId === doc._id}
+                            aria-label={`Delete ${doc.title}`}
+                            title="Delete document"
+                            className="p-1.5 rounded-lg text-neutral-400 hover:text-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-50"
+                          >
+                            {deletingId === doc._id ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                              <Trash2 className="h-3.5 w-3.5" />
+                            )}
+                          </button>
                         </div>
                       ))}
                     </div>

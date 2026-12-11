@@ -3,8 +3,19 @@ const mongoose = require("mongoose");
 const { MongoMemoryServer } = require("mongodb-memory-server");
 const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
+const mockFetchOrder = jest.fn();
+const mockFetchPayment = jest.fn();
+jest.mock("razorpay", () => jest.fn(() => ({
+  orders: { fetch: mockFetchOrder },
+  payments: { fetch: mockFetchPayment },
+})));
+
 const app = require("../src/app");
 const User = require("../src/models/User");
+
+const orderId = "order_test";
+const paymentId = "pay_test";
+const sign = (secret, body) => crypto.createHmac("sha256", secret).update(body).digest("hex");
 
 describe("Razorpay Payments & Subscription Entitlements", () => {
   let mongoServer;
@@ -12,6 +23,8 @@ describe("Razorpay Payments & Subscription Entitlements", () => {
   let unverifiedUser;
   let verifiedToken;
   let unverifiedToken;
+  let order;
+  let payment;
   const keySecret = "test_razorpay_secret_key_12345";
 
   beforeAll(async () => {
@@ -51,6 +64,16 @@ describe("Razorpay Payments & Subscription Entitlements", () => {
 
     verifiedToken = jwt.sign({ userId: verifiedUser._id }, process.env.JWT_SECRET, { expiresIn: "1h" });
     unverifiedToken = jwt.sign({ userId: unverifiedUser._id }, process.env.JWT_SECRET, { expiresIn: "1h" });
+
+    order = {
+      id: orderId,
+      amount: 79900,
+      currency: "INR",
+      notes: { plan: "plus", userId: verifiedUser.id },
+    };
+    payment = { id: paymentId, order_id: orderId, status: "captured", amount: 79900, currency: "INR" };
+    mockFetchOrder.mockResolvedValue(order);
+    mockFetchPayment.mockResolvedValue(payment);
   });
 
   describe("GET /api/payments/plans", () => {
@@ -96,7 +119,7 @@ describe("Razorpay Payments & Subscription Entitlements", () => {
         .send({
           razorpay_order_id: "order_123",
           razorpay_payment_id: "pay_456",
-          razorpay_signature: "tampered_signature_hex",
+          razorpay_signature: "0".repeat(64),
           plan: "pro",
         });
 
@@ -105,8 +128,15 @@ describe("Razorpay Payments & Subscription Entitlements", () => {
     });
 
     it("should activate subscription when signature is valid", async () => {
-      const orderId = "order_valid_789";
-      const paymentId = "pay_valid_012";
+      const orderId = "order_valid789";
+      const paymentId = "pay_valid012";
+      mockFetchOrder.mockResolvedValue({
+        id: orderId, amount: 149900, currency: "INR",
+        notes: { plan: "pro", userId: verifiedUser.id },
+      });
+      mockFetchPayment.mockResolvedValue({
+        id: paymentId, order_id: orderId, status: "captured", amount: 149900, currency: "INR",
+      });
       const validSignature = crypto
         .createHmac("sha256", keySecret)
         .update(`${orderId}|${paymentId}`)
@@ -134,8 +164,15 @@ describe("Razorpay Payments & Subscription Entitlements", () => {
     });
 
     it("should activate lifetime plan without expiration date", async () => {
-      const orderId = "order_lifetime_111";
-      const paymentId = "pay_lifetime_222";
+      const orderId = "order_lifetime111";
+      const paymentId = "pay_lifetime222";
+      mockFetchOrder.mockResolvedValue({
+        id: orderId, amount: 299900, currency: "INR",
+        notes: { plan: "lifetime", userId: verifiedUser.id },
+      });
+      mockFetchPayment.mockResolvedValue({
+        id: paymentId, order_id: orderId, status: "captured", amount: 299900, currency: "INR",
+      });
       const validSignature = crypto
         .createHmac("sha256", keySecret)
         .update(`${orderId}|${paymentId}`)
@@ -155,6 +192,62 @@ describe("Razorpay Payments & Subscription Entitlements", () => {
       expect(res.body.subscription.plan).toBe("lifetime");
       expect(res.body.subscription.currentPeriodEnd).toBeNull();
     });
+  });
+
+  function verify(overrides = {}) {
+    return request(app).post("/api/payments/verify").set("Authorization", `Bearer ${verifiedToken}`).send({
+      razorpay_order_id: orderId,
+      razorpay_payment_id: paymentId,
+      razorpay_signature: sign(process.env.RAZORPAY_KEY_SECRET, `${orderId}|${paymentId}`),
+      ...overrides,
+    });
+  }
+
+  function webhook({ validSignature = true, event = "payment.captured" } = {}) {
+    const body = JSON.stringify({
+      event,
+      payload: {
+        payment: { entity: payment },
+        ...(event === "order.paid" && { order: { entity: order } }),
+      },
+    }, null, 2);
+    const signature = sign(process.env.RAZORPAY_WEBHOOK_SECRET, validSignature ? body : body.trim() + " ");
+    return request(app).post("/api/payments/webhook")
+      .set("Content-Type", "application/json")
+      .set("X-Razorpay-Signature", signature)
+      .send(body);
+  }
+
+  it("rejects a mismatched plan, account or amount", async () => {
+    await verify({ plan: "pro" }).expect(400);
+    order.notes.userId = new mongoose.Types.ObjectId().toString();
+    await verify().expect(400);
+    order.notes.userId = verifiedUser.id;
+    payment.amount = 1;
+    await verify().expect(400);
+    const saved = await User.findById(verifiedUser.id);
+    expect(saved.subscription.plan).toBe("free");
+  });
+
+  it("waits for capture and rejects incorrectly signed webhooks", async () => {
+    payment.status = "authorized";
+    const pending = await verify().expect(202);
+    expect(pending.body.pending).toBe(true);
+    payment.status = "captured";
+    await webhook({ validSignature: false }).expect(400);
+    const saved = await User.findById(verifiedUser.id);
+    expect(saved.subscription.plan).toBe("free");
+  });
+
+  it("fulfills once across concurrent checkout and signed webhook delivery", async () => {
+    await Promise.all([verify().expect(200), webhook().expect(200)]);
+    const initial = await User.findById(verifiedUser.id).select("+fulfilledRazorpayOrders");
+    expect(initial.subscription.plan).toBe("plus");
+    expect(initial.fulfilledRazorpayOrders).toEqual([orderId]);
+
+    await webhook({ event: "order.paid" }).expect(200);
+    const retried = await User.findById(verifiedUser.id);
+    expect(retried.subscription.currentPeriodEnd).toEqual(initial.subscription.currentPeriodEnd);
   });
 
   describe("POST /api/subscription/cancel", () => {

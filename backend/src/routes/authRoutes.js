@@ -19,6 +19,8 @@ const { protect } = require("../middleware/authMiddleware");
 const {
   apiLimiter,
   authLimiter,
+  loginAccountLimiter,
+  signupLimiter,
   otpLimiter,
 } = require("../middleware/rateLimitMiddleware");
 const { sanitizeBody } = require("../middleware/sanitizeMiddleware");
@@ -27,7 +29,7 @@ const { authSchemas } = require("../validation/schemas");
 
 router.post(
   "/register",
-  authLimiter,
+  signupLimiter,
   sanitizeBody(["password"]),
   validate({ body: authSchemas.register }),
   registerUser,
@@ -35,11 +37,12 @@ router.post(
 router.post(
   "/login",
   authLimiter,
+  loginAccountLimiter,
   sanitizeBody(["password"]),
   validate({ body: authSchemas.login }),
   authUser,
 );
-router.post("/guest", authLimiter, validate({ body: authSchemas.guest }), loginGuest);
+router.post("/guest", signupLimiter, validate({ body: authSchemas.guest }), loginGuest);
 router.post(
   "/google",
   authLimiter,
@@ -54,7 +57,7 @@ router
   .put(
     protect,
     apiLimiter,
-    sanitizeBody(["password"]),
+    sanitizeBody(["password", "currentPassword"]),
     validate({ body: authSchemas.profileUpdate }),
     updateUserProfile,
   )

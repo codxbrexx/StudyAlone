@@ -39,24 +39,29 @@ const QUOTAS = {
     "notes.max": 10,       // Max 10 notes
     "tags.max": 5,         // Max 5 custom tags
     "history.days": 30,    // 30-day study history window
+    // AI calls per UTC day (chat, RAG, synthesis, plans, uploads, digests).
+    "ai.daily_requests": 20,
   },
   plus: {
     "tasks.max": Infinity,
     "notes.max": Infinity,
     "tags.max": Infinity,
     "history.days": Infinity,
+    "ai.daily_requests": 50,
   },
   pro: {
     "tasks.max": Infinity,
     "notes.max": Infinity,
     "tags.max": Infinity,
     "history.days": Infinity,
+    "ai.daily_requests": 200,
   },
   lifetime: {
     "tasks.max": Infinity,
     "notes.max": Infinity,
     "tags.max": Infinity,
     "history.days": Infinity,
+    "ai.daily_requests": 200,
   },
 };
 

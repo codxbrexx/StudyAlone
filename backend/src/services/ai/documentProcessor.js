@@ -35,7 +35,12 @@ function chunkText(text) {
     if (chunk.length > 50) { // Ignore tiny chunks
       chunks.push(chunk);
     }
-    
+
+    // The final chunk already reaches the end. Without this, stepping back by
+    // `overlap` re-chunked the tail one character at a time, adding ~50
+    // near-duplicate chunks (and embedding calls) to every document.
+    if (end >= text.length) break;
+
     // Apply overlap, but guarantee forward progress
     index = end - overlap;
     if (index <= prevIndex) {

@@ -1,4 +1,5 @@
 import api from './api';
+import { appStorage } from './storage/storageAdapter';
 
 export interface AiInsightsResponse {
   insights: string[];
@@ -106,8 +107,8 @@ export interface AdaptiveTimerSuggestion {
 }
 
 // ── AI Insights ─────────────────────────────────────────────────
-export async function fetchInsights(): Promise<AiInsightsResponse> {
-  const { data } = await api.get('/ai/insights');
+export async function fetchInsights(force = false): Promise<AiInsightsResponse> {
+  const { data } = await api.get(force ? '/ai/insights?refresh=true' : '/ai/insights');
   return data;
 }
 
@@ -118,12 +119,12 @@ export async function fetchAnalyticsSummary(days = 30) {
 
 // ── Study Profile ───────────────────────────────────────────────
 export async function fetchStudyProfile(): Promise<{ studyProfile: StudyProfile }> {
-  const { data } = await api.get('/study-profile');
+  const { data } = await api.get('/ai/study-profile');
   return data;
 }
 
 export async function updateStudyProfile(profile: Partial<StudyProfile>): Promise<{ studyProfile: StudyProfile }> {
-  const { data } = await api.put('/study-profile', profile);
+  const { data } = await api.put('/ai/study-profile', profile);
   return data;
 }
 
@@ -167,6 +168,11 @@ export async function fetchDocuments() {
   return data;
 }
 
+export async function deleteDocument(documentId: string) {
+  const { data } = await api.delete(`/ai/documents/${documentId}`);
+  return data;
+}
+
 export async function queryRag(query: string) {
   const { data } = await api.post('/ai/rag/query', { query });
   return data;
@@ -205,6 +211,69 @@ export async function generateStudySynthesis(topic?: string): Promise<StudySynth
 export async function sendStudyChat(message: string, history: any[] = []) {
   const { data } = await api.post('/ai/chat', { message, history });
   return data;
+}
+
+export type ChatTurn = { role: 'user' | 'assistant'; text: string };
+
+/**
+ * Streams the coach's reply from POST /ai/chat/stream (Server-Sent Events),
+ * calling onDelta for each text chunk. Uses fetch because axios cannot read a
+ * response body incrementally in the browser.
+ *
+ * Errors mirror axios' shape (`err.response.status` / `err.response.data`) so
+ * callers can handle both paths the same way.
+ */
+export async function streamStudyChat(
+  message: string,
+  history: ChatTurn[],
+  onDelta: (text: string) => void,
+  signal?: AbortSignal,
+): Promise<void> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', Accept: 'text/event-stream' };
+  const token = appStorage.getItem<string>('auth_token');
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  const response = await fetch(`${api.defaults.baseURL}/ai/chat/stream`, {
+    method: 'POST',
+    headers,
+    credentials: 'include',
+    body: JSON.stringify({ message, history }),
+    signal,
+  });
+
+  if (!response.ok || !response.body) {
+    const data = await response.json().catch(() => ({}));
+    throw Object.assign(new Error(data?.message || `Request failed (${response.status})`), {
+      response: { status: response.status, data },
+    });
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) throw new Error('The reply was interrupted. Please try again.');
+      buffer += decoder.decode(value, { stream: true });
+
+      // SSE frames are separated by a blank line.
+      let boundary;
+      while ((boundary = buffer.indexOf('\n\n')) !== -1) {
+        const frame = buffer.slice(0, boundary);
+        buffer = buffer.slice(boundary + 2);
+        const event = /^event: (.+)$/m.exec(frame)?.[1] ?? 'message';
+        const rawData = /^data: (.*)$/m.exec(frame)?.[1];
+        const data = rawData ? JSON.parse(rawData) : {};
+        if (event === 'done') return;
+        if (event === 'error') throw new Error(data.message || 'The reply was interrupted.');
+        if (typeof data.delta === 'string') onDelta(data.delta);
+      }
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
 }
 
 export interface WeeklyDigestResponse {

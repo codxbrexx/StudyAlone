@@ -7,27 +7,47 @@ const notFound = (req, res, next) => {
   next(error);
 };
 
+// eslint-disable-next-line no-unused-vars
 const errorHandler = (err, req, res, next) => {
+  // The response has already started; Express's default handler must close it.
+  if (res.headersSent) {
+    return next(err);
+  }
+
   let statusCode =
     err.statusCode ||
     err.status ||
     (res.statusCode === 200 ? 500 : res.statusCode);
   let message = err.message;
-  const isProduction = process.env.NODE_ENV === "production";
+  // Internals (stack traces, raw 5xx messages) are shown only when the
+  // environment is explicitly development/test. Keying on === "production"
+  // leaked them from any deploy that forgot to set NODE_ENV.
+  const exposeDetails = ["development", "test"].includes(process.env.NODE_ENV);
 
   if (err.name === "CastError" && err.kind === "ObjectId") {
     statusCode = 404;
     message = "Resource not found";
   }
 
-  logger.error("Unhandled request error", {
+  // Upload limits are client errors, not server faults.
+  if (err.name === "MulterError") {
+    statusCode = err.code === "LIMIT_FILE_SIZE" ? 413 : 400;
+  }
+
+  const logMeta = {
     requestId: req.id,
     method: req.method,
     path: req.path,
     statusCode,
     message: err.message,
-    stack: err.stack,
-  });
+  };
+  if (statusCode >= 500) {
+    logger.error("Unhandled request error", { ...logMeta, stack: err.stack });
+  } else {
+    // Expected client errors (401, 404, validation, ...) are not faults and
+    // must not bury real ones, nor dump a stack trace per request.
+    logger.warn("Request rejected", logMeta);
+  }
 
   // Only report server-side failures; expected 4xx client errors are noise.
   if (statusCode >= 500) {
@@ -46,10 +66,11 @@ const errorHandler = (err, req, res, next) => {
   }
 
   res.status(statusCode).json({
-    message:
-      isProduction && statusCode >= 500 ? "Internal Server Error" : message,
+    // `expose` marks a deliberately user-facing 5xx message (e.g. "AI is
+    // temporarily unavailable"); everything else stays generic in production.
+    message: !exposeDetails && statusCode >= 500 && err.expose !== true ? "Internal Server Error" : message,
     requestId: req.id,
-    ...(isProduction ? {} : { stack: err.stack }),
+    ...(exposeDetails ? { stack: err.stack } : {}),
   });
 };
 

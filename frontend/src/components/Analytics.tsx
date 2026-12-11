@@ -9,6 +9,7 @@ import { FocusHeatmap } from './FocusHeatmap';
 import { LoadingSpinner } from './ui/LoadingSpinner';
 import { DailyFocusHourlyChart } from './analytics/DailyFocusHourlyChart';
 import { DigitalHabitsCard } from './analytics/DigitalHabitsCard';
+import { AiInsightsPanel } from './dashboard/AiInsightsPanel';
 import { exportSessionsCSV } from '@/utils/csvExport';
 import { toast } from 'sonner';
 
@@ -351,6 +352,9 @@ export function Analytics() {
 
       {/* 24-Hour Daily Focus Activity */}
       <DailyFocusHourlyChart sessions={sessions} />
+
+      {/* AI Productivity Diagnostics & Performance Insights */}
+      <AiInsightsPanel />
 
       {/* Digital Habits & Companion Extension */}
       <DigitalHabitsCard sessions={sessions} />

@@ -1,3 +1,4 @@
+const crypto = require("crypto");
 const express = require("express");
 const router = express.Router();
 const ErrorLog = require("../models/ErrorLog");
@@ -39,26 +40,26 @@ async function sweepExpiredSubscriptions() {
  * User sessions, focus time, and user-generated data are NEVER deleted.
  */
 router.post("/cleanup", async (req, res) => {
-  // Auth guard
+  // Auth guard. Vercel Cron sends `Authorization: Bearer $CRON_SECRET`, so the
+  // secret is mandatory in production. The old fallback trusted the
+  // `x-vercel-id` header, which any client can send.
   const cronSecret = process.env.CRON_SECRET;
 
-  // If no secret is configured, only allow requests from Vercel's internal
-  // network (identified by the x-vercel-id header being present).
-  if (cronSecret) {
+  if (!cronSecret) {
+    if (process.env.NODE_ENV === "production") {
+      return res
+        .status(401)
+        .json({ message: "CRON_SECRET is not configured. Set it in your deployment environment." });
+    }
+  } else {
     const authHeader = req.headers.authorization || "";
     const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
+    const expected = Buffer.from(cronSecret);
+    const provided = Buffer.from(token);
 
-    if (token !== cronSecret) {
+    if (provided.length !== expected.length || !crypto.timingSafeEqual(provided, expected)) {
       return res.status(401).json({ message: "Unauthorized" });
     }
-  } else if (
-    process.env.NODE_ENV === "production" &&
-    !req.headers["x-vercel-id"]
-  ) {
-    // Production with no secret set AND not called by Vercel → reject
-    return res
-      .status(401)
-      .json({ message: "CRON_SECRET is not configured. Set it in Vercel." });
   }
 
   // Cleanup logic

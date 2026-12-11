@@ -89,7 +89,7 @@ export const ComparisonSection = () => {
           return (
             <div
               key={card.title}
-              className="p-6 rounded-2xl bg-white border border-[#E6E4DF] shadow-[0_4px_20px_rgba(0,0,0,0.03)]"
+              className="p-6 rounded-2xl bg-white border border-[#E6E4DF] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-indigo-300 hover:shadow-[0_8px_30px_rgba(79,70,229,0.08)] hover:-translate-y-1 transition-all duration-300"
             >
               <div className="flex items-center justify-between mb-4">
                 <div className={`p-2.5 rounded-xl border ${card.accent}`}>
@@ -119,7 +119,7 @@ export const ComparisonSection = () => {
                 Feature
               </th>
               <th className="py-5 px-4 text-center w-1/5 bg-indigo-50/60 border-x border-indigo-100/80">
-                <span className="font-serif text-base font-extrabold text-[#4338CA]">
+                <span className="font-serif text-base font-extrabold text-[#2B7A78]">
                   StudyAlone
                 </span>
               </th>

@@ -8,6 +8,16 @@ const User = require('../models/User');
 const Task = require('../models/Task');
 const Session = require('../models/Session');
 const Feedback = require('../models/Feedback');
+const Note = require('../models/Note');
+const WorkLog = require('../models/WorkLog');
+const Tag = require('../models/Tag');
+const TimerPreset = require('../models/TimerPreset');
+const StudyPlan = require('../models/StudyPlan');
+const AiInsight = require('../models/AiInsight');
+const Document = require('../models/Document');
+const DocumentChunk = require('../models/DocumentChunk');
+const SpotifyToken = require('../models/SpotifyToken');
+const ChatMessage = require('../models/ChatMessage');
 
 // Helper for optional auth
 const getUserIdFromToken = (req) => {
@@ -51,9 +61,15 @@ router.post('/log-consent', asyncHandler(async (req, res) => {
 // GET /api/gdpr/export - Download user data as JSON
 router.get('/export', protect, asyncHandler(async (req, res) => {
   const user = await User.findById(req.user._id);
-  const tasks = await Task.find({ userId: req.user._id });
-  const sessions = await Session.find({ userId: req.user._id });
-  const feedback = await Feedback.find({ userId: req.user._id });
+  // Owner field names differ per model: Task/Session/Feedback/WorkLog use `user`,
+  // Note uses `userId`. Querying the wrong one silently matches nothing.
+  const [tasks, sessions, feedback, notes, workLogs] = await Promise.all([
+    Task.find({ user: req.user._id }),
+    Session.find({ user: req.user._id }),
+    Feedback.find({ user: req.user._id }),
+    Note.find({ userId: req.user._id }),
+    WorkLog.find({ user: req.user._id }),
+  ]);
   
   const data = {
     user: {
@@ -65,6 +81,8 @@ router.get('/export', protect, asyncHandler(async (req, res) => {
     tasks,
     sessions,
     feedback,
+    notes,
+    workLogs,
   };
   
   res.setHeader('Content-Type', 'application/json');
@@ -76,14 +94,26 @@ router.get('/export', protect, asyncHandler(async (req, res) => {
 router.delete('/delete', protect, asyncHandler(async (req, res) => {
   const userId = req.user._id;
   
-  // Cascade delete all related records
+  // Cascade delete everything the user owns. Owner field names differ per
+  // model (`user` vs `userId`); ConsentLog and AuditLog are deliberately kept
+  // as compliance records.
   await Promise.all([
-    Task.deleteMany({ userId }),
-    Session.deleteMany({ userId }),
-    Feedback.deleteMany({ userId }),
+    Task.deleteMany({ user: userId }),
+    Session.deleteMany({ user: userId }),
+    Feedback.deleteMany({ user: userId }),
+    Note.deleteMany({ userId }),
+    WorkLog.deleteMany({ user: userId }),
+    Tag.deleteMany({ user: userId }),
+    TimerPreset.deleteMany({ user: userId }),
+    StudyPlan.deleteMany({ user: userId }),
+    AiInsight.deleteMany({ user: userId }),
+    Document.deleteMany({ user: userId }),
+    DocumentChunk.deleteMany({ user: userId }),
+    SpotifyToken.deleteMany({ user: userId }),
+    ChatMessage.deleteMany({ $or: [{ sender: userId }, { recipient: userId }] }),
     User.findByIdAndDelete(userId),
   ]);
-  
+
   // Clear auth cookie
   res.clearCookie('jwt');
   

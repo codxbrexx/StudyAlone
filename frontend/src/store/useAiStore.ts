@@ -22,7 +22,7 @@ interface AiState {
   isLoading: boolean;
   error: string | null;
   lastFetched: Date | null;
-  fetchAiInsights: () => Promise<void>;
+  fetchAiInsights: (force?: boolean) => Promise<void>;
   clearInsights: () => void;
 
   // Weekly Digest
@@ -61,10 +61,10 @@ export const useAiStore = create<AiState>((set, get) => ({
   error: null,
   lastFetched: null,
 
-  fetchAiInsights: async () => {
+  fetchAiInsights: async (force = false) => {
     set({ isLoading: true, error: null });
     try {
-      const data = await fetchInsights();
+      const data = await fetchInsights(force);
       set({ insights: data, isLoading: false, lastFetched: new Date() });
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Failed to load AI insights';
