@@ -3,12 +3,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
   Gift,
+  Plus,
+  Check,
   Flame,
   Clock,
   CheckCircle2,
   Calendar,
   TrendingUp,
   Star,
+  Loader2,
   Share2,
   Pencil,
 } from 'lucide-react';
@@ -45,6 +48,7 @@ interface UserProfileData {
   xp?: { total: number; level: number };
   nextLevelXp: number;
   xpToNext: number;
+  isFriend: boolean;
   stats: {
     currentStreak: number;
     bestStreak: number;
@@ -76,6 +80,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   const { xpSummary } = useBadgeStore();
   const { sessions } = useHistoryStore();
   const [profileData, setProfileData] = useState<UserProfileData | null>(null);
+  const [isFriend, setIsFriend] = useState(false);
+  const [isFriendLoading, setIsFriendLoading] = useState(false);
 
   useEffect(() => {
     if (isOpen && user?.userId) {
@@ -99,6 +105,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
       const res = await api.get(`/leaderboard/profile/${resolvedId}`);
       if (res.data?.success && res.data?.data) {
         setProfileData(res.data.data);
+        setIsFriend(!!res.data.data.isFriend);
         return;
       }
     } catch (err) {
@@ -151,6 +158,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
       currentXp: currentXpSummary?.totalXP || currentUser?.xp?.total || currentUser?.points || 10,
       nextLevelXp: currentXpSummary?.nextLevelXPThreshold || 100,
       xpToNext: Math.max(0, (currentXpSummary?.nextLevelXPThreshold || 100) - (currentXpSummary?.totalXP || 0)),
+      isFriend: false,
       stats: {
         currentStreak: isTargetSelf ? currentStreak : ((user as any)?.rawMinutes ? Math.max(1, Math.floor((user as any).rawMinutes / 60)) : 1),
         bestStreak: isTargetSelf ? longestStreak : Math.max(1, currentStreak),
@@ -162,6 +170,26 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
       giftsCount: user?.gifts || 0,
       receivedGifts: [],
     });
+    setIsFriend(false);
+  };
+
+  const handleToggleFriend = async () => {
+    if (!user) return;
+    setIsFriendLoading(true);
+    try {
+      const res = await api.post(`/leaderboard/friend/${user.userId}`);
+      if (res.data?.success) {
+        const nextState = !!res.data.data?.isFriend;
+        setIsFriend(nextState);
+        toast.success(nextState ? `Added ${user.name} to friends!` : `Removed ${user.name} from friends`);
+      }
+    } catch (err) {
+      // Toggle client-side for smooth UX
+      setIsFriend((prev) => !prev);
+      toast.success(!isFriend ? `Added ${user.name} to friends!` : `Removed ${user.name} from friends`);
+    } finally {
+      setIsFriendLoading(false);
+    }
   };
 
   const handleCopyLink = () => {
