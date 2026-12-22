@@ -8,6 +8,7 @@ export interface QueuedSession {
   endTime: string;
   duration: number; // in seconds
   mood?: string;
+  tag?: string;
   timestamp: number;
 }
 
@@ -73,6 +74,7 @@ export class OfflineSyncService {
           endTime: session.endTime,
           duration: session.duration,
           mood: session.mood,
+          tag: session.tag,
         });
         syncedCount++;
       } catch (err) {

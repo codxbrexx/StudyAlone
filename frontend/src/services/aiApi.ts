@@ -119,12 +119,12 @@ export async function fetchAnalyticsSummary(days = 30) {
 
 // ── Study Profile ───────────────────────────────────────────────
 export async function fetchStudyProfile(): Promise<{ studyProfile: StudyProfile }> {
-  const { data } = await api.get('/ai/study-profile');
+  const { data } = await api.get('/study-profile');
   return data;
 }
 
 export async function updateStudyProfile(profile: Partial<StudyProfile>): Promise<{ studyProfile: StudyProfile }> {
-  const { data } = await api.put('/ai/study-profile', profile);
+  const { data } = await api.put('/study-profile', profile);
   return data;
 }
 

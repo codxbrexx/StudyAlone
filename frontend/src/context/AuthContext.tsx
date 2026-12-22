@@ -107,27 +107,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const { data } = await api.get('/auth/profile');
         if (!isGuest) localStorage.setItem('isAuthenticated', 'true');
 
-        const savedUserRaw = localStorage.getItem('local_user_data');
-        let mergedUser = data;
-        if (savedUserRaw) {
-          try {
-            const saved = JSON.parse(savedUserRaw);
-            if (saved._id === data._id) {
-              mergedUser = {
-                ...data,
-                name: saved.name || data.name,
-                picture: saved.picture || data.picture,
-              };
-            }
-          } catch {}
-        }
-
         if (data.settings) {
           useSettingsStore.getState().seedSettings(data.settings);
         }
 
-        setUser(mergedUser);
-        localStorage.setItem('local_user_data', JSON.stringify(mergedUser));
+        setUser(data);
+        localStorage.setItem('local_user_data', JSON.stringify(data));
         setIsAuthenticated(true);
         console.log(`[PERF:frontend] checkAuth /auth/profile completed in ${(performance.now() - start).toFixed(1)}ms`);
 

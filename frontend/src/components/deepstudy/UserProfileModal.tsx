@@ -183,10 +183,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
         setIsFriend(nextState);
         toast.success(nextState ? `Added ${user.name} to friends!` : `Removed ${user.name} from friends`);
       }
-    } catch (err) {
-      // Toggle client-side for smooth UX
-      setIsFriend((prev) => !prev);
-      toast.success(!isFriend ? `Added ${user.name} to friends!` : `Removed ${user.name} from friends`);
+    } catch (err: any) {
+      toast.error(err?.response?.data?.message || 'Could not update friends');
     } finally {
       setIsFriendLoading(false);
     }

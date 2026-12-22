@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Globe, Laptop, Stethoscope, TrendingUp, Trophy, Users, Clock, Target, ArrowRight, type LucideIcon } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '@/services/api';
 
 interface HubUser {
   rank: number;
@@ -175,7 +175,7 @@ export function HubsPage() {
     const fetch = async () => {
       setLoading(true);
       try {
-        const { data } = await axios.get('/api/leaderboard/hubs', { withCredentials: true });
+        const { data } = await api.get('/leaderboard/hubs');
         if (data?.success) {
           setHubs(data.data.hubs ?? []);
           setGlobal(data.data.global ?? null);
