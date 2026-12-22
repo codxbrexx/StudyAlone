@@ -4,6 +4,7 @@ const crypto = require("crypto");
 const { isObjectIdOrHexString } = require("mongoose");
 const User = require("../models/User");
 const logger = require("../utils/logger");
+const { hasActivePaidPlan } = require("../config/entitlements");
 const { getBreaker } = require("../infrastructure/resilience/circuitBreaker");
 
 // Payments get the same protection as Gemini: a slow or degraded Razorpay
@@ -71,6 +72,17 @@ const createOrder = asyncHandler(async (req, res) => {
   if (!req.user.emailVerified) {
     res.status(403);
     throw new Error("Please verify your email address before upgrading to a paid plan.");
+  }
+
+  // Paying must never downgrade: activation replaces the current subscription.
+  const PLAN_RANK = { plus: 1, pro: 2, lifetime: 3 };
+  const currentPlan = req.user.subscription?.plan;
+  if (
+    hasActivePaidPlan(req.user) &&
+    (currentPlan === "lifetime" || PLAN_RANK[plan] < PLAN_RANK[currentPlan])
+  ) {
+    res.status(409);
+    throw new Error(`Your active ${currentPlan} plan already includes this.`);
   }
 
   const planDetails = PLAN_CONFIG[plan];

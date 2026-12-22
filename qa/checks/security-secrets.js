@@ -155,7 +155,7 @@ async function runSecuritySecretsCheck() {
       { name: "X-Content-Type-Options (nosniff)", condition: appContent.includes("nosniff") },
       { name: "X-Frame-Options (DENY)", condition: appContent.includes("X-Frame-Options") },
       { name: "COOP Isolation", condition: appContent.includes("Cross-Origin-Opener-Policy") },
-      { name: "Webhook Raw Body Parser", condition: appContent.includes("req.rawBody = data") },
+      { name: "Webhook Raw Body Parser", condition: /"\/api\/payments\/webhook",\s*express\.raw\(/.test(appContent) },
     ];
 
     const missingHeaders = checks.filter((c) => !c.condition);

@@ -81,6 +81,13 @@ const isEarlyAccessActive = (user) => {
   return new Date() <= PROMO_DEADLINE;
 };
 
+/** A Razorpay plan that is still running; nothing else may replace it with less. */
+const hasActivePaidPlan = (user) => {
+  const sub = user?.subscription;
+  if (sub?.provider !== "razorpay" || !["active", "trialing"].includes(sub.status)) return false;
+  return sub.plan === "lifetime" || new Date(sub.currentPeriodEnd) > new Date();
+};
+
 /**
  * Check if a user possesses an entitlement
  */
@@ -157,6 +164,7 @@ module.exports = {
   can,
   getQuota,
   PROMO_DEADLINE,
+  hasActivePaidPlan,
   isEarlyAccessActive,
 };
 
