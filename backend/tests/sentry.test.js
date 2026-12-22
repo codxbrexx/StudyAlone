@@ -83,6 +83,12 @@ describe("sentry observability module", () => {
       expect(scrubBreadcrumb(breadcrumb).message).not.toContain("room-secret");
     });
 
+    it("strips query strings from console breadcrumb arguments", () => {
+      const breadcrumb = { data: { arguments: ["GET /rooms/join?code=room-secret", 42] } };
+
+      expect(scrubBreadcrumb(breadcrumb).data.arguments).toEqual(["GET /rooms/join", 42]);
+    });
+
     it("strips query strings from url/to/from breadcrumb data fields", () => {
       const breadcrumb = {
         data: {
