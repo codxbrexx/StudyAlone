@@ -1,5 +1,7 @@
 const asyncHandler = require("express-async-handler");
 const User = require("../models/User");
+const Session = require("../models/Session");
+const { deleteAccount } = require("../services/accountService");
 const generateToken = require("../utils/generateToken");
 const { clearAuthCookie } = require("../utils/generateToken");
 const sendEmail = require("../utils/sendEmail");
@@ -693,12 +695,7 @@ const deleteUserAccount = asyncHandler(async (req, res) => {
   const user = await User.findById(req.user._id);
 
   if (user) {
-    // Delete associated data if necessary (e.g. sessions, tasks, history)
-    // For now, we rely on cascading deletes or manual cleanup if models have references.
-    // Since we don't have explicit cascading set up in Mongoose schemas for everything,
-    // we assume simpler deletion for now or future enhancement.
-
-    await User.deleteOne({ _id: user._id });
+    await deleteAccount(user._id);
 
     clearAuthCookie(res);
 
@@ -716,10 +713,14 @@ const resetUserStats = asyncHandler(async (req, res) => {
   const user = await User.findById(req.user._id);
 
   if (user) {
-    // Reset User Fields
+    await Session.deleteMany({ user: user._id });
     user.points = 0;
     user.badges = [];
-    // Potentially other stats if stored on user model
+    user.earnedBadges = [];
+    user.xp = undefined; // Mongoose reapplies the schema defaults
+    user.currentStreak = 0;
+    user.longestStreak = 0;
+    user.lastFocusDate = null;
     await user.save();
 
     res.status(200).json({
@@ -1004,7 +1005,7 @@ const sendVerificationOTP = asyncHandler(async (req, res) => {
 const verifyCurrentEmailOTP = asyncHandler(async (req, res) => {
   const { otp } = req.body;
   const user = await User.findById(req.user._id).select(
-    "+emailOTP +emailOTPExpires +emailOTPAttempts +emailOTPAttemptWindowStartedAt"
+    "+emailOTP +emailOTPExpires +emailOTPAttempts +emailOTPAttemptWindowStartedAt +newEmail"
   );
 
   if (!user) {
@@ -1016,7 +1017,9 @@ const verifyCurrentEmailOTP = asyncHandler(async (req, res) => {
     return res.status(200).json({ message: "Email already verified.", emailVerified: true });
   }
 
-  if (!user.emailOTP || !user.emailOTPExpires) {
+  // A pending `newEmail` means the code went to that address, so it proves
+  // nothing about the current one.
+  if (!user.emailOTP || !user.emailOTPExpires || user.newEmail) {
     res.status(400);
     throw new Error("No verification code found. Please request a new one.");
   }
