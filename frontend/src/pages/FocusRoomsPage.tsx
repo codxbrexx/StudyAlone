@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 import { FocusTogetherTable } from '@/components/rooms/FocusTogetherTable';
 import { CreateRoomModal } from '@/components/rooms/CreateRoomModal';
 import { JoinRoomInvitation } from '@/components/rooms/JoinRoomInvitation';
@@ -27,7 +28,12 @@ export function FocusRoomsPage() {
 
   const handleConfirmJoin = async () => {
     if (selectedInviteRoom) {
-      await joinRoom(selectedInviteRoom._id);
+      try {
+        await joinRoom(selectedInviteRoom._id);
+      } catch (err: any) {
+        toast.error(err.message);
+        return;
+      }
       const targetId = selectedInviteRoom.slug || selectedInviteRoom._id;
       setSelectedInviteRoom(null);
       navigate(`/rooms/${targetId}`);

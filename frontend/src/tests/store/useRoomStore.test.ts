@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useRoomStore } from '@/store/useRoomStore';
+import api from '@/services/api';
+import { connectSocket } from '@/services/socket';
 
 vi.mock('@/services/api', () => ({
   default: {
@@ -105,5 +107,56 @@ describe('useRoomStore Discord-Compatible Community Channels', () => {
     expect(state.activeRoom).toBeNull();
     expect(state.activeChannel).toBe('general');
     expect(state.messages).toHaveLength(0);
+  });
+
+  it('maps stored messages to the shape the chat renders', async () => {
+    vi.mocked(api.get).mockResolvedValueOnce({
+      data: [
+        {
+          _id: 'm1',
+          sender: { _id: 'u1', name: 'Alice' },
+          text: 'hi',
+          channel: 'general',
+          createdAt: '2026-01-01T10:00:00.000Z',
+        },
+      ],
+    });
+    await useRoomStore.getState().fetchChannelMessages('test-room-1', 'general');
+    expect(useRoomStore.getState().messages[0]).toMatchObject({
+      id: 'm1',
+      user: { _id: 'u1', name: 'Alice' },
+      text: 'hi',
+    });
+  });
+
+  it('rejoins the room each time the socket connects', async () => {
+    const handlers: Record<string, () => void> = {};
+    const emit = vi.fn();
+    vi.mocked(connectSocket).mockReturnValueOnce({
+      emit,
+      on: (event: string, handler: () => void) => (handlers[event] = handler),
+      off: vi.fn(),
+      connected: false,
+    } as any);
+    vi.mocked(api.get).mockResolvedValueOnce({
+      data: { _id: 'r1', inviteCode: 'CODE1', participants: [] },
+    });
+    await useRoomStore.getState().joinRoom('r1', 'CODE1');
+    handlers.connect();
+    handlers.connect();
+    const joins = emit.mock.calls.filter(([event]) => event === 'room:join');
+    expect(joins).toEqual([
+      ['room:join', { roomId: 'r1', code: 'CODE1' }],
+      ['room:join', { roomId: 'r1', code: 'CODE1' }],
+    ]);
+  });
+
+  it('rejects instead of faking a local room when access is refused', async () => {
+    useRoomStore.setState({ activeRoom: null });
+    vi.mocked(api.get).mockRejectedValueOnce({
+      response: { status: 403, data: { message: 'private' } },
+    });
+    await expect(useRoomStore.getState().joinRoom('r1')).rejects.toThrow('private');
+    expect(useRoomStore.getState().activeRoom).toBeNull();
   });
 });

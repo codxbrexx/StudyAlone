@@ -106,7 +106,7 @@ describe('FocusRoomPage (FR-15, FR-16, FR-28)', () => {
     const joinBtn = screen.getByRole('button', { name: 'Accept Join' });
     fireEvent.click(joinBtn);
 
-    expect(mockJoinRoom).toHaveBeenCalledWith('room-123');
+    expect(mockJoinRoom).toHaveBeenCalledWith('room-123', undefined);
 
     await waitFor(() => {
       expect(screen.getByTestId('focus-room-shell')).toBeInTheDocument();

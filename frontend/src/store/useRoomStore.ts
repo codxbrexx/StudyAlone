@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { getSocket, connectSocket } from '@/services/socket';
 import api from '@/services/api';
+import { toast } from 'sonner';
 
 export interface Participant {
   user: {
@@ -44,12 +45,14 @@ export interface FocusRoom {
   };
   status: 'focusing' | 'break' | 'waiting' | 'closed';
   /** Timer durations in minutes, set at room creation. Absent on older rooms. */
-  settings?: {
+  timerConfig?: {
     focusDuration?: number;
     shortBreakDuration?: number;
     longBreakDuration?: number;
     autoStart?: boolean;
   };
+  /** Present on private rooms, for the people already allowed in. */
+  inviteCode?: string;
   participants: Participant[];
   totalFocusMinutes: number;
   totalSessions: number;
@@ -132,9 +135,9 @@ interface RoomState {
   // Actions
   fetchRooms: (stream?: string) => Promise<void>;
   createRoom: (roomData: Partial<FocusRoom>) => Promise<FocusRoom>;
-  joinRoom: (roomId: string) => Promise<void>;
+  joinRoom: (roomId: string, inviteCode?: string) => Promise<void>;
   leaveRoom: () => void;
-  startRoomTimer: (durationMinutes?: number) => void;
+  startRoomTimer: (durationMinutes?: number, mode?: 'focus' | 'shortBreak' | 'longBreak') => void;
   pauseRoomTimer: () => void;
   resetRoomTimer: (durationMinutes?: number) => void;
   setParticipantStatus: (status: Participant['status'], isMuted?: boolean, isCameraOn?: boolean, isScreenSharing?: boolean) => void;
@@ -166,6 +169,28 @@ const buildSystemMessage = (text: string, channel: RoomChannel = 'pomodoro-logs'
   kind: 'system',
   channel,
   role: 'system',
+});
+
+const formatTime = (value: string | Date) =>
+  new Date(value).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+/** Stored messages come back as raw documents, not in the shape the socket broadcasts. */
+const fromStoredMessage = (doc: any): ChatMessage => ({
+  id: doc._id,
+  user: {
+    _id: doc.sender?._id || 'system',
+    name: doc.sender?.name || doc.senderName || 'Anonymous',
+    picture: doc.sender?.picture || doc.senderPicture,
+    level: doc.sender?.xp?.level,
+    streak: doc.sender?.currentStreak,
+    avatarFrame: doc.sender?.equippedFrame,
+  },
+  text: doc.text,
+  timestamp: formatTime(doc.createdAt),
+  channel: doc.channel,
+  role: doc.role,
+  pinned: doc.pinned,
+  kind: doc.role === 'system' ? 'system' : 'user',
 });
 
 const FALLBACK_ROOMS: FocusRoom[] = [
@@ -343,7 +368,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
 
     const savedUser = (() => {
       try {
-        const u = localStorage.getItem('user');
+        const u = localStorage.getItem('local_user_data');
         return u ? JSON.parse(u) : null;
       } catch {
         return null;
@@ -352,7 +377,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
 
     const currentUser = {
       _id: savedUser?._id || 'me',
-      name: savedUser?.name || 'Md Mozammi',
+      name: savedUser?.name || 'You',
       picture: savedUser?.picture || 'https://github.com/shadcn.png',
     };
 
@@ -366,6 +391,11 @@ export const useRoomStore = create<RoomState>((set, get) => ({
       }));
       return newRoom;
     } catch (err: any) {
+      // The server refused the room; a local stand-in would only look created.
+      if (err.response) {
+        set({ isLoading: false });
+        throw new Error(err.response.data?.message || 'Failed to create focus room');
+      }
       console.warn('Backend API create room failed, using local creation fallback');
       const newRoom: FocusRoom = {
         _id: `room-${Date.now()}`,
@@ -393,19 +423,26 @@ export const useRoomStore = create<RoomState>((set, get) => ({
     }
   },
 
-  joinRoom: async (roomId) => {
+  joinRoom: async (roomId, inviteCode) => {
     set({ isLoading: true, error: null, messages: [] });
     try {
-      const response = await api.get(`/rooms/${roomId}`);
+      const response = await api.get(`/rooms/${roomId}`, { params: { code: inviteCode } });
       const room = response.data;
 
       try {
         set({ realtimeStatus: 'connecting' });
         const socket = connectSocket();
-        socket.emit('room:join', { roomId: room._id });
+        const join = () => {
+          set({ realtimeStatus: 'connected' });
+          socket.emit('room:join', { roomId: room._id, code: room.inviteCode });
+        };
 
+        // Runs on every reconnect too: the server drops the membership with the socket.
         socket.off('connect');
-        socket.on('connect', () => set({ realtimeStatus: 'connected' }));
+        socket.on('connect', join);
+
+        socket.off('error');
+        socket.on('error', (data) => toast.error(data?.message || 'Room action failed'));
 
         socket.off('connect_error');
         socket.on('connect_error', () => set({ realtimeStatus: 'unavailable' }));
@@ -413,9 +450,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
         socket.off('reconnect_failed');
         socket.on('reconnect_failed', () => set({ realtimeStatus: 'unavailable' }));
 
-        if (socket.connected) {
-          set({ realtimeStatus: 'connected' });
-        }
+        if (socket.connected) join();
 
         socket.off('room:timer-sync');
         socket.on('room:timer-sync', (data) => {
@@ -606,7 +641,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
           set((state) => {
             if (state.messages.some((m) => m.id === msg.id)) return state;
             return {
-              messages: [...state.messages, msg],
+              messages: [...state.messages, { ...msg, timestamp: formatTime(msg.timestamp) }],
             };
           });
         });
@@ -631,13 +666,18 @@ export const useRoomStore = create<RoomState>((set, get) => ({
 
       get().fetchChannelMessages(room._id, 'general');
     } catch (err: any) {
+      if (err.response?.status === 403) {
+        const message = err.response.data?.message || 'You cannot join this room';
+        set({ isLoading: false, error: message });
+        throw new Error(message);
+      }
       console.warn('Backend API get room failed, activating local room:', roomId);
       const currentRooms = get().rooms;
       const existingRoom = currentRooms.find((r) => r._id === roomId || r.slug === roomId);
 
       const savedUser = (() => {
         try {
-          const u = localStorage.getItem('user');
+          const u = localStorage.getItem('local_user_data');
           return u ? JSON.parse(u) : null;
         } catch {
           return null;
@@ -646,7 +686,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
 
       const currentUser = {
         _id: savedUser?._id || 'me',
-        name: savedUser?.name || 'Md Mozammi',
+        name: savedUser?.name || 'You',
         picture: savedUser?.picture || 'https://github.com/shadcn.png',
       };
 
@@ -707,6 +747,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
         socket.off('room:ambient-sync');
         socket.off('room:message-pinned');
         socket.off('connect');
+        socket.off('error');
         socket.off('connect_error');
         socket.off('reconnect_failed');
       } catch (e) {
@@ -725,12 +766,12 @@ export const useRoomStore = create<RoomState>((set, get) => ({
     });
   },
 
-  startRoomTimer: (durationMinutes = 25) => {
+  startRoomTimer: (durationMinutes = 25, mode = 'focus') => {
     const { activeRoom } = get();
     if (activeRoom) {
       try {
         const socket = getSocket();
-        socket.emit('room:start-timer', { roomId: activeRoom._id, durationMinutes });
+        socket.emit('room:start-timer', { roomId: activeRoom._id, durationMinutes, mode });
       } catch (e) {}
     }
   },
@@ -812,12 +853,14 @@ export const useRoomStore = create<RoomState>((set, get) => ({
   fetchChannelMessages: async (roomId: string, channel: RoomChannel) => {
     set({ channelLoading: true });
     try {
-      const res = await api.get(`/rooms/${roomId}/messages?channel=${channel}`);
+      const res = await api.get(`/rooms/${roomId}/messages`, {
+        params: { channel, code: get().activeRoom?.inviteCode },
+      });
       if (Array.isArray(res.data)) {
         set((state) => {
           const otherChannelMessages = state.messages.filter((m) => (m.channel || 'general') !== channel);
           return {
-            messages: [...otherChannelMessages, ...res.data],
+            messages: [...otherChannelMessages, ...res.data.map(fromStoredMessage)],
             channelLoading: false,
           };
         });
@@ -851,7 +894,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
     if (!socketEmitted) {
       const savedUser = (() => {
         try {
-          const u = localStorage.getItem('user');
+          const u = localStorage.getItem('local_user_data');
           return u ? JSON.parse(u) : null;
         } catch {
           return null;
@@ -862,7 +905,7 @@ export const useRoomStore = create<RoomState>((set, get) => ({
         id: `msg-${Date.now()}`,
         user: {
           _id: savedUser?._id || 'me',
-          name: savedUser?.name || 'Md Mozammi',
+          name: savedUser?.name || 'You',
           picture: savedUser?.picture || 'https://github.com/shadcn.png',
         },
         text: text.trim(),

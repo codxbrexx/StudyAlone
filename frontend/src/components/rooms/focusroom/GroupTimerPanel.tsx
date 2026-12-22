@@ -37,12 +37,13 @@ interface GroupTimerPanelProps {
  */
 export const GroupTimerPanel: React.FC<GroupTimerPanelProps> = ({
   canControl,
-  settings,
+  settings: settingsProp,
   onOpenSettings,
 }) => {
   // Narrow selectors: the per-second timer broadcast must not rerender tasks or chat.
   const timer = useRoomStore((s) => s.timer);
   const activeRoom = useRoomStore((s) => s.activeRoom);
+  const settings = settingsProp ?? activeRoom?.timerConfig;
   const startRoomTimer = useRoomStore((s) => s.startRoomTimer);
   const pauseRoomTimer = useRoomStore((s) => s.pauseRoomTimer);
   const resetRoomTimer = useRoomStore((s) => s.resetRoomTimer);
@@ -98,7 +99,10 @@ export const GroupTimerPanel: React.FC<GroupTimerPanelProps> = ({
     }
     // Resuming sends no duration; the server keeps the existing timer and only unpauses.
     const resuming = hasStarted && !isComplete;
-    startRoomTimer(resuming ? undefined : modes.find((m) => m.id === selectedMode)?.minutes);
+    startRoomTimer(
+      resuming ? undefined : modes.find((m) => m.id === selectedMode)?.minutes,
+      selectedMode
+    );
   };
 
   const handleReset = () => {

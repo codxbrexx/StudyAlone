@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 import { Users, Plus, ArrowRight } from 'lucide-react';
 import { useRoomStore } from '@/store/useRoomStore';
 import { RoomCard } from '@/components/rooms/RoomCard';
@@ -22,7 +23,12 @@ export function FocusRoomsDashboardSection() {
   const totalFocusers = rooms.reduce((acc, r) => acc + (r.participants?.length || 0), 0);
 
   const handleJoin = async (roomId: string) => {
-    await joinRoom(roomId);
+    try {
+      await joinRoom(roomId);
+    } catch (err: any) {
+      toast.error(err.message);
+      return;
+    }
     navigate(`/rooms/${roomId}`);
   };
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useRoomStore } from '@/store/useRoomStore';
 import { useAuth } from '@/context/AuthContext';
 import { JoinRoomInvitation } from '@/components/rooms/JoinRoomInvitation';
@@ -8,6 +8,7 @@ import { FocusRoomShell } from '@/components/rooms/focusroom/FocusRoomShell';
 export function FocusRoomPage() {
   const { roomId } = useParams<{ roomId: string }>();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { user } = useAuth();
   const { rooms, fetchRooms, activeRoom, joinRoom, isLoading, error } = useRoomStore();
 
@@ -23,7 +24,11 @@ export function FocusRoomPage() {
 
   const handleAcceptJoin = async () => {
     if (roomId) {
-      await joinRoom(roomId);
+      try {
+        await joinRoom(roomId, searchParams.get('code') ?? undefined);
+      } catch {
+        return; // refused: the invitation shows the store's error
+      }
     }
     setHasAcceptedJoin(true);
   };

@@ -17,7 +17,8 @@ export const RoomIdentity: React.FC<RoomIdentityProps> = ({ room, onLeaveRoom, o
   const participants = room.participants || [];
 
   const handleShare = async () => {
-    const link = `${window.location.origin}/rooms/${room.slug || room._id}`;
+    const code = room.inviteCode ? `?code=${room.inviteCode}` : '';
+    const link = `${window.location.origin}/rooms/${room.slug || room._id}${code}`;
     try {
       await navigator.clipboard.writeText(link);
       toast.success('Room invite link copied to clipboard!');
