@@ -1,11 +1,12 @@
 import { describe, it, expect, vi, beforeEach, type Mocked } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { SpotifyPanel } from '@/components/SpotifyPanel';
-import axios from 'axios';
+import api from '@/services/api';
 
-// Mock axios
-vi.mock('axios');
-const mockedAxios = axios as Mocked<typeof axios>;
+vi.mock('@/services/api', () => ({
+  default: { get: vi.fn(), post: vi.fn(), put: vi.fn() },
+}));
+const mockedApi = api as Mocked<typeof api>;
 
 // Mock toast
 vi.mock('sonner', () => ({
@@ -22,7 +23,7 @@ describe('SpotifyPanel', () => {
 
   it('shows connect button when not connected', async () => {
     // Mock connection check returning false
-    mockedAxios.get.mockResolvedValueOnce({ data: { connected: false } });
+    mockedApi.get.mockResolvedValueOnce({ data: { connected: false } });
 
     render(<SpotifyPanel />);
 
@@ -35,7 +36,7 @@ describe('SpotifyPanel', () => {
 
   it('shows player controls when connected', async () => {
     // Mock connection check returning true with item
-    mockedAxios.get.mockResolvedValue({
+    mockedApi.get.mockResolvedValue({
       data: {
         connected: true,
         item: {
@@ -62,7 +63,7 @@ describe('SpotifyPanel', () => {
   });
 
   it('handles next track button click', async () => {
-    mockedAxios.get.mockResolvedValue({
+    mockedApi.get.mockResolvedValue({
       data: {
         connected: true,
         item: {
@@ -76,7 +77,7 @@ describe('SpotifyPanel', () => {
         progress_ms: 1000,
       },
     });
-    mockedAxios.post.mockResolvedValue({ data: { success: true } });
+    mockedApi.post.mockResolvedValue({ data: { success: true } });
 
     render(<SpotifyPanel />);
 

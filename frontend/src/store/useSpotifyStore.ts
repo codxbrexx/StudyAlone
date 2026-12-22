@@ -23,8 +23,8 @@ export const useSpotifyStore = create<SpotifyState>((set) => ({
 
   checkConnection: async () => {
     try {
-      await api.get('/spotify/player');
-      set({ isConnected: true });
+      const res = await api.get('/spotify/player');
+      set({ isConnected: res.data.connected !== false });
     } catch {
       set({ isConnected: false });
     }
