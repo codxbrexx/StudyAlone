@@ -1,5 +1,6 @@
 const Tag = require("../models/Tag");
 const asyncHandler = require("express-async-handler");
+const escapeRegex = require("../utils/escapeRegex");
 
 // @desc    Get user custom tags
 // @route   GET /api/tags
@@ -37,7 +38,7 @@ const createTag = asyncHandler(async (req, res) => {
   // Check if tag already exists for this user (case-insensitive search)
   const existingTag = await Tag.findOne({
     user: req.user._id,
-    name: { $regex: new RegExp(`^${trimmedName}$`, "i") },
+    name: { $regex: new RegExp(`^${escapeRegex(trimmedName)}$`, "i") },
   });
 
   if (existingTag) {
@@ -69,7 +70,7 @@ const deleteTag = asyncHandler(async (req, res) => {
   }
 
   if (tag.user.toString() !== req.user._id.toString()) {
-    res.status(401);
+    res.status(403);
     throw new Error("User not authorized to delete this tag");
   }
 

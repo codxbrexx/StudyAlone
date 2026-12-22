@@ -1,4 +1,5 @@
 const asyncHandler = require("express-async-handler");
+const escapeRegex = require("../utils/escapeRegex");
 const { addWeeks } = require("date-fns");
 const { aggregateUserStats } = require("../services/analytics/aggregator");
 const {
@@ -442,9 +443,8 @@ async function _searchSimilarChunks(query, userId, topK = 5) {
   try {
     // Escape user input: a query containing "(" or "*" must not become an
     // invalid (or catastrophically slow) regex.
-    const escape = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const keywords = (query || "").split(/\s+/).filter((w) => w.length > 2).map(escape);
-    const regexPattern = keywords.length > 0 ? keywords.join("|") : escape(query || "");
+    const keywords = (query || "").split(/\s+/).filter((w) => w.length > 2).map(escapeRegex);
+    const regexPattern = keywords.length > 0 ? keywords.join("|") : escapeRegex(query || "");
     const fallbackChunks = await DocumentChunk.find({
       user: userId,
       ...(regexPattern ? { content: { $regex: regexPattern, $options: "i" } } : {}),
