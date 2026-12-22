@@ -8,10 +8,10 @@ export const APP_URL = 'http://localhost:5173';
 
 export const APP_ORIGINS = [
   'http://localhost:5173',
-  'https://deepstudy.app',
+  'https://studyalone.app',
 ];
 
 export const APP_TAB_PATTERNS = [
   'http://localhost:5173/*',
-  'https://deepstudy.app/*',
+  'https://studyalone.app/*',
 ];

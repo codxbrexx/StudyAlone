@@ -34,7 +34,7 @@ chrome.runtime.onInstalled.addListener(() => {
 // ─── Context menu handler ─────────────────────────────────────────────────────
 chrome.contextMenus.onClicked.addListener(async (info) => {
   if (info.menuItemId !== CTX_MENU_ADD) return;
-  const title = (info.selectionText || '').slice(0, 200).trim();
+  const title = (info.selectionText || '').trim().slice(0, 120);
   if (!title) return;
 
   const { ds_token } = await chrome.storage.local.get('ds_token');
@@ -47,7 +47,7 @@ chrome.contextMenus.onClicked.addListener(async (info) => {
     const res = await fetch(`${API_BASE}/tasks`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${ds_token}` },
-      body: JSON.stringify({ title, priority: 'medium', status: 'todo' }),
+      body: JSON.stringify({ title, priority: 'medium' }),
     });
     if (res.ok) {
       showNotification('ds-task-added', 'Task Added', `"${title.slice(0, 60)}" added to DeepStudy.`);
@@ -84,13 +84,19 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
       );
       // Auto-log the session to the backend
       const { ds_token } = await chrome.storage.local.get('ds_token');
-      if (ds_token) {
+      // An open web app mirrors this timer and saves the session itself.
+      const appTabs = await chrome.tabs.query({ url: APP_TAB_PATTERNS });
+      if (ds_token && appTabs.length === 0) {
+        const duration = state.sessionSeconds ?? state.totalSeconds;
+        const endTime = Date.now();
         const backendType = EXT_TO_BACKEND[state.mode] || 'focus';
         await fetch(`${API_BASE}/sessions`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${ds_token}` },
           body: JSON.stringify({
-            duration: state.totalSeconds,
+            duration,
+            startTime: new Date(endTime - duration * 1000).toISOString(),
+            endTime: new Date(endTime).toISOString(),
             type: backendType,
             tag: state.tag || 'Extension',
           }),
@@ -133,7 +139,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       case 'TIMER_RESUME': {
         const state = await getTimerState();
         if (state.running) { sendResponse({ ok: false }); return; }
-        const resumedState = { ...state, running: true, startedAt: Date.now(), totalSeconds: state.remaining };
+        const resumedState = { ...state, running: true, startedAt: Date.now(), totalSeconds: state.remaining, sessionSeconds: state.sessionSeconds ?? state.totalSeconds };
         await setTimerState(resumedState);
         await chrome.alarms.clear(ALARM_TICK);
         chrome.alarms.create(ALARM_TICK, { periodInMinutes: 1 / 60 });

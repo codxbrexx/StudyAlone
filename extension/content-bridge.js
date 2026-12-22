@@ -9,31 +9,22 @@
 
 (function initContentBridge() {
   // ── Auth Token Synchronization ──────────────────────────────────────────────
-  const token = localStorage.getItem('auth_token');
-  if (token) {
-    chrome.runtime.sendMessage({ type: '__DS_TOKEN_SYNC__' }, () => {
-      if (chrome.runtime.lastError) { /* ignore */ }
-    });
-    chrome.storage.local.set({ ds_token: token });
-  }
-
-  // Watch for future token changes (login / logout)
-  const _setItem = localStorage.setItem.bind(localStorage);
-  const _removeItem = localStorage.removeItem.bind(localStorage);
-
-  localStorage.setItem = function (key, value) {
-    _setItem(key, value);
-    if (key === 'auth_token') {
-      chrome.storage.local.set({ ds_token: value });
+  // Polled: content scripts run in their own world, so wrapping
+  // localStorage.setItem here never sees the page's own login and logout.
+  let lastToken;
+  const syncToken = () => {
+    const token = localStorage.getItem('auth_token');
+    if (token === lastToken) return;
+    lastToken = token;
+    try {
+      if (token) chrome.storage.local.set({ ds_token: token });
+      else chrome.storage.local.remove('ds_token');
+    } catch {
+      clearInterval(tokenPoll); // extension was reloaded; this script is orphaned
     }
   };
-
-  localStorage.removeItem = function (key) {
-    _removeItem(key);
-    if (key === 'auth_token') {
-      chrome.storage.local.remove('ds_token');
-    }
-  };
+  const tokenPoll = setInterval(syncToken, 2000);
+  syncToken();
 
   // ── Bi-directional Timer Messaging ─────────────────────────────────────────
 
