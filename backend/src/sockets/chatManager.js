@@ -133,7 +133,7 @@ function registerChatHandlers(io, socket) {
 
   // Handle typing indicator
   socket.on("dm:typing", ({ recipientId, isTyping }) => {
-    if (!recipientId) return;
+    if (typeof recipientId !== "string") return;
     io.to(`user:${recipientId}`).emit("dm:typing", {
       senderId: userIdStr,
       isTyping: !!isTyping,
