@@ -145,11 +145,16 @@ const getLeaderboard = async ({
         }
         const userRankInfo = await leaderboardCacheService.getUserRank(period, dateAnchor, currentUserId);
         if (userRankInfo) {
+          const viewer = await User.findById(currentUserId).select("name picture xp giftsCount").lean();
           return {
             ...cached,
             userRank: {
               rank: userRankInfo.rank,
               userId: currentUserId.toString(),
+              name: viewer?.name,
+              picture: viewer?.picture,
+              xp: viewer?.xp?.total || 0,
+              gifts: viewer?.giftsCount || 0,
               rawMinutes: userRankInfo.rawMinutes,
               focusedTime: formatDuration(userRankInfo.rawMinutes),
               trend: "neutral",
@@ -289,7 +294,8 @@ const getLeaderboard = async ({
   };
 
   if (scope === "global") {
-    leaderboardCacheService.setCachedPayload(cacheKey, result, 30).catch(() => {});
+    // The payload is shared by every viewer, so it must not carry this one's rank.
+    leaderboardCacheService.setCachedPayload(cacheKey, { ...result, userRank: null }, 30).catch(() => {});
     leaderboardCacheService.seedUserScores(
       period,
       dateAnchor,
@@ -300,73 +306,72 @@ const getLeaderboard = async ({
   return result;
 };
 
+// Prices live here because the client is not trusted to state what a gift costs.
+// Mirrors GIFTS_CATALOG in frontend SendGiftModal.tsx.
+const GIFTS = {
+  apple: { name: "Apple", emoji: "🍎", cost: 1 },
+  bicycle: { name: "Bicycle", emoji: "🚲", cost: 1 },
+  book: { name: "Book", emoji: "📖", cost: 1 },
+  camera: { name: "Camera", emoji: "📷", cost: 1 },
+  coffee: { name: "Coffee Cup", emoji: "☕️", cost: 1 },
+  pizza: { name: "Pizza", emoji: "🍕", cost: 1 },
+  bulb: { name: "Light Bulb", emoji: "💡", cost: 1 },
+  headphones: { name: "Headphones", emoji: "🎧", cost: 1 },
+  keep_going: { name: "Keep Going", emoji: "🔄", cost: 2 },
+  goal_set: { name: "Goal Set", emoji: "🎯", cost: 3 },
+  good_job: { name: "Good Job", emoji: "👍", cost: 3 },
+  success: { name: "Success!", emoji: "⭐️", cost: 3 },
+  study_time: { name: "Study Time", emoji: "📚", cost: 3 },
+  take_break: { name: "Take A Break", emoji: "☕️", cost: 3 },
+  almost_there: { name: "Almost There", emoji: "🔥", cost: 3 },
+};
+
 /**
  * Send a gift to a user on the leaderboard
  */
-const sendGift = async ({
-  senderId,
-  receiverId,
-  giftId = "pizza",
-  giftName = "Pizza",
-  emoji = "🍕",
-  cost = 1,
-  bgColor = "bg-[#ffe49e]",
-}) => {
-  if (senderId && senderId.toString() === receiverId.toString()) {
+const sendGift = async ({ senderId, receiverId, giftId = "pizza" }) => {
+  if (senderId.toString() === String(receiverId)) {
     throw new Error("You cannot send gifts to yourself");
   }
+  if (!Object.hasOwn(GIFTS, giftId)) throw new Error("Unknown gift");
+  if (!mongoose.isObjectIdOrHexString(receiverId) || !(await User.exists({ _id: receiverId }))) {
+    throw new Error("Recipient not found");
+  }
+  const gift = GIFTS[giftId];
 
-  // Deduct coins from sender if senderId exists
-  let sender = null;
-  if (senderId) {
-    sender = await User.findById(senderId);
-    if (sender) {
-      const currentCoins = sender.points ?? 10;
-      if (currentCoins < cost) {
-        throw new Error("You don't have enough coins! Coins reset to 10 every week if used.");
-      }
-      sender.points = Math.max(0, currentCoins - cost);
-      await sender.save();
-    }
+  // Balance check and deduction in one update, so parallel sends cannot overspend.
+  const sender = await User.findOneAndUpdate(
+    { _id: senderId, points: { $gte: gift.cost } },
+    { $inc: { points: -gift.cost } },
+    { returnDocument: "after" },
+  );
+  if (!sender) {
+    throw new Error("You don't have enough coins to send this gift!");
   }
 
-  if (typeof receiverId === "string" && receiverId.startsWith("u_")) {
-    return {
-      receiverId,
-      newGiftCount: 1,
-      senderCoins: sender ? sender.points : 10,
-    };
-  }
-
-  const receiver = await User.findById(receiverId);
-
-  if (!receiver) {
-    return {
-      receiverId,
-      newGiftCount: 1,
-      senderCoins: sender ? sender.points : 10,
-    };
-  }
-
-  receiver.giftsCount = (receiver.giftsCount || 0) + 1;
-  receiver.receivedGifts = receiver.receivedGifts || [];
-  receiver.receivedGifts.push({
-    giftId,
-    giftName,
-    emoji,
-    cost,
-    senderName: sender?.name || "Peer",
-    bgColor,
-    createdAt: new Date(),
-  });
-
-  await receiver.save();
+  const receiver = await User.findByIdAndUpdate(
+    receiverId,
+    {
+      $inc: { giftsCount: 1 },
+      $push: {
+        receivedGifts: {
+          giftId,
+          giftName: gift.name,
+          emoji: gift.emoji,
+          cost: gift.cost,
+          senderName: sender.name || "Peer",
+          createdAt: new Date(),
+        },
+      },
+    },
+    { returnDocument: "after" },
+  );
 
   return {
-    receiverId: receiver._id.toString(),
-    newGiftCount: receiver.giftsCount,
-    receivedGifts: receiver.receivedGifts,
-    senderCoins: sender ? sender.points : 10,
+    receiverId: String(receiverId),
+    newGiftCount: receiver?.giftsCount,
+    receivedGifts: receiver?.receivedGifts,
+    senderCoins: sender.points,
   };
 };
 
@@ -487,30 +492,47 @@ const getUserProfile = async (targetUserId, currentUserId) => {
 };
 
 /**
- * Toggle Add/Remove Friend
+ * Resolves the friend code shown in FriendsModal ("DS-" + last 6 characters of
+ * the user id) to a user id.
+ * shortcut: scans all ids, store an indexed code if the user base grows large.
+ */
+const findUserIdByFriendCode = async (code) => {
+  const suffix = /^(?:DS-)?([0-9a-f]{6})$/i.exec(code)?.[1];
+  if (!suffix) return null;
+  const matches = await User.find({
+    $expr: {
+      $regexMatch: { input: { $toString: "$_id" }, regex: `${suffix.toLowerCase()}$` },
+    },
+  })
+    .select("_id")
+    .limit(2)
+    .lean();
+  // An ambiguous code must not befriend a stranger.
+  return matches.length === 1 ? matches[0]._id.toString() : null;
+};
+
+/**
+ * Toggle Add/Remove Friend. Accepts a user id, or a friend code, which only adds.
  */
 const toggleFriend = async ({ currentUserId, targetUserId }) => {
   if (!currentUserId) throw new Error("Authentication required");
 
-  const user = await User.findById(currentUserId);
-  if (!user) throw new Error("User not found");
+  const isUserId = mongoose.isObjectIdOrHexString(targetUserId);
+  const targetId = isUserId ? targetUserId.toString() : await findUserIdByFriendCode(targetUserId);
 
-  user.friends = user.friends || [];
-  const friendIndex = user.friends.findIndex((fId) => fId.toString() === targetUserId.toString());
+  if (targetId === currentUserId.toString()) throw new Error("You cannot add yourself as a friend");
 
-  let isFriend = false;
-  if (friendIndex > -1) {
-    user.friends.splice(friendIndex, 1);
-    isFriend = false;
-  } else {
-    if (mongoose.Types.ObjectId.isValid(targetUserId)) {
-      user.friends.push(targetUserId);
-    }
-    isFriend = true;
+  if (isUserId) {
+    const removed = await User.updateOne(
+      { _id: currentUserId, friends: targetId },
+      { $pull: { friends: targetId } },
+    );
+    if (removed.modifiedCount > 0) return { targetUserId: targetId, isFriend: false };
   }
 
-  await user.save();
-  return { targetUserId, isFriend };
+  if (!targetId || !(await User.exists({ _id: targetId }))) throw new Error("User not found");
+  await User.updateOne({ _id: currentUserId }, { $addToSet: { friends: targetId } });
+  return { targetUserId: targetId, isFriend: true };
 };
 
 /**

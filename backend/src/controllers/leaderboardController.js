@@ -20,14 +20,22 @@ const getHubStats = async (req, res) => {
  */
 const getLeaderboard = async (req, res) => {
   try {
-    const { scope = "global", period = "daily", date, limit = 50 } = req.query;
+    const { scope = "global", date } = req.query;
+    const period = ["daily", "weekly", "monthly"].includes(req.query.period)
+      ? req.query.period
+      : "daily";
+    const limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 50));
+    const dateAnchor = date ? new Date(date) : new Date();
+    if (Number.isNaN(dateAnchor.getTime())) {
+      return res.status(400).json({ success: false, message: "Invalid date" });
+    }
     const currentUserId = req.user?._id;
 
     const data = await leaderboardService.getLeaderboard({
       scope,
       period,
-      dateAnchor: date ? new Date(date) : new Date(),
-      limit: parseInt(limit, 10) || 50,
+      dateAnchor,
+      limit,
       currentUserId,
     });
 
@@ -51,7 +59,7 @@ const getLeaderboard = async (req, res) => {
 const sendGift = async (req, res) => {
   try {
     const senderId = req.user._id;
-    const { receiverId, giftId, giftName, emoji, cost, bgColor } = req.body;
+    const { receiverId, giftId } = req.body;
 
     if (!receiverId) {
       return res.status(400).json({
@@ -64,10 +72,6 @@ const sendGift = async (req, res) => {
       senderId,
       receiverId,
       giftId,
-      giftName,
-      emoji,
-      cost,
-      bgColor,
     });
 
     res.status(200).json({

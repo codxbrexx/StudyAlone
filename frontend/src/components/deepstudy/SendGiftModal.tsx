@@ -128,7 +128,8 @@ export const SendGiftModal: React.FC<SendGiftModalProps> = ({
         setSendingGiftId(null);
         onClose();
       }, 300);
-    } catch (err) {
+    } catch {
+      // The store already showed why it failed.
       setSendingGiftId(null);
     }
   };
