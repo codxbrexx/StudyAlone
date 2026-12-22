@@ -29,6 +29,11 @@ const errorHandler = (err, req, res, next) => {
     message = "Resource not found";
   }
 
+  // Mongoose rejecting a value the request schema let through is bad input.
+  if (err.name === "ValidationError" && err.errors) {
+    statusCode = 400;
+  }
+
   // Upload limits are client errors, not server faults.
   if (err.name === "MulterError") {
     statusCode = err.code === "LIMIT_FILE_SIZE" ? 413 : 400;

@@ -24,7 +24,7 @@ router
   .post(
     protect,
     apiLimiter,
-    requireQuota("tasks.max", (userId) => Task.countDocuments({ user: userId, status: { $ne: "completed" } })),
+    requireQuota("tasks.max", (userId) => Task.countDocuments({ user: userId, isCompleted: { $ne: true } })),
     sanitizeBody(),
     validate({ body: taskBodySchema }),
     createTask,

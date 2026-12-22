@@ -26,7 +26,7 @@ const getNote = asyncHandler(async (req, res) => {
   }
 
   if (note.userId.toString() !== req.user._id.toString()) {
-    res.status(401);
+    res.status(403);
     throw new Error('Not authorized');
   }
 
@@ -44,6 +44,7 @@ const createNote = asyncHandler(async (req, res) => {
     folder: req.body.folder || 'General',
     tags: req.body.tags || [],
     color: req.body.color || 'default',
+    isPinned: req.body.isPinned,
   });
 
   if (isFirebaseConfigured) {
@@ -76,7 +77,7 @@ const updateNote = asyncHandler(async (req, res) => {
   }
 
   if (note.userId.toString() !== req.user._id.toString()) {
-    res.status(401);
+    res.status(403);
     throw new Error('Not authorized');
   }
 
@@ -103,7 +104,7 @@ const deleteNote = asyncHandler(async (req, res) => {
   }
 
   if (note.userId.toString() !== req.user._id.toString()) {
-    res.status(401);
+    res.status(403);
     throw new Error('Not authorized');
   }
 
