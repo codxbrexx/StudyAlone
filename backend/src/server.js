@@ -22,6 +22,7 @@ const startServer = async () => {
     await connectDB();
     const httpServer = http.createServer(app);
     io = initSocketServer(httpServer);
+    app.set("io", io); // closeRoom reads it to tell participants the timer stopped
 
     httpServer.on("error", (error) => {
       if (error.code === "EADDRINUSE") {

@@ -1,9 +1,30 @@
+const crypto = require("crypto");
 const asyncHandler = require("express-async-handler");
+const { isObjectIdOrHexString } = require("mongoose");
 const FocusRoom = require("../models/FocusRoom");
 const RoomMessage = require("../models/RoomMessage");
 const { stopRoomTimer } = require("../sockets/timerEngine");
 const { isFirebaseConfigured } = require("../config/firebase");
 const roomRepository = require("../infrastructure/firestore/roomRepository");
+
+const ROOM_POPULATE_USER = "name picture xp badges currentStreak equippedFrame";
+
+/** Loads a room by id or slug. findById(slug) would throw a CastError instead of missing. */
+const findRoom = (idOrSlug) =>
+  FocusRoom.findOne(isObjectIdOrHexString(idOrSlug) ? { _id: idOrSlug } : { slug: idOrSlug });
+
+/** Private rooms are open to the host, participants and holders of the invite code (FR-5). */
+const canAccessRoom = (room, req) => {
+  if (room.visibility !== "private") return true;
+  const userId = req.user._id.toString();
+  const idOf = (ref) => (ref?._id || ref)?.toString();
+  const code = req.query.code || req.headers["x-room-invite-code"];
+  return (
+    idOf(room.host) === userId ||
+    (room.participants || []).some((p) => idOf(p.user) === userId) ||
+    Boolean(room.inviteCode && code === room.inviteCode)
+  );
+};
 
 // @desc    Get all public or stream focus rooms (FR-5: private rooms restricted to member/host)
 // @route   GET /api/rooms
@@ -76,7 +97,7 @@ const createRoom = asyncHandler(async (req, res) => {
   }
 
   const slug = `${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now().toString(36)}`;
-  const inviteCode = visibility === "private" ? Math.random().toString(36).substring(2, 8).toUpperCase() : undefined;
+  const inviteCode = visibility === "private" ? crypto.randomBytes(4).toString("hex").toUpperCase() : undefined;
 
   const room = await FocusRoom.create({
     name: name.trim(),
@@ -126,34 +147,18 @@ const createRoom = asyncHandler(async (req, res) => {
 // @route   GET /api/rooms/:id
 // @access  Private
 const getRoomById = asyncHandler(async (req, res) => {
-  let room = await FocusRoom.findById(req.params.id)
+  const room = await findRoom(req.params.id)
     .populate("host", "name picture")
     .populate("participants.user", "name picture xp badges");
-
-  if (!room) {
-    room = await FocusRoom.findOne({ slug: req.params.id })
-      .populate("host", "name picture")
-      .populate("participants.user", "name picture xp badges");
-  }
 
   if (!room) {
     res.status(404);
     throw new Error("Focus room not found");
   }
 
-  // Gate private rooms: host, member, or matching invite code required (FR-5)
-  if (room.visibility === "private") {
-    const isHost = room.host && (room.host._id ? room.host._id.toString() : room.host.toString()) === req.user._id.toString();
-    const isMember = (room.participants || []).some(
-      (p) => p.user && (p.user._id ? p.user._id.toString() : p.user.toString()) === req.user._id.toString()
-    );
-    const codeProvided = req.query.code || req.headers["x-room-invite-code"];
-    const isCodeValid = room.inviteCode && codeProvided === room.inviteCode;
-
-    if (!isHost && !isMember && !isCodeValid) {
-      res.status(403);
-      throw new Error("This is a private focus room. Valid invite code or membership required.");
-    }
+  if (!canAccessRoom(room, req)) {
+    res.status(403);
+    throw new Error("This is a private focus room. Valid invite code or membership required.");
   }
 
   res.status(200).json(room);
@@ -163,7 +168,7 @@ const getRoomById = asyncHandler(async (req, res) => {
 // @route   DELETE /api/rooms/:id
 // @access  Private
 const closeRoom = asyncHandler(async (req, res) => {
-  const room = await FocusRoom.findById(req.params.id);
+  const room = await findRoom(req.params.id);
 
   if (!room) {
     res.status(404);
@@ -190,7 +195,7 @@ const closeRoom = asyncHandler(async (req, res) => {
 // @access  Private
 const updateRoomGoal = asyncHandler(async (req, res) => {
   const { targetMinutes, title } = req.body;
-  const room = await FocusRoom.findById(req.params.id);
+  const room = await findRoom(req.params.id);
 
   if (!room) {
     res.status(404);
@@ -241,29 +246,16 @@ const updateRoomGoal = asyncHandler(async (req, res) => {
 // @route   GET /api/rooms/:id/leaderboard
 // @access  Private
 const getRoomLeaderboard = asyncHandler(async (req, res) => {
-  let room = await FocusRoom.findById(req.params.id)
-    .populate("participants.user", "name picture xp level badges streak avatarFrame");
-
-  if (!room) {
-    room = await FocusRoom.findOne({ slug: req.params.id })
-      .populate("participants.user", "name picture xp level badges streak avatarFrame");
-  }
+  const room = await findRoom(req.params.id).populate("participants.user", ROOM_POPULATE_USER);
 
   if (!room) {
     res.status(404);
     throw new Error("Focus room not found");
   }
 
-  // Gate private rooms (FR-5)
-  if (room.visibility === "private") {
-    const isHost = room.host && room.host.toString() === req.user._id.toString();
-    const isMember = (room.participants || []).some(
-      (p) => p.user && (p.user._id ? p.user._id.toString() : p.user.toString()) === req.user._id.toString()
-    );
-    if (!isHost && !isMember) {
-      res.status(403);
-      throw new Error("Access denied to private room leaderboard");
-    }
+  if (!canAccessRoom(room, req)) {
+    res.status(403);
+    throw new Error("Access denied to private room leaderboard");
   }
 
   // Rank participants by focusMinutes (desc), then xpEarned (desc)
@@ -274,10 +266,10 @@ const getRoomLeaderboard = asyncHandler(async (req, res) => {
         _id: p.user._id,
         name: p.user.name,
         picture: p.user.picture,
-        level: p.user.level || 1,
-        streak: p.user.streak || 0,
+        level: p.user.xp?.level || 1,
+        streak: p.user.currentStreak || 0,
         badges: p.user.badges || [],
-        avatarFrame: p.user.avatarFrame,
+        avatarFrame: p.user.equippedFrame,
       },
       status: p.status || "idle",
       focusMinutes: p.focusMinutes || 0,
@@ -305,23 +297,16 @@ const getRoomLeaderboard = asyncHandler(async (req, res) => {
 // @access  Private
 const getRoomMessages = asyncHandler(async (req, res) => {
   const { channel = "general", limit = 50 } = req.query;
-  const room = await FocusRoom.findById(req.params.id);
+  const room = await findRoom(req.params.id);
 
   if (!room) {
     res.status(404);
     throw new Error("Room not found");
   }
 
-  // Gate private rooms (FR-5)
-  if (room.visibility === "private") {
-    const isHost = room.host && room.host.toString() === req.user._id.toString();
-    const isMember = (room.participants || []).some(
-      (p) => p.user && p.user.toString() === req.user._id.toString()
-    );
-    if (!isHost && !isMember) {
-      res.status(403);
-      throw new Error("Access denied to private room message history");
-    }
+  if (!canAccessRoom(room, req)) {
+    res.status(403);
+    throw new Error("Access denied to private room message history");
   }
 
   const validChannels = ["general", "resources", "pomodoro-logs"];
@@ -331,18 +316,18 @@ const getRoomMessages = asyncHandler(async (req, res) => {
     room: room._id,
     channel: targetChannel,
   })
-    .populate("sender", "name picture level streak avatarFrame")
-    .sort({ createdAt: 1 })
-    .limit(Math.min(parseInt(limit, 10) || 50, 100));
+    .populate("sender", "name picture xp currentStreak equippedFrame")
+    .sort({ createdAt: -1 }) // newest N; reversed below into reading order
+    .limit(Math.min(Math.max(parseInt(limit, 10) || 50, 1), 100));
 
-  res.status(200).json(messages);
+  res.status(200).json(messages.reverse());
 });
 
 // @desc    Pin or unpin a room message
 // @route   PATCH /api/rooms/:id/messages/:messageId/pin
 // @access  Private (Host or Admin only)
 const pinRoomMessage = asyncHandler(async (req, res) => {
-  const room = await FocusRoom.findById(req.params.id);
+  const room = await findRoom(req.params.id);
   if (!room) {
     res.status(404);
     throw new Error("Room not found");
@@ -367,6 +352,13 @@ const pinRoomMessage = asyncHandler(async (req, res) => {
 
   message.pinned = !message.pinned;
   await message.save();
+
+  req.app.get("io")?.to(room._id.toString()).emit("room:message-pinned", {
+    messageId: message._id.toString(),
+    channel: message.channel,
+    pinned: message.pinned,
+    pinnedBy: req.user.name,
+  });
 
   res.status(200).json(message);
 });
