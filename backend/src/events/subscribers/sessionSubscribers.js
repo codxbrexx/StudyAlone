@@ -42,11 +42,7 @@ function registerSessionSubscribers(bus = domainEventBus) {
       // Increment completed pomodoro counter on associated task
       if (taskId) {
         try {
-          const taskDoc = await Task.findById(taskId);
-          if (taskDoc) {
-            taskDoc.completedPomodoros = (taskDoc.completedPomodoros || 0) + 1;
-            await taskDoc.save();
-          }
+          await Task.updateOne({ _id: taskId, user: userId }, { $inc: { completedPomodoros: 1 } });
         } catch (err) {
           console.warn("[SessionSubscribers] Failed to increment task completedPomodoros:", err.message);
         }

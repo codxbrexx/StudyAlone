@@ -2,18 +2,24 @@ const asyncHandler = require("express-async-handler");
 const Session = require("../models/Session");
 const User = require("../models/User");
 const Task = require("../models/Task");
+const Document = require("../models/Document");
 const { awardXP } = require("../services/xpService");
-const leaderboardCacheService = require("../services/leaderboardCacheService");
-const { isFirebaseConfigured } = require("../config/firebase");
-const sessionRepository = require("../infrastructure/firestore/sessionRepository");
+const { ANTI_ABUSE_CONFIG } = require("../config/xpEvents");
+const escapeRegex = require("../utils/escapeRegex");
 
 const { domainEventBus, DomainEventBus } = require("../events/domainEventBus");
+
+/** Refs are populated with their title later, so another user's id must never be stored. */
+const ownedIdOrUndefined = async (Model, id, userId) =>
+  id && (await Model.exists({ _id: id, user: userId })) ? id : undefined;
 
 // @desc    Log a completed session
 // @route   POST /api/sessions
 // @access  Private
 const createSession = asyncHandler(async (req, res) => {
-  const { task, type, startTime, endTime, duration, mood } = req.body;
+  const { type, startTime, endTime, duration, mood, tag } = req.body;
+  // A task deleted mid-session is dropped rather than losing the whole session.
+  const task = await ownedIdOrUndefined(Task, req.body.task, req.user._id);
 
   const session = await Session.create({
     user: req.user._id,
@@ -23,16 +29,25 @@ const createSession = asyncHandler(async (req, res) => {
     endTime,
     duration,
     mood,
+    tag,
   });
 
   let xpResult = null;
 
-  if (type === "focus") {
-    // Calculate session total pomodoros for badges
-    const userSessions = await Session.countDocuments({ user: req.user._id, type: "focus" });
+  if (type === "focus" && duration >= ANTI_ABUSE_CONFIG.MIN_SESSION_SECONDS) {
+    // Session totals for badges. "Today" is the UTC day, as in awardXP.
+    const todayStart = new Date();
+    todayStart.setUTCHours(0, 0, 0, 0);
+    const [userSessions, [today]] = await Promise.all([
+      Session.countDocuments({ user: req.user._id, type: "focus" }),
+      Session.aggregate([
+        { $match: { user: req.user._id, type: "focus", startTime: { $gte: todayStart } } },
+        { $group: { _id: null, seconds: { $sum: "$duration" } } },
+      ]),
+    ]);
     xpResult = await awardXP(req.user._id, 10, "solo_focus_session", {
       totalPomodoroCount: userSessions,
-      dailyFocusMinutes: duration || 25,
+      dailyFocusMinutes: Math.floor((today?.seconds || 0) / 60),
     });
   }
 
@@ -154,6 +169,16 @@ const updateSession = asyncHandler(async (req, res) => {
     "reflection", "energyRating", "focusQuality", "linkedDocumentId", "milestone",
     "subject", "tags", "keyInsights",
   ];
+  if (req.body.task) {
+    req.body.task = await ownedIdOrUndefined(Task, req.body.task, req.user._id);
+  }
+  if (req.body.linkedDocumentId) {
+    req.body.linkedDocumentId = await ownedIdOrUndefined(
+      Document,
+      req.body.linkedDocumentId,
+      req.user._id,
+    );
+  }
   Object.keys(req.body).forEach((key) => {
     if (allowedUpdates.includes(key)) {
       session[key] = req.body[key];
@@ -208,7 +233,7 @@ const getJournal = asyncHandler(async (req, res) => {
 
   // subject filter
   if (req.query.subject) {
-    filter.subject = { $regex: req.query.subject, $options: 'i' };
+    filter.subject = { $regex: escapeRegex(req.query.subject), $options: 'i' };
   }
 
   // tag filter
@@ -218,7 +243,7 @@ const getJournal = asyncHandler(async (req, res) => {
 
   // full-text search across reflection, subject, tags, keyInsights
   if (req.query.search) {
-    const re = { $regex: req.query.search, $options: 'i' };
+    const re = { $regex: escapeRegex(req.query.search), $options: 'i' };
     filter.$and = [{
       $or: [
         { reflection: re },
@@ -230,8 +255,9 @@ const getJournal = asyncHandler(async (req, res) => {
   }
 
   // date range filters
-  if (req.query.since) {
-    filter.startTime = { ...filter.startTime, $gte: new Date(req.query.since) };
+  const since = new Date(req.query.since);
+  if (!Number.isNaN(since.getTime())) {
+    filter.startTime = { $gte: since };
   }
 
   const [entries, total] = await Promise.all([

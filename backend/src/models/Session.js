@@ -31,6 +31,10 @@ const sessionSchema = mongoose.Schema(
       type: String,
       enum: ["happy", "neutral", "sad", "focused", "distracted"],
     },
+    tag: {
+      type: String,
+      maxlength: 50,
+    },
     note: {
       type: String,
       default: '',
@@ -112,4 +116,3 @@ sessionSchema.index({ type: 1, completed: 1, startTime: 1 });
 const Session = mongoose.model("Session", sessionSchema);
 
 module.exports = Session;
-// ← this is a no-op since the module.exports is already set; we need to edit the schema inline
