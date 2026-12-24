@@ -47,12 +47,12 @@ const Header: React.FC = () => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 w-full max-w-full mx-auto flex items-center justify-between py-3 px-4 md:py-4 md:px-16 lg:px-24 bg-transparent md:bg-[#F8FAFC] md:border-b md:border-[#E6E4DF] md:shadow-xs pointer-events-none">
-        <div className="flex items-center justify-between w-full h-full">
+      <header className="fixed top-0 left-0 right-0 z-40 w-full max-w-full mx-auto flex items-center justify-between py-3 px-4 lg:px-16 bg-transparent pointer-events-none">
+        <div className="relative flex items-center justify-between w-full max-w-6xl mx-auto lg:h-15 lg:pl-3 lg:pr-2.5 lg:rounded-full lg:border lg:border-[#E6E4DF] lg:bg-white/90 lg:backdrop-blur-xl lg:shadow-[0_8px_30px_rgba(15,23,42,0.08)] lg:pointer-events-auto">
           {/* ── Logo: Matching glassmorphic pill on small devices with symmetric alignment ── */}
           <a
             href="/"
-            className="flex items-center gap-2.5 h-11 px-3 sm:px-4 rounded-2xl bg-white/90 md:bg-transparent backdrop-blur-xl md:backdrop-blur-none border border-slate-200/80 md:border-none shadow-md md:shadow-none transition-all hover:opacity-90 active:scale-95 pointer-events-auto"
+            className="flex items-center gap-2.5 h-11 px-3 sm:px-4 rounded-2xl bg-white/90 lg:bg-transparent backdrop-blur-xl lg:backdrop-blur-none border border-slate-200/80 lg:border-none shadow-md lg:shadow-none transition-all hover:opacity-90 active:scale-95 pointer-events-auto"
             style={{ textDecoration: 'none' }}
           >
             <img
@@ -63,15 +63,15 @@ const Header: React.FC = () => {
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.iconDark;
               }}
-              className="w-6 h-6 md:w-8 md:h-8 object-contain"
+              className="w-6 h-6 lg:w-8 lg:h-8 object-contain"
             />
-            <span className="font-serif text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-[#191918]">
+            <span className="font-serif text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-[#191918]">
               StudyAlone
             </span>
           </a>
 
           {/* ── Center Nav (Desktop only) ── */}
-          <nav className="hidden md:flex items-center gap-1.5 absolute left-1/2 -translate-x-1/2 pointer-events-auto">
+          <nav className="hidden lg:flex items-center gap-1.5 absolute left-1/2 -translate-x-1/2 pointer-events-auto">
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -85,7 +85,7 @@ const Header: React.FC = () => {
           </nav>
 
           {/* ── Right CTAs (Desktop only) ── */}
-          <div className="hidden md:flex items-center gap-3 pointer-events-auto">
+          <div className="hidden lg:flex items-center gap-3 pointer-events-auto">
             <a
               href="/login"
               className="text-[13px] font-semibold text-slate-700 hover:text-slate-900 transition-colors px-4 py-2"
@@ -100,7 +100,7 @@ const Header: React.FC = () => {
           </div>
 
           {/* ── Mobile Menu Trigger (On the right for small devices) ── */}
-          <div className="md:hidden ml-auto pointer-events-auto">
+          <div className="lg:hidden ml-auto pointer-events-auto">
             <button
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -115,7 +115,7 @@ const Header: React.FC = () => {
       {/* ── Smooth Mobile Navigation Drawer ── */}
       <AnimatePresence>
         {mobileOpen && (
-          <div className="fixed inset-0 z-50 md:hidden flex justify-end">
+          <div className="fixed inset-0 z-50 lg:hidden flex justify-end">
             {/* Backdrop with smooth fade */}
             <motion.div
               key="mobile-nav-backdrop"

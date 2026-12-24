@@ -87,9 +87,11 @@ export const ModernHero = () => {
             onError={(e) => {
               (e.currentTarget as HTMLImageElement).src = CLOUDINARY_ASSETS.heroLight;
             }}
-            className="hidden lg:block w-full h-full object-cover opacity-95"
-            style={{ objectPosition: 'center center' }}
+            className="hidden lg:block w-full h-full object-cover object-left xl:object-center opacity-95"
           />
+          {/* Left fade keeps the headline readable over the photo */}
+          <div className="absolute inset-y-0 left-0 hidden lg:block w-[48%] bg-gradient-to-r from-[#f8f9fc] from-30% via-[#f8f9fc]/90 via-75% to-transparent" />
+
           {/* Top edge blur & white fade (for navbar readability) */}
           <div className="absolute inset-x-0 top-0 h-26 bg-gradient-to-b from-white/80 via-white/30 to-transparent backdrop-blur-[2px] pointer-events-none z-1" />
 
@@ -99,9 +101,9 @@ export const ModernHero = () => {
 
         <div className="relative z-10 w-full min-h-[100vh] flex flex-col">
           {/* Content row — fills the viewport */}
-          <div className="flex-1 flex items-stretch w-full px-4 sm:px-8 lg:px-16 xl:px-24 pt-20 sm:pt-24 lg:pt-[100px]">
+          <div className="flex-1 flex items-stretch w-full max-w-[80rem] mx-auto px-4 sm:px-8 lg:px-16 pt-20 sm:pt-24 lg:pt-[100px]">
             {/* LEFT column — headline, sub, CTAs */}
-            <div className="flex flex-col justify-center w-full lg:w-[46%] pb-8 sm:pb-12 lg:pb-20">
+            <div className="flex flex-col justify-center w-full lg:w-[46%] pb-8 sm:pb-12">
               {/* Semantic Eyebrow Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100/80 text-indigo-700 text-xs font-semibold mb-4 w-fit shadow-xs">
                 <span>24/7 Virtual Study Rooms & Pomodoro Workspace</span>
@@ -110,7 +112,7 @@ export const ModernHero = () => {
               {/* Headline — Semantic H1 */}
               <div>
                 <h1
-                  className="font-serif font-black tracking-tight text-3xl xs:text-4xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]"
+                  className="font-serif font-black tracking-tight text-3xl xs:text-4xl sm:text-6xl lg:text-[3.5rem] xl:text-[5.25rem]"
                   style={{ color: '#0f172a', lineHeight: 0.98 }}
                 >
                   Transform<br />
@@ -122,7 +124,7 @@ export const ModernHero = () => {
               </div>
 
               {/* Sub-text */}
-              <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg leading-relaxed text-slate-600 max-w-[360px] sm:max-w-[420px]">
+              <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg leading-relaxed text-slate-600 max-w-[360px] sm:max-w-[420px] lg:max-w-[340px] xl:max-w-[420px]">
                 We engineer immersive focus experiences through real-time study rooms, spatial audio, and adaptive AI learning.
               </p>
 
@@ -131,13 +133,13 @@ export const ModernHero = () => {
                 <InteractiveHoverButton
                   onClick={() => navigate('/register')}
                   text="Get Started Free"
-                  className="bg-indigo-600 border-indigo-600 text-white font-bold text-xs sm:text-sm uppercase tracking-wider py-3.5 px-8 shadow-lg shadow-indigo-600/25"
+                  className="bg-indigo-600 border-indigo-600 text-white font-bold text-xs sm:text-sm uppercase tracking-wider py-3.5 px-8 lg:px-5 xl:px-8 whitespace-nowrap shadow-lg shadow-indigo-600/25"
                 />
                 <button
                   type="button"
                   onClick={handleGuestLogin}
                   disabled={isLoading}
-                  className="inline-flex items-center justify-center px-7 py-3.5 bg-white/90 hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm uppercase tracking-wider border border-slate-300/80 rounded-full transition-colors shadow-xs text-center disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center justify-center px-7 lg:px-5 xl:px-7 whitespace-nowrap py-3.5 bg-white/90 hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm uppercase tracking-wider border border-slate-300/80 rounded-full transition-colors shadow-xs text-center disabled:opacity-50 cursor-pointer"
                 >
                   {isLoading ? (
                     <>
@@ -175,36 +177,24 @@ export const ModernHero = () => {
               </div>
             </div>
 
-            {/* CENTER spacer — hero background shows through */}
-            <div className="flex-1 hidden lg:block" />
+          </div>
 
-            {/* RIGHT column — floating info cards with modern rounded styling */}
-            <div
-              className="hidden lg:flex flex-col justify-center gap-3.5"
-              style={{ width: '280px', paddingBottom: '80px' }}
-            >
+          {/* Desktop feature strip, below the photo's laptop so neither hides the other */}
+          <div className="hidden lg:block w-full max-w-[80rem] mx-auto px-16 pb-20">
+            <ul className="grid grid-cols-5 divide-x divide-slate-200 rounded-3xl border border-slate-200/90 bg-white/95 shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
               {sideCards.map((card) => {
                 const Icon = card.icon;
                 return (
-                  <div
-                    key={card.title}
-                    className="flex items-start gap-3.5 p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.04)] hover:border-indigo-300 hover:shadow-[0_8px_25px_rgba(99,102,241,0.08)] hover:-translate-y-0.5 transition-all duration-200 group cursor-default"
-                  >
-                    <div className={`shrink-0 p-2.5 rounded-xl border ${card.bgColor} group-hover:scale-105 transition-transform duration-200`}>
-                      <Icon className="w-4 h-4 stroke-[1.75]" />
+                  <li key={card.title} className="p-5">
+                    <div className={`inline-flex p-2 mb-3 rounded-xl border ${card.bgColor}`}>
+                      <Icon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
                     </div>
-                    <div>
-                      <p className="text-xs font-bold text-slate-900 mb-0.5">
-                        {card.title}
-                      </p>
-                      <p className="text-[11px] text-slate-500 leading-normal">
-                        {card.description}
-                      </p>
-                    </div>
-                  </div>
+                    <p className="text-sm font-bold text-slate-900 mb-1">{card.title}</p>
+                    <p className="text-xs text-slate-600 leading-normal">{card.description}</p>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           </div>
         </div>
       </section>

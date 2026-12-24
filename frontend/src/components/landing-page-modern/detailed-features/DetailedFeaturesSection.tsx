@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react';
-import useEmblaCarousel from 'embla-carousel-react';
 import {
   Timer,
   ListTodo,
@@ -13,10 +11,10 @@ import {
   Star,
   Zap,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
 } from 'lucide-react';
 import { CLOUDINARY_ASSETS } from '../../../constants/cloudinaryAssets';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Band, BandHeading } from '../Band';
 
 const detailedFeatures = [
   {
@@ -298,137 +296,74 @@ const FeatureVisual = ({ feature }: { feature: Feature }) => {
 };
 
 const FeatureCard = ({ feature }: { feature: Feature }) => {
-  const Icon = feature.icon;
-  const colors = colorMap[feature.color as keyof typeof colorMap];
+  const colors = colorMap[feature.color];
 
   return (
-    <div className="bg-white rounded-3xl border border-[#E6E4DF] shadow-[0_12px_40px_rgba(0,0,0,0.05)] p-6 sm:p-10 md:p-12 flex flex-col md:flex-row items-center gap-8 md:gap-14 h-full">
-      {/* Text Content */}
-      <div className="md:w-1/2 space-y-5 md:space-y-6">
-        <div className="inline-flex items-center gap-3 px-4 py-2 rounded-lg bg-slate-100/80">
-          <div className={`p-2 rounded-lg ${colors.bg}`}>
-            <Icon className={`w-5 h-5 ${colors.text}`} />
-          </div>
-          <span className={`text-sm font-semibold ${colors.text}`}>{feature.subtitle}</span>
-        </div>
-
-        <h3 className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight leading-tight">
+    <div className="h-full rounded-3xl bg-white p-6 sm:p-8 flex flex-col gap-8">
+      <div className="flex flex-1 items-center justify-center lg:min-h-[320px] [&>img]:max-h-[340px]">
+        <FeatureVisual feature={feature} />
+      </div>
+      <div className="grid gap-5 xl:grid-cols-[1fr_1.3fr] xl:gap-10">
+        <h3 className="font-serif text-2xl font-bold text-slate-900 tracking-tight leading-tight">
           {feature.title}
         </h3>
-
-        <ul className="space-y-3 md:space-y-4">
-          {feature.features.map((feat, i) => (
-            <li key={i} className="flex items-start gap-4">
-              <div className={`w-1.5 h-1.5 rounded-full shrink-0 mt-2.5 ${colors.dot}`} />
-              <span className="text-slate-600 text-base md:text-lg leading-relaxed">{feat}</span>
+        <ul className="space-y-2.5">
+          {feature.features.map((feat) => (
+            <li key={feat} className="flex items-start gap-3">
+              <div className={`w-1.5 h-1.5 rounded-full shrink-0 mt-2 ${colors.dot}`} />
+              <span className="text-slate-600 text-sm leading-relaxed">{feat}</span>
             </li>
           ))}
         </ul>
-      </div>
-
-      {/* Visual Demo */}
-      <div className="md:w-1/2 w-full flex justify-center items-center overflow-visible">
-        <FeatureVisual feature={feature} />
       </div>
     </div>
   );
 };
 
-export const DetailedFeaturesSection = () => {
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'center' });
-  const [selectedIndex, setSelectedIndex] = useState(0);
+export const DetailedFeaturesSection = () => (
+  <Band tone="dark" id="features">
+    <BandHeading
+      dark
+      kicker="Features"
+      title="Everything you need to focus"
+      description="Nine tools built into one workspace. Pick one to see what's inside."
+    />
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (emblaApi) {
-        emblaApi.scrollNext();
-      }
-    }, 6000);
-
-    return () => clearInterval(interval);
-  }, [emblaApi]);
-
-  useEffect(() => {
-    const onSelect = () => {
-      setSelectedIndex(emblaApi?.selectedScrollSnap() ?? 0);
-    };
-
-    if (emblaApi) {
-      emblaApi.on('select', onSelect);
-      onSelect();
-    }
-
-    return () => {
-      if (emblaApi) {
-        emblaApi.off('select', onSelect);
-      }
-    };
-  }, [emblaApi]);
-
-  const scrollPrev = () => emblaApi?.scrollPrev();
-  const scrollNext = () => emblaApi?.scrollNext();
-
-  return (
-    <section className="relative w-full bg-transparent py-20 md:py-32 lg:py-40 px-4 md:px-8 lg:px-20" id="features">
-      <div className="mx-auto max-w-6xl">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#191918]">
-            Everything you need to focus
-          </h2>
-          <p className="text-sm sm:text-base text-[#666560] mt-4 leading-relaxed">
-            Nine tools built into one workspace — swipe through to see what's inside.
-          </p>
-        </div>
-
-        {/* Carousel */}
-        <div className="embla overflow-hidden" ref={emblaRef}>
-          <div className="embla__container flex gap-6 md:gap-8">
-            {detailedFeatures.map((feature, index) => (
-              <div key={index} className="embla__slide min-w-0 basis-full shrink-0">
-                <FeatureCard feature={feature} />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Navigation */}
-        <div className="flex items-center justify-between mt-8 md:mt-12">
-          {/* Dots */}
-          <div className="flex gap-2">
-            {detailedFeatures.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => emblaApi?.scrollTo(index)}
-                aria-label={`Go to feature ${index + 1}`}
-                className={`h-2 rounded-full transition-all ${
-                  index === selectedIndex
-                    ? 'bg-indigo-600 w-8'
-                    : 'bg-slate-300 hover:bg-slate-400 w-2'
-                }`}
-              />
-            ))}
-          </div>
-
-          {/* Arrow Buttons */}
-          <div className="flex gap-3">
-            <button
-              onClick={scrollPrev}
-              aria-label="Previous feature"
-              className="p-2.5 rounded-full border border-slate-200 hover:border-indigo-500/40 text-slate-400 hover:text-indigo-600 transition-colors cursor-pointer"
+    <Tabs
+      defaultValue={detailedFeatures[0].subtitle}
+      orientation="vertical"
+      className="grid gap-5 lg:grid-cols-[280px_minmax(0,1fr)]"
+    >
+      <TabsList
+        aria-label="StudyAlone features"
+        className="h-auto w-full justify-start gap-2 overflow-x-auto bg-transparent p-1 lg:flex-col lg:items-stretch lg:overflow-visible"
+      >
+        {detailedFeatures.map((feature) => {
+          const Icon = feature.icon;
+          return (
+            <TabsTrigger
+              key={feature.subtitle}
+              value={feature.subtitle}
+              className="shrink-0 cursor-pointer justify-start gap-3 rounded-2xl bg-white/5 px-4 py-3 font-semibold text-indigo-100 hover:bg-white/10 data-[state=active]:bg-white data-[state=active]:text-indigo-700 lg:flex-1"
             >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              onClick={scrollNext}
-              aria-label="Next feature"
-              className="p-2.5 rounded-full border border-slate-200 hover:border-indigo-500/40 text-slate-400 hover:text-indigo-600 transition-colors cursor-pointer"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
+              <Icon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              {feature.subtitle}
+            </TabsTrigger>
+          );
+        })}
+      </TabsList>
+
+      {/* forceMount keeps every feature's text in the page for search engines */}
+      {detailedFeatures.map((feature) => (
+        <TabsContent
+          key={feature.subtitle}
+          value={feature.subtitle}
+          forceMount
+          className="mt-0 min-w-0 rounded-3xl data-[state=inactive]:hidden lg:col-start-2 lg:row-start-1"
+        >
+          <FeatureCard feature={feature} />
+        </TabsContent>
+      ))}
+    </Tabs>
+  </Band>
+);

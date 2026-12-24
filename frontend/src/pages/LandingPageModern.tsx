@@ -13,7 +13,37 @@ import Header from '../components/landing-page-modern/header/Header';
 import { useEffect } from 'react';
 import api from '../services/api';
 import { SEOHead } from '../components/seo/SEOHead';
-import { Users, Sparkles, Headphones, GraduationCap, Layers } from 'lucide-react';
+import { MotionConfig } from 'framer-motion';
+import { Users, Sparkles, Headphones, GraduationCap } from 'lucide-react';
+import { Band, BandHeading } from '../components/landing-page-modern/Band';
+import { HowItWorksSection } from '../components/landing-page-modern/how-it-works/HowItWorksSection';
+
+const capabilities = [
+  {
+    icon: Users,
+    title: 'Synchronized Rooms',
+    description:
+      'Multiplayer Pomodoro timers with camera-optional live co-working and team synergy XP multipliers.',
+  },
+  {
+    icon: Sparkles,
+    title: 'Cognitive Study AI',
+    description:
+      'Upload lecture PDFs to auto-generate Feynman active recall flashcards, study sheets, and task blocks.',
+  },
+  {
+    icon: Headphones,
+    title: 'Spatial Audio Mixer',
+    description:
+      'Procedural ambient soundscapes (Rain, Cafe, Brown Noise) and seamless in-app Spotify controls.',
+  },
+  {
+    icon: GraduationCap,
+    title: 'Academic Cohorts',
+    description:
+      'Specialized accountability tracks for Engineering, Medical, CA, and Competitive Exams with leaderboards.',
+  },
+];
 
 export function LandingPageModern() {
   useEffect(() => {
@@ -22,15 +52,14 @@ export function LandingPageModern() {
   }, []);
 
   return (
-    <div
-      className="light min-h-screen overflow-x-hidden selection:bg-indigo-600 selection:text-white relative bg-[#F8FAFC]"
-    >
-      <SEOHead
-        title="StudyAlone — Free Online Study Room & Pomodoro Workspace"
-        description="Join free 24/7 online study rooms with synchronized Pomodoro timers, lofi soundscapes, and student cohorts worldwide. Boost your daily focus today."
-        canonicalUrl="https://studyalone.app/"
-      />
-      <div className="relative z-10 flex-grow flex flex-col pointer-events-auto w-full">
+    <MotionConfig reducedMotion="user">
+      <div className="light min-h-screen overflow-x-clip selection:bg-indigo-600 selection:text-white relative bg-[#F8FAFC]">
+        <SEOHead
+          title="StudyAlone — Free Online Study Room & Pomodoro Workspace"
+          description="Join free 24/7 online study rooms with synchronized Pomodoro timers, lofi soundscapes, and student cohorts worldwide. Boost your daily focus today."
+          canonicalUrl="https://studyalone.app/"
+        />
+        <div className="relative z-10 flex-grow flex flex-col pointer-events-auto w-full">
           <Header />
           <main aria-label="StudyAlone productivity app landing page">
             {/* Hero Section */}
@@ -43,17 +72,22 @@ export function LandingPageModern() {
             <LandingVideoShowcase />
 
             {/* Detailed feature deep-dives */}
-            <div aria-label="Detailed features">
-              <DetailedFeaturesSection />
-            </div>
+            <DetailedFeaturesSection />
+
+            {/* Four steps from sign-up to review */}
+            <HowItWorksSection />
 
             {/* Comparison Matrix */}
             <ComparisonSection />
 
             {/* Embedded Pricing Section */}
-            <div id="pricing" className="w-full bg-[#F8FAFC] border-y border-[#E6E4DF]">
+            <Band
+              tone="paper"
+              id="pricing"
+              className="px-0 sm:px-0 lg:px-0 pt-8 pb-12 md:pt-10 md:pb-16"
+            >
               <AuthPricingSection showPromotionalBanner={false} />
-            </div>
+            </Band>
 
             {/* Innovation Roadmap */}
             <RoadmapSection />
@@ -63,84 +97,35 @@ export function LandingPageModern() {
 
             {/* Download — Extension & Mobile App */}
             <DownloadSection />
-                        {/* Platform Architecture & Core Capabilities Overview (GEO Entity Summary) */}
-            <section className="px-4 sm:px-8 lg:px-16 max-w-5xl mx-auto my-8" aria-label="StudyAlone Platform Architecture and Overview">
-              <div className="bg-white border border-slate-200 rounded-sm p-5 sm:p-7 shadow-xs">
-                {/* Header bar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-sm bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700">
-                      <Layers className="w-3.5 h-3.5 stroke-[1.75]" />
-                    </div>
-                    <div>
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 block">
-                        Platform Architecture
-                      </span>
-                      <h2 className="text-xs sm:text-sm font-semibold text-slate-900 tracking-tight">
-                        Next-Gen Productivity Operating System
-                      </h2>
-                    </div>
+            {/* Plain summary of the product, also for search and answer engines */}
+            <Band tone="white" label="About StudyAlone">
+              <BandHeading
+                stacked
+                kicker="About"
+                title="What is StudyAlone?"
+                description="StudyAlone is a free, web-based productivity operating system and virtual study room platform founded in 2026. It integrates customizable Pomodoro and Stopwatch timers, synchronized multiplayer focus rooms, ambient soundscapes, task Kanban boards, and AI-powered PDF active recall synthesis. It supports camera-optional study sessions across Engineering, Medical, Commerce, and Competitive Exam tracks with zero mandatory subscription fees for core productivity tools."
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {capabilities.map(({ icon: Icon, title, description }) => (
+                  <div key={title} className="rounded-3xl bg-indigo-50 p-6">
+                    <Icon
+                      className="w-5 h-5 stroke-[1.75] text-indigo-600 mb-6"
+                      aria-hidden="true"
+                    />
+                    <h3 className="font-bold text-base text-[#191918] mb-1.5">{title}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{description}</p>
                   </div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-slate-100 border border-slate-200 text-[10px] font-medium text-slate-600">
-                    <span className="w-1.5 h-1.5 rounded-full bg-slate-500" />
-                    <span>Free Core Tier • Zero Ads</span>
-                  </div>
-                </div>
-
-                {/* Direct Answer & GEO Entity Summary */}
-                <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-normal mb-5">
-                  <strong>StudyAlone</strong> is a free, web-based productivity operating system and virtual study room platform founded in 2026. It integrates customizable Pomodoro and Stopwatch timers, synchronized multiplayer focus rooms, ambient soundscapes, task Kanban boards, and AI-powered PDF active recall synthesis. Designed for self-study accountability, StudyAlone supports camera-optional study sessions across Engineering, Medical, Commerce, and Competitive Exam tracks with zero mandatory subscription fees for core productivity tools.
-                </p>
-
-                {/* Capability Matrix - Clean, monochrome, professional, rounded-sm */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  <div className="p-3.5 rounded-sm bg-slate-50/60 border border-slate-200 hover:bg-slate-50 transition-colors">
-                    <div className="flex items-center gap-2 text-slate-900 font-semibold text-xs mb-1">
-                      <Users className="w-3.5 h-3.5 stroke-[1.75] text-slate-700" />
-                      <span>Synchronized Rooms</span>
-                    </div>
-                    <p className="text-[11px] text-slate-500 leading-normal">
-                      Multiplayer Pomodoro timers with camera-optional live co-working and team synergy XP multipliers.
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 rounded-sm bg-slate-50/60 border border-slate-200 hover:bg-slate-50 transition-colors">
-                    <div className="flex items-center gap-2 text-slate-900 font-semibold text-xs mb-1">
-                      <Sparkles className="w-3.5 h-3.5 stroke-[1.75] text-slate-700" />
-                      <span>Cognitive Study AI</span>
-                    </div>
-                    <p className="text-[11px] text-slate-500 leading-normal">
-                      Upload lecture PDFs to auto-generate Feynman active recall flashcards, study sheets, and task blocks.
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 rounded-sm bg-slate-50/60 border border-slate-200 hover:bg-slate-50 transition-colors">
-                    <div className="flex items-center gap-2 text-slate-900 font-semibold text-xs mb-1">
-                      <Headphones className="w-3.5 h-3.5 stroke-[1.75] text-slate-700" />
-                      <span>Spatial Audio Mixer</span>
-                    </div>
-                    <p className="text-[11px] text-slate-500 leading-normal">
-                      Procedural ambient soundscapes (Rain, Cafe, Brown Noise) and seamless in-app Spotify controls.
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 rounded-sm bg-slate-50/60 border border-slate-200 hover:bg-slate-50 transition-colors">
-                    <div className="flex items-center gap-2 text-slate-900 font-semibold text-xs mb-1">
-                      <GraduationCap className="w-3.5 h-3.5 stroke-[1.75] text-slate-700" />
-                      <span>Academic Cohorts</span>
-                    </div>
-                    <p className="text-[11px] text-slate-500 leading-normal">
-                      Specialized accountability tracks for Engineering, Medical, CA, and Competitive Exams with leaderboards.
-                    </p>
-                  </div>
-                </div>
+                ))}
               </div>
-            </section>
+            </Band>
 
             <FinalCTASection />
-            <FooterSection />
+            <div className="-mt-8 md:-mt-12">
+              <FooterSection />
+            </div>
           </main>
         </div>
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

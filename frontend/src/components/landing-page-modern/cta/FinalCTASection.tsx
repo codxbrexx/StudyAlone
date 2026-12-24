@@ -7,11 +7,11 @@ export const FinalCTASection = () => {
   return (
     <section
       id="get-started"
-      className="relative w-full overflow-hidden py-24 md:py-36 px-6 lg:px-16 xl:px-24"
+      className="relative w-full overflow-hidden -mt-8 md:-mt-12 rounded-t-[32px] md:rounded-t-[48px] pt-24 pb-32 md:pt-32 md:pb-44 px-6 lg:px-16 xl:px-24"
     >
       {/* Pro gradient background */}
       <div
-        className="absolute inset-0 -z-10"
+        className="absolute inset-0"
         style={{
           background: 'linear-gradient(135deg, #DEF2F1 0%, #f0f9f8 40%, #FEFFFF 100%)',
         }}
@@ -41,7 +41,7 @@ export const FinalCTASection = () => {
 
       <div className="mx-auto max-w-4xl text-center relative">
         <div>
-          <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 mb-6 leading-[0.95] tracking-tight">
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-7xl font-bold text-slate-900 mb-6 leading-[0.95] tracking-tight">
             Ready to do your<br />
             <span
               style={{

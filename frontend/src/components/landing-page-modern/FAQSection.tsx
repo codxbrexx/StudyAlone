@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Band, BandHeading } from './Band';
 
 export const FAQSection = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -48,99 +49,100 @@ export const FAQSection = () => {
   };
 
   return (
-    <section className="relative w-full py-16 md:py-24 px-4 sm:px-8 lg:px-16 max-w-5xl mx-auto select-none" id="faq">
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-16">
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#191918]">
-          Everything You Need to Know
-        </h2>
-        <p className="text-sm sm:text-base text-[#666560] mt-3 max-w-xl mx-auto font-normal">
-          Have questions about StudyAlone features, pricing, or multiplayer rooms? We've got answers.
-        </p>
-      </div>
+    <Band tone="mint" id="faq">
+      <div className="grid gap-4 lg:grid-cols-[1fr_1.7fr] lg:gap-16 lg:items-start">
+        <div className="lg:sticky lg:top-28">
+          <BandHeading
+            stacked
+            kicker="FAQ"
+            title="Everything you need to know"
+            description="Answers about features, plans and study rooms."
+          />
+        </div>
 
-      {/* Accordion Container */}
-      <div className="space-y-3">
-        {faqs.map((faq, idx) => {
-          const isOpen = openIndex === idx;
-          return (
-            <motion.div
-              key={idx}
-              initial={false}
-              animate={{
-                borderColor: isOpen ? '#191918' : '#E6E4DF',
-                boxShadow: isOpen
-                  ? '0 8px 24px rgba(0,0,0,0.06)'
-                  : '0 1px 3px rgba(0,0,0,0.02)',
-              }}
-              transition={{ duration: 0.2 }}
-              className="rounded-2xl border bg-white overflow-hidden"
-            >
-              <button
-                onClick={() => toggleFAQ(idx)}
-                className="w-full py-5 px-6 sm:px-8 flex items-center justify-between text-left gap-4 focus:outline-none cursor-pointer group"
+        {/* Accordion Container */}
+        <div className="space-y-3 min-w-0">
+          {faqs.map((faq, idx) => {
+            const isOpen = openIndex === idx;
+            return (
+              <motion.div
+                key={idx}
+                initial={false}
+                animate={{
+                  borderColor: isOpen ? '#191918' : '#E6E4DF',
+                  boxShadow: isOpen ? '0 8px 24px rgba(0,0,0,0.06)' : '0 1px 3px rgba(0,0,0,0.02)',
+                }}
+                transition={{ duration: 0.2 }}
+                className="rounded-2xl border bg-white overflow-hidden"
               >
-                <div className="flex items-start gap-3 sm:gap-4">
-                  <span
-                    className={`hidden sm:inline-block text-xs font-semibold tabular-nums mt-1 transition-colors ${
-                      isOpen ? 'text-[#191918]' : 'text-[#B4B2AA] group-hover:text-[#75736C]'
-                    }`}
-                  >
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span
-                    className={`font-semibold text-base sm:text-lg transition-colors ${
-                      isOpen ? 'text-[#191918]' : 'text-[#44423D] group-hover:text-[#191918]'
-                    }`}
-                  >
-                    {faq.question}
-                  </span>
-                </div>
-
-                {/* Cool Animated Plus / Minus Icon Container */}
-                <motion.div
-                  animate={{
-                    backgroundColor: isOpen ? '#191918' : '#F4F4F0',
-                    color: isOpen ? '#FFFFFF' : '#75736C',
-                    rotate: isOpen ? 180 : 0,
-                  }}
-                  transition={{ duration: 0.25, ease: 'easeOut' }}
-                  className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 group-hover:bg-[#EFECE6]"
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => toggleFAQ(idx)}
+                  className="w-full py-5 px-6 sm:px-8 flex items-center justify-between text-left gap-4 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-600 cursor-pointer group"
                 >
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.div
-                      key={isOpen ? 'minus' : 'plus'}
-                      initial={{ opacity: 0, scale: 0.6 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.6 }}
-                      transition={{ duration: 0.15, ease: 'easeOut' }}
+                  <div className="flex items-start gap-3 sm:gap-4">
+                    <span
+                      className={`hidden sm:inline-block text-xs font-semibold tabular-nums mt-1 transition-colors ${
+                        isOpen ? 'text-[#191918]' : 'text-[#B4B2AA] group-hover:text-[#75736C]'
+                      }`}
                     >
-                      {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                    </motion.div>
-                  </AnimatePresence>
-                </motion.div>
-              </button>
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span
+                      className={`font-semibold text-base sm:text-lg transition-colors ${
+                        isOpen ? 'text-[#191918]' : 'text-[#44423D] group-hover:text-[#191918]'
+                      }`}
+                    >
+                      {faq.question}
+                    </span>
+                  </div>
 
-              <AnimatePresence initial={false}>
-                {isOpen && (
+                  {/* Cool Animated Plus / Minus Icon Container */}
                   <motion.div
-                    key="content"
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                    className="overflow-hidden"
+                    animate={{
+                      backgroundColor: isOpen ? '#191918' : '#F4F4F0',
+                      color: isOpen ? '#FFFFFF' : '#75736C',
+                      rotate: isOpen ? 180 : 0,
+                    }}
+                    transition={{ duration: 0.25, ease: 'easeOut' }}
+                    className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 group-hover:bg-[#EFECE6]"
                   >
-                    <div className="px-6 sm:px-8 pb-6 sm:pl-[52px] text-sm sm:text-[15px] text-[#666560] leading-relaxed border-t border-[#E6E4DF]/60 pt-4 font-normal break-words">
-                      {faq.answer}
-                    </div>
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.div
+                        key={isOpen ? 'minus' : 'plus'}
+                        initial={{ opacity: 0, scale: 0.6 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.6 }}
+                        transition={{ duration: 0.15, ease: 'easeOut' }}
+                      >
+                        {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                      </motion.div>
+                    </AnimatePresence>
                   </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          );
-        })}
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key="content"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-6 sm:px-8 pb-6 sm:pl-[52px] text-sm sm:text-[15px] text-[#666560] leading-relaxed border-t border-[#E6E4DF]/60 pt-4 font-normal break-words">
+                        {faq.answer}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
-    </section>
+    </Band>
   );
 };

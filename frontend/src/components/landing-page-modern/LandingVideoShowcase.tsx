@@ -1,27 +1,18 @@
 import { ShieldCheck } from 'lucide-react';
 import { CLOUDINARY_ASSETS } from '../../constants/cloudinaryAssets';
+import { Band, BandHeading } from './Band';
 
 export const LandingVideoShowcase = () => {
   return (
-    <section className="relative w-full py-16 md:py-24 px-4 sm:px-8 lg:px-16 max-w-7xl mx-auto">
-      {/* Decorative ambient backdrop glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4/5 h-4/5 bg-gradient-to-r from-[#2B7A78]/10 via-[#3AAFA9]/15 to-[#2B7A78]/10 rounded-full blur-3xl -z-10 pointer-events-none" />
-
-      {/* Badge & Heading */}
-      <div className="text-center max-w-3xl mx-auto mb-12">
-        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-sm bg-[#DEF2F1]/80 border border-[#3AAFA9]/40 text-[#2B7A78] text-xs font-bold uppercase tracking-wider mb-4">
-          <span>Live Workspace Showcase</span>
-        </span>
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#17252A]">
-          See StudyAlone in Action
-        </h2>
-        <p className="text-sm sm:text-base text-slate-600 mt-3 max-w-xl mx-auto">
-          Immersive focus timers, live multiplayer study rooms, custom lofi soundscapes, and AI study tools combined into one seamless platform.
-        </p>
-      </div>
+    <Band tone="white">
+      <BandHeading
+        kicker="Live workspace"
+        title="See StudyAlone in action"
+        description="Focus timers, live study rooms, lofi soundscapes and AI study tools, all in one browser tab."
+      />
 
       {/* Browser Mockup Frame containing Cloudinary Video */}
-      <div className="relative w-full max-w-5xl mx-auto rounded-2xl border border-slate-200/80 bg-white shadow-[0_25px_60px_-15px_rgba(43,122,120,0.18)] overflow-hidden group">
+      <div className="relative w-full rounded-2xl border border-slate-200/80 bg-white shadow-[0_25px_60px_-15px_rgba(43,122,120,0.18)] overflow-hidden group">
         {/* Top Browser Bar */}
         <div className="w-full bg-slate-100/90 backdrop-blur-sm border-b border-slate-200/80 px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -45,10 +36,11 @@ export const LandingVideoShowcase = () => {
             allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
             allowFullScreen
             className="w-full h-full border-0"
+            loading="lazy"
             title="StudyAlone Immersive Focus Workspace Showcase"
           />
         </div>
       </div>
-    </section>
+    </Band>
   );
 };

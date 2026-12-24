@@ -1,4 +1,5 @@
 import { Check, X, Sparkles, Zap, Trophy, Layers } from 'lucide-react';
+import { Band, BandHeading } from './Band';
 
 const impactCards = [
   {
@@ -67,20 +68,12 @@ function SupportCell({ supported, label }: { supported: boolean; label: string }
 
 export const ComparisonSection = () => {
   return (
-    <section
-      className="relative w-full py-16 md:py-24 px-4 sm:px-8 lg:px-16 max-w-6xl mx-auto"
-      id="compare"
-    >
-      {/* Section header */}
-      <div className="text-center max-w-2xl mx-auto mb-12">
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#191918]">
-          Why students choose StudyAlone
-        </h2>
-        <p className="text-sm sm:text-base text-[#666560] mt-4 leading-relaxed">
-          One workspace instead of five tabs — your timer, tasks, notes and study
-          partners in the same place.
-        </p>
-      </div>
+    <Band tone="white" id="compare">
+      <BandHeading
+        kicker="Why StudyAlone"
+        title="Why students choose StudyAlone"
+        description="One workspace instead of five tabs: your timer, tasks, notes and study partners in the same place."
+      />
 
       {/* Four highlights */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
@@ -148,6 +141,6 @@ export const ComparisonSection = () => {
           </tbody>
         </table>
       </div>
-    </section>
+    </Band>
   );
 };

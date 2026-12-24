@@ -10,6 +10,7 @@ import {
   ChevronRight,
   X,
 } from "lucide-react";
+import { Band, BandHeading } from "./Band";
 
 export const RoadmapSection = () => {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
@@ -86,20 +87,12 @@ export const RoadmapSection = () => {
       : [];
 
   return (
-    <section
-      className="relative w-full py-16 md:py-24 px-4 sm:px-8 lg:px-16 max-w-7xl mx-auto select-none"
-      id="roadmap"
-    >
-      {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto mb-16">
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#191918]">
-          What We’re Building Next
-        </h2>
-        <p className="text-sm sm:text-base text-[#666560] mt-3 max-w-xl mx-auto font-normal">
-          StudyAlone is built by students and engineers who study every day. Here’s a glimpse into the
-          innovations launching next.
-        </p>
-      </div>
+    <Band tone="white" id="roadmap">
+      <BandHeading
+        kicker="Roadmap"
+        title="What we’re building next"
+        description="StudyAlone is built by students and engineers who study every day. These features come next."
+      />
 
       {/* Interactive Roadmap Layout */}
       <motion.div layout transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}>
@@ -267,6 +260,6 @@ export const RoadmapSection = () => {
           )}
         </AnimatePresence>
       </motion.div>
-    </section>
+    </Band>
   );
 };
