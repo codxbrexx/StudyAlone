@@ -39,24 +39,29 @@ const QUOTAS = {
     "notes.max": 10,       // Max 10 notes
     "tags.max": 5,         // Max 5 custom tags
     "history.days": 30,    // 30-day study history window
+    // AI calls per UTC day (chat, RAG, synthesis, plans, uploads, digests).
+    "ai.daily_requests": 20,
   },
   plus: {
     "tasks.max": Infinity,
     "notes.max": Infinity,
     "tags.max": Infinity,
     "history.days": Infinity,
+    "ai.daily_requests": 50,
   },
   pro: {
     "tasks.max": Infinity,
     "notes.max": Infinity,
     "tags.max": Infinity,
     "history.days": Infinity,
+    "ai.daily_requests": 200,
   },
   lifetime: {
     "tasks.max": Infinity,
     "notes.max": Infinity,
     "tags.max": Infinity,
     "history.days": Infinity,
+    "ai.daily_requests": 200,
   },
 };
 
@@ -74,6 +79,13 @@ const isEarlyAccessActive = (user) => {
 
   // During active promo window before Dec 25, 2026
   return new Date() <= PROMO_DEADLINE;
+};
+
+/** A Razorpay plan that is still running; nothing else may replace it with less. */
+const hasActivePaidPlan = (user) => {
+  const sub = user?.subscription;
+  if (sub?.provider !== "razorpay" || !["active", "trialing"].includes(sub.status)) return false;
+  return sub.plan === "lifetime" || new Date(sub.currentPeriodEnd) > new Date();
 };
 
 /**
@@ -152,6 +164,7 @@ module.exports = {
   can,
   getQuota,
   PROMO_DEADLINE,
+  hasActivePaidPlan,
   isEarlyAccessActive,
 };
 

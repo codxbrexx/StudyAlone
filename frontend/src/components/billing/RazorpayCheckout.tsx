@@ -9,7 +9,8 @@
  * Handles order creation → Razorpay modal → signature verification → subscription activation.
  */
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { isAxiosError } from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CreditCard, Sparkles, Zap, Crown, Check, Loader2, X, ShieldCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -112,8 +113,18 @@ function loadRazorpayScript(): Promise<boolean> {
     }
     const script = document.createElement('script');
     script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
+    const fail = () => {
+      window.clearTimeout(timeout);
+      script.remove();
+      resolve(false);
+    };
+    const timeout = window.setTimeout(fail, 10000);
+    script.onload = () => {
+      window.clearTimeout(timeout);
+      if (window.Razorpay) resolve(true);
+      else fail();
+    };
+    script.onerror = fail;
     document.head.appendChild(script);
   });
 }
@@ -127,24 +138,46 @@ interface RazorpayCheckoutProps {
 
 export function RazorpayCheckout({ isOpen, onClose, defaultPlan = 'plus', onSuccess }: RazorpayCheckoutProps) {
   const { user, refreshUser } = useAuth();
-  const [selectedPlan, setSelectedPlan] = useState<'plus' | 'pro' | 'lifetime'>(defaultPlan);
+  const [selection, setSelection] = useState<{ initial: typeof defaultPlan; plan: typeof defaultPlan }>();
+  const selectedPlan = selection?.initial === defaultPlan ? selection.plan : defaultPlan;
   const [isProcessing, setIsProcessing] = useState(false);
-  const [scriptLoaded, setScriptLoaded] = useState(false);
   const [showVerifyModal, setShowVerifyModal] = useState(false);
+  const [pendingPayment, setPendingPayment] = useState<RazorpayResponse>();
 
-  useEffect(() => {
-    if (isOpen) {
-      loadRazorpayScript().then(setScriptLoaded);
+  const close = () => {
+    setSelection(undefined);
+    onClose();
+  };
+
+  const verify = async (payment: RazorpayResponse) => {
+    setIsProcessing(true);
+    try {
+      const { data } = await api.post<{ success: boolean; pending?: boolean }>('/payments/verify', payment);
+      if (data.pending) {
+        toast.info('Payment capture is pending. Check its status before trying to pay again.');
+        return;
+      }
+      if (!data.success) throw new Error('Payment verification did not complete.');
+    } catch {
+      toast.error('Payment verification could not be completed. Check its status before trying to pay again.');
+      return;
+    } finally {
+      setIsProcessing(false);
     }
-  }, [isOpen]);
+    setPendingPayment(undefined);
+    await refreshUser();
+    toast.success('Payment confirmed.');
+    onSuccess?.();
+    close();
+  };
 
   const handlePayment = async () => {
-    if (!scriptLoaded) {
-      toast.error('Payment system is loading. Please try again.');
+    if (isProcessing) return;
+    if (pendingPayment) {
+      await verify(pendingPayment);
       return;
     }
 
-    // Must verify email before paying
     if (!user?.emailVerified) {
       toast.info('Please verify your email address before completing your payment.');
       setShowVerifyModal(true);
@@ -153,7 +186,9 @@ export function RazorpayCheckout({ isOpen, onClose, defaultPlan = 'plus', onSucc
 
     setIsProcessing(true);
     try {
-      // Step 1: Create order on backend
+      if (!(await loadRazorpayScript())) {
+        throw new Error('Could not load Razorpay Checkout. Please try again.');
+      }
       const { data: orderData } = await api.post('/payments/create-order', { plan: selectedPlan });
 
       // Step 2: Open Razorpay modal
@@ -169,24 +204,14 @@ export function RazorpayCheckout({ isOpen, onClose, defaultPlan = 'plus', onSucc
           email: user?.email || '',
         },
         theme: { color: '#6366f1' },
-        handler: async (response: RazorpayResponse) => {
-          // Step 3: Verify payment on backend
-          try {
-            await api.post('/payments/verify', {
-              razorpay_order_id: response.razorpay_order_id,
-              razorpay_payment_id: response.razorpay_payment_id,
-              razorpay_signature: response.razorpay_signature,
-              plan: selectedPlan,
-            });
-            await refreshUser();
-            toast.success(`${selectedPlan.charAt(0).toUpperCase() + selectedPlan.slice(1)} plan activated!`);
-            onSuccess?.();
-            onClose();
-          } catch (verifyErr: any) {
-            toast.error(verifyErr?.response?.data?.message || 'Payment verification failed. Contact support.');
-          } finally {
+        handler: (response) => {
+          if (response.razorpay_order_id !== orderData.orderId) {
             setIsProcessing(false);
+            toast.error('Razorpay returned an unexpected order. Contact support for help verifying the payment.');
+            return;
           }
+          setPendingPayment(response);
+          void verify(response);
         },
         modal: {
           ondismiss: () => {
@@ -196,8 +221,9 @@ export function RazorpayCheckout({ isOpen, onClose, defaultPlan = 'plus', onSucc
       });
 
       rzp.open();
-    } catch (err: any) {
-      const msg = err?.response?.data?.message || 'Failed to initiate payment. Please try again.';
+    } catch (err) {
+      const msg = (isAxiosError<{ message?: string }>(err) ? err.response?.data.message : undefined)
+        || (err instanceof Error && !isAxiosError(err) ? err.message : 'Failed to initiate payment. Please try again.');
       if (msg.toLowerCase().includes('verify your email')) {
         setShowVerifyModal(true);
       } else {
@@ -217,7 +243,7 @@ export function RazorpayCheckout({ isOpen, onClose, defaultPlan = 'plus', onSucc
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-[998] flex items-center justify-center p-4 bg-black/80"
-          onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+          onClick={(e) => { if (!isProcessing && e.target === e.currentTarget) close(); }}
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.9, y: 24 }}
@@ -233,7 +259,8 @@ export function RazorpayCheckout({ isOpen, onClose, defaultPlan = 'plus', onSucc
                 <p className="text-white/40 text-sm mt-0.5">Secure checkout powered by Razorpay</p>
               </div>
               <button
-                onClick={onClose}
+                disabled={isProcessing}
+                onClick={close}
                 className="p-2 rounded-lg text-white/30 hover:text-white/60 hover:bg-white/5 transition-colors"
               >
                 <X className="w-4 h-4" />
@@ -245,7 +272,8 @@ export function RazorpayCheckout({ isOpen, onClose, defaultPlan = 'plus', onSucc
               {PLANS.map((p) => (
                 <button
                   key={p.id}
-                  onClick={() => setSelectedPlan(p.id)}
+                  disabled={isProcessing || !!pendingPayment}
+                  onClick={() => setSelection({ initial: defaultPlan, plan: p.id })}
                   className={cn(
                     'relative text-left p-4 rounded-xl border transition-all duration-200 group cursor-pointer',
                     selectedPlan === p.id
@@ -293,7 +321,7 @@ export function RazorpayCheckout({ isOpen, onClose, defaultPlan = 'plus', onSucc
               </div>
               <button
                 onClick={handlePayment}
-                disabled={isProcessing || !scriptLoaded}
+                disabled={isProcessing}
                 className="flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm bg-white text-black hover:bg-white/90 shadow-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isProcessing ? (
@@ -304,7 +332,7 @@ export function RazorpayCheckout({ isOpen, onClose, defaultPlan = 'plus', onSucc
                 ) : (
                   <>
                     <CreditCard className="w-4 h-4 text-black" />
-                    Pay {plan.price}
+                    {pendingPayment ? 'Check payment status' : `Pay ${plan.price}`}
                   </>
                 )}
               </button>

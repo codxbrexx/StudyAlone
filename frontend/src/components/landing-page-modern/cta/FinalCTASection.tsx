@@ -6,46 +6,46 @@ export const FinalCTASection = () => {
 
   return (
     <section
-      id="pricing"
-      className="relative w-full overflow-hidden py-24 md:py-36 px-6 lg:px-16 xl:px-24"
+      id="get-started"
+      className="relative w-full overflow-hidden -mt-8 md:-mt-12 rounded-t-[32px] md:rounded-t-[48px] pt-24 pb-32 md:pt-32 md:pb-44 px-6 lg:px-16 xl:px-24"
     >
       {/* Pro gradient background */}
       <div
-        className="absolute inset-0 -z-10"
+        className="absolute inset-0"
         style={{
-          background: 'linear-gradient(135deg, #eef2ff 0%, #f5f3ff 40%, #fdf4ff 70%, #fff7ed 100%)',
+          background: 'linear-gradient(135deg, #DEF2F1 0%, #f0f9f8 40%, #FEFFFF 100%)',
         }}
       />
       {/* Top border accent */}
       <div
         className="absolute top-0 left-0 right-0 h-px"
         style={{
-          background: 'linear-gradient(90deg, transparent, rgba(109,94,249,0.4), transparent)',
+          background: 'linear-gradient(90deg, transparent, rgba(43,122,120,0.4), transparent)',
         }}
       />
       {/* Decorative blobs */}
       <div
         className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(109,94,249,0.08) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(58,175,169,0.08) 0%, transparent 70%)',
           filter: 'blur(60px)',
         }}
       />
       <div
         className="absolute top-1/2 right-1/4 translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(245,158,11,0.07) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(43,122,120,0.06) 0%, transparent 70%)',
           filter: 'blur(60px)',
         }}
       />
 
       <div className="mx-auto max-w-4xl text-center relative">
         <div>
-          <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-slate-900 mb-6 leading-[0.95] tracking-tight">
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-7xl font-bold text-slate-900 mb-6 leading-[0.95] tracking-tight">
             Ready to do your<br />
             <span
               style={{
-                background: 'linear-gradient(135deg, #6D5EF9 0%, #a78bfa 100%)',
+                background: 'linear-gradient(135deg, #2B7A78 0%, #3AAFA9 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
               }}

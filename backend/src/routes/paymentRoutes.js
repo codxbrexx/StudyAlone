@@ -13,11 +13,10 @@ const router = express.Router();
 const {
   createOrder,
   verifyPayment,
-  handleWebhook,
   getPlans,
 } = require("../controllers/razorpayController");
 const { protect } = require("../middleware/authMiddleware");
-const { apiLimiter, authLimiter } = require("../middleware/rateLimitMiddleware");
+const { apiLimiter } = require("../middleware/rateLimitMiddleware");
 const { validate } = require("../middleware/validateMiddleware");
 const { z } = require("zod");
 
@@ -30,10 +29,10 @@ const createOrderSchema = z
 
 const verifyPaymentSchema = z
   .object({
-    razorpay_order_id: z.string().min(1),
-    razorpay_payment_id: z.string().min(1),
-    razorpay_signature: z.string().min(1),
-    plan: z.enum(["plus", "pro", "lifetime"]),
+    razorpay_order_id: z.string().regex(/^order_[a-zA-Z0-9]+$/),
+    razorpay_payment_id: z.string().regex(/^pay_[a-zA-Z0-9]+$/),
+    razorpay_signature: z.string().regex(/^[a-fA-F0-9]{64}$/),
+    plan: z.enum(["plus", "pro", "lifetime"]).optional(),
   })
   .strict();
 
@@ -46,7 +45,7 @@ router.get("/plans", apiLimiter, getPlans);
 router.post(
   "/create-order",
   protect,
-  authLimiter,
+  apiLimiter,
   validate({ body: createOrderSchema }),
   createOrder,
 );
@@ -55,14 +54,9 @@ router.post(
 router.post(
   "/verify",
   protect,
-  authLimiter,
+  apiLimiter,
   validate({ body: verifyPaymentSchema }),
   verifyPayment,
 );
-
-// Public: Razorpay webhook (server-to-server, verified by HMAC signature)
-// NOTE: Must be registered in app.js BEFORE json() middleware for this path
-// so that req.rawBody is available for signature verification.
-router.post("/webhook", handleWebhook);
 
 module.exports = router;

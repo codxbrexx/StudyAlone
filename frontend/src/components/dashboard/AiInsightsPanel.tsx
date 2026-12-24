@@ -126,10 +126,11 @@ export function AiInsightsPanel() {
         <div className="bg-[#1e1e1f] border border-[#343435] rounded-2xl p-6 text-center shadow-2xl space-y-3 font-sans text-white">
           <p className="text-xs text-neutral-400 font-medium">AI insights unavailable right now.</p>
           <button
-            onClick={fetchAiInsights}
-            className="text-xs text-purple-400 font-bold hover:underline inline-flex items-center gap-1 mx-auto cursor-pointer"
+            onClick={() => fetchAiInsights(true)}
+            disabled={isLoading}
+            className="text-xs text-purple-400 font-bold hover:underline inline-flex items-center gap-1 mx-auto cursor-pointer disabled:opacity-50"
           >
-            <RefreshCw className="h-3 w-3" /> Try again
+            <RefreshCw className={`h-3 w-3 ${isLoading ? 'animate-spin' : ''}`} /> {isLoading ? 'Analyzing...' : 'Try again'}
           </button>
         </div>
       </motion.div>
@@ -188,11 +189,12 @@ export function AiInsightsPanel() {
               </span>
             )}
             <button
-              onClick={fetchAiInsights}
-              className="text-xs text-neutral-300 hover:text-white font-semibold flex items-center gap-1.5 bg-[#282829] px-3 py-1.5 rounded-xl border border-[#343435] hover:bg-[#343435] cursor-pointer transition-colors"
+              onClick={() => fetchAiInsights(true)}
+              disabled={isLoading}
+              className="text-xs text-neutral-300 hover:text-white font-semibold flex items-center gap-1.5 bg-[#282829] px-3 py-1.5 rounded-xl border border-[#343435] hover:bg-[#343435] cursor-pointer transition-colors disabled:opacity-50"
             >
-              <RefreshCw className="h-3 w-3" />
-              Refresh
+              <RefreshCw className={`h-3 w-3 ${isLoading ? 'animate-spin' : ''}`} />
+              {isLoading ? 'Analyzing...' : 'Refresh'}
             </button>
           </div>
         </div>

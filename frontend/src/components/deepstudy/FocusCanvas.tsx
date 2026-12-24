@@ -50,7 +50,7 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
   onLogout,
 }) => {
   // Stores
-  const { mode, setMode, setTimeLeft, setTotalDuration, setIsActive, timeLeft, isActive, toggleTimer, tick, selectedTag, setSelectedTag, activeTaskTitle, setActiveTaskTitle, addTime, subtractTime, fetchUserTags } = useTimerStore();
+  const { mode, setMode, setTimeLeft, setTotalDuration, setIsActive, timeLeft, isActive, toggleTimer, selectedTag, setSelectedTag, activeTaskTitle, setActiveTaskTitle, addTime, subtractTime, fetchUserTags } = useTimerStore();
   const { tasks, fetchTasks } = useTaskStore();
   const { clockEntries, addClockEntry, updateClockEntry } = useHistoryStore();
   const { user, updateUser } = useAuth();
@@ -246,18 +246,6 @@ export const FocusCanvas: React.FC<FocusCanvasProps> = ({
     return () => clearInterval(clockInterval);
   }, []);
 
-  // Timer Tick Effect
-  useEffect(() => {
-    let interval: any = null;
-    if (isActive) {
-      interval = setInterval(() => {
-        tick();
-      }, 1000);
-    }
-    return () => {
-      if (interval) clearInterval(interval);
-    };
-  }, [isActive, tick]);
   // Note: Timer tick mechanism is centrally managed by GlobalTimer (mounted at root in App.tsx)
 
 

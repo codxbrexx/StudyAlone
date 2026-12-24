@@ -1,92 +1,51 @@
-import { motion } from 'framer-motion';
-import {
-  LogIn,
-  Settings,
-  Play,
-  TrendingUp,
-} from 'lucide-react';
+import { LogIn, Settings, Play, TrendingUp } from 'lucide-react';
+import { Band, BandHeading } from '../Band';
 
 const steps = [
   {
     icon: LogIn,
-    number: '01',
-    title: 'Sign Up in Seconds',
-    description: 'Create your account with Google or email. No credit card required to start.',
+    title: 'Sign up, or try it as a guest',
+    description: 'Create an account with Google or email. Guest mode lets you look around first.',
   },
   {
     icon: Settings,
-    number: '02',
-    title: 'Customize Your Workflow',
-    description: 'Set your Pomodoro intervals, connect Spotify, and configure your preferences.',
+    title: 'Set up your space',
+    description:
+      'Choose your timer intervals, a background scene and the sounds you like to study with.',
   },
   {
     icon: Play,
-    number: '03',
-    title: 'Start Your Focus Session',
-    description: 'Begin a timed session and watch as StudyAlone tracks your productivity.',
+    title: 'Start a focus session',
+    description: 'Work alone, or join a room where everyone shares the same timer.',
   },
   {
     icon: TrendingUp,
-    number: '04',
-    title: 'Review Your Insights',
-    description: 'Analyze your productivity patterns with beautiful, actionable analytics.',
+    title: 'See how it went',
+    description: 'Write a short reflection, then check your streak, heatmap and best hours.',
   },
 ];
 
-export const HowItWorksSection = () => {
-  return (
-    <section className="relative w-full bg-[#0A0A14] py-20 md:py-32 lg:py-40 px-4 md:px-8 lg:px-20">
-      <div className="absolute inset-0 bg-dot-pattern opacity-5"></div>
-      {/* Section Header */}
-      <motion.div
-        className="mx-auto max-w-6xl mb-20 text-center"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-      >
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-4 leading-tight">
-          Simple Steps to Success
-        </h2>
-        <p className="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto">
-          A streamlined process designed for immediate impact on your productivity.
-        </p>
-      </motion.div>
-
-      {/* Steps Timeline */}
-      <div className="relative mx-auto max-w-4xl">
-        <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-slate-700/50 hidden md:block"></div>
-        {steps.map((step, index) => {
-          const Icon = step.icon;
-          const isEven = index % 2 === 0;
-          return (
-            <div key={index} className={`relative mb-12 md:mb-20 flex justify-center items-center`}>
-              <motion.div
-                className={`w-full md:w-1/2 ${isEven ? 'md:pr-12' : 'md:pl-12'} ${isEven ? 'md:text-right' : 'md:text-left'}`}
-                initial={{ opacity: 0, x: isEven ? -50 : 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                viewport={{ once: true }}
-              >
-                <div className="p-8 rounded-xl border border-slate-800 bg-slate-900/40 backdrop-blur-sm relative group">
-                  <div className={`absolute top-1/2 -translate-y-1/2 ${isEven ? '-right-4' : '-left-4'} w-8 h-8 rounded-full bg-indigo-500 border-4 border-[#0A0A14] hidden md:block`}></div>
-                  <div className="mb-4">
-                    <div className={`inline-flex w-12 h-12 rounded-lg bg-indigo-500/15 items-center justify-center border border-indigo-500/30`}>
-                      <Icon className="w-6 h-6 text-indigo-400" />
-                    </div>
-                  </div>
-                  <h3 className="text-2xl font-bold text-white mb-3">
-                    {step.title}
-                  </h3>
-                  <p className="text-slate-400 leading-relaxed">
-                    {step.description}
-                  </p>
-                </div>
-              </motion.div>
+export const HowItWorksSection = () => (
+  <Band tone="mint" id="how-it-works">
+    <BandHeading
+      kicker="How it works"
+      title="From sign-up to focused, in four steps"
+      description="You set things up once. After that, opening StudyAlone and pressing start is enough."
+    />
+    <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {steps.map((step, index) => {
+        const Icon = step.icon;
+        return (
+          <li key={step.title} className="flex flex-col rounded-3xl bg-white p-6">
+            <div className="flex items-center justify-between mb-8 lg:mb-14">
+              <span className="font-mono text-sm font-semibold text-indigo-600">0{index + 1}</span>
+              <Icon className="w-5 h-5 stroke-[1.75] text-indigo-600" aria-hidden="true" />
             </div>
-          );
-        })}
-      </div>
-    </section>
-  );
-};
+            <h3 className="font-serif text-xl font-bold text-[#191918] mb-2">{step.title}</h3>
+            <p className="text-sm text-slate-600 leading-relaxed">{step.description}</p>
+          </li>
+        );
+      })}
+    </ol>
+  </Band>
+);

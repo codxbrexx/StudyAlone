@@ -1,6 +1,6 @@
 const asyncHandler = require("express-async-handler");
 const User = require("../models/User");
-const { ENTITLEMENTS, QUOTAS, can, getQuota } = require("../config/entitlements");
+const { ENTITLEMENTS, can, getQuota, PROMO_DEADLINE, hasActivePaidPlan } = require("../config/entitlements");
 
 // @desc    Get current user subscription details
 // @route   GET /api/subscription/me
@@ -63,10 +63,32 @@ const upgradeSubscription = asyncHandler(async (req, res) => {
     throw new Error(`Invalid plan specified. Must be one of: ${validPlans.join(", ")}`);
   }
 
+  if (plan === "pro" || plan === "lifetime") {
+    res.status(403);
+    throw new Error("Complete Razorpay checkout to activate this plan.");
+  }
+
   const user = await User.findById(req.user._id);
   if (!user) {
     res.status(404);
     throw new Error("User not found");
+  }
+
+  if (hasActivePaidPlan(user)) {
+    res.status(409);
+    throw new Error("You already have an active paid plan. Cancel its renewal to switch when it ends.");
+  }
+
+  if (plan === "plus") {
+    if (new Date() > PROMO_DEADLINE) {
+      res.status(403);
+      throw new Error("The free Plus offer has ended. Complete checkout to activate this plan.");
+    }
+    const { provider, currentPeriodEnd } = user.subscription || {};
+    if (provider === "early_bird_promo" && new Date(currentPeriodEnd) > new Date()) {
+      res.status(409);
+      throw new Error("Your free Plus year is already active.");
+    }
   }
 
   // Early bird promo requires verified email
@@ -82,11 +104,11 @@ const upgradeSubscription = asyncHandler(async (req, res) => {
   user.subscription = {
     plan,
     status: "active",
-    provider: "early_bird_promo",
-    providerCustomerId: `cust_${user._id}`,
-    providerSubId: `sub_${Date.now()}`,
+    provider: plan === "plus" ? "early_bird_promo" : null,
+    providerCustomerId: null,
+    providerSubId: null,
     currentPeriodStart: now,
-    currentPeriodEnd: plan === "lifetime" ? null : oneYearPeriod,
+    currentPeriodEnd: plan === "free" ? null : oneYearPeriod,
     cancelAtPeriodEnd: false,
   };
 

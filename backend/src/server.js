@@ -11,6 +11,7 @@ const http = require("http");
 const initSocketServer = require("./sockets");
 
 const env = validateEnv();
+process.env.NODE_ENV = env.NODE_ENV; // make the validated/defaulted value the one everything reads
 const PORT = env.PORT;
 
 let server;
@@ -21,6 +22,7 @@ const startServer = async () => {
     await connectDB();
     const httpServer = http.createServer(app);
     io = initSocketServer(httpServer);
+    app.set("io", io); // closeRoom reads it to tell participants the timer stopped
 
     httpServer.on("error", (error) => {
       if (error.code === "EADDRINUSE") {

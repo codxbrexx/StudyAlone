@@ -3,6 +3,31 @@ const User = require("../models/User");
 const RoomMessage = require("../models/RoomMessage");
 const { startRoomTimer, pauseRoomTimer, resetRoomTimer, stopRoomTimer, getTimerState } = require("./timerEngine");
 
+const TIMER_MODES = ["focus", "shortBreak", "longBreak"];
+const PARTICIPANT_STATUSES = ["focusing", "break", "idle", "away"];
+
+function clampMinutes(value) {
+  const minutes = Number(value);
+  return Number.isFinite(minutes) && minutes > 0 ? Math.min(240, Math.max(1, minutes)) : 25;
+}
+
+/**
+ * Everyone joins as "idle" and only "focusing" participants earn session XP, so
+ * the host starting a focus session is what moves the people present into it.
+ */
+async function markPresentAsFocusing(io, roomId) {
+  const room = await FocusRoom.findOneAndUpdate(
+    { _id: roomId },
+    { $set: { "participants.$[p].status": "focusing" } },
+    { arrayFilters: [{ "p.status": { $in: ["idle", "break"] } }], returnDocument: "after" },
+  );
+  (room?.participants || [])
+    .filter((p) => p.status === "focusing")
+    .forEach((p) => {
+      io.to(roomId).emit("room:participant-status", { userId: p.user, status: "focusing" });
+    });
+}
+
 function assertMember(socket, roomId) {
   if (!socket.currentRoomId || socket.currentRoomId.toString() !== (roomId || "").toString()) {
     throw new Error("You must be an active member of this room");
@@ -32,7 +57,13 @@ async function handleLeave(io, socket, user) {
 
   try {
     let updatedRoom = null;
-    if (user && !user.isGuest && user._id) {
+    const isMember = user && !user.isGuest && user._id;
+    if (isMember) {
+      // Another tab, or the reconnected socket that replaced this one, may
+      // still be in the room; the user has only left once the last one goes.
+      const remaining = await io.in(roomId).fetchSockets();
+      if (remaining.some((s) => s.rooms.has(`user:${user._id}`))) return;
+
       updatedRoom = await FocusRoom.findByIdAndUpdate(
         roomId,
         { $pull: { participants: { user: user._id } } },
@@ -65,17 +96,28 @@ function registerRoomHandlers(io, socket) {
   const user = socket.user;
 
   // Handle joining a room (FR-11, FR-12)
-  socket.on("room:join", async ({ roomId }) => {
+  socket.on("room:join", async ({ roomId: requestedRoomId, code }) => {
     try {
-      const room = await FocusRoom.findById(roomId).populate("participants.user", "name picture xp badges");
+      const room = await FocusRoom.findById(requestedRoomId).populate("participants.user", "name picture xp badges");
       if (!room || room.status === "closed") {
         return socket.emit("error", { message: "Room not found or closed" });
       }
 
+      const roomId = room._id.toString();
       const userIdStr = user?._id ? user._id.toString() : null;
       const isAlreadyIn = (room.participants || []).some(
         (p) => p.user && (p.user._id ? p.user._id.toString() : p.user.toString()) === userIdStr
       );
+
+      // Same gate as GET /api/rooms/:id (FR-5): joining makes the user a
+      // participant, which every other private-room check then trusts.
+      const isHost = Boolean(userIdStr) && room.host?.toString() === userIdStr;
+      const isCodeValid = Boolean(room.inviteCode) && code === room.inviteCode;
+      if (room.visibility === "private" && !isHost && !isAlreadyIn && !isCodeValid) {
+        return socket.emit("error", {
+          message: "This is a private focus room. Valid invite code or membership required.",
+        });
+      }
 
       // Enforce maxParticipants (FR-12)
       const maxCap = room.maxParticipants || 25;
@@ -83,12 +125,17 @@ function registerRoomHandlers(io, socket) {
         return socket.emit("error", { message: `Room has reached maximum capacity (${maxCap})` });
       }
 
+      if (socket.currentRoomId && socket.currentRoomId !== roomId) {
+        await handleLeave(io, socket, user);
+      }
+
       socket.join(roomId);
       socket.currentRoomId = roomId;
 
       // Add participant atomically if not already present (FR-11)
       if (!isAlreadyIn && !user.isGuest && user._id) {
-        await FocusRoom.findByIdAndUpdate(roomId, {
+        // Conditional so two tabs joining at once cannot add the user twice.
+        await FocusRoom.updateOne({ _id: roomId, "participants.user": { $ne: user._id } }, {
           $push: {
             participants: {
               user: user._id,
@@ -151,12 +198,19 @@ function registerRoomHandlers(io, socket) {
   });
 
   // Handle room timer controls with member & host guards (FR-2)
-  socket.on("room:start-timer", async ({ roomId, durationMinutes }) => {
+  socket.on("room:start-timer", async ({ roomId, durationMinutes, mode }) => {
     try {
       assertMember(socket, roomId);
       await assertHost(roomId, user);
-      startRoomTimer(io, roomId, durationMinutes || 25);
-      await FocusRoom.findByIdAndUpdate(roomId, { status: "focusing" });
+      const timer = startRoomTimer(
+        io,
+        roomId,
+        clampMinutes(durationMinutes),
+        TIMER_MODES.includes(mode) ? mode : "focus",
+      );
+      const isFocus = timer.mode === "focus";
+      await FocusRoom.findByIdAndUpdate(roomId, { status: isFocus ? "focusing" : "break" });
+      if (isFocus) await markPresentAsFocusing(io, roomId);
     } catch (err) {
       socket.emit("error", { message: err.message });
     }
@@ -176,7 +230,7 @@ function registerRoomHandlers(io, socket) {
     try {
       assertMember(socket, roomId);
       await assertHost(roomId, user);
-      resetRoomTimer(io, roomId, durationMinutes || 25);
+      resetRoomTimer(io, roomId, clampMinutes(durationMinutes));
       await FocusRoom.findByIdAndUpdate(roomId, { status: "waiting" });
     } catch (err) {
       socket.emit("error", { message: err.message });
@@ -184,9 +238,14 @@ function registerRoomHandlers(io, socket) {
   });
 
   // Handle participant status/mute toggle (member only)
-  socket.on("room:status-update", async ({ roomId, status, isMuted }) => {
+  socket.on("room:status-update", async ({ roomId, status, isMuted, isCameraOn, isScreenSharing }) => {
     try {
       assertMember(socket, roomId);
+      // updateOne skips schema validation, and one bad status makes every later
+      // room.save() fail, including the one that awards session XP.
+      if (status && !PARTICIPANT_STATUSES.includes(status)) {
+        throw new Error("Invalid participant status");
+      }
       if (user && !user.isGuest && user._id) {
         const updateFields = {};
         if (status) updateFields["participants.$.status"] = status;
@@ -204,6 +263,8 @@ function registerRoomHandlers(io, socket) {
         userId: user._id,
         status,
         isMuted,
+        isCameraOn,
+        isScreenSharing,
       });
     } catch (err) {
       socket.emit("error", { message: err.message });
@@ -278,7 +339,7 @@ function registerRoomHandlers(io, socket) {
 
   // Handle room community chat messages across channels (member only - FR-3)
   socket.on("room:chat-message", async ({ roomId, channel = "general", text }) => {
-    if (!text || !text.trim()) return;
+    if (typeof text !== "string" || !text.trim()) return;
 
     try {
       assertMember(socket, roomId);
@@ -295,7 +356,7 @@ function registerRoomHandlers(io, socket) {
         role = "host";
       } else if (user.role === "admin") {
         role = "moderator";
-      } else if ((user.level && user.level >= 5) || (user.streak && user.streak >= 7)) {
+      } else if (user.xp?.level >= 5 || user.currentStreak >= 7) {
         role = "scholar";
       }
 
@@ -319,9 +380,9 @@ function registerRoomHandlers(io, socket) {
           _id: user._id,
           name: user.name,
           picture: user.picture,
-          level: user.level || 1,
-          streak: user.streak || 0,
-          avatarFrame: user.avatarFrame,
+          level: user.xp?.level || 1,
+          streak: user.currentStreak || 0,
+          avatarFrame: user.equippedFrame,
         },
         text: trimmedText,
         role,
@@ -346,7 +407,7 @@ function registerRoomHandlers(io, socket) {
         return socket.emit("error", { message: "Only the host or admin can pin messages" });
       }
 
-      const msg = await RoomMessage.findById(messageId);
+      const msg = await RoomMessage.findOne({ _id: messageId, room: roomId });
       if (msg) {
         msg.pinned = typeof pinned === "boolean" ? pinned : !msg.pinned;
         await msg.save();

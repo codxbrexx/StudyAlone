@@ -217,6 +217,7 @@ describe("Focus Room Security & Timer Engine Tests (FR-1 to FR-6, FR-9, FR-11, F
 
       const emittedEvents = [];
       const mockIo = {
+        in: () => ({ fetchSockets: async () => [] }),
         to: () => ({
           emit: (event, data) => emittedEvents.push({ event, data }),
         }),
@@ -465,6 +466,7 @@ describe("Focus Room Security & Timer Engine Tests (FR-1 to FR-6, FR-9, FR-11, F
       });
 
       const mockIo = {
+        in: () => ({ fetchSockets: async () => [] }),
         to: () => ({ emit: jest.fn() }),
       };
 

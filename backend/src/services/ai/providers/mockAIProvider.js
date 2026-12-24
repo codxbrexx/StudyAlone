@@ -1,15 +1,27 @@
 const BaseAIProvider = require("./baseAIProvider");
 
+const DIMENSIONS = 768;
+
 /**
- * Mock AI Provider (for offline development, CI pipelines, and unit tests)
+ * Deterministic provider for tests and offline development. Never selected in
+ * production unless AI_PROVIDER=mock is set explicitly.
  */
 class MockAIProvider extends BaseAIProvider {
   constructor() {
     super("mock");
   }
 
+  supportsEmbeddings() {
+    return true;
+  }
+
   async generate(prompt, _options = {}) {
     return `[Mock AI Response for: ${prompt.slice(0, 50)}...]`;
+  }
+
+  async *generateStream(prompt, options = {}) {
+    const text = await this.generate(prompt, options);
+    for (const word of text.split(/(?<= )/)) yield word;
   }
 
   async generateJSON(prompt, _options = {}) {
@@ -20,14 +32,14 @@ class MockAIProvider extends BaseAIProvider {
     };
   }
 
-  async generateEmbedding(_text, _model) {
-    // Return a dummy 768-dimensional normalized unit vector
-    const vector = new Array(768).fill(0.01);
-    return vector;
+  async generateEmbeddings(texts) {
+    // Constant unit vector: deterministic and the right shape for storage.
+    const v = 1 / Math.sqrt(DIMENSIONS);
+    return texts.map(() => new Array(DIMENSIONS).fill(v));
   }
 
   getCircuitStatus() {
-    return { state: "CLOSED", failures: 0, successes: 1 };
+    return { mock: { state: "CLOSED" } };
   }
 }
 

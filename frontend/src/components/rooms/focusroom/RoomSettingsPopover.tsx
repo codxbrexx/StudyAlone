@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Home, Share, X } from 'lucide-react';
 import { toast } from 'sonner';
+import { useRoomStore } from '@/store/useRoomStore';
 
 import { useAuth } from '@/context/AuthContext';
 
@@ -40,7 +41,11 @@ export const RoomSettingsPopover: React.FC<RoomSettingsPopoverProps> = ({
   };
 
   const handleShare = () => {
-    navigator.clipboard.writeText(window.location.href);
+    // Private rooms can only be opened with their invite code.
+    const url = new URL(window.location.href);
+    const code = useRoomStore.getState().activeRoom?.inviteCode;
+    if (code) url.searchParams.set('code', code);
+    navigator.clipboard.writeText(url.toString());
     toast.success('Room link copied to clipboard!');
   };
 

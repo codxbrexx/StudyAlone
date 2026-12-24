@@ -57,14 +57,14 @@ const publicRoutes = [
   {
     path: 'plans',
     title: 'StudyAlone Pricing — Free Forever & Scholar Plans',
-    description: 'Start studying for free with unlimited timers and public focus rooms. Unlock AI study companions and private study rooms from $1.99/mo.',
+    description: 'Start studying for free with unlimited timers and public focus rooms. Upgrade to Plus or Pro for AI study companions, private study rooms, and advanced analytics.',
     canonical: 'https://studyalone.app/plans',
     bodyContent: `
       <main style="max-width: 1000px; margin: 40px auto; padding: 20px; font-family: system-ui, sans-serif;">
         <h1 style="font-size: 36px; font-weight: 800; color: #0f172a;">StudyAlone Plans &amp; Pricing</h1>
         <p style="font-size: 16px; color: #475569; line-height: 1.6;">Choose the focus plan that matches your academic ambition. Free Forever tier includes full Pomodoro timer, Kanban tasks, and public study room entry.</p>
         <section style="margin-top: 20px;">
-          <h2>Plus Scholar ($1.99/mo) &amp; Pro AI ($3.99/mo)</h2>
+          <h2>Plus Scholar &amp; Pro AI Membership</h2>
           <p>Unlock unlimited private focus rooms, cognitive AI PDF study synthesis, active recall flashcards, and advanced focus pattern heatmaps.</p>
         </section>
       </main>

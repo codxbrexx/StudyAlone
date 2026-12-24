@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X, Send, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { sendStudyChat } from '@/services/aiApi';
+import { streamStudyChat } from '@/services/aiApi';
 import { toast } from 'sonner';
 
 type Message = { role: 'user' | 'assistant'; text: string };
@@ -16,6 +16,10 @@ export function FloatingChat() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+
+  // Stop an in-flight reply (and the server-side generation) on unmount.
+  useEffect(() => () => abortRef.current?.abort(), []);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -30,17 +34,49 @@ export function FloatingChat() {
     setMessages(prev => [...prev, { role: 'user', text: userMsg }]);
     setIsLoading(true);
 
+    const history = messages.slice(-5);
+    const controller = new AbortController();
+    abortRef.current = controller;
+    let started = false;
+
     try {
-      // Pass the previous conversation (except the initial greeting if it's the only one, but sending it is fine)
-      const result = await sendStudyChat(userMsg, messages.slice(-5));
-      if (result.error) {
-        toast.error(result.error);
-        setMessages(prev => [...prev, { role: 'assistant', text: "I'm having trouble connecting right now. Please try again." }]);
+      await streamStudyChat(
+        userMsg,
+        history,
+        (delta) => {
+          if (!started) {
+            // First chunk: swap the "Thinking..." indicator for the reply bubble.
+            started = true;
+            setIsLoading(false);
+            setMessages(prev => [...prev, { role: 'assistant', text: delta }]);
+            return;
+          }
+          setMessages(prev => {
+            const next = [...prev];
+            const last = next[next.length - 1];
+            next[next.length - 1] = { ...last, text: last.text + delta };
+            return next;
+          });
+        },
+        controller.signal,
+      );
+    } catch (err: any) {
+      if (err?.name === 'AbortError') return;
+      // Show the API's reason (daily AI limit, plan upgrade needed) in the
+      // conversation instead of a generic failure.
+      const reason = err?.response?.data?.message;
+      const fallback = "I'm having trouble connecting right now. Please try again.";
+      if (started) {
+        setMessages(prev => {
+          const next = [...prev];
+          const last = next[next.length - 1];
+          next[next.length - 1] = { ...last, text: `${last.text}\n\n(${err?.message || fallback})` };
+          return next;
+        });
       } else {
-        setMessages(prev => [...prev, { role: 'assistant', text: result.answer }]);
+        setMessages(prev => [...prev, { role: 'assistant', text: reason || fallback }]);
+        if (!reason) toast.error('Failed to send message.');
       }
-    } catch {
-      toast.error('Failed to send message.');
     } finally {
       setIsLoading(false);
     }
@@ -74,7 +110,7 @@ export function FloatingChat() {
             <div className="flex-1 overflow-y-auto p-4 space-y-4" ref={scrollRef}>
               {messages.map((msg, i) => (
                 <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                  <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${msg.role === 'user'
+                  <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm whitespace-pre-wrap break-words ${msg.role === 'user'
                       ? 'bg-primary text-primary-foreground rounded-br-none'
                       : 'bg-muted/50 border border-border/50 rounded-bl-none'
                     }`}>

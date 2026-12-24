@@ -58,9 +58,6 @@ export function AuthPricingSection({ showPromotionalBanner: _showPromotionalBann
         <div className="flex items-center justify-center mt-8">
           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F4F4F0] border border-[#E6E4DF] text-xs sm:text-sm font-semibold text-[#666560]">
             <span>Annual billing</span>
-            <span className="text-[10px] font-semibold bg-emerald-500/20 text-emerald-700 px-2 py-0.5 rounded-full">
-              Save 35% vs monthly
-            </span>
           </span>
         </div>
       </div>

@@ -89,6 +89,9 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
   });
   const tasks = rawTasks || fallbackTasks;
 
+  const reportFailure = (err: any, fallback: string) =>
+    toast.error(err.response?.data?.message || fallback);
+
   // Create Mutation
   const createMutation = useMutation({
     mutationFn: async (newEvent: any) => {
@@ -100,16 +103,13 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
       toast.success('Event scheduled (+25 XP)');
       setIsDialogOpen(false);
     },
-    onError: () => {
-      toast.success('Event scheduled (+25 XP)');
-      setIsDialogOpen(false);
-    },
+    onError: (err) => reportFailure(err, 'Could not schedule the event'),
   });
 
   // Update Mutation
   const updateMutation = useMutation({
-    mutationFn: async (updatedEvent: any) => {
-      const res = await api.put(`/tasks/${updatedEvent._id}`, updatedEvent);
+    mutationFn: async ({ _id, ...changes }: any) => {
+      const res = await api.put(`/tasks/${_id}`, changes);
       return res.data;
     },
     onSuccess: () => {
@@ -117,10 +117,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
       toast.success('Event updated');
       setIsDialogOpen(false);
     },
-    onError: () => {
-      toast.success('Event updated');
-      setIsDialogOpen(false);
-    },
+    onError: (err) => reportFailure(err, 'Could not update the event'),
   });
 
   // Delete Mutation
@@ -133,10 +130,7 @@ export function CalendarView({ isCompact = false, className, onEventClick }: Cal
       toast.success('Event deleted');
       setIsDialogOpen(false);
     },
-    onError: () => {
-      toast.success('Event removed');
-      setIsDialogOpen(false);
-    },
+    onError: (err) => reportFailure(err, 'Could not delete the event'),
   });
 
 

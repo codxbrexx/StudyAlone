@@ -107,27 +107,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const { data } = await api.get('/auth/profile');
         if (!isGuest) localStorage.setItem('isAuthenticated', 'true');
 
-        const savedUserRaw = localStorage.getItem('local_user_data');
-        let mergedUser = data;
-        if (savedUserRaw) {
-          try {
-            const saved = JSON.parse(savedUserRaw);
-            if (saved._id === data._id) {
-              mergedUser = {
-                ...data,
-                name: saved.name || data.name,
-                picture: saved.picture || data.picture,
-              };
-            }
-          } catch {}
-        }
-
         if (data.settings) {
           useSettingsStore.getState().seedSettings(data.settings);
         }
 
-        setUser(mergedUser);
-        localStorage.setItem('local_user_data', JSON.stringify(mergedUser));
+        setUser(data);
+        localStorage.setItem('local_user_data', JSON.stringify(data));
         setIsAuthenticated(true);
         console.log(`[PERF:frontend] checkAuth /auth/profile completed in ${(performance.now() - start).toFixed(1)}ms`);
 
@@ -199,10 +184,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem('isGuest');
     localStorage.setItem('isAuthenticated', 'true');
     localStorage.setItem('local_user_data', JSON.stringify(data));
-
-    if (data.email === 'adminali@gmail.com') {
-      data.role = 'admin';
-    }
 
     if (data.settings) {
       useSettingsStore.getState().seedSettings(data.settings);
@@ -333,10 +314,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const refreshUser = async () => {
     try {
       const { data } = await api.get('/auth/profile');
-      // DEV: Grant admin role to specific email for testing
-      if (data.email === 'adminali@gmail.com') {
-        data.role = 'admin';
-      }
       setUser(data);
       localStorage.setItem('local_user_data', JSON.stringify(data));
     } catch (error) {

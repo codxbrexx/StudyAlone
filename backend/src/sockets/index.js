@@ -101,6 +101,18 @@ async function attachClusterAdapter(io) {
   return true;
 }
 
+/**
+ * Handlers destructure their payload, so a client that omits it (or sends null)
+ * would throw outside their try blocks, and an unhandled rejection exits the
+ * process. Guarantees argument 1 is always an object; an ack callback stays last.
+ */
+function ensurePayloadObject(packet, next) {
+  const payload = packet[1];
+  if (payload === undefined || typeof payload === "function") packet.splice(1, payload ? 0 : 1, {});
+  else if (payload === null || typeof payload !== "object") packet[1] = {};
+  next();
+}
+
 function initSocketServer(server) {
   const allowedOrigins = resolveAllowedOrigins();
 
@@ -150,6 +162,7 @@ function initSocketServer(server) {
 
   io.on("connection", (socket) => {
     attachSocketThrottle(socket);
+    socket.use(ensurePayloadObject);
     registerRoomHandlers(io, socket);
     registerChatHandlers(io, socket);
   });
@@ -158,5 +171,6 @@ function initSocketServer(server) {
 }
 
 module.exports = initSocketServer;
+module.exports.ensurePayloadObject = ensurePayloadObject;
 module.exports.buildCorsOriginCheck = buildCorsOriginCheck;
 module.exports.resolveAllowedOrigins = resolveAllowedOrigins;

@@ -27,6 +27,7 @@ import {
   Star,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { Band, BandHeading } from './Band';
 
 const CHROME_EXTENSION_URL =
   'https://chromewebstore.google.com/detail/studyalone-pomodoro-focus/placeholder-id';
@@ -134,25 +135,13 @@ export const DownloadSection: React.FC = () => {
   };
 
   return (
-    <section
-      id="download"
-      className="relative w-full bg-[#F8FAFC] border-t border-[#E6E4DF] py-20 sm:py-28 px-4 sm:px-6 lg:px-12 overflow-hidden text-[#191918]"
-    >
-      <div className="max-w-6xl mx-auto relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#75736C] bg-white border border-[#E6E4DF] rounded-full px-3 py-1 mb-5">
-            Everywhere you study
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#191918] tracking-tight leading-tight mb-4">
-            Focus Without Boundaries
-          </h2>
-          <p className="text-sm sm:text-base text-[#666560] leading-relaxed font-normal">
-            Whether you&apos;re browsing the web on your laptop or reviewing flashcards on your phone,
-            StudyAlone seamlessly synchronizes your timers, tasks, ambient audio, and XP across all
-            your devices.
-          </p>
-
-          <div className="mt-8 inline-flex items-center p-1 rounded-2xl bg-white border border-[#E6E4DF] shadow-xs">
+    <Band tone="paper" id="download" className="text-[#191918]">
+        <BandHeading
+          kicker="Everywhere you study"
+          title="Focus without boundaries"
+          description="Your timers, tasks and XP stay in sync between the web app and the Chrome extension. Mobile apps are on the way."
+        >
+          <div className="inline-flex max-w-full items-center p-1 rounded-2xl bg-white border border-[#E6E4DF] shadow-xs">
             <button
               type="button"
               onClick={() => setActiveTab('extension')}
@@ -179,7 +168,7 @@ export const DownloadSection: React.FC = () => {
               <span>Mobile App (iOS &amp; Android)</span>
             </button>
           </div>
-        </div>
+        </BandHeading>
 
         {activeTab === 'extension' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -634,7 +623,6 @@ export const DownloadSection: React.FC = () => {
             );
           })}
         </div>
-      </div>
-    </section>
+    </Band>
   );
 };

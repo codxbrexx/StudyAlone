@@ -1,4 +1,4 @@
-const { generate } = require("../llmService");
+const { generate, generateStream } = require("../llmService");
 
 /**
  * Handle a general study chat query from the user, providing LLM with context
@@ -8,7 +8,7 @@ const { generate } = require("../llmService");
  * @param {Array<{role: string, text: string}>} history 
  * @param {Object} contextData   
  */
-async function handleStudyChat(message, history = [], contextData = {}) {
+function buildStudyChat(message, history = [], contextData = {}) {
   const { stats, studyProfile, studyPlan } = contextData;
 
   const stream = studyProfile?.stream || studyProfile?.customStreamName || "General Academic";
@@ -54,31 +54,53 @@ ${contextStr}`;
 
   prompt += `Student: ${message}\nMentor:`;
 
-  try {
-    const answer = await generate(prompt, {
-      temperature: 0.6,
-      maxOutputTokens: 700,
-      systemInstruction,
-      label: "study-chat",
-    });
+  return { prompt, systemInstruction, stream, subjects };
+}
 
-    return { answer: answer.trim() };
-  } catch (err) {
-    console.warn("[StudyChat] LLM fallback active:", err.message);
-
-    // Provide intelligent offline stream-aware response
-    const offlineAdvice = `Here is a practical recommendation for **${stream}**:
+function offlineAdvice(stream, subjects) {
+  return `Here is a practical recommendation for **${stream}**:
 
 1. **Active Recall & Core Sprints**: Break your study session into 30-45 minute blocks dedicated strictly to **${subjects || "your core subjects"}**.
 2. **Review Strategy**: Write down key concepts from memory before opening your notes to strengthen memory retention.
 3. **Pacing**: Maintain a steady daily streak to protect your study momentum as your exam date approaches.
 
-*(Note: Connect your GEMINI_API_KEY for dynamic real-time AI Q&A).*`;
+*(The AI coach is temporarily unavailable, so this is general guidance. Please try again in a few minutes.)*`;
+}
 
-    return { answer: offlineAdvice };
+const CHAT_OPTIONS = { temperature: 0.6, maxOutputTokens: 700, label: "study-chat" };
+
+async function handleStudyChat(message, history = [], contextData = {}) {
+  const { prompt, systemInstruction, stream, subjects } = buildStudyChat(message, history, contextData);
+
+  try {
+    const answer = await generate(prompt, { ...CHAT_OPTIONS, systemInstruction });
+    return { answer: answer.trim() };
+  } catch (err) {
+    console.warn("[StudyChat] LLM fallback active:", err.message);
+    return { answer: offlineAdvice(stream, subjects) };
+  }
+}
+
+/**
+ * Streaming variant. Yields text chunks; if no provider can start, yields the
+ * offline advice instead so the student always gets a reply.
+ */
+async function* streamStudyChat(message, history = [], contextData = {}) {
+  const { prompt, systemInstruction, stream, subjects } = buildStudyChat(message, history, contextData);
+  let produced = false;
+  try {
+    for await (const chunk of generateStream(prompt, { ...CHAT_OPTIONS, systemInstruction })) {
+      produced = true;
+      yield chunk;
+    }
+  } catch (err) {
+    if (produced) throw err; // text already shown: surface the interruption
+    console.warn("[StudyChat] streaming fallback active:", err.message);
+    yield offlineAdvice(stream, subjects);
   }
 }
 
 module.exports = {
   handleStudyChat,
+  streamStudyChat,
 };

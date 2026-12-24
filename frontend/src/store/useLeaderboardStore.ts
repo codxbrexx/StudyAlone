@@ -166,7 +166,16 @@ export const useLeaderboardStore = create<LeaderboardState>((set, get) => ({
   },
 
   sendGift: async (targetUserId, targetUserName, giftPayload) => {
-    // Optimistic UI update
+    try {
+      await api.post('/leaderboard/gift', {
+        receiverId: targetUserId,
+        giftId: giftPayload?.giftId,
+      });
+    } catch (err: any) {
+      toast.error(err?.response?.data?.message || 'Could not send the gift');
+      throw err;
+    }
+
     set((state) => ({
       rankings: state.rankings.map((user) =>
         user.userId === targetUserId
@@ -180,18 +189,5 @@ export const useLeaderboardStore = create<LeaderboardState>((set, get) => ({
     }));
 
     toast.success(`🎁 Sent ${giftPayload?.giftName || 'gift'} to ${targetUserName}!`);
-
-    try {
-      await api.post('/leaderboard/gift', {
-        receiverId: targetUserId,
-        giftId: giftPayload?.giftId,
-        giftName: giftPayload?.giftName,
-        emoji: giftPayload?.emoji,
-        cost: giftPayload?.cost ?? 1,
-      });
-    } catch (err: any) {
-      // Optimistic update already applied — silently handle failure
-      console.error('Gift API error:', err?.response?.data?.message || err.message);
-    }
   },
 }));

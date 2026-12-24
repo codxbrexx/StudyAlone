@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { useTimerStore } from '@/store/useTimerStore';
 import { useAuth } from '@/context/AuthContext';
 import { Flame, Play, Pause } from 'lucide-react';
@@ -25,15 +24,8 @@ const MODE_COLOR: Record<string, string> = {
 };
 
 export function FocusWidgetPage() {
-  const { timeLeft, isActive, totalDuration, mode, toggleTimer, tick } = useTimerStore();
+  const { timeLeft, isActive, totalDuration, mode, toggleTimer } = useTimerStore();
   const { user } = useAuth();
-
-  // Run the timer tick if active
-  useEffect(() => {
-    if (!isActive) return;
-    const id = setInterval(() => tick(), 1000);
-    return () => clearInterval(id);
-  }, [isActive, tick]);
 
   const progress = totalDuration > 0 ? (timeLeft / totalDuration) : 0;
   const circumference = 2 * Math.PI * 120;

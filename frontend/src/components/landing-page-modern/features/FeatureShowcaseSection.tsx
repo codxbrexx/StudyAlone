@@ -6,16 +6,16 @@ import { CLOUDINARY_ASSETS } from '../../../constants/cloudinaryAssets';
 const cards = [
   {
     tag: 'Deep Work',
-    tagColor: '#6D5EF9',
-    tagBg: 'rgba(109,94,249,0.08)',
-    tagBorder: 'rgba(109,94,249,0.2)',
+    tagColor: '#2B7A78',
+    tagBg: 'rgba(43,122,120,0.08)',
+    tagBorder: 'rgba(43,122,120,0.2)',
     title: 'Enter a state of unbreakable focus',
     description:
       'Block distractions and immerse yourself in deep work sessions that actually move the needle. Proven Pomodoro intervals keep you locked in.',
     image: CLOUDINARY_ASSETS.deepWorkElements,
     fallbackImage: CLOUDINARY_ASSETS.deepWorkElements,
     icon: Brain,
-    accent: '#6D5EF9',
+    accent: '#2B7A78',
     imagePosition: 'center top',
     wide: true,
   },
@@ -175,16 +175,16 @@ export const FeatureShowcaseSection = () => {
           <span
             className="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest mb-4"
             style={{
-              color: '#6D5EF9',
-              backgroundColor: 'rgba(109,94,249,0.08)',
-              border: '1px solid rgba(109,94,249,0.2)',
+              color: '#2B7A78',
+              backgroundColor: 'rgba(43,122,120,0.08)',
+              border: '1px solid rgba(43,122,120,0.2)',
             }}
           >
             Built for performance
           </span>
           <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-4">
             Everything you need to<br />
-            <span style={{ color: '#6D5EF9' }}>do your best work</span>
+            <span style={{ color: '#2B7A78' }}>do your best work</span>
           </h2>
           <p className="text-slate-500 text-lg leading-relaxed">
             StudyAlone brings together the tools that high performers rely on —

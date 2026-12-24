@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import axios from 'axios';
+import api from '@/services/api';
 import { toast } from 'sonner';
 import { LoadingPage } from '@/components/ui/LoadingPage';
 
@@ -8,6 +8,7 @@ export const SpotifyCallback = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const code = searchParams.get('code');
+  const state = searchParams.get('state');
   const processedRef = useRef(false);
 
   useEffect(() => {
@@ -23,15 +24,7 @@ export const SpotifyCallback = () => {
       }
 
       try {
-        const response = await axios.post(
-          `${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/spotify/callback`,
-          {
-            code,
-          },
-          {
-            withCredentials: true,
-          }
-        );
+        const response = await api.post('/spotify/callback', { code, state });
 
         if (response.data.success) {
           toast.success('Successfully connected to Spotify!');
@@ -46,7 +39,7 @@ export const SpotifyCallback = () => {
     };
 
     exchangeCodeForToken();
-  }, [code, navigate]);
+  }, [code, state, navigate]);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-matrix text-foreground">

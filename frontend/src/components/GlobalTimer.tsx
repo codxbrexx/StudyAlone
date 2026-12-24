@@ -124,27 +124,14 @@ export function GlobalTimer() {
         }
 
         const endTime = new Date();
-        const startTime = new Date(
-          endTime.getTime() -
-            (mode === 'pomodoro'
-              ? settings.pomodoroDuration
-              : mode === 'short-break'
-                ? settings.shortBreakDuration
-                : settings.longBreakDuration) *
-              60 *
-              1000
-        );
+        // What actually ran, which differs from the setting after a manual adjustment.
+        const startTime = new Date(endTime.getTime() - totalDuration * 1000);
 
         // Save to history (stopwatch sessions are not saved as pomodoro history)
         if ((mode as string) !== 'stopwatch') {
           addSession({
             type: mode as 'pomodoro' | 'short-break' | 'long-break',
-            duration:
-              mode === 'pomodoro'
-                ? settings.pomodoroDuration
-                : mode === 'short-break'
-                  ? settings.shortBreakDuration
-                  : settings.longBreakDuration,
+            duration: totalDuration / 60,
             startTime,
             endTime,
             tag: selectedTag,
@@ -195,6 +182,7 @@ export function GlobalTimer() {
     }
   }, [
     timeLeft,
+    totalDuration,
     isActive,
     setIsActive,
     settings,

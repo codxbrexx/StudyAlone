@@ -1,4 +1,5 @@
 import { Check, X, Sparkles, Zap, Trophy, Layers } from 'lucide-react';
+import { Band, BandHeading } from './Band';
 
 const impactCards = [
   {
@@ -67,20 +68,12 @@ function SupportCell({ supported, label }: { supported: boolean; label: string }
 
 export const ComparisonSection = () => {
   return (
-    <section
-      className="relative w-full py-16 md:py-24 px-4 sm:px-8 lg:px-16 max-w-6xl mx-auto"
-      id="compare"
-    >
-      {/* Section header */}
-      <div className="text-center max-w-2xl mx-auto mb-12">
-        <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#191918]">
-          Why students choose StudyAlone
-        </h2>
-        <p className="text-sm sm:text-base text-[#666560] mt-4 leading-relaxed">
-          One workspace instead of five tabs — your timer, tasks, notes and study
-          partners in the same place.
-        </p>
-      </div>
+    <Band tone="white" id="compare">
+      <BandHeading
+        kicker="Why StudyAlone"
+        title="Why students choose StudyAlone"
+        description="One workspace instead of five tabs: your timer, tasks, notes and study partners in the same place."
+      />
 
       {/* Four highlights */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
@@ -89,7 +82,7 @@ export const ComparisonSection = () => {
           return (
             <div
               key={card.title}
-              className="p-6 rounded-2xl bg-white border border-[#E6E4DF] shadow-[0_4px_20px_rgba(0,0,0,0.03)]"
+              className="p-6 rounded-2xl bg-white border border-[#E6E4DF] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-indigo-300 hover:shadow-[0_8px_30px_rgba(79,70,229,0.08)] hover:-translate-y-1 transition-all duration-300"
             >
               <div className="flex items-center justify-between mb-4">
                 <div className={`p-2.5 rounded-xl border ${card.accent}`}>
@@ -119,7 +112,7 @@ export const ComparisonSection = () => {
                 Feature
               </th>
               <th className="py-5 px-4 text-center w-1/5 bg-indigo-50/60 border-x border-indigo-100/80">
-                <span className="font-serif text-base font-extrabold text-[#4338CA]">
+                <span className="font-serif text-base font-extrabold text-[#2B7A78]">
                   StudyAlone
                 </span>
               </th>
@@ -148,6 +141,6 @@ export const ComparisonSection = () => {
           </tbody>
         </table>
       </div>
-    </section>
+    </Band>
   );
 };

@@ -17,6 +17,8 @@ export const CLOUDINARY_ASSETS = {
   leaderboardUi: 'https://res.cloudinary.com/deeqntusc/image/upload/f_auto,q_auto/v1788181691/leaderboard-ui.png',
   aiElements: 'https://res.cloudinary.com/deeqntusc/image/upload/f_auto,q_auto/v1788181691/ai_elements.png',
   profileLogo: 'https://res.cloudinary.com/deeqntusc/image/upload/f_auto,q_auto/v1788181691/icon.png',
+  landingVideoEmbed: 'https://player.cloudinary.com/embed/?cloud_name=deeqntusc&public_id=StudyAlone_Immersive_Focus_Workspace_amp_Productivity_app&profile=cld-default&autoplay=true&loop=true&muted=true',
+  landingVideoMp4: 'https://res.cloudinary.com/deeqntusc/video/upload/StudyAlone_Immersive_Focus_Workspace_amp_Productivity_app.mp4',
 } as const;
 
 export type CloudinaryAssetName = keyof typeof CLOUDINARY_ASSETS;

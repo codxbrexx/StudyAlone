@@ -16,14 +16,17 @@ jobs:
       pull-requests: write
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Dependency Review
-        uses: actions/dependency-review-action@v4
+        uses: actions/dependency-review-action@v5.0.1
         with:
           # Block PRs that introduce packages with these severity levels
           fail-on-severity: high
           # Allow licenses used in your existing stack
-          allow-licenses: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD
+          allow-licenses: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD, BlueOak-1.0.0, MIT-0, Unlicense, CC-BY-4.0
+          # Sentry CLI (FSL-1.1-Apache-2.0), pulled in by @sentry/node. Exempted by
+          # name so any other source-available package still fails the check.
+          allow-dependencies-licenses: pkg:npm/sentry
           # Post a summary comment on the PR automatically
           comment-summary-in-pr: always

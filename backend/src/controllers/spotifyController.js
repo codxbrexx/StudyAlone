@@ -7,17 +7,26 @@ const CLIENT_ID = process.env.SPOTIFY_CLIENT_ID;
 const CLIENT_SECRET = process.env.SPOTIFY_CLIENT_SECRET;
 const REDIRECT_URI = process.env.SPOTIFY_REDIRECT_URI;
 
+/**
+ * OAuth state bound to the signed-in user, so a code from someone else's
+ * Spotify login cannot be attached to this account. Derived rather than stored
+ * in a cookie because the frontend may be on another site, where it is blocked.
+ */
+const oauthStateFor = (userId) =>
+  crypto.createHmac("sha256", process.env.JWT_SECRET).update(`spotify:${userId}`).digest("hex");
+
+// The web client treats 401 as "our session expired" and signs the user out,
+// so Spotify's own auth failures must not reuse that status.
+const spotifyStatus = (error) => {
+  const status = error.response?.status || 500;
+  return status === 401 ? 409 : status;
+};
+
 // @desc    Get Spotify Login URL
 // @route   GET /api/spotify/login
 // @access  Private
 const getLoginUrl = asyncHandler(async (req, res) => {
-  const state = crypto.randomBytes(16).toString("hex");
-  res.cookie("spotify_auth_state", state, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 10 * 60 * 1000,
-  });
+  const state = oauthStateFor(req.user._id);
 
   const scopes =
     "user-read-playback-state user-modify-playback-state user-read-currently-playing playlist-read-private";
@@ -30,9 +39,8 @@ const getLoginUrl = asyncHandler(async (req, res) => {
 // @access  Private
 const callback = asyncHandler(async (req, res) => {
   const { code, state } = req.body;
-  const storedState = req.cookies?.spotify_auth_state;
 
-  if (storedState && state && storedState !== state) {
+  if (state !== oauthStateFor(req.user._id)) {
     res.status(400);
     throw new Error("Invalid OAuth state parameter.");
   }
@@ -141,7 +149,7 @@ const getValidToken = async (userId) => {
 const getPlaybackState = asyncHandler(async (req, res) => {
   const token = await getValidToken(req.user._id);
   if (!token) {
-    return res.status(401).json({ connected: false });
+    return res.json({ connected: false });
   }
 
   try {
@@ -156,7 +164,7 @@ const getPlaybackState = asyncHandler(async (req, res) => {
     res.json({ ...response.data, connected: true });
   } catch (error) {
     res
-      .status(error.response?.status || 500)
+      .status(spotifyStatus(error))
       .json({ message: "Spotify API error" });
   }
 });
@@ -166,7 +174,7 @@ const getPlaybackState = asyncHandler(async (req, res) => {
 // @access  Private
 const play = asyncHandler(async (req, res) => {
   const token = await getValidToken(req.user._id);
-  if (!token) return res.status(401).json({ message: "No token" });
+  if (!token) return res.status(409).json({ message: "Spotify is not connected" });
 
   try {
     await axios.put(
@@ -180,14 +188,14 @@ const play = asyncHandler(async (req, res) => {
   } catch (error) {
     //  console.error(error.response?.data);
     res
-      .status(error.response?.status || 500)
+      .status(spotifyStatus(error))
       .json({ message: "Action failed" });
   }
 });
 
 const pause = asyncHandler(async (req, res) => {
   const token = await getValidToken(req.user._id);
-  if (!token) return res.status(401).json({ message: "No token" });
+  if (!token) return res.status(409).json({ message: "Spotify is not connected" });
 
   try {
     await axios.put(
@@ -200,14 +208,14 @@ const pause = asyncHandler(async (req, res) => {
     res.json({ success: true });
   } catch (error) {
     res
-      .status(error.response?.status || 500)
+      .status(spotifyStatus(error))
       .json({ message: "Action failed" });
   }
 });
 
 const next = asyncHandler(async (req, res) => {
   const token = await getValidToken(req.user._id);
-  if (!token) return res.status(401).json({ message: "No token" });
+  if (!token) return res.status(409).json({ message: "Spotify is not connected" });
 
   try {
     await axios.post(
@@ -220,14 +228,14 @@ const next = asyncHandler(async (req, res) => {
     res.json({ success: true });
   } catch (error) {
     res
-      .status(error.response?.status || 500)
+      .status(spotifyStatus(error))
       .json({ message: "Action failed" });
   }
 });
 
 const previous = asyncHandler(async (req, res) => {
   const token = await getValidToken(req.user._id);
-  if (!token) return res.status(401).json({ message: "No token" });
+  if (!token) return res.status(409).json({ message: "Spotify is not connected" });
 
   try {
     await axios.post(
@@ -240,7 +248,7 @@ const previous = asyncHandler(async (req, res) => {
     res.json({ success: true });
   } catch (error) {
     res
-      .status(error.response?.status || 500)
+      .status(spotifyStatus(error))
       .json({ message: "Action failed" });
   }
 });

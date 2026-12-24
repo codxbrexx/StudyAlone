@@ -2,7 +2,9 @@ const { z } = require("zod");
 
 const envSchema = z
   .object({
-    NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+    // Defaults to production so a deploy that forgets NODE_ENV fails closed (and
+    // is held to the stricter production checks below) instead of running relaxed.
+    NODE_ENV: z.enum(["development", "test", "production"]).default("production"),
     PORT: z.coerce.number().int().positive().default(5000),
     MONGO_URI: z.string().min(1, "MONGO_URI is required"),
     JWT_SECRET: z.string().min(16, "JWT_SECRET must be at least 16 characters long"),

@@ -68,7 +68,7 @@ const updateTask = asyncHandler(async (req, res) => {
     throw new Error("User not found");
   }
   if (task.user.toString() !== req.user._id.toString()) {
-    res.status(401);
+    res.status(403);
     throw new Error("User not authorized");
   }
 
@@ -101,7 +101,7 @@ const deleteTask = asyncHandler(async (req, res) => {
     throw new Error("User not found");
   }
   if (task.user.toString() !== req.user._id.toString()) {
-    res.status(401);
+    res.status(403);
     throw new Error("User not authorized");
   }
 

@@ -100,6 +100,7 @@ async function generateWeeklyDigest(userId, userSettings = {}, userProfile = {})
     headline,
     keyHighlights,
     nextWeekAction,
+    aiGenerated: Boolean(llmResponse && typeof llmResponse === "object"),
     generatedAt: new Date().toISOString(),
   };
 }

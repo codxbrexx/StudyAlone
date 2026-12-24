@@ -23,9 +23,9 @@ export const THEME_3D = {
   liquidColor: '#020202',
   liquidColorLight: '#05050b',
   monolithColor: '#0a0a0a',
-  glowColor: '#7c3aed', // Purple
-  accentColor: '#06b6d4', // Cyan
-  gridColor: '#1a1a2e',
+  glowColor: '#3AAFA9', // Teal
+  accentColor: '#2B7A78', // Deep Teal
+  gridColor: '#17252A',
 };
 
 // Responsive Breakpoints (px)

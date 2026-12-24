@@ -1,7 +1,8 @@
 const { ipKeyGenerator, rateLimit } = require("express-rate-limit");
 const cache = require("../infrastructure/cache/cacheClient");
 
-const isProduction = process.env.NODE_ENV === "production";
+// Fail closed: only an explicit development/test NODE_ENV gets relaxed limits.
+const isProduction = !["development", "test"].includes(process.env.NODE_ENV);
 
 /**
  * Rate limiting across a horizontally scaled cluster.
@@ -85,16 +86,54 @@ const standard = {
 };
 
 /**
- * Auth: 10 requests / 15 min per IP.
- * Keyed by IP, not user, because the caller is unauthenticated by definition.
+ * Login / Google sign-in: 20 *failed* attempts / 15 min per IP.
+ *
+ * Only failures count (skipSuccessfulRequests). Counting successes as well meant
+ * the 11th legitimate sign-in from a shared campus/office NAT was refused while
+ * a patient attacker was never slowed by it. Keyed by IP because the caller is
+ * unauthenticated by definition.
  */
 const authLimiter = lazyLimiter("auth", {
   ...standard,
   windowMs: 15 * 60 * 1000,
-  limit: isProduction ? 10 : 1000,
+  limit: isProduction ? 20 : 1000,
+  skipSuccessfulRequests: true,
   keyGenerator: (req) => ipKeyGenerator(req.ip),
   message: {
-    message: "Too many authentication attempts. Please try again in 15 minutes.",
+    message: "Too many failed authentication attempts. Please try again in 15 minutes.",
+  },
+});
+
+/**
+ * Failed logins / 15 min per *account*. The per-IP limit above does nothing
+ * against a botnet guessing one victim's password from many addresses; keying
+ * on the target email does.
+ */
+const loginAccountLimiter = lazyLimiter("login-account", {
+  ...standard,
+  windowMs: 15 * 60 * 1000,
+  limit: isProduction ? 10 : 1000,
+  skipSuccessfulRequests: true,
+  keyGenerator: (req) => {
+    const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+    return email ? `acct:${email.slice(0, 254)}` : ipKeyGenerator(req.ip);
+  },
+  message: {
+    message: "Too many failed attempts for this account. Please try again in 15 minutes.",
+  },
+});
+
+/**
+ * Account creation (register + guest): 20 / hour per IP. Every request counts,
+ * since each one writes a row and register sends an email.
+ */
+const signupLimiter = lazyLimiter("signup", {
+  ...standard,
+  windowMs: 60 * 60 * 1000,
+  limit: isProduction ? 20 : 1000,
+  keyGenerator: (req) => ipKeyGenerator(req.ip),
+  message: {
+    message: "Too many accounts created from this network. Please try again later.",
   },
 });
 
@@ -142,6 +181,8 @@ const otpLimiter = lazyLimiter("otp", {
 module.exports = {
   apiLimiter,
   authLimiter,
+  loginAccountLimiter,
+  signupLimiter,
   aiLimiter,
   otpLimiter,
 };

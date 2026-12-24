@@ -31,6 +31,12 @@ export interface ClockEntry {
 // re-fetches the full session/clock history on every navigation.
 const FETCH_COOLDOWN_MS = 15_000;
 
+const typeMappingReverse: Record<string, PomodoroSession['type']> = {
+  focus: 'pomodoro',
+  shortBreak: 'short-break',
+  longBreak: 'long-break',
+};
+
 interface HistoryState {
   sessions: PomodoroSession[];
   clockEntries: ClockEntry[];
@@ -80,7 +86,7 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
       await api.patch(`/sessions/${sessionId}`, fields);
     } catch (error) {
       console.error('Failed to save journal debrief', error);
-      toast.error('Could not save your reflection');
+      throw error; // the caller reports it, and must not also claim success
     }
   },
 
@@ -122,12 +128,6 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
         api.get('/clock/logs'),
       ]);
 
-      const typeMappingReverse: Record<string, 'pomodoro' | 'short-break' | 'long-break'> = {
-        focus: 'pomodoro',
-        shortBreak: 'short-break',
-        longBreak: 'long-break',
-      };
-
       set({
         sessions: sessionsRes.data.map((s: any) => ({
           ...s,
@@ -160,7 +160,7 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
         const newSession = {
           ...session,
           id: newId,
-          duration: session.duration * 60,
+          duration: Math.round(session.duration * 60),
         };
         const updatedSessions = [newSession, ...state.sessions];
         localStorage.setItem('guest-sessions', JSON.stringify(updatedSessions));
@@ -180,14 +180,16 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
         type: typeMapping[session.type] || session.type,
         startTime: session.startTime,
         endTime: session.endTime,
-        duration: session.duration * 60,
+        duration: Math.round(session.duration * 60),
         task: session.taskId,
         mood: session.mood,
+        tag: session.tag,
       };
 
       const { data } = await api.post('/sessions', backendSession);
       const newSession = {
         ...data,
+        type: typeMappingReverse[data.type] || data.type,
         startTime: new Date(data.startTime),
         endTime: new Date(data.endTime),
       };
@@ -205,7 +207,7 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
 
       const sessionId = newSession._id || newSession.id;
       // Trigger post-session retrospective debrief (focus sessions only)
-      if (newSession.type === 'focus' && sessionId) {
+      if (newSession.type === 'pomodoro' && sessionId) {
         set({ pendingDebriefSessionId: sessionId });
       }
       haptics.notificationSuccess();
@@ -218,8 +220,9 @@ export const useHistoryStore = create<HistoryState>((set, get) => ({
           type: (typeMapping[session.type] || session.type) as any,
           startTime: session.startTime.toISOString(),
           endTime: session.endTime.toISOString(),
-          duration: session.duration * 60,
+          duration: Math.round(session.duration * 60),
           mood: session.mood,
+          tag: session.tag,
         });
         toast.info('Offline: Focus session saved locally, will sync automatically');
       } else {

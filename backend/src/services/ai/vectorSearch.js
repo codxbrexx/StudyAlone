@@ -1,30 +1,22 @@
-const { generateEmbedding: llmGenerateEmbedding } = require("../llmService");
+const { generateEmbedding: llmGenerateEmbedding, generateEmbeddings: llmGenerateEmbeddings } = require("../llmService");
 
 /**
- * Generates a vector embedding for a given text.
+ * Embedding helpers. These never fabricate vectors: a failed call throws, so
+ * callers can refuse the upload (or fall back to keyword search) instead of
+ * silently storing vectors that make retrieval random.
  *
- * This is the only function in this module. The actual vector search
- * ($vectorSearch aggregation) is handled by the controller, which owns
- * all database access.
- * 
- * @param {string} text 
- * @returns {Promise<number[]>}
+ * The vector search query itself lives in the controller, which owns all
+ * database access.
  */
-async function generateEmbedding(text) {
-  if (!process.env.GEMINI_API_KEY) {
-    // Return mock 768-dimensional vector if no API key
-    console.warn("No GEMINI_API_KEY found, using mock embedding.");
-    return Array.from({ length: 768 }, () => Math.random() * 2 - 1);
-  }
 
-  try {
-    // Uses llmService which inherently uses the @google/genai SDK
-    return await llmGenerateEmbedding(text);
-  } catch (error) {
-    console.error("Error generating embedding:", error);
-    // Fallback mock
-    return Array.from({ length: 768 }, () => Math.random() * 2 - 1);
-  }
+/** @returns {Promise<number[]>} */
+function generateEmbedding(text) {
+  return llmGenerateEmbedding(text);
 }
 
-module.exports = { generateEmbedding };
+/** @returns {Promise<number[][]>} */
+function generateEmbeddings(texts) {
+  return llmGenerateEmbeddings(texts);
+}
+
+module.exports = { generateEmbedding, generateEmbeddings };

@@ -46,7 +46,7 @@ const deletePreset = asyncHandler(async (req, res) => {
 
   // Check for user ownership
   if (preset.user.toString() !== req.user._id.toString()) {
-    res.status(401);
+    res.status(403);
     throw new Error("User not authorized to delete this preset");
   }
 

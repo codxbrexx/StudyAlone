@@ -4,6 +4,7 @@ import { FocusTogetherTable } from '../rooms/FocusTogetherTable';
 import { CreateRoomModal } from '../rooms/CreateRoomModal';
 import { JoinRoomInvitation } from '../rooms/JoinRoomInvitation';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 
 interface FocusRoomsModalProps {
   isOpen: boolean;
@@ -36,7 +37,12 @@ export const FocusRoomsModal: React.FC<FocusRoomsModalProps> = ({ isOpen, onClos
 
   const handleConfirmJoin = async () => {
     if (selectedInviteRoom) {
-      await joinRoom(selectedInviteRoom._id);
+      try {
+        await joinRoom(selectedInviteRoom._id);
+      } catch (err: any) {
+        toast.error(err.message);
+        return;
+      }
       setSelectedInviteRoom(null);
       onClose();
       navigate('/dashboard');

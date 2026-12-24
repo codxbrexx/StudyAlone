@@ -298,6 +298,12 @@ export const useTimerStore = create<TimerState>((set, get) => ({
       return;
     }
 
+    // Finished in both places: let GlobalTimer complete it here, so the session is saved.
+    if (current.isActive && !extState.running && extState.remaining <= 0) {
+      if (current.mode !== 'stopwatch') set({ timeLeft: 0 });
+      return;
+    }
+
     const mappedMode: TimerMode =
       EXT_MODE_TO_STORE[extState.mode] || (extState.mode as TimerMode) || 'pomodoro';
 
@@ -320,6 +326,10 @@ export const subscribeToExtension = () => {
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
 
   const unsubscribe = useTimerStore.subscribe((state, prevState) => {
+    // The extension only knows countdowns: a 0-second one would "finish" at once
+    // and stop the stopwatch here.
+    if (state.mode === 'stopwatch') return;
+
     const activeChanged = state.isActive !== prevState.isActive;
     const modeChanged = state.mode !== prevState.mode;
     const durationChanged = state.totalDuration !== prevState.totalDuration;

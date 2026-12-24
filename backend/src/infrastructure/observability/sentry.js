@@ -40,6 +40,10 @@ const scrubBreadcrumb = (breadcrumb) => {
         breadcrumb.data[key] = stripQuery(breadcrumb.data[key]);
       }
     }
+    // Console breadcrumbs carry the raw log line here as well as in `message`.
+    if (Array.isArray(breadcrumb.data.arguments)) {
+      breadcrumb.data.arguments = breadcrumb.data.arguments.map(stripQuery);
+    }
   }
   return breadcrumb;
 };

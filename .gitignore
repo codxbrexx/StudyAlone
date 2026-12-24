@@ -20,7 +20,7 @@ out/
 .firebase/
 frontend/dist/
 frontend/build/
-
+/docs/interview
 # TypeScript
 *.tsbuildinfo
 

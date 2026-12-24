@@ -40,7 +40,7 @@ Rules:
     console.warn("LLM failed in askQuestion:", error.message);
     const topContext = chunks[0]?.content || "";
     return {
-      answer: `Based on your uploaded notes:\n\n${topContext.substring(0, 300)}...\n\n*(Note: GEMINI_API_KEY connection error — displaying excerpt directly).*`,
+      answer: `Based on your uploaded notes:\n\n${topContext.substring(0, 300)}...\n\n*(The AI assistant is temporarily unavailable, so this is the most relevant excerpt from your notes.)*`,
       context: chunks.map(c => c.content.substring(0, 120) + "..."),
     };
   }

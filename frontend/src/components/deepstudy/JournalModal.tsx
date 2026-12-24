@@ -95,7 +95,7 @@ export const JournalModal: React.FC<JournalModalProps> = ({ isOpen, onClose }) =
   const [newFocus, setNewFocus] = useState(4);
   const [isMilestone, setIsMilestone] = useState(false);
 
-  const { addSession, fetchHistory } = useHistoryStore();
+  const { addSession, fetchHistory, submitJournalDebrief, clearPendingDebrief } = useHistoryStore();
 
   const loadEntries = useCallback(async () => {
     if (!isOpen) return;
@@ -144,33 +144,27 @@ export const JournalModal: React.FC<JournalModalProps> = ({ isOpen, onClose }) =
       const now = new Date();
       const startTime = new Date(now.getTime() - 25 * 60 * 1000); // 25 min default session
 
-      await addSession({
+      const sessionId = await addSession({
         type: 'pomodoro',
         duration: 25,
         startTime,
         endTime: now,
-        note: newReflection.trim(),
       });
+      if (!sessionId) return; // addSession already explained why
 
-      // Also record reflection fields directly on the created session
-      try {
-        const historyRes = await api.get('/sessions?limit=1');
-        const latest = historyRes.data.sessions?.[0];
-        if (latest?._id) {
-          await api.patch(`/sessions/${latest._id}`, {
-            reflection: newReflection.trim(),
-            energyRating: newEnergy,
-            focusQuality: newFocus,
-            milestone: isMilestone,
-          });
-        }
-      } catch {}
+      clearPendingDebrief(); // this form is the debrief; don't prompt for another
+      await submitJournalDebrief(sessionId, {
+        reflection: newReflection.trim(),
+        energyRating: newEnergy || undefined,
+        focusQuality: newFocus || undefined,
+        milestone: isMilestone,
+      });
 
       toast.success(isMilestone ? 'Breakthrough milestone recorded!' : 'Journal reflection saved!');
       setNewReflection('');
       setIsMilestone(false);
       setShowNewEntry(false);
-      await fetchHistory();
+      await fetchHistory({ force: true });
       await loadEntries();
     } catch {
       toast.error('Failed to save reflection');

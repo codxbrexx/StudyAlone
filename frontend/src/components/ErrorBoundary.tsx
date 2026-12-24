@@ -55,7 +55,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <div className="flex items-center justify-center gap-3 pt-2">
               <button
                 onClick={this.handleReset}
-                className="flex items-center justify-center gap-2 bg-[#6D5EF9] hover:bg-[#5b4be4] text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition-colors"
+                className="flex items-center justify-center gap-2 bg-[#2B7A78] hover:bg-[#205E5C] text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition-colors"
               >
                 <Home className="w-4 h-4" />
                 <span>Return Home</span>

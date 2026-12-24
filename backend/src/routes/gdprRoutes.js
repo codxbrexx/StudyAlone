@@ -8,6 +8,10 @@ const User = require('../models/User');
 const Task = require('../models/Task');
 const Session = require('../models/Session');
 const Feedback = require('../models/Feedback');
+const Note = require('../models/Note');
+const WorkLog = require('../models/WorkLog');
+const { deleteAccount } = require('../services/accountService');
+const { clearAuthCookie } = require('../utils/generateToken');
 
 // Helper for optional auth
 const getUserIdFromToken = (req) => {
@@ -51,9 +55,15 @@ router.post('/log-consent', asyncHandler(async (req, res) => {
 // GET /api/gdpr/export - Download user data as JSON
 router.get('/export', protect, asyncHandler(async (req, res) => {
   const user = await User.findById(req.user._id);
-  const tasks = await Task.find({ userId: req.user._id });
-  const sessions = await Session.find({ userId: req.user._id });
-  const feedback = await Feedback.find({ userId: req.user._id });
+  // Owner field names differ per model: Task/Session/Feedback/WorkLog use `user`,
+  // Note uses `userId`. Querying the wrong one silently matches nothing.
+  const [tasks, sessions, feedback, notes, workLogs] = await Promise.all([
+    Task.find({ user: req.user._id }),
+    Session.find({ user: req.user._id }),
+    Feedback.find({ user: req.user._id }),
+    Note.find({ userId: req.user._id }),
+    WorkLog.find({ user: req.user._id }),
+  ]);
   
   const data = {
     user: {
@@ -65,6 +75,8 @@ router.get('/export', protect, asyncHandler(async (req, res) => {
     tasks,
     sessions,
     feedback,
+    notes,
+    workLogs,
   };
   
   res.setHeader('Content-Type', 'application/json');
@@ -75,17 +87,11 @@ router.get('/export', protect, asyncHandler(async (req, res) => {
 // DELETE /api/gdpr/delete - Permanent deletion with cascade
 router.delete('/delete', protect, asyncHandler(async (req, res) => {
   const userId = req.user._id;
-  
-  // Cascade delete all related records
-  await Promise.all([
-    Task.deleteMany({ userId }),
-    Session.deleteMany({ userId }),
-    Feedback.deleteMany({ userId }),
-    User.findByIdAndDelete(userId),
-  ]);
-  
+
+  await deleteAccount(userId);
+
   // Clear auth cookie
-  res.clearCookie('jwt');
+  clearAuthCookie(res);
   
   res.json({ message: 'Your account and all data has been permanently deleted' });
 }));

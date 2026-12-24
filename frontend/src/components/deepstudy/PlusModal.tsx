@@ -14,13 +14,12 @@ interface PlusModalProps {
 }
 
 export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
-  const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('yearly');
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
   const [isProcessing, setIsProcessing] = useState<string | null>(null);
   const [showVerifyModal, setShowVerifyModal] = useState(false);
   const [showRazorpayModal, setShowRazorpayModal] = useState(false);
   const [razorpayPlan, setRazorpayPlan] = useState<'plus' | 'pro' | 'lifetime'>('pro');
-  const [pendingAction, setPendingAction] = useState<'claim_plus' | null>(null);
+  const [pendingAction, setPendingAction] = useState<'claim_plus' | 'pro' | 'lifetime' | null>(null);
 
   const { user, isAuthenticated, refreshUser } = useAuth();
   const navigate = useNavigate();
@@ -30,7 +29,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
   const currentPlan = user?.subscription?.plan || 'free';
   const isEmailVerified = Boolean(user?.emailVerified);
 
-  const handleSelectPlan = async (planKey: 'free' | 'plus' | 'pro' | 'lifetime', planName: string) => {
+  const handleSelectPlan = async (planKey: 'free' | 'plus' | 'pro' | 'lifetime', planName: string, justVerified = false) => {
     if (!isAuthenticated) {
       toast.info(`Selected ${planName}`, {
         description: 'Please sign in or create an account to activate your subscription.',
@@ -62,7 +61,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
 
     // Claim 1-Year Free Plus (Early Bird Promo)
     if (planKey === 'plus') {
-      if (!isEmailVerified) {
+      if (!isEmailVerified && !justVerified) {
         setPendingAction('claim_plus');
         setShowVerifyModal(true);
         return;
@@ -93,7 +92,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
     // Paid Plans: Pro or Lifetime -> Razorpay Checkout
     if (planKey === 'pro' || planKey === 'lifetime') {
       if (!isEmailVerified) {
-        toast.info('Please verify your email before proceeding to checkout.');
+        setPendingAction(planKey);
         setShowVerifyModal(true);
         return;
       }
@@ -105,9 +104,12 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
   const handleVerifiedEmail = async () => {
     setShowVerifyModal(false);
     await refreshUser();
+    setPendingAction(null);
     if (pendingAction === 'claim_plus') {
-      setPendingAction(null);
-      await handleSelectPlan('plus', 'StudyAlone Plus');
+      await handleSelectPlan('plus', 'StudyAlone Plus', true);
+    } else if (pendingAction === 'pro' || pendingAction === 'lifetime') {
+      setRazorpayPlan(pendingAction);
+      setShowRazorpayModal(true);
     }
   };
 
@@ -123,7 +125,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
   const faqs = [
     {
       question: 'How does the 1-Year Free Plus offer work?',
-      answer: 'All registered scholars can claim 1 full year of StudyAlone Plus at $0 with zero credit card required. This unlocks personalized study scenes, all ambient sounds, unlimited notes, and tasks.',
+      answer: 'All registered scholars can claim 1 full year of StudyAlone Plus at ₹0 with zero credit card required. This unlocks personalized study scenes, all ambient sounds, unlimited notes, and tasks.',
     },
     {
       question: 'How do Razorpay payments work for Pro & Lifetime?',
@@ -193,36 +195,6 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
               </div>
             )}
 
-            {/* Monthly / Yearly Billing Switch */}
-            <div className="mt-6 inline-flex items-center gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/10 text-xs font-medium">
-              <button
-                type="button"
-                onClick={() => setBillingCycle('monthly')}
-                className={`px-4 py-1.5 rounded-lg transition-all cursor-pointer ${
-                  billingCycle === 'monthly'
-                    ? 'bg-white text-black font-semibold shadow-sm'
-                    : 'text-white/60 hover:text-white'
-                }`}
-              >
-                Monthly
-              </button>
-              <button
-                type="button"
-                onClick={() => setBillingCycle('yearly')}
-                className={`px-4 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
-                  billingCycle === 'yearly'
-                    ? 'bg-white text-black font-semibold shadow-sm'
-                    : 'text-white/60 hover:text-white'
-                }`}
-              >
-                <span>Yearly</span>
-                <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
-                  billingCycle === 'yearly' ? 'bg-black/10 text-black' : 'bg-white/10 text-white/80'
-                }`}>
-                  Save 35%
-                </span>
-              </button>
-            </div>
           </div>
 
           {/* 4 Clean Plan Cards */}
@@ -251,7 +223,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
                   Essential focus timers and public study spaces for everyday learning.
                 </p>
                 <div className="mb-5">
-                  <span className="text-3xl font-bold text-white">$0</span>
+                  <span className="text-3xl font-bold text-white">₹0</span>
                   <span className="text-xs text-white/40 ml-1">/ forever</span>
                 </div>
                 <ul className="space-y-2.5 border-t border-white/10 pt-4 text-xs text-white/70">
@@ -316,9 +288,9 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
                 <div className="mb-5">
                   <div className="flex items-baseline gap-2">
                     <span className="text-lg text-white/30 line-through">
-                      ${billingCycle === 'yearly' ? '9.99' : '1.99'}
+                      ₹799
                     </span>
-                    <span className="text-3xl font-bold text-white">$0</span>
+                    <span className="text-3xl font-bold text-white">₹0</span>
                     <span className="text-[10px] font-semibold bg-white/10 text-white/90 px-1.5 py-0.5 rounded">
                       1 YR FREE
                     </span>
@@ -390,10 +362,10 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
                 </p>
                 <div className="mb-5">
                   <span className="text-3xl font-bold text-white">
-                    ${billingCycle === 'yearly' ? '19.99' : '3.99'}
+                    ₹1,499
                   </span>
                   <span className="text-xs text-white/40 ml-1">
-                    /{billingCycle === 'yearly' ? 'year' : 'month'}
+                    /year
                   </span>
                   <span className="text-[11px] text-white/40 block mt-1">
                     Direct Razorpay checkout
@@ -460,7 +432,7 @@ export const PlusModal: React.FC<PlusModalProps> = ({ isOpen, onClose }) => {
                   Single one-time payment. Own all current and future updates forever.
                 </p>
                 <div className="mb-5">
-                  <span className="text-3xl font-bold text-white">$49.99</span>
+                  <span className="text-3xl font-bold text-white">₹2,999</span>
                   <span className="text-xs text-white/40 ml-1">/ one-time</span>
                   <span className="text-[11px] text-white/40 block mt-1">
                     Zero monthly or recurring renewal fees

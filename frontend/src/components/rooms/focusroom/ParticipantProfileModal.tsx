@@ -8,6 +8,7 @@ import { LevelBadge } from '@/components/gamification/LevelBadge';
 import { ProfileFrame } from '@/components/gamification/ProfileFrame';
 import { getLevelDef, getRankColor, calculateDynamicSaturation, getRankTier } from '@/utils/levelUtils';
 import { toast } from 'sonner';
+import api from '@/services/api';
 
 interface ParticipantProfileModalProps {
   participant: Participant | null;
@@ -54,8 +55,15 @@ export const ParticipantProfileModal: React.FC<ParticipantProfileModalProps> = (
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleAddFriend = () => {
-    toast.success(`Friend request sent to ${name}!`);
+  const handleAddFriend = async () => {
+    try {
+      // The friend code form only ever adds; posting the plain id would toggle
+      // an existing friend off.
+      await api.post(`/leaderboard/friend/DS-${user._id.slice(-6)}`);
+      toast.success(`Added ${name} to friends!`);
+    } catch (err: any) {
+      toast.error(err?.response?.data?.message || 'Could not add friend');
+    }
   };
 
   return (

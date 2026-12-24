@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
 import {
   Music,
   Play,
@@ -14,6 +13,7 @@ import {
 import { Slider } from '@/components/ui/slider';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
+import api from '@/services/api';
 
 interface Track {
   name: string;
@@ -31,8 +31,6 @@ interface PlaybackState {
   item: Track | null;
   progress_ms: number;
 }
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 export function SpotifyPanel() {
   const [isConnected, setIsConnected] = useState(false);
@@ -54,7 +52,7 @@ export function SpotifyPanel() {
 
   const checkConnection = async () => {
     try {
-      const res = await axios.get(`${API_URL}/spotify/player`, { withCredentials: true });
+      const res = await api.get('/spotify/player');
       if (res.data.connected === false) {
         setIsConnected(false);
       } else {
@@ -73,7 +71,7 @@ export function SpotifyPanel() {
 
   const fetchPlaybackState = async () => {
     try {
-      const res = await axios.get(`${API_URL}/spotify/player`, { withCredentials: true });
+      const res = await api.get('/spotify/player');
       if (res.data && res.data.item) {
         setPlaybackState(res.data);
       } else {
@@ -96,14 +94,14 @@ export function SpotifyPanel() {
     );
 
     try {
-      const res = await axios.get(`${API_URL}/spotify/login`, { withCredentials: true });
+      const res = await api.get('/spotify/login');
       if (authWindow) {
         authWindow.location.href = res.data.url;
       }
 
       const pollInterval = setInterval(async () => {
         try {
-          const check = await axios.get(`${API_URL}/spotify/player`, { withCredentials: true });
+          const check = await api.get('/spotify/player');
           if (check.data.connected !== false) {
             clearInterval(pollInterval);
             setIsConnected(true);
@@ -127,7 +125,7 @@ export function SpotifyPanel() {
     if (!playbackState) return;
     try {
       const endpoint = playbackState.is_playing ? 'pause' : 'play';
-      await axios.put(`${API_URL}/spotify/${endpoint}`, {}, { withCredentials: true });
+      await api.put(`/spotify/${endpoint}`);
       setPlaybackState((prev) => (prev ? { ...prev, is_playing: !prev.is_playing } : null));
     } catch {
       toast.error('Pro required or no active device found');
@@ -268,7 +266,7 @@ export function SpotifyPanel() {
                   {/* Playback Buttons */}
                   <div className="flex items-center justify-center md:justify-start gap-4">
                     <button
-                      onClick={() => axios.post(`${API_URL}/spotify/prev`, {}, { withCredentials: true })}
+                      onClick={() => api.post('/spotify/prev')}
                       className="p-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors cursor-pointer"
                     >
                       <SkipBack className="w-5 h-5" />
@@ -286,7 +284,7 @@ export function SpotifyPanel() {
                     </button>
 
                     <button
-                      onClick={() => axios.post(`${API_URL}/spotify/next`, {}, { withCredentials: true })}
+                      onClick={() => api.post('/spotify/next')}
                       className="p-3 rounded-xl bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors cursor-pointer"
                     >
                       <SkipForward className="w-5 h-5" />

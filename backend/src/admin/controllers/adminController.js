@@ -1,4 +1,5 @@
 const asyncHandler = require("express-async-handler");
+const escapeRegex = require("../../utils/escapeRegex");
 const mongoose = require("mongoose");
 const User = require("../../models/User");
 const Session = require("../../models/Session");
@@ -65,8 +66,8 @@ const getUsers = asyncHandler(async (req, res) => {
   const keyword = req.query.search
     ? {
         $or: [
-          { name: { $regex: req.query.search, $options: "i" } },
-          { email: { $regex: req.query.search, $options: "i" } },
+          { name: { $regex: escapeRegex(req.query.search), $options: "i" } },
+          { email: { $regex: escapeRegex(req.query.search), $options: "i" } },
         ],
       }
     : {};

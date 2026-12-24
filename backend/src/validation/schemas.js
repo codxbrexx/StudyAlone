@@ -30,8 +30,9 @@ const taskBodySchema = z
       .max(100)
       .optional(),
     category: optionalTrimmedString(120),
-    deadline: isoDate.optional(),
-    dueDate: isoDate.optional(),
+    // nullable: coercing null would store 1970 instead of clearing the date
+    deadline: isoDate.nullable().optional(),
+    dueDate: isoDate.nullable().optional(),
     isAllDay: z.coerce.boolean().optional(),
     isCompleted: z.coerce.boolean().optional(),
     completedPomodoros: z.coerce.number().int().min(0).max(1000).optional(),
@@ -52,6 +53,7 @@ const sessionBodySchema = z
     endTime: isoDate.optional(),
     duration: z.coerce.number().min(0).max(86400),
     mood: z.enum(["happy", "neutral", "sad", "focused", "distracted"]).optional(),
+    tag: optionalTrimmedString(50),
   })
   .strict();
 
@@ -67,6 +69,10 @@ const sessionUpdateBodySchema = z
     focusQuality: z.coerce.number().int().min(1).max(5).optional(),
     linkedDocumentId: objectId.optional().nullable(),
     milestone: z.boolean().optional(),
+    note: z.string().max(2000).optional(),
+    subject: optionalTrimmedString(80),
+    tags: z.array(z.string().trim().max(50)).max(20).optional(),
+    keyInsights: optionalTrimmedString(500),
   })
   .strict()
   .refine((value) => Object.keys(value).length > 0, {
@@ -148,6 +154,8 @@ const authSchemas = {
       name: safeString("Name", 100).optional(),
       email: email.optional(),
       password: password.optional(),
+      // Required (and checked) by the controller whenever `password` is set.
+      currentPassword: z.string().max(128).optional(),
       // Profile fields
       bio: z.string().trim().max(160, "Bio must be at most 160 characters").optional(),
       country: z.string().trim().max(100, "Country must be at most 100 characters").optional(),
@@ -194,9 +202,44 @@ const llmBodySchema = z
   })
   .strict();
 
+// AI endpoints: bound prompt size (cost) and pin history roles to the two the
+// chat UI sends, so a client cannot inject "system"-style turns.
+const aiChatBodySchema = z
+  .object({
+    // Notes summaries send the whole note body, hence the generous cap.
+    message: safeString("Message", 20000),
+    history: z
+      .array(
+        z
+          .object({
+            role: z.enum(["user", "assistant"]),
+            // Truncate rather than reject: the client resends recent turns, so
+            // one long pasted message must not break every later request.
+            text: z.string().transform((t) => t.slice(0, 4000)),
+          })
+          .strict(),
+      )
+      .max(20, "History is limited to 20 messages")
+      .optional(),
+  })
+  .strict();
+
+const aiRagQueryBodySchema = z
+  .object({
+    query: safeString("Query", 1000),
+  })
+  .strict();
+
+const aiSynthesizeBodySchema = z
+  .object({
+    topic: optionalTrimmedString(200),
+  })
+  .strict();
+
 const spotifyCallbackSchema = z
   .object({
     code: safeString("Code", 2048),
+    state: safeString("State", 128),
   })
   .strict();
 
@@ -265,8 +308,8 @@ const studyProfileBodySchema = z
 // Focus Room Schemas
 const roomBodySchema = z
   .object({
-    name: safeString("Room name", 100),
-    description: optionalTrimmedString(1000),
+    name: safeString("Room name", 60),
+    description: optionalTrimmedString(200),
     maxParticipants: z.coerce.number().int().min(2).max(100).optional(),
     visibility: z.enum(["public", "private", "stream"]).optional(),
     stream: z
@@ -281,7 +324,9 @@ const roomBodySchema = z
         autoStart: z.boolean().optional(),
       })
       .optional(),
-    ambientPreset: z.string().max(50).optional(),
+    ambientPreset: z
+      .enum(["none", "lofi", "rain", "binaural", "cafe", "fireplace", "forest"])
+      .optional(),
   })
   .strict();
 
@@ -345,7 +390,7 @@ const timerPresetBodySchema = z
 // Tag Schemas
 const tagBodySchema = z
   .object({
-    name: safeString("Tag name", 50),
+    name: safeString("Tag name", 35),
     color: optionalTrimmedString(30),
   })
   .strict();
@@ -380,6 +425,9 @@ module.exports = {
   feedbackBodySchema,
   friendIdParamSchema,
   idParamSchema,
+  aiChatBodySchema,
+  aiRagQueryBodySchema,
+  aiSynthesizeBodySchema,
   llmBodySchema,
   noteBodySchema,
   noteUpdateBodySchema,

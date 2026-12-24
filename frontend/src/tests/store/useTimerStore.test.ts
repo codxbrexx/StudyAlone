@@ -208,5 +208,14 @@ describe('useTimerStore completion and auto-reset to 25 min', () => {
     expect(state.totalDuration).toBe(1500);
     expect(state.countdownDeadline).toBeNull();
   });
-});
 
+  it('stays active at zero when the extension finishes first, so the session is saved', () => {
+    useTimerStore.setState({ mode: 'pomodoro', timeLeft: 2, totalDuration: 100, isActive: true });
+
+    useTimerStore
+      .getState()
+      .syncFromExtension({ running: false, remaining: 0, totalSeconds: 100, mode: 'focus' } as any);
+
+    expect(useTimerStore.getState()).toMatchObject({ isActive: true, timeLeft: 0 });
+  });
+});
