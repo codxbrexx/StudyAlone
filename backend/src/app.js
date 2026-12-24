@@ -130,7 +130,8 @@ app.use("/api/analytics", analyticsRoutes);
 app.use("/api/llm", llmRoutes);
 // Demo-data seeding writes ~1k sessions to the first user and returns demo
 // credentials. It must never be reachable on a production deployment.
-if (process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test") {
+// Render sets RENDER=true, which also covers a deploy left on NODE_ENV=development.
+if (!isProduction && !process.env.RENDER) {
   app.use("/api/seed", seedRoutes);
 }
 app.use("/api/feedback", feedbackRoutes);

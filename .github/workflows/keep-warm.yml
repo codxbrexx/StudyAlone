@@ -1,13 +1,12 @@
 name: Keep Backend Warm
 
-# Render's free tier spins the backend down after ~15 minutes of inactivity,
-# and the next request pays a 30-60s cold start (container boot + Mongo
-# reconnect) before it answers — including Google login and the first
-# /auth/profile call on every page load. Pinging the lightweight /health
-# liveness probe on a schedule keeps the container alive so real users don't
-# eat that cost. This is a workaround, not a fix: it burns Render free-tier
-# compute hours and stops working if Render changes free-tier behavior. The
-# real fix is moving the backend off the free tier.
+# Best effort only. Render's free tier spins the backend down after 15 minutes
+# idle, and GitHub delays or drops scheduled runs (observed: hours apart, not 10
+# minutes), so this mostly wakes a sleeping backend rather than keeping it warm.
+# While asleep, Render's edge can answer 429 `x-render-routing:
+# hibernate-rate-limited` without the request ever reaching our app; that is not
+# our rate limiter. For real uptime use an external 5-minute monitor
+# (docs/guides/deployment.md) or a host that does not hibernate.
 on:
   schedule:
     - cron: '*/10 * * * *'
@@ -17,10 +16,12 @@ jobs:
   ping:
     name: Ping backend health endpoint
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Ping /health
         env:
           HEALTH_URL: ${{ vars.BACKEND_HEALTH_URL || 'https://deepstudy-backend-ikj6.onrender.com/health' }}
         run: |
           echo "Pinging $HEALTH_URL"
-          curl --fail --silent --show-error --max-time 60 --retry 2 --retry-delay 5 "$HEALTH_URL"
+          # Headers are printed so a failure shows whether Render or the app refused.
+          curl --fail --silent --show-error --dump-header - --max-time 90 --retry 6 --retry-delay 30 --retry-max-time 300 "$HEALTH_URL"
