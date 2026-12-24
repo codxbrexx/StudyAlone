@@ -35,8 +35,8 @@
     "google-auth-library": "^10.5.0",
     "ioredis": "^5.11.1",
     "jsonwebtoken": "^9.0.3",
-    "mongodb": "7.5.0",
-    "mongoose": "^9.11.4",
+    "mongodb": "7.9.1",
+    "mongoose": "^9.12.2",
     "multer": "^2.2.0",
     "node-cron": "^4.2.1",
     "nodemailer": "^10.5.0",
@@ -56,7 +56,7 @@
   },
   "overrides": {
     "mongoose": {
-      "mongodb": "7.5.0"
+      "mongodb": "7.9.1"
     }
   }
 }
